@@ -96,25 +96,59 @@ if(context){
 }
 put('kupasai-last',JSON.stringify({slug:topic.slug,track:context?.query,lab:panel.dataset.space==='laboratorium'}));
 const checks=document.getElementById('concept-checks'),status=document.getElementById('quiz-status'),answers=new Map();
-// Two true/false statements, then two multiple-choice questions; all must be right to complete the topic.
-const quiz=checks?[...topic.questions.map(([question,correct,explanation])=>({question,explanation,options:[['Benar',correct===true],['Salah',correct===false]],values:['true','false']})),...(topic.choices||[]).map(([question,options,correct,explanation])=>({question,explanation,options:options.map((text,index)=>[text,index===correct]),values:options.map((_,index)=>String(index))}))]:[];
+const quiz=checks?[
+ ...topic.questions.map(([question,correct,explanation])=>({question,explanation,options:['Benar','Salah'],correct:String(correct),values:['true','false']})),
+ ...topic.choices.concat(topic.cases).map(([question,options,correct,explanation])=>({question,options,correct:String(correct),explanation})),
+ ...topic.calculations.map(([question,correct,explanation])=>({question,correct,explanation}))
+]:[];
+function score(){
+ const right=[...answers.values()].filter(Boolean).length;
+ if(right===quiz.length)status.textContent=put(prefix+topic.slug,'complete')?'Latihan selesai. Progres tersimpan di peramban ini.':'Latihan selesai. Penyimpanan peramban tidak tersedia.';
+ else status.textContent='Latihan berjalan · '+right+'/'+quiz.length+' benar.';
+}
 quiz.forEach((item,i)=>{
- const field=document.createElement('fieldset'),feedback=element('p','quiz-feedback');feedback.setAttribute('aria-live','polite');
+ const field=document.createElement('fieldset'),feedback=element('p','quiz-feedback');
+ feedback.setAttribute('aria-live','polite');
  field.appendChild(element('legend','',(i+1)+'. '+item.question));
- item.options.forEach(([text,ok],index)=>{
-  const label=document.createElement('label'),radio=document.createElement('input');radio.type='radio';radio.name='concept-'+i;radio.value=item.values[index];
-  radio.addEventListener('change',()=>{
-   answers.set(i,ok);feedback.textContent=(ok?'Benar. ':'Belum tepat. ')+item.explanation;
-   const right=[...answers.values()].filter(Boolean).length;
-   if(right===quiz.length)status.textContent=put(prefix+topic.slug,'complete')?'Latihan selesai. Progres tersimpan di peramban ini.':'Latihan selesai. Penyimpanan peramban tidak tersedia.';
-   else status.textContent='Latihan berjalan: '+right+'/'+quiz.length+' benar.';
+ function record(ok,detail){
+  answers.set(i,ok);
+  feedback.textContent=(ok?'Benar. ':'Belum tepat. ')+detail;
+  score();
+ }
+ if(item.options){
+  item.options.forEach((text,index)=>{
+   const label=document.createElement('label'),radio=document.createElement('input');
+   radio.type='radio';radio.name='concept-'+i;radio.value=item.values?.[index]??String(index);
+   radio.addEventListener('change',()=>record(radio.value===item.correct,item.explanation));
+   label.append(radio,document.createTextNode(text));field.appendChild(label);
   });
-  label.append(radio,document.createTextNode(text));field.appendChild(label);
- });
- if(item.options.length>2)field.classList.add('choice');
+  if(!item.values)field.classList.add('choice');
+ }else{
+  const form=document.createElement('form'),input=document.createElement('input');
+  input.type='text';input.inputMode='decimal';input.autocomplete='off';
+  input.setAttribute('aria-label','Jawaban angka soal '+(i+1));
+  input.placeholder='Contoh 0,5 atau 0.5';
+  feedback.id='result-'+i;
+  input.setAttribute('aria-describedby',feedback.id);
+  input.addEventListener('input',()=>{
+   feedback.textContent='';
+   if(answers.delete(i))score();
+  });
+  form.addEventListener('submit',event=>{
+   event.preventDefault();
+   const raw=input.value.trim().replace(',','.').replace('−','-');
+   if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw)||!Number.isFinite(Number(raw))){
+    feedback.textContent='Masukkan angka dengan koma atau titik sebagai pemisah desimal.';
+    return;
+   }
+   record(Number(raw)===item.correct,item.explanation+' = '+String(item.correct).replace('.',',')+'.');
+  });
+  form.append(input,element('button','','Periksa jawaban'));
+  field.append(form);
+ }
  field.appendChild(feedback);checks.appendChild(field);
 });
-if(status&&get(prefix+topic.slug)==='complete')status.textContent='Anda pernah menyelesaikan latihan ini. Silakan ulangi untuk menguji pemahaman.';
+if(status&&isComplete(topic.slug))status.textContent='Progres sebelumnya tetap tersimpan. Coba delapan soal ini untuk menguji kembali pemahaman Anda.';
 const msg=document.getElementById('backup-status')||document.getElementById('learning-status');
 const noteKey=notePrefix+'/kupasai/'+topic.slug+'/';
 document.getElementById('export-notes')?.addEventListener('click',()=>{const entries={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(notePrefix)||k.startsWith(prefix))entries[k]=localStorage.getItem(k);}}catch(_){msg.textContent='Penyimpanan tidak tersedia.';return;}const blob=new Blob([JSON.stringify({format:'kupasai-learning',version:1,entries},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kupasai-catatan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg.textContent='Cadangan siap diunduh; simpan sebelum menghapus data peramban.';});

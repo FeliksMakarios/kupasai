@@ -142,6 +142,17 @@ class AuditRegressions(unittest.TestCase):
             for question,answer,explanation in item['questions']:
                 self.assertIsInstance(answer,bool)
                 self.assertTrue(question and explanation)
+            self.assertEqual(len(item['cases']),2)
+            self.assertEqual(len(item['calculations']),2)
+            for question,options,correct,explanation in item['cases']:
+                self.assertTrue(question and explanation)
+                self.assertEqual(len(set(options)),2)
+                self.assertIn(correct,range(len(options)))
+            for question,value,solution in item['calculations']:
+                self.assertTrue(question and solution)
+                self.assertIsInstance(value,(int,float))
+            for page in ['index.html','laboratorium/index.html']:
+                self.assertEqual((ROOT/item['slug']/page).read_text().count('class="foundation"'),1)
             self.assertEqual(len(item['choices']),2)
             for question,options,correct,explanation in item['choices']:
                 self.assertTrue(question and explanation)

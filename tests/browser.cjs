@@ -57,7 +57,12 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await page.goto(base+'ml-lanjut/regularization/');await page.locator('[data-tab="dropout"]').click();await page.locator('#dropout-regenerate').click();
   const mask=await page.locator('#dropout-mask-demo circle').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('stroke-dasharray')));await toggleTheme();assert.deepEqual(await page.locator('#dropout-mask-demo circle').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('stroke-dasharray'))),mask);
   await page.goto(base+'ml/evaluasi-model/laboratorium/?tab=uji');await page.locator('input[name="concept-0"][value="false"]').check();await page.locator('input[name="concept-1"][value="true"]').check();
-  for(const [index,choice] of (await page.evaluate(()=>window.KupasCatalog.find(t=>t.slug==='ml/evaluasi-model').choices)).entries())await page.locator('input[name="concept-'+(index+2)+'"][value="'+choice[2]+'"]').check();
+  for(const [index,choice] of (await page.evaluate(()=>{const t=window.KupasCatalog.find(t=>t.slug==='ml/evaluasi-model');return t.choices.concat(t.cases)})).entries())await page.locator('input[name="concept-'+(index+2)+'"][value="'+choice[2]+'"]').check();
+  for(const [i,value] of ['0,75','0.6'].entries()){
+   const form=page.locator('#concept-checks form').nth(i);
+   await form.locator('input').fill(value);
+   await form.locator('button').click();
+  }
   assert((await page.locator('#quiz-status').innerText()).includes('selesai'));
   await page.goto(base+'nlp/rag-berbukti/');await page.locator('#lab-evidence').uncheck();assert((await page.locator('#lab-result').innerText()).includes('tidak dapat menjawab'));
   // Empty and object-key strings must be finite, never a perfect empty BLEU score.

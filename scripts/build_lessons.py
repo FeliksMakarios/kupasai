@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import re
+from foundations import PRACTICE, foundation
 from lessons import LESSONS, STEPS
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE='https://github.com/FeliksMakarios/kupasai/tree/main/'
@@ -21,6 +22,9 @@ def learning_aid(topic):
 <h2>Panduan Belajar Mandiri</h2>
 <p><strong>Prasyarat:</strong> {escape(prereq)}. <strong>Estimasi seluruh topik:</strong> sekitar {minutes} menit.</p>
 <details><summary>Asal data dan batas contoh</summary><p>{escape(origin)}</p><p>{escape(note)}</p></details>
+{foundation(topic)}
+<p><strong>Coba di laboratorium ini</strong> — {escape(PRACTICE[topic.split('/')[-1]]['experiment'])}</p>
+<h3>Pendalaman bersama <a href="/kupasai/{topic}/">Materi Belajar</a></h3>
 <ol><li><strong>Prediksi sebelum mencoba:</strong> {escape(predict)}</li>
 <li><strong>Eksplorasi:</strong> {rich(explore)}</li>
 <li><strong>Perhitungan:</strong> {rich(compute)}</li>

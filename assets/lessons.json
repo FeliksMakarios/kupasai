@@ -24,6 +24,38 @@
         "Nol dapat bermakna pengukuran nyata; pilih imputasi sesuai arti kolom."
       ]
     ],
+    "cases": [
+      [
+        "Setelah penyaringan, label pertama adalah 7. Apa arti iloc[0]?",
+        [
+          "Baris pertama yang tersisa",
+          "Baris berlabel 0"
+        ],
+        0,
+        "iloc memakai posisi saat ini."
+      ],
+      [
+        "Apakah nilai kosong selalu boleh diisi nol?",
+        [
+          "Perlu memahami alasan data hilang",
+          "Ya, keduanya setara"
+        ],
+        0,
+        "Nol adalah nilai teramati jika memang bermakna nol."
+      ]
+    ],
+    "calculations": [
+      [
+        "Rata-rata [4, kosong, 8] jika nilai kosong diabaikan",
+        6,
+        "(4 + 8) ÷ 2"
+      ],
+      [
+        "Rata-rata data yang sama jika nilai kosong diisi nol",
+        4,
+        "12 ÷ 3"
+      ]
+    ],
     "choices": [
       [
         "Operasi mana yang memilih baris berdasarkan posisi bilangan bulat, bukan label indeks?",
@@ -71,6 +103,38 @@
         "Residual sama dengan aktual dikurangi prediksi.",
         true,
         "Tanda residual menunjukkan arah galat; kuadratnya menghilangkan tanda."
+      ]
+    ],
+    "cases": [
+      [
+        "Jika semua residual positif, bagaimana prediksinya?",
+        [
+          "Terlalu rendah",
+          "Terlalu tinggi"
+        ],
+        0,
+        "Nilai aktual lebih besar daripada prediksi."
+      ],
+      [
+        "Model dengan fitur tambahan punya R² latih lebih tinggi. Apa yang perlu diperiksa?",
+        [
+          "Cukup nilai R² latih",
+          "Galat pada data baru"
+        ],
+        1,
+        "Penambahan fitur bisa memperbaiki kecocokan latih tanpa membantu generalisasi."
+      ]
+    ],
+    "calculations": [
+      [
+        "Prediksi untuk x = 4 jika ŷ = 3x + 2",
+        14,
+        "3 × 4 + 2"
+      ],
+      [
+        "Residual y − ŷ jika nilai aktual 11 dan prediksi 14",
+        -3,
+        "11 − 14"
       ]
     ],
     "choices": [
@@ -121,6 +185,38 @@
         "Himpunan prediksi positif bertambah atau tetap, sehingga TP tidak berkurang."
       ]
     ],
+    "cases": [
+      [
+        "Peluang 0,7 dan ambang 0,8. Apa keputusan model?",
+        [
+          "Negatif",
+          "Positif"
+        ],
+        0,
+        "Peluang lebih kecil dari ambang."
+      ],
+      [
+        "Garis batas bergeser setelah ambang dinaikkan. Apa yang berubah?",
+        [
+          "Bobot hasil pelatihan",
+          "Wilayah keputusan"
+        ],
+        1,
+        "Ambang diterapkan sesudah peluang dihitung."
+      ]
+    ],
+    "calculations": [
+      [
+        "Probabilitas sigmoid saat z = 0",
+        0.5,
+        "1 ÷ (1 + exp(0))"
+      ],
+      [
+        "Dari skor 0,2 dan 0,6 dan 0,9, berapa prediksi positif pada ambang ≥ 0,6?",
+        2,
+        "0,6 dan 0,9 memenuhi ambang"
+      ]
+    ],
     "choices": [
       [
         "Berapa nilai sigmoid σ(0)?",
@@ -167,6 +263,38 @@
         "Model selalu negatif dapat berakurasi tinggi pada data tidak seimbang.",
         true,
         "Periksa recall kelas minoritas dan biaya kesalahan."
+      ]
+    ],
+    "cases": [
+      [
+        "Model selalu memilih negatif pada 99 negatif dan 1 positif. Apa yang terlewat?",
+        [
+          "Seluruh kasus positif",
+          "Hanya kasus negatif"
+        ],
+        0,
+        "Akurasi 99% menyembunyikan recall nol."
+      ],
+      [
+        "Kapan rata-rata untuk imputasi dihitung?",
+        [
+          "Setelah membagi data, dari bagian latih",
+          "Sebelum membagi seluruh data"
+        ],
+        0,
+        "Data uji tidak boleh menentukan parameter imputasi."
+      ]
+    ],
+    "calculations": [
+      [
+        "Precision jika TP = 6 dan FP = 2",
+        0.75,
+        "6 ÷ (6 + 2)"
+      ],
+      [
+        "Recall jika TP = 6 dan FN = 4",
+        0.6,
+        "6 ÷ (6 + 4)"
       ]
     ],
     "choices": [
@@ -217,6 +345,38 @@
         "Pohon dapat mempelajari noise; bandingkan metrik train dan validasi."
       ]
     ],
+    "cases": [
+      [
+        "Dua daun sangat berbeda ukuran. Bagaimana menghitung entropi setelah pemisahan?",
+        [
+          "Beri bobot sesuai proporsi sampel",
+          "Ambil rata-rata tanpa bobot"
+        ],
+        0,
+        "Setiap sampel memiliki kontribusi yang sama."
+      ],
+      [
+        "Akurasi latih naik dan validasi turun ketika pohon diperdalam. Apa indikasinya?",
+        [
+          "Overfitting",
+          "Kurang kompleks"
+        ],
+        0,
+        "Aturan baru lebih cocok pada sampel latih."
+      ]
+    ],
+    "calculations": [
+      [
+        "Entropi dalam bit untuk dua kelas sama banyak",
+        1,
+        "−2 × 0,5 × log₂(0,5)"
+      ],
+      [
+        "Gain jika entropi awal 1 dan rata-rata tertimbang anak 0,25",
+        0.75,
+        "1 − 0,25"
+      ]
+    ],
     "choices": [
       [
         "Sebuah simpul berisi 4 sampel kelas A dan 4 sampel kelas B. Berapa entropinya (log basis 2)?",
@@ -263,6 +423,38 @@
         "GaussianNB dan MultinomialNB memakai model likelihood yang sama.",
         false,
         "Gaussian memakai distribusi kontinu Gaussian; Multinomial memodelkan hitungan nonnegatif."
+      ]
+    ],
+    "cases": [
+      [
+        "Dua kolom merupakan salinan identik. Apa risikonya?",
+        [
+          "Bukti diperhitungkan dua kali",
+          "Bukti otomatis dibuang"
+        ],
+        0,
+        "Independensi bersyarat dapat dilanggar."
+      ],
+      [
+        "Apa yang dilakukan smoothing pada hitungan kategori nol?",
+        [
+          "Menghapus seluruh kelas",
+          "Memberi massa peluang pada kategori yang belum muncul"
+        ],
+        1,
+        "Penambahan hitungan semu mencegah satu faktor nol mematikan skor."
+      ]
+    ],
+    "calculations": [
+      [
+        "Skor awal kelas dengan prior 0,4 dan likelihood 0,5",
+        0.2,
+        "0,4 × 0,5"
+      ],
+      [
+        "Posterior jika skor dua kelas 0,2 dan 0,3, untuk kelas pertama",
+        0.4,
+        "0,2 ÷ (0,2 + 0,3)"
       ]
     ],
     "choices": [
@@ -313,6 +505,38 @@
         "Jarak Euclidean lebih dipengaruhi fitur berskala besar."
       ]
     ],
+    "cases": [
+      [
+        "Titik pada 6 dan pusat di 2 serta 7. Ke mana ia masuk?",
+        [
+          "Pusat 2",
+          "Pusat 7"
+        ],
+        1,
+        "Jaraknya 1 dan 4."
+      ],
+      [
+        "Label kelompok bertukar, anggota sama. Apa yang berubah?",
+        [
+          "Nama kelompok",
+          "Struktur pengelompokan"
+        ],
+        0,
+        "Nomor cluster tidak memiliki urutan intrinsik."
+      ]
+    ],
+    "calculations": [
+      [
+        "Pusat satu dimensi dari 2, 4 dan 9",
+        5,
+        "15 ÷ 3"
+      ],
+      [
+        "Jumlah kuadrat jarak 2 dan 6 ke pusat 4",
+        8,
+        "2² + 2²"
+      ]
+    ],
     "choices": [
       [
         "Langkah mana yang diulang K-Means sampai konvergen?",
@@ -359,6 +583,38 @@
         "scikit-learn mengagregasi probabilitas pohon untuk klasifikasi forest.",
         true,
         "Rata-rata probabilitas dapat berbeda dari mayoritas label keras tiap pohon."
+      ]
+    ],
+    "cases": [
+      [
+        "Dari 0,51 dan 0,51 dan 0, apakah rerata mencapai 0,5?",
+        [
+          "Ya",
+          "Tidak"
+        ],
+        1,
+        "Rerata hanya 0,34 meski dua pohon memilih positif."
+      ],
+      [
+        "Mengapa beberapa baris muncul berulang dalam sampel bootstrap?",
+        [
+          "Pengambilan dengan pengembalian",
+          "Pengurutan berdasarkan label"
+        ],
+        0,
+        "Setiap baris dapat dipilih kembali."
+      ]
+    ],
+    "calculations": [
+      [
+        "Rata-rata probabilitas 0,1 dan 0,6 dan 0,5",
+        0.4,
+        "1,2 ÷ 3"
+      ],
+      [
+        "Banyak suara positif dari 0,51 dan 0,51 dan 0 pada ambang 0,5",
+        2,
+        "Dua skor melampaui 0,5"
       ]
     ],
     "choices": [
@@ -409,6 +665,38 @@
         "Lift membandingkan confidence terhadap support konsekuen."
       ]
     ],
+    "cases": [
+      [
+        "Confidence 0,6 dan support B juga 0,6. Bagaimana asosiasinya?",
+        [
+          "Lift lebih dari satu",
+          "Lift satu"
+        ],
+        1,
+        "Rasio kedua nilai itu satu."
+      ],
+      [
+        "Aturan dibalik. Apa yang tetap sama?",
+        [
+          "Confidence selalu sama",
+          "Support pasangan"
+        ],
+        1,
+        "Pembilang sama tetapi penyebut confidence bisa berbeda."
+      ]
+    ],
+    "calculations": [
+      [
+        "Support pasangan pada 12 dari 60 transaksi",
+        0.2,
+        "12 ÷ 60"
+      ],
+      [
+        "Confidence A ke B jika 12 transaksi memuat keduanya dan 20 memuat A",
+        0.6,
+        "12 ÷ 20"
+      ]
+    ],
     "choices": [
       [
         "Dari 100 transaksi, 20 memuat kopi dan 10 memuat kopi serta roti. Berapa confidence aturan kopi → roti?",
@@ -455,6 +743,38 @@
         "Threshold terbaik boleh dipilih dari test lalu diklaim evaluasi final yang bebas bias.",
         false,
         "Pilih threshold pada validation; penggunaan test untuk memilih parameter membocorkan evaluasi."
+      ]
+    ],
+    "cases": [
+      [
+        "Tim hanya sanggup menghubungi 50 orang. Metrik mana yang mengukur ketepatan daftar ini?",
+        [
+          "Akurasi seluruh pelanggan",
+          "Precision pada 50 teratas"
+        ],
+        1,
+        "Penyebutnya adalah orang yang benar-benar dipilih."
+      ],
+      [
+        "Apakah risiko churn tinggi membuktikan diskon akan berhasil?",
+        [
+          "Ya, pasti berhasil",
+          "Tidak, perlu evaluasi efek intervensi"
+        ],
+        1,
+        "Risiko dan dampak perlakuan merupakan pertanyaan berbeda."
+      ]
+    ],
+    "calculations": [
+      [
+        "Dari 20 pelanggan yang ditandai, 5 akan berhenti. Berapa precision?",
+        0.25,
+        "5 ÷ 20"
+      ],
+      [
+        "Biaya 8 alarm palsu jika satu alarm berbiaya 3 satuan",
+        24,
+        "8 × 3"
       ]
     ],
     "choices": [
@@ -505,6 +825,38 @@
         "Untuk graph search, konsistensi atau reopening yang tepat juga penting."
       ]
     ],
+    "cases": [
+      [
+        "Satu sisi berbiaya 9 atau dua sisi masing-masing 2. Mana yang dipilih BFS untuk tujuan terdekat menurut kedalaman?",
+        [
+          "Satu sisi",
+          "Dua sisi"
+        ],
+        0,
+        "BFS memprioritaskan kedalaman."
+      ],
+      [
+        "Heuristik sebuah simpul bernilai kecil. Apa yang belum diketahui dari angka ini?",
+        [
+          "Nilai heuristik",
+          "Biaya yang sudah ditempuh"
+        ],
+        1,
+        "Heuristik memperkirakan sisa biaya."
+      ]
+    ],
+    "calculations": [
+      [
+        "Biaya jalur dengan sisi 2, 5 dan 1",
+        8,
+        "2 + 5 + 1"
+      ],
+      [
+        "Nilai f pada A* jika g = 7 dan h = 3",
+        10,
+        "g + h"
+      ]
+    ],
     "choices": [
       [
         "Struktur data mana yang dipakai BFS untuk menyimpan simpul yang menunggu diperiksa?",
@@ -551,6 +903,38 @@
         "Backward chaining memulai dari tujuan yang ingin dibuktikan.",
         true,
         "Aturan ditelusuri mundur menuju premis atau fakta pendukung."
+      ]
+    ],
+    "cases": [
+      [
+        "Satu cabang AND mempunyai anak wajib yang mustahil. Bagaimana cabangnya?",
+        [
+          "Berhasil jika satu anak lain berhasil",
+          "Gagal"
+        ],
+        1,
+        "Semua anak AND diperlukan."
+      ],
+      [
+        "Pilihan warna suatu wilayah habis. Apa tindakan pencarian mundur?",
+        [
+          "Abaikan batasan",
+          "Tinjau keputusan sebelumnya"
+        ],
+        1,
+        "Cabang sekarang tidak dapat dilanjutkan."
+      ]
+    ],
+    "calculations": [
+      [
+        "Jumlah penugasan tiga variabel biner sebelum batasan",
+        8,
+        "2 × 2 × 2"
+      ],
+      [
+        "Berapa warna minimum untuk tiga wilayah yang semuanya bertetangga satu sama lain?",
+        3,
+        "Ketiganya harus berbeda"
       ]
     ],
     "choices": [
@@ -601,6 +985,38 @@
         "Penyebut 1−K nol; kombinasi tidak terdefinisi."
       ]
     ],
+    "cases": [
+      [
+        "Apa yang terjadi saat K = 1?",
+        [
+          "Faktor sama dengan satu",
+          "Normalisasi tidak terdefinisi"
+        ],
+        1,
+        "Penyebutnya nol."
+      ],
+      [
+        "Belief 0,3 dan plausibility 0,9. Apa arti selisih itu?",
+        [
+          "Peluang pasti klaim salah",
+          "Dukungan yang belum pasti untuk klaim"
+        ],
+        1,
+        "Bukti masih dapat dialokasikan dengan lebih dari satu cara."
+      ]
+    ],
+    "calculations": [
+      [
+        "P(H dan E) jika P(H)=0,3 dan P(E diberikan H)=0,8",
+        0.24,
+        "0,3 × 0,8"
+      ],
+      [
+        "Faktor normalisasi Dempster jika konflik K = 0,75",
+        4,
+        "1 ÷ (1 − 0,75)"
+      ]
+    ],
     "choices": [
       [
         "Menurut teorema Bayes, posterior P(H|E) sebanding dengan…",
@@ -647,6 +1063,38 @@
         "Best-so-far tidak dapat menurun pada masalah maksimisasi.",
         true,
         "Ini maksimum historis, berbeda dari terbaik pada populasi saat ini."
+      ]
+    ],
+    "cases": [
+      [
+        "Fitness terbaik generasi ini turun. Apa yang mungkin terjadi?",
+        [
+          "Individu unggul tidak dipertahankan",
+          "Rekor terbaik sepanjang waktu harus turun"
+        ],
+        0,
+        "Tanpa elitisme, individu terbaik dapat hilang."
+      ],
+      [
+        "Apakah mutasi lebih tinggi selalu memperbaiki solusi?",
+        [
+          "Ya",
+          "Tidak"
+        ],
+        1,
+        "Mutasi juga dapat merusak kombinasi yang baik."
+      ]
+    ],
+    "calculations": [
+      [
+        "Peluang roulette untuk bobot 3 dari total bobot 12",
+        0.25,
+        "3 ÷ 12"
+      ],
+      [
+        "Anggaran 100 evaluasi dan populasi 20, semua dievaluasi ulang. Berapa generasi penuh setelah inisialisasi?",
+        4,
+        "100 ÷ 20 − 1"
       ]
     ],
     "choices": [
@@ -697,6 +1145,38 @@
         "Peluang ternormalisasi sebanding η² ketika feromon sama."
       ]
     ],
+    "cases": [
+      [
+        "Keanggotaan panas 0,7 berarti apa?",
+        [
+          "Derajat kecocokan dengan sifat panas",
+          "Peluang hujan 70%"
+        ],
+        0,
+        "Keanggotaan mengukur kecocokan dengan definisi fuzzy."
+      ],
+      [
+        "Dalam ABC, siapa mencari sumber baru ketika sumber lama ditinggalkan?",
+        [
+          "Lebah pengintai",
+          "Lebah pengamat saja"
+        ],
+        0,
+        "Pengintai memperluas pencarian."
+      ]
+    ],
+    "calculations": [
+      [
+        "Feromon awal 10 menguap 20% tanpa tambahan. Berapa sisanya?",
+        8,
+        "10 × (1 − 0,2)"
+      ],
+      [
+        "Dengan operator minimum, berapa kekuatan AND dari 0,4 dan 0,7?",
+        0.4,
+        "min(0,4 dan 0,7)"
+      ]
+    ],
     "choices": [
       [
         "Pada Ant Colony Optimization, penguapan feromon berguna untuk…",
@@ -743,6 +1223,38 @@
         "LVQ terawasi menggunakan label kelas prototipe.",
         true,
         "Pembaruan kompetitif tanpa label tidak boleh dilabeli LVQ terawasi."
+      ]
+    ],
+    "cases": [
+      [
+        "Jika bias meningkat sementara bobot tetap, apa yang bergeser?",
+        [
+          "Arah normal batas",
+          "Letak batas"
+        ],
+        1,
+        "Arah normal ditentukan oleh bobot."
+      ],
+      [
+        "Bisakah satu garis memisahkan XOR dua bit?",
+        [
+          "Ya",
+          "Tidak"
+        ],
+        1,
+        "Kelas yang sama menempati diagonal berlawanan."
+      ]
+    ],
+    "calculations": [
+      [
+        "Skor z = 2x − 3 saat x = 4",
+        5,
+        "2 × 4 − 3"
+      ],
+      [
+        "Nilai x yang membuat 2x − 3 = 0",
+        1.5,
+        "3 ÷ 2"
       ]
     ],
     "choices": [
@@ -793,6 +1305,38 @@
         "Komposisi transformasi affine tetap transformasi affine."
       ]
     ],
+    "cases": [
+      [
+        "Matriks 2×3 dikali 3×4 menghasilkan bentuk apa?",
+        [
+          "3×3",
+          "2×4"
+        ],
+        1,
+        "Dimensi dalam berpasangan."
+      ],
+      [
+        "Jika input pertama nol, apa kontribusi bobot pertamanya?",
+        [
+          "Sama dengan bobot",
+          "Nol"
+        ],
+        1,
+        "Kontribusi adalah hasil kali input dan bobot."
+      ]
+    ],
+    "calculations": [
+      [
+        "Hasil dot product [2,3] dengan [4,1]",
+        11,
+        "2 × 4 + 3 × 1"
+      ],
+      [
+        "Keluaran linear untuk dot product 11 dan bias −2",
+        9,
+        "11 − 2"
+      ]
+    ],
     "choices": [
       [
         "Input x = [1, 2] dan bobot w = [0.5, −1], tanpa bias. Berapa keluarannya?",
@@ -839,6 +1383,38 @@
         "Sigmoid pada input sangat besar mempunyai gradien besar.",
         false,
         "Sigmoid jenuh mendekati 0 atau 1, turunannya mendekati nol."
+      ]
+    ],
+    "cases": [
+      [
+        "Apa hasil menumpuk dua transformasi afin tanpa aktivasi?",
+        [
+          "Selalu membentuk kurva",
+          "Tetap afin"
+        ],
+        1,
+        "Perkalian matriks dan bias dapat digabung."
+      ],
+      [
+        "ReLU nol pada satu contoh. Apakah neuron pasti mati untuk seluruh data?",
+        [
+          "Belum tentu",
+          "Pasti"
+        ],
+        0,
+        "Masukan lain bisa menghasilkan nilai positif."
+      ]
+    ],
+    "calculations": [
+      [
+        "ReLU untuk z = −4",
+        0,
+        "max(0 dan −4)"
+      ],
+      [
+        "Turunan sigmoid ketika keluarannya 0,5",
+        0.25,
+        "0,5 × (1 − 0,5)"
       ]
     ],
     "choices": [
@@ -889,6 +1465,38 @@
         "Aturan rantai mengalikan residual dengan turunan prediksi terhadap bobot."
       ]
     ],
+    "cases": [
+      [
+        "Galat berganti tanda tetapi besarnya turun. Apa indikasinya?",
+        [
+          "Osilasi yang mereda",
+          "Divergensi pasti"
+        ],
+        0,
+        "Perhatikan besar selisih terhadap target."
+      ],
+      [
+        "Jika gradien nol, apakah selalu minimum global?",
+        [
+          "Tidak",
+          "Ya"
+        ],
+        0,
+        "Titik stasioner juga dapat berupa maksimum atau titik pelana."
+      ]
+    ],
+    "calculations": [
+      [
+        "Bobot baru jika w = 5, gradien 4 dan laju 0,25",
+        4,
+        "5 − 0,25 × 4"
+      ],
+      [
+        "Bobot baru jika w = 2, gradien −6 dan laju 0,5",
+        5,
+        "2 − 0,5 × (−6)"
+      ]
+    ],
     "choices": [
       [
         "Bobot 0.5, gradien 2, dan learning rate 0.1. Berapa bobot baru?",
@@ -935,6 +1543,38 @@
         "Outer product input dan delta boleh ditransposisikan tanpa memeriksa dimensi.",
         false,
         "Orientasi bobot harus konsisten dengan forward pass."
+      ]
+    ],
+    "cases": [
+      [
+        "Apa yang terjadi pada bobot yang dibekukan?",
+        [
+          "Nilainya tetap",
+          "Nilainya otomatis nol"
+        ],
+        0,
+        "Pembekuan mencegah pembaruan."
+      ],
+      [
+        "Satu parameter dipakai dua kali dalam graf. Bagaimana gradiennya dihitung?",
+        [
+          "Gunakan jalur terakhir saja",
+          "Jumlahkan kontribusi kedua jalur"
+        ],
+        1,
+        "Aturan rantai memperhitungkan setiap jalur."
+      ]
+    ],
+    "calculations": [
+      [
+        "Jumlah bobot tanpa bias yang menghubungkan tiga input ke empat output secara penuh",
+        12,
+        "3 × 4"
+      ],
+      [
+        "Gradien bobot jika input 3 dan delta keluaran −2",
+        -6,
+        "3 × (−2)"
       ]
     ],
     "choices": [
@@ -985,6 +1625,38 @@
         "Dalam online training bobot berubah antar contoh."
       ]
     ],
+    "cases": [
+      [
+        "Lampu kedua selalu nol. Apa gradien bobotnya dari kerugian prediksi linear?",
+        [
+          "Sama dengan galat",
+          "Nol"
+        ],
+        1,
+        "Turunannya dikalikan input nol."
+      ],
+      [
+        "Mengapa perlu pola uji yang belum dilatih?",
+        [
+          "Menjamin galat latih nol",
+          "Memeriksa generalisasi"
+        ],
+        1,
+        "Menghafal contoh belum cukup untuk menyimpulkan aturan."
+      ]
+    ],
+    "calculations": [
+      [
+        "Skor linear tanpa bias untuk lampu [1,0,1] dan bobot [2,4,3]",
+        5,
+        "2 + 0 + 3"
+      ],
+      [
+        "Galat kuadrat tanpa faktor setengah jika prediksi 5 dan target 2",
+        9,
+        "(5 − 2)²"
+      ]
+    ],
     "choices": [
       [
         "Pola lampu [1, 0, 1] dengan bobot [0.5, 0.2, −0.3] menghasilkan prediksi…",
@@ -1031,6 +1703,38 @@
         "Turunan ReLU di nol selalu terdefinisi secara klasik.",
         false,
         "ReLU tidak terdiferensiasi di nol; implementasi memilih konvensi subgradien."
+      ]
+    ],
+    "cases": [
+      [
+        "Mengapa bobot lama disimpan selama propagasi balik?",
+        [
+          "Agar gradien dihitung di titik yang sama",
+          "Agar gradien selalu positif"
+        ],
+        0,
+        "Mengganti bobot terlalu awal mengubah fungsi yang diturunkan."
+      ],
+      [
+        "Apa kegunaan beda hingga?",
+        [
+          "Menghilangkan kebutuhan data",
+          "Mengecek gradien analitik secara numerik"
+        ],
+        1,
+        "Nilai fungsi di sekitar parameter memberi perkiraan kemiringan."
+      ]
+    ],
+    "calculations": [
+      [
+        "Jika dL/dy = 3 dan dy/dx = −2, berapa dL/dx pada satu jalur?",
+        -6,
+        "3 × (−2)"
+      ],
+      [
+        "Dua jalur memberi gradien 4 dan −1 pada parameter bersama. Berapa totalnya?",
+        3,
+        "4 + (−1)"
       ]
     ],
     "choices": [
@@ -1081,6 +1785,38 @@
         "Framework seperti PyTorch mengakumulasi gradien leaf kecuali dikosongkan."
       ]
     ],
+    "cases": [
+      [
+        "Mengapa gradien tampak dua kali lipat?",
+        [
+          "Laju belajar selalu berlipat",
+          "Gradien lama terakumulasi"
+        ],
+        1,
+        "Backward dapat menambahkan gradien ke buffer yang sama."
+      ],
+      [
+        "Apa akibat detach pada sebuah jalur?",
+        [
+          "Riwayat gradien melalui jalur itu terputus",
+          "Nilai tensor menjadi nol"
+        ],
+        0,
+        "Nilai tetap tersedia untuk perhitungan maju."
+      ]
+    ],
+    "calculations": [
+      [
+        "Turunan x² saat x = 3",
+        6,
+        "2 × 3"
+      ],
+      [
+        "Dua perhitungan terpisah masing-masing menambahkan gradien 6 ke buffer awal nol tanpa reset. Berapa isinya?",
+        12,
+        "6 + 6"
+      ]
+    ],
     "choices": [
       [
         "Jika y = a × b dengan a = 2 dan b = 3, berapa turunan y terhadap a?",
@@ -1127,6 +1863,38 @@
         "Batas α<2/k berlaku universal untuk semua jaringan.",
         false,
         "Batas itu diturunkan khusus untuk kuadratik diagonal dalam demo."
+      ]
+    ],
+    "cases": [
+      [
+        "Gradien berganti tanda. Apakah rata-rata kuadrat ikut negatif?",
+        [
+          "Ya",
+          "Tidak"
+        ],
+        1,
+        "Kuadrat bilangan real tidak negatif."
+      ],
+      [
+        "Mengapa menggunakan titik awal sama ketika membandingkan optimizer?",
+        [
+          "Mengendalikan pengaruh inisialisasi",
+          "Menjamin hasil akhir identik"
+        ],
+        0,
+        "Lintasan bisa bergantung pada posisi awal."
+      ]
+    ],
+    "calculations": [
+      [
+        "Besar langkah SGD tanpa momentum jika laju 0,1 dan gradien 5",
+        0.5,
+        "0,1 × 5"
+      ],
+      [
+        "Momen pertama baru jika β = 0,9, m lama 2 dan gradien 4",
+        2.2,
+        "0,9 × 2 + 0,1 × 4"
       ]
     ],
     "choices": [
@@ -1177,6 +1945,38 @@
         "Regularisasi tidak otomatis unggul; laporkan variasi antar seed."
       ]
     ],
+    "cases": [
+      [
+        "Loss validasi pada tiga epoch adalah 0,6 lalu 0,4 lalu 0,5. Epoch terbaik?",
+        [
+          "Kedua",
+          "Ketiga"
+        ],
+        0,
+        "Nilai validasi terkecil ada di tengah."
+      ],
+      [
+        "Kapan dropout standar dinonaktifkan?",
+        [
+          "Sepanjang pelatihan",
+          "Saat evaluasi"
+        ],
+        1,
+        "Masker acak digunakan sebagai regularisasi saat latihan."
+      ]
+    ],
+    "calculations": [
+      [
+        "Jika 20% unit dibuang, berapa banyak dari 100 unit yang aktif secara rata-rata?",
+        80,
+        "100 × 0,8"
+      ],
+      [
+        "Faktor skala inverted dropout saat peluang bertahan 0,5",
+        2,
+        "1 ÷ 0,5"
+      ]
+    ],
     "choices": [
       [
         "Loss latih terus turun sementara loss validasi mulai naik. Ini tanda…",
@@ -1223,6 +2023,38 @@
         "Operasi Conv2d di banyak library membalik kernel seperti konvolusi matematis.",
         false,
         "Umumnya digunakan cross-correlation tanpa membalik kernel."
+      ]
+    ],
+    "cases": [
+      [
+        "Apa arti respons tinggi pada satu lokasi?",
+        [
+          "Kelas akhir pasti benar",
+          "Pola lokal cocok dengan filter menurut operasi yang dipakai"
+        ],
+        1,
+        "Respons fitur belum menjadi keputusan akhir."
+      ],
+      [
+        "Apa dampak stride lebih besar untuk gambar dan filter tetap?",
+        [
+          "Jumlah posisi selalu bertambah",
+          "Jumlah posisi keluaran tidak bertambah"
+        ],
+        1,
+        "Pergeseran lebih jauh melewati sebagian lokasi."
+      ]
+    ],
+    "calculations": [
+      [
+        "Lebar keluaran dari lebar 7, filter 3, stride 1 tanpa padding",
+        5,
+        "7 − 3 + 1"
+      ],
+      [
+        "Nilai max pooling dari 1, 3, 2 dan 5",
+        5,
+        "Ambil nilai terbesar"
       ]
     ],
     "choices": [
@@ -1273,6 +2105,38 @@
         "Kecocokan kelas dan aturan matching satu-ke-satu juga diperlukan."
       ]
     ],
+    "cases": [
+      [
+        "Dua kotak identik memiliki IoU berapa jika luasnya positif?",
+        [
+          "Satu",
+          "Nol"
+        ],
+        0,
+        "Seluruh gabungan juga merupakan irisan."
+      ],
+      [
+        "Ambang NMS diturunkan. Apa risiko bagi dua objek berdekatan satu kelas?",
+        [
+          "Semua pasti dipertahankan",
+          "Salah satu bisa terhapus"
+        ],
+        1,
+        "Lebih banyak pasangan dapat melewati ambang penekanan."
+      ]
+    ],
+    "calculations": [
+      [
+        "Luas gabungan kotak A dan B masing-masing 8 dan 7 dengan irisan 5",
+        10,
+        "8 + 7 − 5"
+      ],
+      [
+        "IoU jika irisan 5 dan gabungan 10",
+        0.5,
+        "5 ÷ 10"
+      ]
+    ],
     "choices": [
       [
         "Dua kotak memiliki luas irisan 20 dan luas gabungan 80. Berapa IoU?",
@@ -1319,6 +2183,38 @@
         "LSTM menjamin semua gradien selalu stabil.",
         false,
         "Gate dan lintasan membantu, tetapi tidak menjamin stabilitas dalam semua keadaan."
+      ]
+    ],
+    "cases": [
+      [
+        "Token sama tetapi keadaan awal berbeda. Apakah keadaan baru harus identik?",
+        [
+          "Tidak",
+          "Ya"
+        ],
+        0,
+        "Riwayat masuk dalam pembaruan."
+      ],
+      [
+        "Gradien mengecil menuju awal urutan. Informasi mana lebih sulit dipelajari?",
+        [
+          "Ketergantungan jarak jauh",
+          "Hanya token terakhir"
+        ],
+        0,
+        "Sinyal koreksi semakin lemah ke belakang."
+      ]
+    ],
+    "calculations": [
+      [
+        "Sebelum aktivasi, hitung 2x + 0,5h untuk x = 3 dan h = 2",
+        7,
+        "6 + 1"
+      ],
+      [
+        "Faktor gradien melalui tiga turunan lokal masing-masing 0,5",
+        0.125,
+        "0,5³"
       ]
     ],
     "choices": [
@@ -1369,6 +2265,38 @@
         "Bobot nonnegatif berjumlah satu membentuk kombinasi konveks."
       ]
     ],
+    "cases": [
+      [
+        "Gerbang lupa mendekati satu. Apa yang terjadi pada kontribusi memori lama?",
+        [
+          "Sebagian besar dipertahankan",
+          "Dihapus seluruhnya"
+        ],
+        0,
+        "Memori lama dikalikan gerbang lupa."
+      ],
+      [
+        "Bisakah perhatian decoder berubah di setiap langkah?",
+        [
+          "Bisa",
+          "Tidak"
+        ],
+        0,
+        "Keadaan decoder yang digunakan sebagai kueri berubah."
+      ]
+    ],
+    "calculations": [
+      [
+        "Kontribusi memori lama 8 dengan gerbang lupa 0,25",
+        2,
+        "0,25 × 8"
+      ],
+      [
+        "Konteks skalar untuk nilai 2 dan 6 dengan bobot 0,25 dan 0,75",
+        5,
+        "0,25 × 2 + 0,75 × 6"
+      ]
+    ],
     "choices": [
       [
         "Forget gate yang bernilai mendekati 0 berarti cell state sebelumnya…",
@@ -1415,6 +2343,38 @@
         "Full attention tanpa informasi posisi mengetahui urutan token secara intrinsik.",
         false,
         "Tanpa posisi, self-attention bersifat permutation equivariant."
+      ]
+    ],
+    "cases": [
+      [
+        "Apa yang dijumlahkan dengan bobot perhatian?",
+        [
+          "Indeks token",
+          "Value"
+        ],
+        1,
+        "Key menentukan kecocokan, value membawa isi."
+      ],
+      [
+        "Apakah perhatian dari A ke B harus sama dengan dari B ke A?",
+        [
+          "Ya",
+          "Tidak"
+        ],
+        1,
+        "Proyeksi kueri dan kunci serta normalisasi baris bisa berbeda."
+      ]
+    ],
+    "calculations": [
+      [
+        "Skor setelah penskalaan jika dot product 6 dan dimensi kunci 4",
+        3,
+        "6 ÷ √4"
+      ],
+      [
+        "Bobot tiap kunci jika dua skor sama tanpa masker",
+        0.5,
+        "1 ÷ 2"
       ]
     ],
     "choices": [
@@ -1465,6 +2425,38 @@
         "Itu greedy decoding; sampling dan beam search adalah pilihan lain."
       ]
     ],
+    "cases": [
+      [
+        "Pada cross-attention decoder standar, dari mana key dan value berasal?",
+        [
+          "Token masa depan decoder",
+          "Keluaran encoder"
+        ],
+        1,
+        "Decoder mengambil konteks sumber."
+      ],
+      [
+        "Apa tujuan informasi posisi?",
+        [
+          "Menghapus kosakata",
+          "Membedakan urutan"
+        ],
+        1,
+        "Attention tanpa sinyal urutan tidak mengenali nomor posisi dengan sendirinya."
+      ]
+    ],
+    "calculations": [
+      [
+        "Jumlah posisi yang terlihat oleh token ketiga termasuk dirinya pada masker kausal biasa",
+        3,
+        "Posisi 1 hingga 3"
+      ],
+      [
+        "Lebar gabungan empat head masing-masing berdimensi 8 sebelum proyeksi",
+        32,
+        "4 × 8"
+      ]
+    ],
     "choices": [
       [
         "Arsitektur mana yang hanya memakai tumpukan decoder?",
@@ -1511,6 +2503,38 @@
         "Menghapus negasi dapat mengubah makna kalimat.",
         true,
         "Tidak enak dan enak memiliki makna berbeda."
+      ]
+    ],
+    "cases": [
+      [
+        "Kata yang sama terpecah berbeda pada dua tokenizer. Apa yang perlu diperiksa?",
+        [
+          "Kosakata dan aturan segmentasi",
+          "Hanya panjang kalimat"
+        ],
+        0,
+        "Algoritma dan kosakata dapat berbeda."
+      ],
+      [
+        "Apa risiko menghapus kata tidak dari tidak enak?",
+        [
+          "Makna dapat berbalik",
+          "Tidak ada perubahan"
+        ],
+        0,
+        "Negasi membawa informasi penting."
+      ]
+    ],
+    "calculations": [
+      [
+        "Jumlah token bila tiga kata terpecah menjadi 2, 1 dan 3 bagian tanpa token khusus",
+        6,
+        "2 + 1 + 3"
+      ],
+      [
+        "Rata-rata jumlah token per kata jika 4 kata menghasilkan 10 token",
+        2.5,
+        "10 ÷ 4"
       ]
     ],
     "choices": [
@@ -1561,6 +2585,38 @@
         "Unit embedding mengikuti tokenizer dan vocabulary model."
       ]
     ],
+    "cases": [
+      [
+        "Apa akibat mengalikan satu vektor tak nol dengan dua pada kosinus?",
+        [
+          "Tetap",
+          "Menjadi dua kali"
+        ],
+        0,
+        "Panjang dan hasil kali titik berubah sebanding."
+      ],
+      [
+        "Dua kata tampak dekat pada proyeksi dua dimensi. Apa langkah verifikasi?",
+        [
+          "Anggap pasti sinonim",
+          "Hitung kemiripan di ruang asli"
+        ],
+        1,
+        "Proyeksi dapat mengubah hubungan jarak."
+      ]
+    ],
+    "calculations": [
+      [
+        "Panjang vektor [3,4]",
+        5,
+        "√(3² + 4²)"
+      ],
+      [
+        "Kosinus antara [1,0] dan [0,1]",
+        0,
+        "Hasil kali titik nol dan panjang keduanya satu"
+      ]
+    ],
     "choices": [
       [
         "Cosine similarity dua vektor yang searah adalah…",
@@ -1607,6 +2663,38 @@
         "Tokenizer sebaiknya cocok dengan checkpoint model.",
         true,
         "Kosakata, token khusus, normalisasi, dan ID token harus konsisten."
+      ]
+    ],
+    "cases": [
+      [
+        "Kapan kosakata TF-IDF untuk evaluasi dipelajari?",
+        [
+          "Sesudah menggabungkan data uji",
+          "Saat fitting pada data latih"
+        ],
+        1,
+        "Kosakata dari data uji dapat membocorkan informasi."
+      ],
+      [
+        "Dua kalimat punya kata sama dengan urutan berbeda. Apa yang dihasilkan bag of words unigram biasa?",
+        [
+          "Selalu vektor berbeda",
+          "Vektor sama"
+        ],
+        1,
+        "Frekuensi kata tidak menyimpan urutan."
+      ]
+    ],
+    "calculations": [
+      [
+        "Skor linear untuk fitur [2,1], bobot [1,−3] dan bias 0",
+        -1,
+        "2 − 3"
+      ],
+      [
+        "Akurasi jika 16 dari 20 dokumen benar",
+        0.8,
+        "16 ÷ 20"
       ]
     ],
     "choices": [
@@ -1657,6 +2745,38 @@
         "Parser permisif dapat membuka entitas; strict IOB2 memerlukan B- yang sah."
       ]
     ],
+    "cases": [
+      [
+        "Nama dua kata diprediksi hanya kata pertamanya. Apakah cocok secara ketat?",
+        [
+          "Tidak",
+          "Ya"
+        ],
+        0,
+        "Batas akhir salah."
+      ],
+      [
+        "Dua entitas sejenis bersebelahan dalam IOB2. Apa awalan entitas kedua?",
+        [
+          "I",
+          "B"
+        ],
+        1,
+        "B menandai awal entitas baru."
+      ]
+    ],
+    "calculations": [
+      [
+        "Precision entitas jika 3 dari 4 prediksi tepat",
+        0.75,
+        "3 ÷ 4"
+      ],
+      [
+        "F1 jika 3 prediksi tepat dari 4 prediksi dan 6 entitas acuan",
+        0.6,
+        "2 × 3 ÷ (4 + 6)"
+      ]
+    ],
     "choices": [
       [
         "Dalam skema IOB2, token pertama sebuah entitas orang diberi tag…",
@@ -1703,6 +2823,38 @@
         "Parafrasa dapat mendapat skor n-gram lebih rendah.",
         true,
         "Metrik leksikal tidak sepenuhnya menangkap kesetaraan makna."
+      ]
+    ],
+    "cases": [
+      [
+        "Angka penting berubah tetapi kata lain sama. Apa yang mungkin terjadi?",
+        [
+          "Skor tetap tinggi walau faktanya salah",
+          "Skor pasti nol"
+        ],
+        0,
+        "Banyak token masih cocok."
+      ],
+      [
+        "Parafrasa memakai sinonim. Apa kelemahan pencocokan kata persis?",
+        [
+          "Dapat meremehkan kesamaan makna",
+          "Selalu mengenali sinonim"
+        ],
+        0,
+        "Bentuk kata berbeda bisa membawa informasi sama."
+      ]
+    ],
+    "calculations": [
+      [
+        "Panjang subsekuens bersama terpanjang dari A B C D dan A C D",
+        3,
+        "A C D muncul berurutan meski tidak berdampingan"
+      ],
+      [
+        "ROUGE-L F1 jika LCS 3 dan panjang kedua teks masing-masing 4",
+        0.75,
+        "2 × 3 ÷ 8"
       ]
     ],
     "choices": [
@@ -1753,6 +2905,38 @@
         "Retrieval atau generasi dapat salah meskipun konteks disediakan."
       ]
     ],
+    "cases": [
+      [
+        "Awal jawaban di posisi 8 dan akhir di 5. Apakah rentang sah?",
+        [
+          "Ya",
+          "Tidak"
+        ],
+        1,
+        "Akhir tidak boleh mendahului awal."
+      ],
+      [
+        "Mengapa jendela teks dibuat tumpang tindih?",
+        [
+          "Menjamin jawaban selalu benar",
+          "Mengurangi risiko jawaban terpotong"
+        ],
+        1,
+        "Bagian batas bisa muncul lengkap pada jendela berikutnya."
+      ]
+    ],
+    "calculations": [
+      [
+        "Panjang rentang dari indeks 3 sampai 6 inklusif",
+        4,
+        "6 − 3 + 1"
+      ],
+      [
+        "F1 token jika cocok 2, prediksi 3 token dan acuan 5 token",
+        0.5,
+        "2 × 2 ÷ (3 + 5)"
+      ]
+    ],
     "choices": [
       [
         "Model tanya jawab ekstraktif memprediksi jawaban sebagai…",
@@ -1801,6 +2985,38 @@
         "Sistem sebaiknya menyatakan keterbatasan bukti, bukan mengarang."
       ]
     ],
+    "cases": [
+      [
+        "Sumber tak memuat tanggal yang diminta. Apa tindakan yang tepat?",
+        [
+          "Nyatakan bukti belum cukup",
+          "Buat tanggal yang masuk akal"
+        ],
+        0,
+        "Klaim spesifik memerlukan bukti."
+      ],
+      [
+        "Dokumen benar ditemukan tetapi jawaban bertentangan. Tahap mana perlu ditinjau dahulu?",
+        [
+          "Penggunaan bukti oleh pembuat jawaban",
+          "Hanya pengambilan dokumen"
+        ],
+        0,
+        "Sumber pendukung sudah tersedia."
+      ]
+    ],
+    "calculations": [
+      [
+        "Precision pada empat hasil teratas jika dua relevan",
+        0.5,
+        "2 ÷ 4"
+      ],
+      [
+        "Recall jika ditemukan tiga dari empat dokumen relevan",
+        0.75,
+        "3 ÷ 4"
+      ]
+    ],
     "choices": [
       [
         "Urutan tahap pipeline RAG yang benar adalah…",
@@ -1847,6 +3063,38 @@
         "Metrik otomatis cukup sebagai satu-satunya evaluasi faktualitas.",
         false,
         "Evaluasi dukungan sumber dan penilaian manusia tetap dibutuhkan."
+      ]
+    ],
+    "cases": [
+      [
+        "Sumber tidak membahas sebuah klaim. Apa kesimpulan yang tepat?",
+        [
+          "Belum didukung sumber itu",
+          "Pasti salah"
+        ],
+        0,
+        "Ketiadaan bukti berbeda dari kontradiksi."
+      ],
+      [
+        "Semua klaim benar tetapi informasi utama hilang. Apa yang kurang?",
+        [
+          "Kebenaran tiap klaim",
+          "Kelengkapan"
+        ],
+        1,
+        "Ringkasan bisa setia pada sumber sekaligus tidak lengkap."
+      ]
+    ],
+    "calculations": [
+      [
+        "Proporsi klaim didukung jika 4 dari 5 klaim didukung",
+        0.8,
+        "4 ÷ 5"
+      ],
+      [
+        "ROUGE-L F1 jika panjang acuan 6, prediksi 4 dan LCS 3",
+        0.6,
+        "2 × 3 ÷ 10"
       ]
     ],
     "choices": [

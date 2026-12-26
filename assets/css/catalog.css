@@ -137,3 +137,10 @@ main > .concept-intro {width:min(88ch,90%); margin:1.5rem auto}
 #contact-form textarea {resize:vertical; min-height:8rem; max-height:24rem}
 #contact-form button {justify-self:start; cursor:pointer}
 #contact-info {color:var(--text-secondary); font-size:.9rem}
+.topic-tools fieldset{min-width:0;overflow-wrap:anywhere}
+.topic-tools legend{max-width:100%}
+.topic-tools form{display:flex;gap:.65rem;flex-wrap:wrap}
+.topic-tools form input,.topic-tools form button{min-width:0;max-width:100%;padding:.65rem;border:1px solid var(--text-muted);border-radius:6px;background:var(--bg-secondary);color:var(--text-primary);font:inherit}
+.topic-tools form button{cursor:pointer;font-weight:600}
+.foundation{margin:1rem 0;line-height:1.65}
+.foundation summary{cursor:pointer;font-weight:600}

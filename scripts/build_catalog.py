@@ -4,6 +4,7 @@ from html import escape, unescape
 import json, re
 from lessons import LESSONS
 from introductions import introduce
+from foundations import PRACTICE
 from new_lessons import NEW
 from quizzes import CHECKS, CHOICES
 from topic_descriptions import DESCRIPTIONS
@@ -26,7 +27,7 @@ def rotate(question,options,explanation):
     return [question,options[shift:]+options[:shift],(len(options)-shift)%len(options),explanation]
 for order,d in enumerate(items):
     key=d['slug'].split('/')[-1]
-    d.update(order=order,reviewed='2026-09-26',questions=CHECKS[key],choices=[rotate(*c) for c in CHOICES[key]])
+    d.update(order=order,reviewed='2026-09-26',questions=CHECKS[key],cases=[rotate(*c) for c in PRACTICE[key]["cases"]],calculations=PRACTICE[key]["calculations"],choices=[rotate(*c) for c in CHOICES[key]])
 (ROOT/'assets/lessons.json').write_text(json.dumps(items,ensure_ascii=False,indent=2)+'\n')
 (ROOT/'assets/js/catalog-data.js').write_text('window.KupasCatalog='+json.dumps(items,ensure_ascii=False)+';\n')
 
@@ -79,7 +80,7 @@ for d in items:
     siblings=[x for x in items if x['field']==d['field']];i=siblings.index(d)
     sequence=' '.join(f'<a href="/kupasai/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))
     guide=learning_aid(slug)
-    quiz='<section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Empat latihan dengan penjelasan: dua pernyataan benar atau salah dan dua pilihan ganda. Topik ditandai selesai setelah semua jawaban benar; membuka halaman saja tidak menandai selesai.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section>'
+    quiz='<section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section>'
     head_extra='';body_extra='<script src="/kupasai/assets/js/tabs.js"></script>'
     # Companion calculations use the same source data, without loading the visualization renderer.
     for filename in ['data.js','companion.js']:
