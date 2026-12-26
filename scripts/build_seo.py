@@ -50,14 +50,14 @@ for page in pages:
     html = BLOCK.sub('', page.read_text())
     title = clean(re.search(r'<title>([\s\S]*?)</title>', html)[1])
     desc = describe(html, title)
-    image = BASE + 'assets/img/' + ('og-'+rel.replace('/','-')+'.png' if rel in catalog else IMAGES.get(rel.split('/')[0], 'og-home.png'))
+    image = BASE + 'assets/img/og-' + (rel.replace('/','-') if rel in catalog else 'home') + '.png'
     has_desc = '<meta name="description"' in html
     tags = [f'<link rel="canonical" href="{url}">']
     if not has_desc:
         tags.append(f'<meta name="description" content="{escape(desc)}">')
     tags += [
         '<meta property="og:type" content="website">',
-        '<meta property="og:site_name" content="KupasAI">',
+        '<meta property="og:site_name" content="Naturalis Lingua">',
         '<meta property="og:locale" content="id_ID">',
         f'<meta property="og:title" content="{escape(title)}">',
         f'<meta property="og:description" content="{escape(desc)}">',

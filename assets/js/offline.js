@@ -17,7 +17,7 @@ button.addEventListener('click',async()=>{
   const worker=(await navigator.serviceWorker.ready).active;if(!worker)throw Error('Penyimpanan offline belum siap.');
   const here=new URL(location.pathname,location.origin).href,topic=panel.dataset.topic,base=location.origin+'/kupasai/';
   // This page, its counterpart (visualization or lab), the course list and the home page, so navigation keeps working.
-  const related=[base+topic+'/'+(panel.dataset.space==='laboratorium'?'':'laboratorium/'),base+topic.split('/')[0]+'/',base,base+'trek-belajar/'];
+  const related=[base+topic+'/'+(panel.dataset.space==='laboratorium'?'':'laboratorium/'),base+window.KupasCatalog.find(t=>t.slug===topic).field+'/',base,base+'trek-belajar/'];
   const urls=new Set([here,...assets(document,here)]);let extra=0;
   for(const page of related){
    try{const response=await fetch(page);if(!response.ok)continue;

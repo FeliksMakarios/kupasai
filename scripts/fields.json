@@ -1,0 +1,51 @@
+{
+  "ml": [
+    "ml/pandas",
+    "ml/linear-regression",
+    "ml/logistic-regression",
+    "ml/evaluasi-model",
+    "ml/decision-tree",
+    "ml/naive-bayes",
+    "ml/clustering"
+  ],
+  "ml-lanjut": [
+    "ml/random-forest",
+    "ml/market-basket",
+    "ml/churn-prediction"
+  ],
+  "kecerdasan-komputasional": [
+    "kecerdasan-komputasional/pemodelan-pencarian",
+    "kecerdasan-komputasional/teknik-pemecahan",
+    "kecerdasan-komputasional/penalaran-ketidakpastian",
+    "kecerdasan-komputasional/algoritma-genetika",
+    "kecerdasan-komputasional/kecerdasan-kawanan-fuzzy"
+  ],
+  "deep-learning": [
+    "kecerdasan-komputasional/jaringan-syaraf-tiruan",
+    "ml-lanjut/forward-propagation",
+    "ml-lanjut/nonlinearity-activation",
+    "ml-lanjut/gradient-descent",
+    "ml-lanjut/generalizing-gd",
+    "ml-lanjut/streetlight-backprop",
+    "ml-lanjut/backprop-visualizer",
+    "nlp/autograd",
+    "ml-lanjut/optimizer",
+    "ml-lanjut/regularization",
+    "ml-lanjut/cnn-basics",
+    "ml-lanjut/object-detection",
+    "nlp/rnn",
+    "nlp/lstm-attention",
+    "nlp/self-attention",
+    "nlp/transformer"
+  ],
+  "nlp": [
+    "nlp/tokenisasi-indonesia",
+    "nlp/word-embeddings",
+    "nlp/text-classification",
+    "nlp/ner",
+    "nlp/summarization",
+    "nlp/question-answering",
+    "nlp/rag-berbukti",
+    "nlp/evaluasi-generatif"
+  ]
+}

@@ -105,9 +105,54 @@ if(slug==='logistic-regression'){
 }else if(slug==='text-classification'){
  choice('negation','Teks',[['enak','makanan ini enak'],['tidak','makanan ini tidak enak']]);choice('remove','Preprocessing',[['keep','Pertahankan negasi'],['drop','Buang tidak sebagai stopword']]);
  update=()=>{output.replaceChildren();const text='makanan ini '+(inputs.negation.value==='tidak'?'tidak ':'')+'enak',processed=inputs.remove.value==='drop'?text.replace('tidak ',''):text;p('Teks: '+text+'. Setelah preprocessing: '+processed+'.');p('Aturan mainan “tidak enak → negatif, enak → positif” menghasilkan '+(processed.includes('tidak')?'negatif':'positif')+'. Ini demonstrasi hilangnya makna, bukan prediksi IndoBERT. Checkpoint indolem/indobert-base-uncased dan indobenchmark/indobert-base-p1 berbeda; pilih tokenizer berdasarkan identitas checkpoint, bukan nama keluarga saja.');};
-}else if(slug==='summarization'||slug==='question-answering'||slug==='ner'){
- update=()=>{output.replaceChildren();if(slug==='summarization'){p('Uji ringkasan faktual, angka salah, parafrasa, dan abstensi dengan perhitungan ROUGE-L pada laboratorium Evaluasi Teks Generatif.');}else if(slug==='question-answering'){p('Uji hilangnya bukti retrieval, sitasi chunk, dan abstensi pada laboratorium RAG dengan Bukti. Span yang memenuhi indeks dan batas panjang belum tentu menjawab pertanyaan.');}else{p('Parser permisif dan strict IOB2 dapat menghasilkan span berbeda dari tag yang sama. Bandingkan token accuracy dan entity F1 pada panel Evaluasi; perubahan satu tag yang tidak mengubah span pada mode permisif tidak menurunkan entity F1.');}const a=document.createElement('a');a.href=slug==='ner'?'/kupasai/nlp/ner/?tab=eval':'/kupasai/nlp/'+(slug==='summarization'?'evaluasi-generatif':'rag-berbukti')+'/laboratorium/';a.textContent=slug==='ner'?'Buka visualisasi evaluasi level entitas':'Buka laboratorium evaluasi';output.appendChild(a);};
-
+ }else if(slug==='ner'){
+ choice('tag','Tag untuk “Putri” dalam “Ayu Putri ke Solo”',[
+  ['I-PER','I-PER · lanjutan nama'],['O','O · di luar entitas'],['B-PER','B-PER · nama baru']
+ ]);
+ update=()=>{
+  output.replaceChildren();
+  const tag=inputs.tag.value;
+  const predicted=tag==='I-PER'?['Ayu Putri','Solo']:tag==='O'?['Ayu','Solo']:['Ayu','Putri','Solo'];
+  const matches=predicted.filter(x=>['Ayu Putri','Solo'].includes(x)).length;
+  table(['Token','Acuan','Prediksi'],[['Ayu','B-PER','B-PER'],['Putri','I-PER',tag],['ke','O','O'],['Solo','B-LOC','B-LOC']]);
+  p('Entitas prediksi sesuai urutan teks · '+predicted.join(' / ')+'. Batas dan jenis entitas harus tepat.');
+  table(['Akurasi token','Precision','Recall','F1 entitas'],[[tag==='I-PER'?1:0.75,fmt(matches/predicted.length),fmt(matches/2),fmt(2*matches/(2+predicted.length))]]);
+  p('Ada dua entitas acuan. F1 = 2 × jumlah entitas tepat / (jumlah prediksi + 2). Bandingkan dua kesalahan satu tag. Mengapa F1 berbeda?');
+ };
+}else if(slug==='summarization'||slug==='question-answering'){
+ const summary=slug==='summarization';
+ const reference=summary?'perpustakaan membuka dua cabang baru':'kota Bandung';
+ choice('candidate',summary?'Pilih ringkasan untuk dibandingkan':'Pilih jawaban untuk pertanyaan “Di mana perpustakaan dibuka?”',
+  (summary?[reference,'perpustakaan membuka tiga cabang baru','dua cabang baru dibuka perpustakaan','perpustakaan membuka dua cabang']:
+   [reference,'Bandung','kota Bogor','Jakarta']).map(x=>[x,x]));
+ update=()=>{
+  output.replaceChildren();
+  const candidate=inputs.candidate.value;
+  const a=reference.split(' '),b=candidate.split(' ');
+  let count=0;
+  if(summary){
+   const row=Array(b.length+1).fill(0);
+   for(const word of a){
+    let diagonal=0;
+    for(let j=1;j<=b.length;j++){
+     const prev=row[j];
+     row[j]=word===b[j-1]?diagonal+1:Math.max(prev,row[j-1]);
+     diagonal=prev;
+    }
+   }
+   count=row[b.length];
+  }else{
+   const rest=a.slice();
+   for(const word of b){
+    const i=rest.indexOf(word);
+    if(i>=0){rest.splice(i,1);count++;}
+   }
+   p('Teks sumber · Perpustakaan dibuka di kota Bandung.');
+  }
+  p('Acuan · '+reference+'. Token dipisahkan berdasarkan spasi.');
+  table([summary?'Panjang LCS':'Token cocok','Precision','Recall',summary?'ROUGE-L F1':'F1 token'],[[count,fmt(count/b.length),fmt(count/a.length),fmt(2*count/(a.length+b.length))]]);
+  p(summary?'LCS menghitung subsekuens bersama terpanjang dengan urutan tetap. Bandingkan perubahan angka dengan perubahan susunan kata. Skor tinggi belum menjamin fakta tepat.':'Exact match = '+Number(candidate===reference)+'. Bandingkan jawaban singkat dan jawaban dengan kota yang keliru. Kecocokan token saja belum menentukan kebenaran jawaban.');
+ };
 }else if(slug==='object-detection'){
  number('threshold','IoU minimum untuk matching',0,1,.05,.5);choice('class','Kelas prediksi kedua',[['car','Mobil'],['truck','Truk']]);
  update=()=>{output.replaceChildren();const threshold=value('threshold'),predictions=[{score:.9,iou:.8,cls:'car'},{score:.8,iou:.9,cls:inputs.class.value}],rows=[];let matched=false;for(const [i,d]of predictions.entries()){const tp=!matched&&d.cls==='car'&&d.iou>=threshold;if(tp)matched=true;rows.push([i+1,d.score,d.cls,d.iou,tp?'TP':'FP']);}table(['Urutan skor','Skor','Kelas','IoU dengan satu GT mobil','Hasil'],rows);p('Contoh satu ground truth mobil. Matching dilakukan menurut skor menurun, kelas sama, IoU ≥ ambang, dan tiap ground truth hanya boleh dipakai sekali. Dua prediksi yang overlap dengan objek yang sama tidak menghasilkan dua TP. Objectness, probabilitas kelas, NMS, dan matching evaluasi adalah tahap berbeda.');};

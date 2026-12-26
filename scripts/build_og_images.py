@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 IMG = ROOT / 'assets' / 'img'
 CARDS = {
-    'og-home': ('Visualisasi interaktif mata kuliah AI', 'NLP · Pemelajaran Mesin · Pemelajaran Mesin Lanjut · Kecerdasan Komputasional', None),
+    'og-home': ('Visualisasi interaktif bidang pembelajaran AI', 'NLP · Pemelajaran Mesin · Pemelajaran Mesin Lanjut · Kecerdasan Komputasional', None),
     'og-nlp': ('Pemrosesan Bahasa Alami', 'Natural Language Processing', 'thumbnail-nlp.svg'),
     'og-ml': ('Pengantar Pemelajaran Mesin', 'Introduction to Machine Learning', 'thumbnail-ml.svg'),
     'og-ml-lanjut': ('Pemelajaran Mesin Lanjut', 'Advanced Machine Learning', 'thumbnail-ml-lanjut.svg'),
@@ -29,7 +29,7 @@ h1{{margin:0;font-size:56px;line-height:1.1;letter-spacing:-1px}}
 p{{margin:0;font-size:28px;color:#d6e2f2}}
 </style></head><body>
 <div class="art{home}">{art}</div>
-<div class="text"><div class="brand">Kupas<span class="accent">AI</span></div><h1>{title}</h1><p>{sub}</p></div>
+<div class="text"><div class="brand">Naturalis <span class="accent">Lingua</span></div><h1>{title}</h1><p>{sub}</p></div>
 </body></html>'''
 
 def main():
@@ -38,7 +38,7 @@ def main():
         browser = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
         page = browser.new_page(viewport={'width': 1200, 'height': 630})
         for name, (title, sub, thumb) in CARDS.items():
-            art = f'<img src="{(IMG / thumb).as_uri()}" alt="">' if thumb else '<span>Kupas<span class="accent">AI</span></span>'
+            art = f'<img src="{(IMG / thumb).as_uri()}" alt="">' if thumb else '<span>Naturalis <span class="accent">Lingua</span></span>'
             html = TEMPLATE.format(home='' if thumb else ' home', art=art, title=escape(title), sub=escape(sub))
             tmp = IMG / f'.{name}.html'
             tmp.write_text(html)

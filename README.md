@@ -1,6 +1,6 @@
-# KupasAI
+# Naturalis Lingua
 
-Platform visualisasi interaktif untuk mata kuliah CS/AI dalam Bahasa Indonesia.
+Platform visualisasi interaktif untuk belajar AI dan Data Science dalam Bahasa Indonesia.
 
 Dari "kupas" (bongkar, jelaskan tuntas) + AI. Tujuan: membongkar konsep AI menjadi visualisasi yang benar-benar interaktif, bukan sekadar menampilkan gambar diam.
 
@@ -10,125 +10,11 @@ Dari "kupas" (bongkar, jelaskan tuntas) + AI. Tujuan: membongkar konsep AI menja
 - Static site, dihosting gratis di GitHub Pages
 - 100% Bahasa Indonesia, dengan dark mode otomatis (mengikuti preferensi sistem, bisa di-toggle manual)
 
-## Struktur Project
+## Bidang pembelajaran
 
-```
-kupasai/
-├── index.html                  # Landing page
-├── favicon.ico, site.webmanifest
-├── assets/
-│   ├── css/
-│   │   └── main.css            # Shared styles + dark mode tokens
-│   ├── img/                    # Thumbnails, favicon
-│   └── js/
-│       ├── main.js             # Shared utilities (nav highlighting)
-│       └── theme.js            # Dark/light toggle
-├── tentang/                     # Halaman statis "Tentang"
-├── kontak/                      # Halaman statis "Kontak"
-├── nlp/                         # Mata kuliah Pemrosesan Bahasa Alami
-│   ├── index.html               # Daftar topik NLP
-│   ├── word-embeddings/
-│   ├── rnn/
-│   ├── autograd/                 # Tensor & Autograd (Week 3)
-│   ├── lstm-attention/           # LSTM, GRU & Classical Attention (Week 4)
-│   ├── self-attention/
-│   ├── transformer/
-│   ├── text-classification/
-│   ├── ner/                      # Named Entity Recognition (Week 9)
-│   ├── summarization/            # Text Summarization (Week 10)
-│   └── question-answering/       # Question Answering (Week 11)
-│       ├── index.html           # Halaman visualisasi (tab-based, ARIA tablist)
-│       ├── style.css            # Styles khusus visualisasi ini
-│       ├── data.js              # Data pre-computed (dari generate_*.py, atau ditulis langsung untuk contoh toy/ilustratif)
-│       ├── generate_*.py        # Skrip Python yang menghasilkan data.js (bila memakai dataset nyata)
-│       └── viz.js              # Logika visualisasi D3.js
-├── ml/                          # Mata kuliah Pengantar Machine Learning
-│   ├── index.html                # Daftar topik ML
-│   ├── pandas/
-│   ├── linear-regression/
-│   ├── logistic-regression/
-│   ├── decision-tree/
-│   ├── random-forest/
-│   ├── naive-bayes/
-│   ├── churn-prediction/         # Studi kasus: ABC Telekom (Logistic Regression vs Random Forest)
-│   ├── clustering/                # Studi kasus: jadwal penerbangan (K-Means, Elbow Method)
-│   └── market-basket/             # Studi kasus: transaksi kedai kopi (Apriori, mlxtend)
-├── ml-lanjut/                   # Mata kuliah Pemelajaran Mesin Lanjut
-│   ├── index.html                # Daftar topik ML Lanjut
-│   ├── forward-propagation/      # Week 2
-│   ├── gradient-descent/         # Week 3
-│   ├── generalizing-gd/          # Week 4
-│   ├── streetlight-backprop/     # Studi kasus: Streetlight Problem (Week 5)
-│   ├── nonlinearity-activation/  # Non-linearitas & fungsi aktivasi (Week 6, 10)
-│   ├── backprop-visualizer/      # Visualisasi backprop langkah-demi-langkah (Week 7)
-│   ├── regularization/           # Regularisasi: sinyal vs noise (Week 9)
-│   ├── cnn-basics/                # CNN dasar: konvolusi & pooling (Week 11)
-│   └── object-detection/          # IoU, NMS & YOLO (Week 11)
-└── kecerdasan-komputasional/    # Mata kuliah Kecerdasan Komputasional
-    ├── index.html                 # Daftar topik Kecerdasan Komputasional
-    ├── pemodelan-pencarian/       # Modul 1: Ruang keadaan & algoritma pencarian (Week 2-3)
-    ├── teknik-pemecahan/          # Modul 2: Teknik pemecahan permasalahan (Week 4)
-    ├── penalaran-ketidakpastian/  # Modul 3: Penalaran ketidakpastian & kesamaan dokumen (Week 5-6)
-    ├── jaringan-syaraf-tiruan/    # Modul 4: Jaringan saraf tiruan (Week 9-10)
-    ├── algoritma-genetika/        # Modul 5: Algoritma genetika (Week 11)
-    └── kecerdasan-kawanan-fuzzy/  # Modul 6: Kecerdasan kawanan & sistem fuzzy (Week 12-14)
-```
+[Video singkat di TikTok](https://www.tiktok.com/@naturalis_lingua) melengkapi visualisasi dan laboratorium di situs ini.
 
-## Visualisasi yang Tersedia
-
-### NLP
-
-| Minggu RPS | Visualisasi | Status |
-|---|---|---|
-| Week 1 | Word Embeddings & Vector Space | Tersedia |
-| Week 2 | RNN Forward Pass / Backpropagation | Tersedia |
-| Week 3 | Tensor & Autograd | Tersedia |
-| Week 4 | LSTM, GRU & Classical Attention | Tersedia |
-| Week 5-6 | Self-Attention Mechanism | Tersedia |
-| Week 6 | Transformer Architecture | Tersedia |
-| Week 7 | Text Classification Pipeline | Tersedia |
-| Week 9 | Named Entity Recognition | Tersedia |
-| Week 10 | Text Summarization | Tersedia |
-| Week 11 | Question Answering | Tersedia |
-
-### ML
-
-| Minggu RPS | Visualisasi | Status |
-|---|---|---|
-| Week 2 | Pengenalan Pandas | Tersedia |
-| Week 3 | Linear Regression | Tersedia |
-| Week 4 | Logistic Regression | Tersedia |
-| Week 5 | Decision Tree | Tersedia |
-| Week 6 | Random Forest | Tersedia |
-| Week 7 | Na&iuml;ve Bayes | Tersedia |
-| Week 9 | Studi Kasus: Churn Prediction | Tersedia |
-| Week 10 | Clustering (K-Means) | Tersedia |
-| Week 11 | Market Basket Analysis | Tersedia |
-
-### ML Lanjut
-
-| Minggu RPS | Visualisasi | Status |
-|---|---|---|
-| Week 2 | Forward Propagation | Tersedia |
-| Week 3 | Gradient Descent | Tersedia |
-| Week 4 | Generalizing Gradient Descent | Tersedia |
-| Week 5 | Studi Kasus: Streetlight Problem | Tersedia |
-| Week 6, 10 | Non-Linearitas &amp; Fungsi Aktivasi | Tersedia |
-| Week 7 | Visualisasi Backpropagation Langkah-demi-Langkah | Tersedia |
-| Week 9 | Regularisasi: Sinyal vs Noise | Tersedia |
-| Week 11 | CNN Dasar: Konvolusi &amp; Pooling | Tersedia |
-| Week 11 | Deteksi Objek: IoU, NMS &amp; YOLO | Tersedia |
-
-### Kecerdasan Komputasional
-
-| Minggu RPS | Visualisasi | Status |
-|---|---|---|
-| Week 2-3 | Pemodelan Ruang Keadaan dan Algoritma Pencarian | Tersedia |
-| Week 4 | Teknik Pemecahan Permasalahan | Tersedia |
-| Week 5-6 | Penalaran Ketidakpastian dan Kesamaan Dokumen | Tersedia |
-| Week 9-10 | Jaringan Syaraf Tiruan | Tersedia |
-| Week 11 | Algoritma Genetika | Tersedia |
-| Week 12-14 | Kecerdasan Kawanan dan Sistem Fuzzy | Tersedia |
+Urutan topik ada di scripts/fields.json. Pengantar Pemelajaran Mesin memuat 7 topik, Pemelajaran Mesin Lanjut 3, Kecerdasan Komputasional 5, Pemelajaran Mendalam 16 dan Pemrosesan Bahasa Alami 8. Alamat lama dipertahankan untuk menjaga tautan, catatan dan progres. Gunakan atribut field pada katalog untuk menentukan bidang.
 
 ## Pengembangan
 
@@ -178,14 +64,14 @@ python scripts/build_seo.py
 
 `python scripts/regenerate.py` juga menjalankan generator data dan memerlukan akses ke dataset sumber. Pelatihan churn memakai grid search 5-fold dan dapat memakan waktu lebih lama. Snapshot embedding pendamping dibuat dengan `python scripts/generate_embedding_companion.py`: PPMI/SVD atas 30 kalimat sintetis yang disertakan, bukan benchmark embedding umum. Evaluasi huruf tambahan menolak pola piksel yang sama dengan train/test sebelumnya; hasilnya tetap terbatas pada korupsi empat template yang sama.
 
-`npm run test:learning` menjalankan pemeriksaan DOM dan numerik JavaScript tanpa browser. `npm test` menambahkan Playwright untuk seluruh 86 halaman, termasuk tab visualisasi dan laboratorium, lebar 320/390/768/1280, pemulihan tema, dan penyimpanan offline. Delapan halaman representatif diperiksa pada tema terang dan gelap dengan axe-core WCAG 2 A/AA dan 2.1 AA; ini bukan sertifikasi aksesibilitas menyeluruh. GitHub Actions menyimpan tangkapan layar dan hasil axe selama tujuh hari.
+`npm run test:learning` menjalankan pemeriksaan DOM dan numerik JavaScript tanpa browser. `npm test` menambahkan Playwright untuk seluruh 87 halaman, termasuk tab visualisasi dan laboratorium, lebar 320/390/768/1280, pemulihan tema, dan penyimpanan offline. Delapan halaman representatif diperiksa pada tema terang dan gelap dengan axe-core WCAG 2 A/AA dan 2.1 AA; ini bukan sertifikasi aksesibilitas menyeluruh. GitHub Actions menyimpan tangkapan layar dan hasil axe selama tujuh hari.
 
 Lihat [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY.md](THIRD_PARTY.md), dan [AUDIT_IMPLEMENTATION.md](AUDIT_IMPLEMENTATION.md) untuk perubahan, atribusi, dan batas cakupan.
 
 ### Visualisasi, laboratorium, dan trek belajar
 
-Setiap topik memiliki dua alamat: `/<mata-kuliah>/<topik>/` untuk visualisasi dan `/<mata-kuliah>/<topik>/laboratorium/` untuk eksperimen perhitungan, panduan, dan kuis. Catatan menggunakan identitas topik yang sama dengan versi halaman tunggal, sehingga catatan lama tetap tersedia. Durasi pada daftar merupakan estimasi total kedua bagian, bukan durasi masing-masing tombol.
+Setiap topik memiliki dua alamat: `/<direktori-asal>/<topik>/` untuk visualisasi dan `/<direktori-asal>/<topik>/laboratorium/` untuk eksperimen perhitungan, panduan, dan kuis. Catatan menggunakan identitas topik yang sama dengan versi halaman tunggal, sehingga catatan lama tetap tersedia. Durasi pada daftar merupakan estimasi total kedua bagian, bukan durasi masing-masing tombol.
 
-Menu **Trek Belajar** (`/trek-belajar/`) menyediakan profil Mahasiswa, Pemula, dan Praktisi. Trek Mahasiswa mengikuti urutan mata kuliah; metadata minggu tersimpan dalam `scripts/course_weeks.json`, sedangkan topik pengayaan tidak diberi minggu RPS. Urutan trek umum berada di `assets/js/tracks.js` dan merujuk katalog yang sama.
+Trek Belajar menawarkan satu bidang, AI dari nol dan penerapan AI. Urutan lintas bidang ada di assets/js/catalog.js.
 
-Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `python scripts/build_new_lessons.py`, `python scripts/build_lessons.py`, `python scripts/build_catalog.py`, dan `python scripts/build_seo.py`. Terdapat 86 halaman index: 39 visualisasi, 39 laboratorium, empat daftar mata kuliah, beranda, tentang, kontak, dan trek belajar.
+Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `python scripts/build_new_lessons.py`, `python scripts/build_lessons.py`, `python scripts/build_catalog.py`, dan `python scripts/build_seo.py`. Terdapat 87 halaman index: 39 visualisasi, 39 laboratorium, lima bidang, beranda, tentang, kontak, dan trek belajar.

@@ -6,9 +6,9 @@ ROOT=Path(__file__).resolve().parents[1]
 fonts=[Path('/System/Library/Fonts/Supplemental/Arial Bold.ttf'),Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')]
 font=next((p for p in fonts if p.exists()),None)
 def face(size):return ImageFont.truetype(str(font),size) if font else ImageFont.load_default(size=size)
-for topic in json.loads((ROOT/'assets/lessons.json').read_text()):
+for topic in [{'slug':'home','title':'Belajar AI dan Data Science dalam Bahasa Indonesia'}]+json.loads((ROOT/'assets/lessons.json').read_text()):
  image=Image.new('RGB',(1200,630),'#f5f7fa');draw=ImageDraw.Draw(image)
- draw.rectangle((0,0,24,630),fill='#1f4e8c');draw.rectangle((0,500,1200,630),fill='#1f4e8c');draw.text((76,64),'Kupas',font=face(44),fill='#1f4e8c');draw.text((76+draw.textlength('Kupas',font=face(44)),64),'AI',font=face(44),fill='#b07f00');draw.rectangle((76,126,196,132),fill='#f2b705')
+ draw.rectangle((0,0,24,630),fill='#1f4e8c');draw.rectangle((0,500,1200,630),fill='#1f4e8c');draw.text((76,64),'Naturalis ',font=face(44),fill='#1f4e8c');draw.text((76+draw.textlength('Naturalis ',font=face(44)),64),'Lingua',font=face(44),fill='#b07f00');draw.rectangle((76,126,196,132),fill='#f2b705')
  words=topic['title'].split();lines=[];line=''
  for word in words:
   candidate=(line+' '+word).strip()
