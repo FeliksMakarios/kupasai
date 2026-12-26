@@ -54,3 +54,4 @@
 .laboratory #lab-variable{display:block;cursor:pointer;accent-color:var(--accent);min-height:44px}
 .lab-topic .viz-main.laboratory{min-width:0}
 .lab-table{overflow-x:auto;max-width:100%}
+.lab-topic > .concept-intro{width:min(88ch,90%);margin:1.5rem auto}
