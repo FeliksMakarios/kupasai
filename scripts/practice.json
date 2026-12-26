@@ -36,7 +36,7 @@
   },
   "linear-regression": {
     "foundation": "rata",
-    "insight": "Residual positif berarti prediksi terlalu rendah.",
+    "insight": "MAE merata-ratakan nilai absolut residual. Tanda residual hilang, sehingga MAE saja tidak menunjukkan apakah model cenderung memprediksi terlalu rendah.",
     "calculations": [
       [
         "Prediksi untuk x = 4 jika ŷ = 3x + 2",
@@ -102,7 +102,7 @@
         "Ambang diterapkan sesudah peluang dihitung."
       ]
     ],
-    "experiment": "Naikkan ambang kelas versicolor. Catat prediksi yang berubah dan periksa apakah probabilitasnya ikut berubah."
+    "experiment": "Naikkan ambang kelas versicolor. Bandingkan jumlah prediksi positif (TP + FP) dan recall sebelum dan sesudah perubahan."
   },
   "evaluasi-model": {
     "foundation": "peluang",
@@ -242,7 +242,7 @@
         "Nomor cluster tidak memiliki urutan intrinsik."
       ]
     ],
-    "experiment": "Pertahankan seed dan jumlah kelompok. Ubah skala fitur dan cari titik yang berubah kelompok."
+    "experiment": "Pertahankan seed, indeks rute, dan jumlah kelompok. Ubah skala fitur dan bandingkan jarak rute ke setiap pusat kelompok."
   },
   "random-forest": {
     "foundation": "rata",
@@ -382,7 +382,7 @@
         "Heuristik memperkirakan sisa biaya."
       ]
     ],
-    "experiment": "Buat biaya langsung S ke G lebih besar dari jumlah biaya melalui A. Ubah heuristik A dan telusuri urutan pencarian."
+    "experiment": "Buat biaya langsung S ke G lebih besar dari biaya melalui A. Ubah heuristik A dan bandingkan skor kedua simpul setelah S."
   },
   "teknik-pemecahan": {
     "foundation": "graf",
@@ -732,7 +732,7 @@
         "Menghafal contoh belum cukup untuk menyimpulkan aturan."
       ]
     ],
-    "experiment": "Ubah satu lampu pada pola masukan. Catat perubahan prediksi dan periksa apakah pola itu pernah dilatih."
+    "experiment": "Ubah satu lampu dari 0 menjadi 1. Bandingkan selisih prediksi dengan bobot pada posisi lampu itu."
   },
   "backprop-visualizer": {
     "foundation": "rantai",
@@ -844,7 +844,7 @@
     "insight": "Bobot terbaik pada validasi dapat berasal dari epoch sebelum pelatihan berhenti.",
     "calculations": [
       [
-        "Jika 20% unit dibuang, berapa banyak dari 100 unit yang aktif secara rata-rata?",
+        "Jika peluang dropout tiap unit 20%, berapa dari 100 unit yang rata-rata dipertahankan?",
         80,
         "100 × 0,8"
       ],
@@ -1082,11 +1082,11 @@
         "Attention tanpa sinyal urutan tidak mengenali nomor posisi dengan sendirinya."
       ]
     ],
-    "experiment": "Pertahankan jumlah token sumber. Tambah token target dan bandingkan ukuran perhatian diri dan perhatian silang."
+    "experiment": "Pertahankan jumlah token sumber. Tambah token target dan catat perubahan jumlah baris serta kolom QKᵀ pada perhatian silang."
   },
   "tokenisasi-indonesia": {
     "foundation": "rata",
-    "insight": "Jumlah subword bergantung pada kosakata tokenizer.",
+    "insight": "Untuk menghitung rata-rata token per kata, bagi jumlah token tanpa token khusus dengan jumlah kata pada teks awal.",
     "calculations": [
       [
         "Jumlah token bila tiga kata terpecah menjadi 2, 1 dan 3 bagian tanpa token khusus",
@@ -1152,7 +1152,7 @@
         "Proyeksi dapat mengubah hubungan jarak."
       ]
     ],
-    "experiment": "Pertahankan kata pertama lalu pilih dua kata pembanding. Urutkan pasangan berdasarkan kemiripan kosinus."
+    "experiment": "Pertahankan kata pertama lalu pilih dua kata pembanding. Apakah pasangan terdekat di ruang berdimensi penuh tetap paling dekat setelah proyeksi 2D?"
   },
   "text-classification": {
     "foundation": "vektor",

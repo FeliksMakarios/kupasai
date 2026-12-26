@@ -125,7 +125,7 @@ quiz.forEach((item,i)=>{
   if(!item.values)field.classList.add('choice');
  }else{
   const form=document.createElement('form'),input=document.createElement('input');
-  input.type='text';input.inputMode='decimal';input.autocomplete='off';
+  input.type='text';input.inputMode=item.correct<0?'text':'decimal';input.autocomplete='off';
   input.setAttribute('aria-label','Jawaban angka soal '+(i+1));
   input.placeholder='Contoh 0,5 atau 0.5';
   feedback.id='result-'+i;
@@ -141,7 +141,7 @@ quiz.forEach((item,i)=>{
     feedback.textContent='Masukkan angka dengan koma atau titik sebagai pemisah desimal.';
     return;
    }
-   record(Number(raw)===item.correct,item.explanation+' = '+String(item.correct).replace('.',',')+'.');
+   record(Number(raw)===item.correct,'Jawaban '+String(item.correct).replace('.',',')+'. '+item.explanation+'.');
   });
   form.append(input,element('button','','Periksa jawaban'));
   field.append(form);

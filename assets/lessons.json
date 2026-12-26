@@ -1967,7 +1967,7 @@
     ],
     "calculations": [
       [
-        "Jika 20% unit dibuang, berapa banyak dari 100 unit yang aktif secara rata-rata?",
+        "Jika peluang dropout tiap unit 20%, berapa dari 100 unit yang rata-rata dipertahankan?",
         80,
         "100 × 0,8"
       ],

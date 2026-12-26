@@ -60,7 +60,7 @@
 <p><strong>Prasyarat:</strong> Jarak Euclidean dan standardisasi. <strong>Estimasi seluruh topik:</strong> sekitar 25 menit.</p>
 <details><summary>Asal data dan batas contoh</summary><p>K-Means dilatih pada durasi dan jarak penerbangan yang distandardisasi.</p><p>Siku SSE adalah petunjuk. Validasi kelompok dengan konteks dan kestabilan, bukan label benar-salah yang tidak tersedia.</p></details>
 <details class="foundation"><summary>Bekal matematika · Jarak dan arah</summary><p>Untuk jarak Euclidean, kuadratkan selisih per koordinat, jumlahkan, lalu ambil akarnya. Jarak (0, 0) ke (3, 4) adalah √(9 + 16) = 5. Dua vektor (3, 4) dan (6, 8) juga berjarak 5, tetapi arahnya sama sehingga kemiripan kosinusnya 1.</p><p><strong>Kaitan dengan topik ini</strong> — K-Means menggunakan rata-rata kelompok untuk memperbarui pusatnya.</p><a href="https://d2l.ai/chapter_preliminaries/linear-algebra.html">Bacaan tentang jarak dan arah</a></details>
-<p><strong>Coba di laboratorium ini</strong> — Pertahankan seed dan jumlah kelompok. Ubah skala fitur dan cari titik yang berubah kelompok.</p>
+<p><strong>Coba di laboratorium ini</strong> — Pertahankan seed, indeks rute, dan jumlah kelompok. Ubah skala fitur dan bandingkan jarak rute ke setiap pusat kelompok.</p>
 <h3>Pendalaman bersama <a href="/kupasai/ml/clustering/">Materi Belajar</a></h3>
 <ol><li><strong>Prediksi sebelum mencoba:</strong> Apa akibat memakai jarak km tanpa standardisasi?</li>
 <li><strong>Eksplorasi:</strong> Klik K = 2 sampai 5 dan amati bentuk kelompok serta posisi titik pada kurva siku SSE.</li>

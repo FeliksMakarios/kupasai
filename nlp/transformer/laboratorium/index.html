@@ -60,7 +60,7 @@
 <p><strong>Prasyarat:</strong> Self-attention dan jaringan saraf. <strong>Estimasi seluruh topik:</strong> sekitar 35 menit.</p>
 <details><summary>Asal data dan batas contoh</summary><p>Diagram arsitektur encoder-decoder klasik. Angka dan teks demonstrasi bersifat ilustratif.</p><p>BERT encoder-only, GPT decoder-only tanpa cross-attention encoder, T5 encoder-decoder. Pelatihan paralel berbeda dari generasi autoregresif.</p></details>
 <details class="foundation"><summary>Bekal matematika · Bentuk dan perkalian matriks</summary><p>Matriks 2 × 3 memiliki dua baris dan tiga kolom. Jika dikalikan dengan matriks 3 × 4, hasilnya berukuran 2 × 4. Setiap nilai berasal dari hasil kali titik satu baris dengan satu kolom. Tiga komponen di kedua sisi harus berpasangan.</p><p><strong>Kaitan dengan topik ini</strong> — Masker kausal membatasi posisi kunci yang dapat dilihat oleh kueri.</p><a href="https://d2l.ai/chapter_preliminaries/linear-algebra.html">Bacaan tentang bentuk dan perkalian matriks</a></details>
-<p><strong>Coba di laboratorium ini</strong> — Pertahankan jumlah token sumber. Tambah token target dan bandingkan ukuran perhatian diri dan perhatian silang.</p>
+<p><strong>Coba di laboratorium ini</strong> — Pertahankan jumlah token sumber. Tambah token target dan catat perubahan jumlah baris serta kolom QKᵀ pada perhatian silang.</p>
 <h3>Pendalaman bersama <a href="/kupasai/nlp/transformer/">Materi Belajar</a></h3>
 <ol><li><strong>Prediksi sebelum mencoba:</strong> Dari mana Q, K, V pada cross-attention berasal?</li>
 <li><strong>Eksplorasi:</strong> Telusuri langkah pada tab Encoder Detail dan Decoder Detail, perhatikan kapan mask dan cross-attention dipakai.</li>
