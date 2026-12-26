@@ -30,3 +30,6 @@ def foundation(slug):
     return (f'<details class="foundation"><summary>Bekal matematika · {escape(title)}</summary>'
             f'<p>{escape(body)}</p><p><strong>Kaitan dengan topik ini</strong> — {escape(item["insight"])}</p>'
             f'<a href="{url}">Bacaan tentang {escape(title.lower())}</a></details>')
+
+from ml_modules import MODULES
+PRACTICE.update({slug.split('/')[-1]: m['practice'] for slug, m in MODULES.items()})

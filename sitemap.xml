@@ -15,15 +15,27 @@
   <url><loc>https://feliksmakarios.github.io/kupasai/kecerdasan-komputasional/penalaran-ketidakpastian/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/kecerdasan-komputasional/teknik-pemecahan/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/kecerdasan-komputasional/teknik-pemecahan/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/bias-varians/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/bias-varians/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/churn-prediction/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/churn-prediction/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/clustering/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/clustering/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/decision-tree/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/decision-tree/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/encoding/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/encoding/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/evaluasi-model/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/evaluasi-model/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/galat-regresi/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/galat-regresi/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/imputasi/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/imputasi/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/jarak/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/jarak/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/knn/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/knn/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/linear-regression/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/linear-regression/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/logistic-regression/</loc></url>
@@ -34,29 +46,85 @@
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/naive-bayes/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/pandas/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/pandas/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/peluang/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/peluang/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/pembagian-data/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/pembagian-data/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/precision-recall/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/precision-recall/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/random-forest/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml/random-forest/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/standardisasi/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/standardisasi/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/statistika/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/statistika/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/validasi-silang/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/validasi-silang/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/vektor-matriks/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml/vektor-matriks/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/adaboost/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/adaboost/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/anomali/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/anomali/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/backprop-visualizer/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/backprop-visualizer/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/bagging/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/bagging/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/biaya-kelas/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/biaya-kelas/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/cnn-basics/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/cnn-basics/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/dbscan/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/dbscan/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/forward-propagation/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/forward-propagation/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/generalizing-gd/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/generalizing-gd/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/gmm/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/gmm/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/gradient-boosting/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/gradient-boosting/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/gradient-descent/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/gradient-descent/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/hierarkis/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/hierarkis/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/kalibrasi/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/kalibrasi/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/kernel-rbf/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/kernel-rbf/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/kurva-belajar/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/kurva-belajar/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/lasso/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/lasso/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/nonlinearity-activation/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/nonlinearity-activation/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/object-detection/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/object-detection/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/optimizer/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/optimizer/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/pca/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/pca/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/pdp/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/pdp/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/pencarian-parameter/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/pencarian-parameter/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/permutasi/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/permutasi/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/polinomial/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/polinomial/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/regularization/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/regularization/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/ridge/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/ridge/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/seleksi-fitur/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/seleksi-fitur/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/streetlight-backprop/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/streetlight-backprop/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/svm/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/svm/laboratorium/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/validasi-waktu/</loc></url>
+  <url><loc>https://feliksmakarios.github.io/kupasai/ml-lanjut/validasi-waktu/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/nlp/autograd/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/nlp/autograd/laboratorium/</loc></url>
   <url><loc>https://feliksmakarios.github.io/kupasai/nlp/evaluasi-generatif/</loc></url>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partial Dependence dan ICE — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://feliksmakarios.github.io/kupasai/ml-lanjut/pdp/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Partial Dependence dan ICE — Naturalis Lingua">
+  <meta property="og:description" content="Kurva ICE mengikuti perubahan prediksi satu pengamatan ketika satu fitur divariasikan.">
+  <meta property="og:url" content="https://feliksmakarios.github.io/kupasai/ml-lanjut/pdp/">
+  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml-lanjut-pdp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Partial Dependence dan ICE — Naturalis Lingua">
+  <meta name="twitter:description" content="Kurva ICE mengikuti perubahan prediksi satu pengamatan ketika satu fitur divariasikan.">
+  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml-lanjut-pdp.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Partial Dependence dan ICE — Naturalis Lingua", "description": "Kurva ICE mengikuti perubahan prediksi satu pengamatan ketika satu fitur divariasikan.", "url": "https://feliksmakarios.github.io/kupasai/ml-lanjut/pdp/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": "https://scikit-learn.org/stable/modules/partial_dependence.html"}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Kurva ICE mengikuti perubahan prediksi satu pengamatan ketika satu fitur divariasikan.">
+
+  <link rel="stylesheet" href="/kupasai/assets/css/main.css">
+
+  <link rel="icon" href="/kupasai/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/kupasai/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/kupasai/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/kupasai/assets/css/learning.css">
+<script src="/kupasai/assets/js/learning.js" defer></script>
+<script src="/kupasai/assets/js/experiments.js" defer></script>
+<script src="/kupasai/assets/js/catalog-data.js" defer></script>
+<script src="/kupasai/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
+<script src="/kupasai/assets/js/state.js"></script><script src="/kupasai/assets/js/palette.js"></script>
+<script src="/kupasai/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/kupasai/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/kupasai/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="ml-lanjut/pdp"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/kupasai/ml-lanjut/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Partial Dependence dan ICE</h1>
+    <p class="page-subtitle">Dua profil memiliki fungsi prediksi 2x dan 16 − 2x. Ubah x lalu bandingkan respons tiap profil dengan rata-ratanya. Perhatikan arah perubahan yang berlawanan.</p>
+    <div class="learning-objectives"><strong>Prasyarat</strong> · Regresi dan interaksi fitur.</div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Partial Dependence dan ICE</h2><p>Kurva ICE mengikuti perubahan prediksi satu pengamatan ketika satu fitur divariasikan. Partial dependence merata-ratakan prediksi tersebut pada beberapa pengamatan.</p><div class="worked-example"><p><strong>Coba prediksi</strong> — Mengapa rata-rata prediksi bisa datar?</p><details><summary>Lihat pembahasan</summary><p>Kenaikan 2 pada profil pertama tepat diimbangi penurunan 2 pada profil kedua. Rata-ratanya selalu 8.</p></details></div><small>Bacaan lanjutan · <a href="https://scikit-learn.org/stable/modules/partial_dependence.html" target="_blank" rel="noopener">scikit-learn.org</a></small><details class="foundation"><summary>Bekal matematika · Fungsi dan masukan</summary><p>Fungsi menghubungkan setiap masukan dengan satu keluaran. Untuk f(x) = 2x − 1, masukan 3 menghasilkan 5. Jika hasilnya diteruskan ke fungsi lain, gunakan 5 sebagai masukan berikutnya. Perhatikan tahap mana yang mengubah skala nilai.</p><p><strong>Kaitan dengan topik ini</strong> — Efek yang berlawanan dapat saling meniadakan saat dirata-ratakan.</p><a href="https://d2l.ai/chapter_preliminaries/calculus.html">Bacaan tentang fungsi dan masukan</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="pdp"><h2>Coba dan bandingkan</h2><label for="lab-variable">Nilai fitur x</label><output for="lab-variable" id="lab-current">3</output><input type="range" id="lab-variable" min="0" max="8" value="3" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Mengganti satu fitur secara terpisah bisa menghasilkan kombinasi tidak realistis. Kurva ini mendeskripsikan model dan tidak membuktikan efek kausal.</p><p><a href="https://scikit-learn.org/stable/modules/partial_dependence.html" target="_blank" rel="noopener">Rujukan materi</a></p></div>
+</div>
+</div><script src="/kupasai/assets/js/ml-series.js"></script><script src="/kupasai/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kupasai/ml-lanjut/pdp/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/kupasai/assets/js/theme.js"></script></body></html>

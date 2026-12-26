@@ -47,6 +47,14 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
    if(active)assert.equal(await page.locator('.tab-btn.active').getAttribute('data-tab'),active,file);
    if(await reflection.count())assert.equal(await reflection.inputValue(),'Catatan uji tema',file);
   }
+  current='ML series';
+  await page.goto(base+'ml/statistika/');
+  await page.locator('#lab-variable').fill('20');
+  assert((await page.locator('#lab-result').innerText()).includes('6'));
+  await page.locator('#lab-reset').click();
+  assert.equal(await page.locator('#lab-variable').inputValue(),'12');
+  assert.equal(await page.locator('#lab-figure svg').count(),1);
+  assert.equal(await page.locator('#lab-figure circle').count(),42);
   current='audit regressions';await page.goto(base+'ml-lanjut/object-detection/');
   const expectedIoU=['0.829','0.354','0.000'];
   for(let i=0;i<3;i++){await page.locator('.iou-preset-btn').nth(i).click();assert((await page.locator('#iou-verdict').innerText()).includes(expectedIoU[i]));}
@@ -153,7 +161,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   // Course lists show one sentence, the rest on demand, and mark finished topics.
   current='course list';await page.goto(base+'ml/');
   assert.equal(await page.locator('.topic-more[open]').count(),0);await page.locator('.topic-more summary').first().click();assert.equal(await page.locator('.topic-more[open]').count(),1);
-  assert((await page.locator('.progress-summary[data-progress="ml"]').innerText()).includes('1 dari 7'));
+  assert((await page.locator('.progress-summary[data-progress="ml"]').innerText()).includes('1 dari 20'));
   assert.equal(await page.locator('.topic-entry[data-slug="ml/evaluasi-model"] .topic-complete').count(),1);
   // The chosen track is remembered without the address.
   current='track memory';await page.goto(base+'trek-belajar/');assert(await page.locator('input[value="mahasiswa"]').isChecked());assert.equal(await page.locator('#track-course').inputValue(),'nlp');
@@ -165,7 +173,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   current='navbar mobile';await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
   assert((await page.evaluate(()=>document.querySelector('.navbar').getBoundingClientRect().height))<=64);
   assert(await page.locator('.page-meta-mobile').isVisible());
-  for(const topic of ['','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
+  for(const topic of ['','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
    current='accessibility '+topic;await page.goto(base+topic);
    const name=topic.replace(/[^a-z0-9-]/gi,'-')||'home';
    for(const theme of ['light','dark']){

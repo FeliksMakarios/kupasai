@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorium: DBSCAN dan Kepadatan Lokal — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://feliksmakarios.github.io/kupasai/ml-lanjut/dbscan/laboratorium/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Laboratorium: DBSCAN dan Kepadatan Lokal — Naturalis Lingua">
+  <meta property="og:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk DBSCAN dan Kepadatan Lokal.">
+  <meta property="og:url" content="https://feliksmakarios.github.io/kupasai/ml-lanjut/dbscan/laboratorium/">
+  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laboratorium: DBSCAN dan Kepadatan Lokal — Naturalis Lingua">
+  <meta name="twitter:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk DBSCAN dan Kepadatan Lokal.">
+  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-home.png">
+  <!-- seo:end --><meta name="description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk DBSCAN dan Kepadatan Lokal.">
+<link rel="stylesheet" href="/kupasai/assets/css/main.css"><link rel="stylesheet" href="/kupasai/assets/css/learning.css"><link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
+<link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
+<script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<script src="/kupasai/assets/js/state.js"></script><script src="/kupasai/assets/js/palette.js"></script><script src="/kupasai/assets/js/learning.js" defer></script>
+<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">
+<script src="/kupasai/assets/js/experiments.js" defer></script><script src="/kupasai/assets/js/catalog-data.js" defer></script><script src="/kupasai/assets/js/catalog.js" defer></script><script src="/kupasai/assets/js/offline.js" defer></script>
+</head><body><nav class="navbar">
+  <a href="/kupasai/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/kupasai/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+<main id="main-content" tabindex="-1" data-topic="ml-lanjut/dbscan" data-space="laboratorium"><div class="companion-layout">
+<header class="companion-header"><a class="back-link" href="/kupasai/ml-lanjut/dbscan/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>DBSCAN dan Kepadatan Lokal</h1><p class="topic-meta">Menengah · Estimasi seluruh topik 30 menit</p></header>
+<noscript><p class="noscript-note">Aktifkan JavaScript untuk eksperimen dan kuis. Panduan belajar tetap dapat dibaca di bawah.</p></noscript>
+<div class="companion-tabs" role="tablist" aria-label="Bagian laboratorium"><button class="tab-btn active" role="tab" id="tabbtn-eksperimen" aria-controls="tab-eksperimen" aria-selected="true" tabindex="0" data-tab="eksperimen">Eksperimen Perhitungan</button><button class="tab-btn" role="tab" id="tabbtn-uji" aria-controls="tab-uji" aria-selected="false" tabindex="-1" data-tab="uji">Uji Pemahaman</button></div><div class="tab-content active" id="tab-eksperimen" role="tabpanel" aria-labelledby="tabbtn-eksperimen" tabindex="0"><section class="learning-aid laboratory" data-lab="dbscan"><h2>Eksperimen Perhitungan</h2><p>Pada garis bilangan terdapat titik 0, 1, 2, 6 dan 10. Untuk minimum tiga sampel, hitung tetangga tiap titik lalu bedakan titik inti, batas, dan derau.</p><label for="lab-variable">Radius ε</label><output for="lab-variable" id="lab-current">2</output><input type="range" id="lab-variable" min="0" max="6" value="2" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>Titik batas harus berada dalam radius suatu inti. Status derau dapat berubah saat skala atau parameter berubah.</p></section><!-- learning-aid:start -->
+<section id="panduan" class="learning-aid" aria-label="Panduan belajar mandiri">
+<h2>Panduan Belajar Mandiri</h2>
+<p><strong>Prasyarat:</strong> Ukuran Jarak dan Kemiripan. <strong>Estimasi seluruh topik:</strong> sekitar 30 menit.</p>
+<details><summary>Asal data dan batas contoh</summary><p>Contoh sintetis dengan satu nilai yang diubah. Parameter lain dipertahankan agar perbandingan dapat diulang.</p><p>Titik batas harus berada dalam radius suatu inti. Status derau dapat berubah saat skala atau parameter berubah.</p></details>
+<details class="foundation"><summary>Bekal matematika · Jarak dan arah</summary><p>Untuk jarak Euclidean, kuadratkan selisih per koordinat, jumlahkan, lalu ambil akarnya. Jarak (0, 0) ke (3, 4) adalah √(9 + 16) = 5. Dua vektor (3, 4) dan (6, 8) juga berjarak 5, tetapi arahnya sama sehingga kemiripan kosinusnya 1.</p><p><strong>Kaitan dengan topik ini</strong> — Titik yang cukup dekat dengan inti masih dapat menjadi titik batas.</p><a href="https://d2l.ai/chapter_preliminaries/linear-algebra.html">Bacaan tentang jarak dan arah</a></details>
+<p><strong>Coba di laboratorium ini</strong> — Pada garis bilangan terdapat titik 0, 1, 2, 6 dan 10. Untuk minimum tiga sampel, hitung tetangga tiap titik lalu bedakan titik inti, batas, dan derau.</p>
+<h3>Pendalaman bersama <a href="/kupasai/ml-lanjut/dbscan/">Materi Belajar</a></h3>
+<ol><li><strong>Prediksi sebelum mencoba:</strong> Pada radius satu, mengapa titik nol bukan derau?</li>
+<li><strong>Eksplorasi:</strong> Bandingkan hasil ketika kontrol “Radius ε” bernilai 0, 2, dan 6.</li>
+<li><strong>Perhitungan:</strong> Hitung ulang hasil untuk nilai 2 menggunakan aturan dalam pengantar. Cocokkan dengan baris pilihan pada tabel.</li>
+<li><strong>Refleksi dan transfer:</strong> Radius terlalu kecil untuk menjangkau siapa pun selain diri sendiri dan minimum tiga. Hasilnya?</li></ol>
+<label for="reflection">Catatan belajar Anda</label><textarea id="reflection" rows="3" placeholder="Prediksi, hasil pengamatan, dan penjelasan Anda" aria-describedby="reflection-status"></textarea>
+<p class="reflection-status" id="reflection-status">Catatan tersimpan otomatis di peramban ini saja.</p>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">Rujukan utama</a> · <a href="https://github.com/FeliksMakarios/kupasai/tree/main/ml-lanjut/dbscan" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
+<p class="source-note"></p>
+<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details></section><!-- learning-aid:end --></div><div class="tab-content" id="tab-uji" role="tabpanel" aria-labelledby="tabbtn-uji" tabindex="0"><section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section></div>
+<div class="companion-utilities"><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></div><nav class="lesson-sequence" aria-label="Urutan belajar"><a href="/kupasai/ml-lanjut/hierarkis/laboratorium/">← Sebelumnya: Clustering Hierarkis dan Linkage</a> <a href="/kupasai/ml-lanjut/gmm/laboratorium/">Berikutnya: Gaussian Mixture Model →</a></nav>
+</div></main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/kupasai/assets/js/tabs.js"></script><script src="/kupasai/assets/js/ml-series.js"></script><script src="/kupasai/assets/js/laboratory.js"></script><script src="/kupasai/assets/js/theme.js"></script></body></html>

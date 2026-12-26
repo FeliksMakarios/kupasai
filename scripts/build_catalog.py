@@ -5,7 +5,7 @@ import json, re
 from lessons import LESSONS
 from introductions import introduce
 from foundations import PRACTICE
-from new_lessons import NEW
+from new_lessons import NEW, MODULES
 from quizzes import CHECKS, CHOICES
 from topic_descriptions import DESCRIPTIONS
 from build_lessons import learning_aid
@@ -90,6 +90,8 @@ for d in items:
         n=NEW[slug]
         head_extra+='<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">'
         experiment=f'<section class="learning-aid laboratory" data-lab="{n["kind"]}"><h2>Eksperimen Perhitungan</h2><p>{escape(n["intro"])}</p>{n["controls"]}<button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>{escape(n["note"])}</p></section>'
+        if slug in MODULES:
+            body_extra+='<script src="/kupasai/assets/js/ml-series.js"></script>'
         body_extra+='<script src="/kupasai/assets/js/laboratory.js"></script>'
     tabs=''.join(f'<button class="tab-btn{" active" if ix==0 else ""}" role="tab" id="tabbtn-{key}" aria-controls="tab-{key}" aria-selected="{"true" if ix==0 else "false"}" tabindex="{0 if ix==0 else -1}" data-tab="{key}">{label}</button>' for ix,(key,label) in enumerate([('eksperimen','Eksperimen Perhitungan'),('uji','Uji Pemahaman')]))
     panels=''.join(f'<div class="tab-content{" active" if ix==0 else ""}" id="tab-{key}" role="tabpanel" aria-labelledby="tabbtn-{key}" tabindex="0">{content}</div>' for ix,(key,content) in enumerate([('eksperimen',experiment+guide),('uji',quiz)]))
@@ -112,6 +114,11 @@ for course in COURSES:
 home=strip_block(home,'discovery')
 for course in COURSES:
     count=sum(d['field']==course for d in items)
+    minutes=sum(d['minutes'] for d in items if d['field']==course)
+    duration=f'{minutes//60} jam' + (f' {minutes%60} menit' if minutes%60 else '')
+    page=ROOT/course/'index.html'
+    page.write_text(re.sub(r'(<span class="course-code">)[^<]+',lambda m:m[1]+duration,page.read_text()))
+    home=re.sub(r'(<span class="course-code">)[^<]+(?=</span> <span class="course-count" data-course="'+course+'")',lambda m:m[1]+duration,home)
     home,found=re.subn(r'(<span class="course-count" data-course="'+course+r'">)[^<]*(</span>)',lambda m:m[1]+str(count)+' topik'+m[2],home)
     assert found==1,'course-count slot missing for '+course
 (ROOT/'index.html').write_text(home)

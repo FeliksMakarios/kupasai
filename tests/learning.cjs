@@ -1,3 +1,4 @@
+require('./ml-series.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'..');
@@ -105,7 +106,7 @@ for(const topic of catalogue){
  dom.window.close();
 }
 for(const {slug:topicSlug}of catalogue)for(const slug of [topicSlug,topicSlug+'/laboratorium']){const {dom,d,w,errors}=load(slug);for(const e of d.querySelectorAll('input[type=range],input[type=number]')){for(const value of [e.min,e.max]){e.value=value;e.dispatchEvent(new w.Event('input',{bubbles:true}));}}for(const select of d.querySelectorAll('select')){for(let i=0;i<select.options.length;i++){select.selectedIndex=i;select.dispatchEvent(new w.Event('change',{bubbles:true}));}}assert.deepEqual(errors,[],slug);assert.equal(d.querySelectorAll('#concept-checks fieldset').length,slug.endsWith('/laboratorium')?8:0,slug);if(!slug.endsWith('/laboratorium'))assert.equal(d.querySelector('#reflection'),null,slug);dom.window.close();}
-console.log('39 visualizations and 39 companion labs: control boundaries, IoU DOM presets, NER literal tokens, quizzes, and lab numerical invariants passed.');
+console.log('73 visualizations and 73 companion labs: control boundaries, IoU DOM presets, NER literal tokens, quizzes, and lab numerical invariants passed.');
 
 // Lab links share state independently of visualization tabs.
 {

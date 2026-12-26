@@ -49,3 +49,8 @@
 .chip.unk{background:transparent;border-color:var(--danger);border-style:dashed;color:var(--danger-strong)}
 @media(max-width:768px){.lab-topic .viz-layout{padding:1rem}}
 @media(max-width:600px){.bar-row{grid-template-columns:4.5rem minmax(0,1fr) 3.5rem}.bar-state{grid-column:2/-1;text-align:left;margin-top:-.35rem}.lab-topic .page-header{padding:1.25rem 1rem 1rem}.lab-topic .viz-main{padding:1rem}}
+
+.laboratory #lab-current{display:inline-block;font-weight:700;color:var(--text-primary);margin:.2rem 0;font-variant-numeric:tabular-nums}
+.laboratory #lab-variable{display:block;cursor:pointer;accent-color:var(--accent);min-height:44px}
+.lab-topic .viz-main.laboratory{min-width:0}
+.lab-table{overflow-x:auto;max-width:100%}
