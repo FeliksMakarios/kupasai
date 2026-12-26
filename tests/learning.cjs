@@ -11,6 +11,34 @@ function load(slug,query=''){
  return {dom,w,d:w.document,errors};
 }
 {
+ const {dom,d,w}=load('ml/linear-regression/laboratorium');
+ const panel=d.querySelector('#extra-experiment');
+ assert(panel.textContent.includes('= -24.00000'));
+ const x=d.getElementById('experiment-constant');
+ x.value='2';x.dispatchEvent(new w.Event('input'));
+ assert(panel.textContent.includes('= 0.00000'));
+ const mode=d.getElementById('experiment-predictionMode');
+ mode.value='exact';mode.dispatchEvent(new w.Event('change'));
+ assert(x.disabled && panel.textContent.includes('= 1.00000'));
+ dom.window.close();
+}
+{
+ const {dom,d,w}=load('ml-lanjut/regularization/laboratorium');
+ const x=d.getElementById('experiment-dropProbability');
+ x.value='0.5';x.dispatchEvent(new w.Event('input'));
+ assert(d.querySelector('#extra-experiment').textContent.includes('0.50000 × 12.00000 ≈ 6.00000'));
+ dom.window.close();
+}
+{
+ const {dom,d,w}=load('nlp/word-embeddings/laboratorium');
+ const b=d.getElementById('experiment-b');
+ b.value='raja';b.dispatchEvent(new w.Event('change'));
+ const cells=d.querySelectorAll('#extra-experiment tbody td:last-child');
+ assert.equal(cells.length,2);
+ cells.forEach(c=>assert.equal(c.textContent,'1.00000'));
+ dom.window.close();
+}
+{
  const {dom,d}=load('ml-lanjut/object-detection');const actual=[];
  for(const button of d.querySelectorAll('.iou-preset-btn')){button.click();actual.push(Number(d.querySelector('#iou-verdict').textContent.match(/IoU = ([\d.]+)/)[1]));}
  assert.deepEqual(actual,[.829,.354,0]);d.querySelector('[data-mode="after"]').click();assert(d.querySelector('#nms-steps').textContent.includes('2 kotak dipertahankan'));d.querySelector('#nms-mixed').click();assert(d.querySelector('#nms-steps').textContent.includes('3 kotak dipertahankan'));d.querySelector('#nms-class-aware').click();assert(d.querySelector('#nms-steps').textContent.includes('2 kotak dipertahankan'));dom.window.close();

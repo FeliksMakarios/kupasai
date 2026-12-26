@@ -67,7 +67,7 @@
         "Penambahan fitur bisa memperbaiki kecocokan latih tanpa membantu generalisasi."
       ]
     ],
-    "experiment": "Hitung jumlah kuadrat galat prediksi tetap 6 untuk data 1, 2, 3. Bandingkan dengan prediksi tetap 2 untuk menjelaskan tanda R²."
+    "experiment": "Ubah prediksi tetap dari 6 menjadi 2, lalu coba prediksi tepat. Bandingkan jumlah kuadrat galat dan jelaskan kapan R² bernilai negatif, nol, atau satu."
   },
   "logistic-regression": {
     "foundation": "fungsi",
@@ -872,7 +872,7 @@
         "Masker acak digunakan sebagai regularisasi saat latihan."
       ]
     ],
-    "experiment": "Bandingkan rata-rata akurasi dan simpangan baku kedua kondisi. Jelaskan mengapa tiga seed pada satu pembagian data membatasi kesimpulan."
+    "experiment": "Bandingkan akurasi kedua kondisi pada tiga seed. Lalu ubah peluang dropout pada ilustrasi terpisah dan periksa mengapa rata-rata teoretis aktivasi tetap sama."
   },
   "cnn-basics": {
     "foundation": "matriks",
@@ -1152,7 +1152,7 @@
         "Proyeksi dapat mengubah hubungan jarak."
       ]
     ],
-    "experiment": "Pertahankan kata pertama lalu pilih dua kata pembanding. Apakah pasangan terdekat di ruang berdimensi penuh tetap paling dekat setelah proyeksi 2D?"
+    "experiment": "Pertahankan kata pertama lalu pilih dua kata pembanding. Bandingkan urutan kemiripan berdasarkan kosinus, jarak di ruang penuh, dan jarak proyeksi 2D."
   },
   "text-classification": {
     "foundation": "vektor",

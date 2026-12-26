@@ -145,3 +145,6 @@ main > .concept-intro {width:min(88ch,90%); margin:1.5rem auto}
 .foundation{margin:1rem 0;line-height:1.65}
 .foundation summary{cursor:pointer;font-weight:600}
 #panduan h3 a,.foundation a{text-decoration:underline;text-underline-offset:.15em}
+.worked-example{margin:.9rem 0;padding:.85rem 1rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-secondary);color:var(--text-primary)}
+.worked-example summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.worked-example details p{margin:.6rem 0 0}

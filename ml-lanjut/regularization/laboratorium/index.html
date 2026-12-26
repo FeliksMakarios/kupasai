@@ -60,7 +60,7 @@
 <p><strong>Prasyarat:</strong> Data latih, validasi, dan uji. <strong>Estimasi seluruh topik:</strong> sekitar 35 menit.</p>
 <details><summary>Asal data dan batas contoh</summary><p>Digits 8×8, jaringan 64→40→10. Pembanding dropout berukuran sama, diulang pada benih 42,43,44.</p><p>Validasi memilih checkpoint. Data uji dipakai pada checkpoint terpilih dan akhir, bukan sebagai panduan setiap epoch. Hasil satu benih tidak menjamin keunggulan dropout.</p></details>
 <details class="foundation"><summary>Bekal matematika · Rata-rata</summary><p>Jumlahkan semua nilai yang disertakan, lalu bagi dengan banyaknya nilai itu. Untuk 2, 4, dan 9, rata-ratanya 15 ÷ 3 = 5. Jika 9 muncul dua kali, rata-ratanya menjadi 24 ÷ 4 = 6. Periksa apa yang dihitung sebagai satu pengamatan.</p><p><strong>Kaitan dengan topik ini</strong> — Bobot terbaik pada validasi dapat berasal dari epoch sebelum pelatihan berhenti.</p><a href="https://d2l.ai/chapter_preliminaries/probability.html">Bacaan tentang rata-rata</a></details>
-<p><strong>Coba di laboratorium ini</strong> — Bandingkan rata-rata akurasi dan simpangan baku kedua kondisi. Jelaskan mengapa tiga seed pada satu pembagian data membatasi kesimpulan.</p>
+<p><strong>Coba di laboratorium ini</strong> — Bandingkan akurasi kedua kondisi pada tiga seed. Lalu ubah peluang dropout pada ilustrasi terpisah dan periksa mengapa rata-rata teoretis aktivasi tetap sama.</p>
 <h3>Pendalaman bersama <a href="/kupasai/ml-lanjut/regularization/">Materi Belajar</a></h3>
 <ol><li><strong>Prediksi sebelum mencoba:</strong> Apakah galat latih yang terus turun selalu diikuti galat validasi?</li>
 <li><strong>Eksplorasi:</strong> Bandingkan kurva pada tab Overfitting, Early Stopping, dan Dropout, lalu klik Acak Ulang Mask.</li>

@@ -9,9 +9,14 @@ import re
 CONTENT = json.loads(Path(__file__).with_name('introductions.json').read_text())
 
 
+EXAMPLES = json.loads(Path(__file__).with_name('examples.json').read_text())
+assert EXAMPLES.keys() == CONTENT.keys()
+
+
 def introduce(html, slug):
     html = re.sub(r'<!-- concept:start -->.*?<!-- concept:end -->', '', html, flags=re.S)
     sections = CONTENT[slug]
+    assert EXAMPLES[slug].keys() == sections.keys(), slug
     tabs = re.findall(r'data-tab="([^"]+)"', html)
     assert set(sections) == set(tabs or ['single']), slug
     for key, (heading, text, *sources) in sections.items():
@@ -20,9 +25,12 @@ def introduce(html, slug):
             host = urlsplit(url).hostname.removeprefix('www.')
             label = 'seqeval' if host == 'github.com' else host
             links.append(f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(label)}</a>')
+        question, answer = EXAMPLES[slug][key]
         note = foundation(slug) if key == (tabs or ['single'])[0] else ''
         block = (f'<!-- concept:start --><section class="concept-intro">'
                  f'<h2>{escape(heading)}</h2><p>{escape(text)}</p>'
+                 f'<div class="worked-example"><p><strong>Coba prediksi</strong> — {escape(question)}</p>'
+                 f'<details><summary>Lihat pembahasan</summary><p>{escape(answer)}</p></details></div>'
                  f'<small>Bacaan lanjutan · {" · ".join(links)}</small>{note}'
                  '</section><!-- concept:end -->')
         if tabs:

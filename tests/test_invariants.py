@@ -193,6 +193,7 @@ class LearningSpaces(unittest.TestCase):
         for topic in json.loads((ROOT/'assets/lessons.json').read_text()):
             slug=topic['slug'];visual=(ROOT/slug/'index.html').read_text();lab=(ROOT/slug/'laboratorium/index.html').read_text()
             self.assertEqual(visual.count('class="concept-intro"'),max(1,visual.count('role="tabpanel"')),slug)
+            self.assertEqual(visual.count('class="worked-example"'),visual.count('class="concept-intro"'),slug)
             self.assertNotIn('concept-checks',visual)
             self.assertNotIn('learning-aid:start',visual)
             self.assertIn('id="reflection"',lab)

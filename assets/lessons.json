@@ -1127,7 +1127,7 @@
     "minutes": 40,
     "provenance": "Contoh ACO, varian ABC maksimisasi, dan fungsi keanggotaan manual.",
     "limits": "ABC memaksimumkan fungsi pada domain terbatas. Tsukamoto dan Mamdani berbeda dalam konsekuen dan inferensi. Kelayakan satu hasil tidak membuktikan keunggulan umum metode.",
-    "source": "https://www.scholarpedia.org/article/Ant_colony_optimization",
+    "source": "https://iridia.ulb.ac.be/~mdorigo/Published_papers/All_Dorigo_papers/StuLopPel-etal2012as.pdf#page=2",
     "field": "kecerdasan-komputasional",
     "level": "Menengah",
     "description": "Topik ini memperkenalkan optimasi berbasis kawanan dan penalaran menggunakan himpunan fuzzy. Anda akan menelusuri Ant Colony Optimization, Artificial Bee Colony, serta contoh inferensi Tsukamoto dan Mamdani. Perhitungan peluang pemilihan jalur, derajat keanggotaan, dan keluaran aturan membantu menghubungkan perilaku visual dengan mekanisme setiap metode. Setelah mempelajarinya, Anda diharapkan mampu membedakan proses pencarian solusi dari inferensi fuzzy serta memeriksa kelayakan hasil terhadap batas masalah.",
