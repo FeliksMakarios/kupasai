@@ -29,6 +29,21 @@ function showProgress(slot,list,compact){
 window.KupasProgress=showProgress;
 document.querySelectorAll('[data-progress]').forEach(slot=>showProgress(slot,topics.filter(t=>t.field===slot.dataset.progress),slot.classList.contains('compact')));
 document.querySelectorAll('.topic-list-wrap .topic-entry[data-slug]').forEach(entry=>{if(isComplete(entry.dataset.slug))entry.querySelector('article').append(completeMark());});
+ const paths={
+  pemula:{title:'AI dari nol',description:'Mulai dari mengolah data, memahami model sederhana, lalu menilai hasilnya sebelum masuk ke jaringan saraf.',slugs:['ml/pandas','ml/linear-regression','ml/logistic-regression','ml/evaluasi-model','ml/decision-tree','ml/random-forest','ml/clustering','ml-lanjut/forward-propagation','ml-lanjut/nonlinearity-activation','ml-lanjut/gradient-descent','ml-lanjut/backprop-visualizer']},
+  praktisi:{title:'Penerapan AI',description:'Mulai dari evaluasi dan risiko kebocoran data, lanjutkan ke kasus terapan serta NLP berbasis bukti. Diasumsikan sudah memahami dasar Python dan pemelajaran mesin.',slugs:['ml/evaluasi-model','ml/churn-prediction','ml-lanjut/regularization','ml-lanjut/optimizer','nlp/tokenisasi-indonesia','nlp/word-embeddings','nlp/self-attention','nlp/transformer','nlp/rag-berbukti','nlp/evaluasi-generatif']}
+ };
+window.NaturalisPaths=paths;
+function trackContext(params,topic){
+ const role=params.get('profil'),field=params.get('kuliah');
+ const path=Object.hasOwn(paths,role)?paths[role]:null;
+ const list=path?path.slugs.map(slug=>topics.find(t=>t.slug===slug)):role==='mahasiswa'?topics.filter(t=>t.field===field):[];
+ const index=list.indexOf(topic);
+ if(index<0)return null;
+ const query=new URLSearchParams({profil:role});
+ if(!path)query.set('kuliah',field);
+ return {list,index,query:'?'+query.toString()};
+}
 // Home: pick up where the learner left off.
 const resume=document.getElementById('home-continue');
 if(resume){
@@ -54,21 +69,6 @@ if(search){
  const asked=new URLSearchParams(location.search).get('cari');
  if(asked){search.value=asked.slice(0,100);requestAnimationFrame(()=>search.scrollIntoView({block:'center'}));}
  show();
-}
- const paths={
-  pemula:{title:'AI dari nol',description:'Mulai dari mengolah data, memahami model sederhana, lalu menilai hasilnya sebelum masuk ke jaringan saraf.',slugs:['ml/pandas','ml/linear-regression','ml/logistic-regression','ml/evaluasi-model','ml/decision-tree','ml/random-forest','ml/clustering','ml-lanjut/forward-propagation','ml-lanjut/nonlinearity-activation','ml-lanjut/gradient-descent','ml-lanjut/backprop-visualizer']},
-  praktisi:{title:'Penerapan AI',description:'Mulai dari evaluasi dan risiko kebocoran data, lanjutkan ke kasus terapan serta NLP berbasis bukti. Diasumsikan sudah memahami dasar Python dan pemelajaran mesin.',slugs:['ml/evaluasi-model','ml/churn-prediction','ml-lanjut/regularization','ml-lanjut/optimizer','nlp/tokenisasi-indonesia','nlp/word-embeddings','nlp/self-attention','nlp/transformer','nlp/rag-berbukti','nlp/evaluasi-generatif']}
- };
-window.NaturalisPaths=paths;
-function trackContext(params,topic){
- const role=params.get('profil'),field=params.get('kuliah');
- const path=Object.hasOwn(paths,role)?paths[role]:null;
- const list=path?path.slugs.map(slug=>topics.find(t=>t.slug===slug)):role==='mahasiswa'?topics.filter(t=>t.field===field):[];
- const index=list.indexOf(topic);
- if(index<0)return null;
- const query=new URLSearchParams({profil:role});
- if(!path)query.set('kuliah',field);
- return {list,index,query:'?'+query.toString()};
 }
 const panel=document.querySelector('main[data-topic]');if(!panel)return;
 const topic=topics.find(t=>t.slug===panel.dataset.topic);if(!topic)return;
