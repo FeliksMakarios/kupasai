@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap dan Bagging — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://feliksmakarios.github.io/kupasai/ml-lanjut/bagging/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Bootstrap dan Bagging — Naturalis Lingua">
+  <meta property="og:description" content="Bagging melatih beberapa model pada sampel bootstrap dan menggabungkan hasilnya.">
+  <meta property="og:url" content="https://feliksmakarios.github.io/kupasai/ml-lanjut/bagging/">
+  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml-lanjut-bagging.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bootstrap dan Bagging — Naturalis Lingua">
+  <meta name="twitter:description" content="Bagging melatih beberapa model pada sampel bootstrap dan menggabungkan hasilnya.">
+  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml-lanjut-bagging.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bootstrap dan Bagging — Naturalis Lingua", "description": "Bagging melatih beberapa model pada sampel bootstrap dan menggabungkan hasilnya.", "url": "https://feliksmakarios.github.io/kupasai/ml-lanjut/bagging/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": "https://scikit-learn.org/stable/modules/ensemble.html"}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Bagging melatih beberapa model pada sampel bootstrap dan menggabungkan hasilnya.">
+
+  <link rel="stylesheet" href="/kupasai/assets/css/main.css">
+
+  <link rel="icon" href="/kupasai/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/kupasai/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/kupasai/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/kupasai/assets/css/learning.css">
+<script src="/kupasai/assets/js/learning.js" defer></script>
+<script src="/kupasai/assets/js/experiments.js" defer></script>
+<script src="/kupasai/assets/js/catalog-data.js" defer></script>
+<script src="/kupasai/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
+<script src="/kupasai/assets/js/state.js"></script><script src="/kupasai/assets/js/palette.js"></script>
+<script src="/kupasai/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/kupasai/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/kupasai/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="ml-lanjut/bagging"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/kupasai/ml-lanjut/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Bootstrap dan Bagging</h1>
+    <p class="page-subtitle">Untuk regresi, gabungkan prediksi 8, 10, dan satu nilai yang dapat diubah. Bandingkan prediksi rata-rata dengan target 10 dan hitung galat absolutnya.</p>
+    <div class="learning-objectives"><strong>Prasyarat</strong> · Decision Tree dan rata-rata.</div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Bootstrap dan Bagging</h2><p>Bagging melatih beberapa model pada sampel bootstrap dan menggabungkan hasilnya. Sampel bootstrap biasa diambil dengan pengembalian sehingga satu baris dapat muncul berulang.</p><div class="worked-example"><p><strong>Coba prediksi</strong> — Bagaimana perubahan 3 satuan pada satu prediksi memengaruhi gabungan?</p><details><summary>Lihat pembahasan</summary><p>Dengan tiga bobot sama, perubahan gabungan hanya 3/3 = 1 satuan.</p></details></div><small>Bacaan lanjutan · <a href="https://scikit-learn.org/stable/modules/ensemble.html" target="_blank" rel="noopener">scikit-learn.org</a></small><details class="foundation"><summary>Bekal matematika · Rata-rata</summary><p>Jumlahkan semua nilai yang disertakan, lalu bagi dengan banyaknya nilai itu. Untuk 2, 4, dan 9, rata-ratanya 15 ÷ 3 = 5. Jika 9 muncul dua kali, rata-ratanya menjadi 24 ÷ 4 = 6. Periksa apa yang dihitung sebagai satu pengamatan.</p><p><strong>Kaitan dengan topik ini</strong> — Setelah satu undian, contoh tetap tersedia pada undian berikutnya.</p><a href="https://d2l.ai/chapter_preliminaries/probability.html">Bacaan tentang rata-rata</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="bagging"><h2>Coba dan bandingkan</h2><label for="lab-variable">Prediksi model ketiga</label><output for="lab-variable" id="lab-current">12</output><input type="range" id="lab-variable" min="0" max="20" value="12" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Prediksi tiga model ditentukan untuk ilustrasi. Jika semua model melakukan kesalahan serupa, merata-ratakan keluaran tidak menghilangkan kesalahan bersama.</p><p><a href="https://scikit-learn.org/stable/modules/ensemble.html" target="_blank" rel="noopener">Rujukan materi</a></p></div>
+</div>
+</div><script src="/kupasai/assets/js/ml-series.js"></script><script src="/kupasai/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kupasai/ml-lanjut/bagging/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/kupasai/assets/js/theme.js"></script></body></html>

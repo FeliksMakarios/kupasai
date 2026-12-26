@@ -4,7 +4,8 @@ from html import escape, unescape
 import json, re
 from lessons import LESSONS
 from introductions import introduce
-from new_lessons import NEW
+from foundations import PRACTICE
+from new_lessons import NEW, MODULES
 from quizzes import CHECKS, CHOICES
 from topic_descriptions import DESCRIPTIONS
 from build_lessons import learning_aid
@@ -26,7 +27,7 @@ def rotate(question,options,explanation):
     return [question,options[shift:]+options[:shift],(len(options)-shift)%len(options),explanation]
 for order,d in enumerate(items):
     key=d['slug'].split('/')[-1]
-    d.update(order=order,reviewed='2026-09-26',questions=CHECKS[key],choices=[rotate(*c) for c in CHOICES[key]])
+    d.update(order=order,reviewed='2026-09-26',questions=CHECKS[key],cases=[rotate(*c) for c in PRACTICE[key]["cases"]],calculations=PRACTICE[key]["calculations"],choices=[rotate(*c) for c in CHOICES[key]])
 (ROOT/'assets/lessons.json').write_text(json.dumps(items,ensure_ascii=False,indent=2)+'\n')
 (ROOT/'assets/js/catalog-data.js').write_text('window.KupasCatalog='+json.dumps(items,ensure_ascii=False)+';\n')
 
@@ -79,7 +80,7 @@ for d in items:
     siblings=[x for x in items if x['field']==d['field']];i=siblings.index(d)
     sequence=' '.join(f'<a href="/kupasai/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))
     guide=learning_aid(slug)
-    quiz='<section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Empat latihan dengan penjelasan: dua pernyataan benar atau salah dan dua pilihan ganda. Topik ditandai selesai setelah semua jawaban benar; membuka halaman saja tidak menandai selesai.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section>'
+    quiz='<section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section>'
     head_extra='';body_extra='<script src="/kupasai/assets/js/tabs.js"></script>'
     # Companion calculations use the same source data, without loading the visualization renderer.
     for filename in ['data.js','companion.js']:
@@ -89,6 +90,8 @@ for d in items:
         n=NEW[slug]
         head_extra+='<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">'
         experiment=f'<section class="learning-aid laboratory" data-lab="{n["kind"]}"><h2>Eksperimen Perhitungan</h2><p>{escape(n["intro"])}</p>{n["controls"]}<button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>{escape(n["note"])}</p></section>'
+        if slug in MODULES:
+            body_extra+='<script src="/kupasai/assets/js/ml-series.js"></script>'
         body_extra+='<script src="/kupasai/assets/js/laboratory.js"></script>'
     tabs=''.join(f'<button class="tab-btn{" active" if ix==0 else ""}" role="tab" id="tabbtn-{key}" aria-controls="tab-{key}" aria-selected="{"true" if ix==0 else "false"}" tabindex="{0 if ix==0 else -1}" data-tab="{key}">{label}</button>' for ix,(key,label) in enumerate([('eksperimen','Eksperimen Perhitungan'),('uji','Uji Pemahaman')]))
     panels=''.join(f'<div class="tab-content{" active" if ix==0 else ""}" id="tab-{key}" role="tabpanel" aria-labelledby="tabbtn-{key}" tabindex="0">{content}</div>' for ix,(key,content) in enumerate([('eksperimen',experiment+guide),('uji',quiz)]))
@@ -111,6 +114,11 @@ for course in COURSES:
 home=strip_block(home,'discovery')
 for course in COURSES:
     count=sum(d['field']==course for d in items)
+    minutes=sum(d['minutes'] for d in items if d['field']==course)
+    duration=f'{minutes//60} jam' + (f' {minutes%60} menit' if minutes%60 else '')
+    page=ROOT/course/'index.html'
+    page.write_text(re.sub(r'(<span class="course-code">)[^<]+',lambda m:m[1]+duration,page.read_text()))
+    home=re.sub(r'(<span class="course-code">)[^<]+(?=</span> <span class="course-count" data-course="'+course+'")',lambda m:m[1]+duration,home)
     home,found=re.subn(r'(<span class="course-count" data-course="'+course+r'">)[^<]*(</span>)',lambda m:m[1]+str(count)+' topik'+m[2],home)
     assert found==1,'course-count slot missing for '+course
 (ROOT/'index.html').write_text(home)

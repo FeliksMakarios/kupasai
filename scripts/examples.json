@@ -1,0 +1,468 @@
+{
+  "ml/pandas": {
+    "subset": [
+      "Setelah penyaringan, label baris tersisa 5, 8, dan 12. Apa hasil iloc[1]?",
+      "Posisi 0 ditempati label 5, sehingga posisi 1 menunjuk baris berlabel 8. Dengan indeks ini, loc[1] justru memicu KeyError karena label 1 tidak ada."
+    ],
+    "clean": [
+      "Nilai 10 masuk kelompok mana jika intervalnya (0, 10] dan (10, 20]?",
+      "Kurung siku menyertakan batas, jadi 10 masuk kelompok pertama. Nilai 0 di luar keduanya. Jika muncul nilai kosong setelah pengelompokan, periksa batas interval sebelum menyimpulkan data asalnya kosong."
+    ]
+  },
+  "ml/linear-regression": {
+    "simple": [
+      "Garis ŷ = 2x + 1 memprediksi apa saat x = 3 dan pengamatan sebenarnya 9?",
+      "Prediksinya 7 dan residualnya 9 − 7 = 2. Kontribusinya pada jumlah kuadrat galat adalah 4. Jika besar residual naik dua kali lipat, kontribusi itu naik empat kali lipat."
+    ],
+    "multi": [
+      "Pada ŷ = 5 + 2x − 3z, apa yang terjadi jika x dan z sama-sama naik satu?",
+      "Prediksi berubah sebesar 2 − 3 = −1. Koefisien x yang positif hanya menyatakan kenaikan 2 saat z tetap. Perubahan dua fitur sekaligus bisa membalik arah perubahan prediksi."
+    ]
+  },
+  "ml/logistic-regression": {
+    "boundary": [
+      "Apa keputusan untuk peluang 0,65 saat ambang naik dari 0,5 menjadi 0,7?",
+      "Dengan aturan peluang ≥ ambang, label berubah dari positif menjadi negatif. Model masih menghasilkan 0,65. Pergeseran batas ini menunjukkan perubahan aturan keputusan tanpa pelatihan ulang."
+    ],
+    "sigmoid": [
+      "Mengapa kenaikan skor dari 0 ke 1 lebih terasa daripada dari 4 ke 5?",
+      "Rumus σ(z) = 1/(1 + exp(−z)) memberi perubahan dari 0,500 ke 0,731 pada pasangan pertama. Pada pasangan kedua nilainya sekitar 0,982 dan 0,993. Dekat ujung kurva, tambahan skor yang sama hanya sedikit mengubah peluang."
+    ]
+  },
+  "ml/evaluasi-model": {
+    "single": [
+      "Data latih berisi 2, 4, dan satu nilai kosong. Apa akibat memasukkan angka 30 dari data uji ke perhitungan rata-rata?",
+      "Rata-rata latih adalah 3. Jika angka uji ikut dihitung, nilai pengganti menjadi 12. Informasi dari contoh yang seharusnya belum terlihat sudah masuk ke pelatihan meskipun labelnya disembunyikan."
+    ]
+  },
+  "ml/decision-tree": {
+    "entropy": [
+      "Anak kiri berisi dua contoh murni dan anak kanan delapan contoh dengan entropi 1 bit. Berapa entropi setelah pemisahan?",
+      "Bobot anak kiri 2/10 dan anak kanan 8/10. Entropi tertimbangnya 0,2 × 0 + 0,8 × 1 = 0,8 bit. Rata-rata sederhana 0,5 bit akan memberi cabang kecil pengaruh terlalu besar."
+    ],
+    "tree": [
+      "Akurasi latih naik dari 90% ke 100%, tetapi akurasi validasi turun dari 86% ke 80%. Pohon mana yang dipilih?",
+      "Jika kriterianya akurasi validasi pada pembagian yang sama, pilih pohon pertama. Selisih latih dan validasi yang membesar memberi alasan untuk memeriksa kedalaman. Simpan data uji untuk menilai pilihan akhir."
+    ]
+  },
+  "ml/naive-bayes": {
+    "calc": [
+      "Dua kelas memiliki skor tak ternormalisasi 0,06 dan 0,14. Berapa peluang kelas pertama?",
+      "Bagilah 0,06 dengan jumlah kedua skor, yaitu 0,20. Peluangnya 0,30. Skor awal sudah cukup untuk menentukan pemenang, tetapi masih perlu dinormalisasi untuk memperoleh peluang."
+    ],
+    "titanic": [
+      "Jika dua profil penumpang hanya berbeda kelas tiket, apakah selisih prediksi mengukur manfaat mengganti tiket?",
+      "Selisih itu mengukur respons model terhadap perubahan fitur. Kelas tiket juga dapat berkaitan dengan lokasi kabin dan ciri penumpang lain. Menaksir efek sebab akibat memerlukan asumsi tambahan tentang faktor-faktor tersebut."
+    ]
+  },
+  "ml/clustering": {
+    "kmeans": [
+      "Dua titik berada di 2 dan 8. Mengapa pusatnya dipindahkan ke 5?",
+      "Pusat 2 memberi jumlah kuadrat jarak 0 + 36 = 36. Di pusat 5, nilainya 9 + 9 = 18. Untuk keanggotaan tetap, rata-rata meminimalkan jumlah kuadrat jarak ke pusat."
+    ],
+    "detail": [
+      "Dua rute berbeda 60 menit dan 100 km. Apa akibat mengubah menit ke jam?",
+      "Pada jarak Euclidean mentah, kontribusi durasi terhadap kuadrat jarak berubah dari 3.600 menjadi 1. Selisih fisik tetap sama. Standardisasi per fitur dapat menghilangkan dampak perubahan satuan tersebut jika simpangan bakunya positif."
+    ]
+  },
+  "ml/random-forest": {
+    "voting": [
+      "Tiga pohon memberi peluang positif 0,51, 0,51, dan 0,01. Apakah kelas positif menang?",
+      "Pada ambang 0,5, dua dari tiga suara memilih positif. Rata-rata peluangnya sekitar 0,343 sehingga keputusan berdasarkan rata-rata justru negatif. Periksa cara model menggabungkan keluaran pohon."
+    ],
+    "adult": [
+      "Mengapa fitur dengan banyak nilai berbeda dapat memperoleh skor kepentingan tinggi?",
+      "Semakin banyak calon batas pemisahan, semakin besar kesempatan menemukan penurunan ketidakmurnian secara kebetulan. Coba acak nilai fitur pada data validasi dan ukur penurunan kinerja. Fitur lain yang berkorelasi bisa menutupi pengaruh pengacakan."
+    ]
+  },
+  "ml/market-basket": {
+    "rules": [
+      "Sebanyak 80% transaksi memuat susu. Jika 80% pembeli roti juga membeli susu, apakah aturan ini informatif?",
+      "Lift roti → susu adalah 0,8 ÷ 0,8 = 1. Peluang menemukan susu di keranjang pembeli roti sama dengan frekuensi dasarnya. Confidence yang tinggi di sini dapat dijelaskan oleh popularitas susu."
+    ],
+    "explore": [
+      "Dari 100 transaksi, 20 memuat A, 50 memuat B, dan 10 memuat keduanya. Apa yang berubah saat arah aturan dibalik?",
+      "Confidence A → B adalah 10/20 = 50%, sedangkan B → A adalah 10/50 = 20%. Support pasangan tetap 10%. Kedua arah memiliki lift 1 karena frekuensi bersama persis sesuai perkalian frekuensi masing-masing."
+    ]
+  },
+  "ml/churn-prediction": {
+    "model": [
+      "Tim hanya mampu menghubungi 20 pelanggan. Apa yang perlu dibandingkan dari dua model?",
+      "Urutkan pelanggan validasi berdasarkan skor masing-masing model. Jika 8 pelanggan dari 20 teratas benar-benar berhenti pada model A dan 5 pada B, precision@20 masing-masing 40% dan 25%. Efek panggilan terhadap keputusan pelanggan perlu diukur terpisah."
+    ],
+    "predict": [
+      "Satu ambang memberi 4 alarm palsu dan 3 kasus terlewat. Ambang lain memberi 9 alarm palsu dan 1 kasus terlewat. Mana yang lebih murah?",
+      "Jika satu alarm palsu berbiaya 1 dan satu kasus terlewat berbiaya 5, biaya totalnya 19 dan 14. Ambang kedua lebih murah dengan asumsi ini. Ulangi dengan biaya yang sama untuk kedua jenis kesalahan."
+    ]
+  },
+  "kecerdasan-komputasional/pemodelan-pencarian": {
+    "ruang": [
+      "Apakah dua kendaraan di persimpangan yang sama selalu berada dalam keadaan yang sama?",
+      "Jika sisa bahan bakar menentukan jalan yang dapat ditempuh, posisi saja belum cukup. Kendaraan dengan jangkauan 5 km dan 20 km memiliki pilihan berbeda untuk ruas sepanjang 10 km. Sertakan informasi yang memengaruhi kelayakan langkah berikutnya."
+    ],
+    "peta": [
+      "Jalan langsung berbiaya 9, sedangkan dua ruas melalui A masing-masing berbiaya 2. Apa pilihan BFS?",
+      "BFS menemukan tujuan pada kedalaman satu melalui jalan langsung. Pencarian biaya seragam memilih jalur melalui A dengan biaya 4. Jumlah ruas paling sedikit menjamin biaya minimum jika biaya setiap ruas sama dan positif."
+    ],
+    "hillclimb": [
+      "Nilai lima titik bertetangga berurutan adalah 1, 4, 3, 6, 2. Apa yang terjadi jika pencarian dimulai dari titik kedua?",
+      "Jika hanya gerakan ke tetangga yang lebih tinggi diizinkan, pencarian berhenti di 4 karena kedua tetangganya lebih rendah. Memulai dari 3 bisa membawa pencarian ke 6. Itulah alasan mencoba beberapa titik awal."
+    ],
+    "minimax": [
+      "Dua langkah memberi lawan pilihan hasil [3, 5] atau [2, 9] bagi kita. Mana yang aman?",
+      "Lawan meminimalkan nilai kita sehingga hasil terburuk tiap langkah adalah 3 dan 2. Kita memilih maksimum keduanya, yaitu 3. Setelah melihat 2 pada cabang kedua, pencarian alpha-beta dapat melewati 9 jika cabang pertama sudah dinilai."
+    ]
+  },
+  "kecerdasan-komputasional/teknik-pemecahan": {
+    "andor": [
+      "Membuat A membutuhkan B dan C dengan biaya 2 dan 5. Alternatif langsung berbiaya 6. Jalur mana lebih murah?",
+      "Dengan biaya aditif tanpa biaya lain, cabang AND membutuhkan 2 + 5 = 7. Simpul OR memilih alternatif langsung bernilai 6. Memilih B saja belum memenuhi syarat cabang pertama."
+    ],
+    "peta": [
+      "Mengapa tiga wilayah yang saling bertetangga tidak dapat diwarnai dengan dua warna?",
+      "Setelah dua wilayah pertama memakai merah dan biru, wilayah ketiga bertetangga dengan keduanya. Kedua warna sudah dilarang. Menukar warna dua wilayah pertama tetap menyisakan himpunan pilihan kosong."
+    ],
+    "kripto": [
+      "Jika penjumlahan dua bilangan dua digit menghasilkan tiga digit, apa angka ratusannya?",
+      "Nilai terbesar yang mungkin adalah 99 + 99 = 198. Karena hasil minimal tiga digit adalah 100, angka ratusan pasti 1. Batas sederhana ini langsung mempersempit pilihan sebelum kita menelusuri digit lain."
+    ],
+    "rs": [
+      "Jumlah staf A dan B adalah 6. Jika A minimal 2 dan B minimal 3, berapa susunan yang tersisa?",
+      "Dari B ≥ 3 diperoleh A ≤ 3. Bersama A ≥ 2, pilihan bilangan bulatnya hanya (2, 4) dan (3, 3). Syarat tambahan B ≥ 2 tidak lagi mengurangi jumlah solusi."
+    ],
+    "silsilah": [
+      "Jika Rani orang tua Budi dan Budi orang tua Citra, bagaimana membuktikan Rani leluhur Citra?",
+      "Cari orang perantara yang merupakan anak Rani dan leluhur Citra. Budi memenuhi syarat pertama. Untuk syarat kedua, gunakan aturan dasar bahwa orang tua adalah leluhur langsung. Kedua fakta kini menghubungkan pertanyaan ke bukti."
+    ]
+  },
+  "kecerdasan-komputasional/penalaran-ketidakpastian": {
+    "bayes": [
+      "Dari 1.000 barang, 10 cacat. Alarm mendeteksi 9 barang cacat dan juga berbunyi pada 99 barang baik. Berapa peluang cacat saat alarm berbunyi?",
+      "Ada 108 alarm dan hanya 9 di antaranya berasal dari barang cacat. Proporsinya 9/108 ≈ 8,3%. Angka 90% berasal dari penyebut berbeda, yaitu 9 dari 10 barang cacat yang terdeteksi."
+    ],
+    "cf": [
+      "Bagaimana dua dukungan positif 0,6 dan 0,5 digabungkan dalam skema MYCIN?",
+      "Untuk dua nilai positif, rumusnya a + b(1 − a). Hasilnya 0,6 + 0,5 × 0,4 = 0,8. Dukungan kedua mengisi sebagian ruang yang tersisa. Kombinasi dengan nilai negatif memakai aturan lain."
+    ],
+    "dempster": [
+      "Massa untuk {A}, {B}, dan {A, B} masing-masing 0,3, 0,2, dan 0,5. Seberapa kuat bukti bagi A?",
+      "Belief untuk A adalah 0,3 karena hanya massa {A} yang pasti mendukungnya. Plausibility mencapai 0,8 karena massa gabungan 0,5 masih memungkinkan A. Kita belum memiliki dasar untuk membagi massa gabungan sama rata."
+    ],
+    "vsm": [
+      "Apa kesamaan kosinus dokumen dengan bobot (1, 2) dan (2, 4)?",
+      "Hasil kali titiknya 10 dan hasil kali panjangnya √5 × √20 = 10. Kosinusnya 1. Jika semua istilah terhapus saat prapemrosesan, panjang vektor menjadi nol sehingga diperlukan aturan penanganan khusus."
+    ]
+  },
+  "kecerdasan-komputasional/algoritma-genetika": {
+    "encode": [
+      "Untuk rute yang harus mengunjungi A, B, dan C sekali, apakah kromosom [A, A, C] sah?",
+      "Kromosom itu mengulang A dan melewatkan B. Menukar dua posisi pada rute yang sah mempertahankan semua kota, sedangkan mengganti satu gen secara bebas dapat menghasilkan duplikasi. Pilih operator yang menjaga syarat representasi."
+    ],
+    "populasi": [
+      "Populasi pertama bernilai [1, 1, 1, 9] dan kedua [3, 3, 3, 3]. Mana yang lebih baik?",
+      "Keduanya memiliki rata-rata 3. Populasi pertama memuat kandidat terbaik untuk tujuan maksimisasi. Kesamaan nilai pada populasi kedua juga belum membuktikan semua kromosom identik karena solusi berbeda bisa memperoleh nilai sama."
+    ],
+    "seleksi": [
+      "Jika satu individu berpeluang 0,75 untuk terpilih, apakah ia pasti muncul dalam empat undian?",
+      "Dengan pengembalian dan undian independen, peluang tidak terpilih sama sekali adalah 0,25⁴ ≈ 0,39%. Tiga kemunculan merupakan nilai harapan. Hasil satu percobaan masih bisa berbeda."
+    ],
+    "siklus": [
+      "Dua induk 1100 dan 0011 dipotong di tengah. Bagaimana mutu keturunannya jika fitness menghitung banyaknya angka satu?",
+      "Keturunannya 1111 dan 0000 dengan nilai 4 dan 0. Kedua induk semula bernilai 2. Persilangan yang sama dapat memperbaiki satu kandidat sekaligus memperburuk yang lain."
+    ],
+    "eksperimen": [
+      "Dengan anggaran 120 evaluasi, berapa generasi baru untuk populasi 20 dan 40?",
+      "Jika populasi awal dan setiap generasi dinilai penuh, ada 120/20 − 1 = 5 generasi baru untuk ukuran 20. Untuk ukuran 40 hanya ada 2. Membandingkan jumlah generasi saja dapat menyembunyikan perbedaan biaya."
+    ]
+  },
+  "kecerdasan-komputasional/kecerdasan-kawanan-fuzzy": {
+    "aco": [
+      "Dua jalur sepanjang 10 dan 20 memiliki feromon sama. Berapa peluang memilih jalur pendek saat β = 2?",
+      "Dengan daya tarik 1/panjang, bobot relatifnya (1/10)² dan (1/20)². Rasionya 4 banding 1 sehingga peluang jalur pendek 4/5. Saat β = 0, kedua peluang kembali sama selama feromonnya sama dan positif."
+    ],
+    "abc": [
+      "Pada maksimisasi f(x) = 9 − (x − 2)², apakah lebah sebaiknya berpindah dari x = 0 ke x = 1?",
+      "Nilai tujuan naik dari 5 menjadi 8 sehingga langkah diterima pada seleksi serakah. Perpindahan berikutnya ke x = 4 menghasilkan 5 dan ditolak. Jika upaya terus gagal, pengintai dapat memulai pencarian di lokasi lain."
+    ],
+    "himpunan": [
+      "Pada 28°C, derajat hangat 0,7 dan panas 0,5. Apakah jumlah 1,2 menandakan kesalahan?",
+      "Kedua kurva menilai kecocokan suhu dengan dua istilah yang dapat bertumpang tindih. Dengan operator irisan minimum, derajat hangat sekaligus panas adalah 0,5. Angka itu pun tidak menyatakan peluang cuaca besok."
+    ],
+    "sistem": [
+      "Dua aturan aktif dengan kekuatan 0,3 dan 0,7. Apakah angka itu cukup untuk menghitung keluaran akhir?",
+      "Pada Tsukamoto, misalkan konsekuen monoton memberi nilai 20 dan 40. Rata-rata berbobotnya (0,3 × 20 + 0,7 × 40)/1 = 34. Pada Mamdani dengan metode centroid, kita perlu mengetahui bentuk himpunan keluaran gabungan untuk mencari titik beratnya."
+    ]
+  },
+  "kecerdasan-komputasional/jaringan-syaraf-tiruan": {
+    "garis": [
+      "Di mana batas keputusan untuk skor 2x + y − 4?",
+      "Saat skor nol, y = 4 − 2x. Titik (1, 2) berada tepat pada garis. Vektor bobot (2, 1) tegak lurus terhadap garis tersebut. Mengubah bias menggeser garis tanpa mengubah kemiringan."
+    ],
+    "forward": [
+      "Dua masukan bernilai 2 dan 3, bobotnya 4 dan −2, serta bias −3. Apa keluaran ReLU?",
+      "Jumlah sebelum aktivasi adalah 2 × 4 + 3 × (−2) − 3 = −1. ReLU menghasilkan 0. Kontribusi positif yang besar masih dapat ditiadakan oleh jalur lain dan bias."
+    ],
+    "delta": [
+      "Satu bobot menerima gradien −0,4. Apa yang berubah ketika laju belajar naik dari 0,1 menjadi 0,5?",
+      "Pada bobot awal yang sama, gradien tetap −0,4. Dalam satu langkah gradient descent, kenaikan bobot berubah dari 0,04 menjadi 0,20. Pengoptimal menentukan besar langkah setelah gradien tersedia."
+    ],
+    "lvq": [
+      "Sebuah masukan bernilai 6 dan prototipe awal 2 serta 9. Mana yang berubah pada aturan pemenang tunggal tanpa label?",
+      "Jaraknya 4 dan 3 sehingga prototipe 9 menang. Dengan laju 0,2, nilainya menjadi 9 + 0,2 × (6 − 9) = 8,4. Dalam LVQ terawasi, label juga diperiksa dan pemenang yang salah kelas dapat dijauhkan."
+    ],
+    "som": [
+      "Pemenang dan tetangganya sama-sama memiliki bobot 2. Jika masukan 6, apa pengaruh faktor lingkungan?",
+      "Dengan laju 0,5 dan faktor lingkungan 1 untuk pemenang serta 0,25 untuk tetangga, perubahan bobotnya 2 dan 0,5. Tetangga ikut belajar dengan langkah lebih kecil. Jarak pada kisi menentukan pengaruh lingkungan."
+    ]
+  },
+  "ml-lanjut/forward-propagation": {
+    "network": [
+      "Jika satu neuron bernilai 3 dan terhubung ke dua keluaran dengan bobot 2 dan −1, apa kontribusinya?",
+      "Sebelum bias dan aktivasi, neuron itu menyumbang 6 pada keluaran pertama dan −3 pada keluaran kedua. Menelusuri satu jalur saja akan mengabaikan efek pada keluaran lain."
+    ],
+    "numpy": [
+      "Empat contoh masing-masing memiliki tiga fitur. Apa bentuk hasil perkalian dengan matriks bobot 3 × 2?",
+      "Perkalian (4 × 3) dengan (3 × 2) menghasilkan 4 × 2. Setiap baris berisi dua prediksi untuk satu contoh. Perkalian elemen demi elemen tidak menjalankan penjumlahan sepanjang tiga fitur tersebut."
+    ]
+  },
+  "ml-lanjut/nonlinearity-activation": {
+    "boundary": [
+      "Bisakah dua lapisan tanpa aktivasi nonlinear membuat batas berbelok?",
+      "Jika lapisan pertama menghitung 2x + 1 dan lapisan kedua menghitung 3h − 4, hasil akhirnya 6x − 1. Tambahkan ReLU di tengah dan rumusnya menjadi 3 max(0, 2x + 1) − 4. Kemiringan kini berubah di x = −0,5."
+    ],
+    "delta": [
+      "Gradien yang tiba di keluaran neuron adalah 4 dan turunan aktivasi lokalnya 0,1. Berapa delta sebelum aktivasi?",
+      "Aturan rantai memberi 4 × 0,1 = 0,4. Jika masukan koneksinya 3, gradien terhadap bobot itu menjadi 3 × 0,4 = 1,2. Delta neuron dan gradien bobot mempunyai peran berbeda."
+    ],
+    "activation": [
+      "Apa yang terjadi pada sigmoid, tanh, dan ReLU ketika masukan bernilai nol?",
+      "Keluarannya berturut-turut 0,5, 0, dan 0. Turunan sigmoid dan tanh di sana adalah 0,25 dan 1. ReLU memiliki kemiringan kiri 0 dan kanan 1 sehingga turunannya di nol tidak unik secara klasik. Implementasi lazim memakai nilai 0."
+    ]
+  },
+  "ml-lanjut/gradient-descent": {
+    "compare": [
+      "Untuk L(w) = (w − 3)² pada w = 1, ke arah mana bobot perlu bergerak?",
+      "Turunannya 2(w − 3) = −4. Mengurangi gradien negatif membuat bobot naik. Laju 0,5 membawa bobot tepat ke 3, sedangkan laju 2 melompat ke 9 dan memperbesar kerugian."
+    ],
+    "step": [
+      "Sebuah model memprediksi wx. Jika x = 2, target 1, dan w = 0, berapa pembaruan pertamanya?",
+      "Untuk L = ½(wx − 1)², gradiennya (wx − 1)x = −2. Dengan laju 0,1, bobot menjadi 0,2 dan prediksi baru 0,4. Kerugian turun dari 0,5 menjadi 0,18."
+    ],
+    "alpha": [
+      "Kapan gerak bolak-balik masih mendekati minimum?",
+      "Untuk L = ½(w − 1)², selisih terhadap minimum dikalikan 1 − α setiap langkah. Saat α = 1,5, tandanya berganti dan besarnya tinggal setengah. Saat α = 2,5, besarnya justru menjadi 1,5 kali semula."
+    ]
+  },
+  "ml-lanjut/generalizing-gd": {
+    "multi-input": [
+      "Masukan (0, 3) memberi delta 2 pada keluaran linear. Bobot mana yang mendapat gradien?",
+      "Gradien dari contoh ini adalah (0 × 2, 3 × 2) = (0, 6). Bobot pertama masih dapat berubah karena contoh lain, momentum, atau regularisasi. Gradien nol pada satu contoh tidak menjadikannya parameter beku."
+    ],
+    "multi-output": [
+      "Dua jalur memberikan kontribusi gradien +3 dan −3 pada parameter bersama. Apakah model sudah tepat?",
+      "Untuk kerugian total berupa jumlah, gradien parameter itu nol karena kedua kontribusi saling meniadakan. Masing-masing keluaran masih bisa salah. Periksa gradien dan galat pada kedua jalur secara terpisah."
+    ],
+    "multi-inout": [
+      "Berapa gradien sambungan dari fitur kedua ke keluaran pertama jika x = (1, 4, 2) dan delta = (−3, 5)?",
+      "Pilih nilai fitur kedua, yaitu 4, dan delta pertama, yaitu −3. Gradiennya −12. Sambungan dari fitur yang sama ke keluaran kedua memberi 20. Posisi indeks menentukan pasangan yang dikalikan."
+    ]
+  },
+  "ml-lanjut/streetlight-backprop": {
+    "single": [
+      "Pola (1, 0, 1) memiliki target 1. Apakah kita dapat menyimpulkan bobot lampu kedua?",
+      "Prediksi linear tanpa bias adalah w₁ + w₃. Berapa pun nilai w₂, hasilnya sama karena masukan kedua nol. Untuk mempelajari pengaruhnya, diperlukan pola lain yang menyalakan lampu kedua."
+    ],
+    "whole": [
+      "Dalam satu epoch dengan 12 contoh, berapa kali bobot diperbarui?",
+      "Dengan satu pembaruan per minibatch berisi tiga contoh, ada empat pembaruan. Dengan seluruh data sekaligus hanya ada satu. Jumlah epoch yang sama dapat menghasilkan jumlah langkah optimasi berbeda."
+    ]
+  },
+  "ml-lanjut/backprop-visualizer": {
+    "single": [
+      "Bagaimana memeriksa gradien analitis 3 dengan dua evaluasi kerugian?",
+      "Jika L(w + 0,01) = 1,031 dan L(w − 0,01) = 0,971, beda pusatnya (1,031 − 0,971)/0,02 = 3. Pertahankan parameter lain tetap. Jika selang melintasi titik patah ReLU, perbandingan perlu ditafsirkan hati-hati."
+    ]
+  },
+  "nlp/autograd": {
+    "graph": [
+      "Jika y = b² + 3b dan b = 2, mengapa gradien tersimpan bisa bernilai 14?",
+      "Setiap perhitungan memberi 2b + 3 = 7. Dua perambatan mundur dari dua perhitungan maju terpisah tanpa membersihkan gradien menghasilkan 14. Mengulang backward pada graf yang sama biasanya memerlukan retain_graph=True jika nilai perantara sudah dilepas."
+    ],
+    "chain": [
+      "Apa pengaruh empat tahapan yang masing-masing memiliki turunan lokal 0,5?",
+      "Kontribusi melalui jalur itu menjadi 0,5⁴ = 0,0625 kali gradien awal. Dengan turunan lokal 2, faktornya justru 16. Pada graf bercabang, jumlahkan juga kontribusi dari jalur lain."
+    ]
+  },
+  "ml-lanjut/optimizer": {
+    "single": [
+      "Mengapa satu laju belajar bisa aman di satu arah dan terlalu besar di arah lain?",
+      "Untuk L = ½(w₁² + 20w₂²), gradient descent dengan laju 0,15 mengalikan w₁ dengan 0,85 dan w₂ dengan −2. Komponen pertama menyusut, sedangkan komponen kedua berganti tanda dan membesar jika semula tidak nol."
+    ]
+  },
+  "ml-lanjut/regularization": {
+    "baseline": [
+      "Kerugian latih turun dari 0,4 ke 0,2 dan validasi naik dari 0,5 ke 0,7. Apa yang perlu diperiksa?",
+      "Selisih validasi dan latih membesar dari 0,1 ke 0,5. Periksa apakah pola ini bertahan beberapa epoch dan muncul kembali pada pengulangan lain. Fluktuasi satu epoch bisa berasal dari variasi sampel."
+    ],
+    "es": [
+      "Kerugian validasi berturut-turut 0,50, 0,40, 0,42, dan 0,43. Kapan pelatihan berhenti jika kesabaran dua epoch?",
+      "Jika setiap penurunan dihitung sebagai perbaikan, nilai terbaik terjadi pada epoch kedua. Dua epoch berikutnya tidak membaik sehingga pelatihan berhenti setelah epoch keempat. Bobot terbaik perlu disimpan dan dipulihkan untuk menggunakan hasil epoch kedua."
+    ],
+    "dropout": [
+      "Aktivasi bernilai 6 dan peluang dropout 0,25. Berapa keluaran rata-ratanya saat pelatihan?",
+      "Pada inverted dropout, unit yang lolos menghasilkan 6/0,75 = 8 dan yang dibuang menghasilkan 0. Nilai harapannya 0,75 × 8 + 0,25 × 0 = 6. Satu percobaan tetap hanya menghasilkan 8 atau 0."
+    ]
+  },
+  "ml-lanjut/cnn-basics": {
+    "conv": [
+      "Apa respons filter [−1, 1] pada dua piksel [2, 7] dan [7, 2]?",
+      "Korelasi silang menghasilkan 5 pada pasangan pertama dan −5 pada pasangan kedua. Tanda menunjukkan arah perubahan intensitas. Membalik filter akan membalik tanda kedua hasil itu."
+    ],
+    "arch": [
+      "Gambar 8 × 8 dengan tiga kanal melewati empat filter 3 × 3, stride 1, tanpa padding. Apa bentuk keluarannya?",
+      "Setiap filter mencakup ketiga kanal dan memiliki 6 × 6 posisi valid. Empat filter menghasilkan 6 × 6 × 4. Max pooling 2 × 2 dengan stride 2 kemudian menghasilkan 3 × 3 × 4."
+    ]
+  },
+  "ml-lanjut/object-detection": {
+    "iou": [
+      "Dua kotak berpusat sama dengan panjang sisi 2 dan 4. Apakah IoU pasti tinggi?",
+      "Kotak kecil sepenuhnya berada di dalam kotak besar. Luas irisan 4 dan luas gabungan 16 sehingga IoU hanya 0,25. Pusat yang tepat masih dapat disertai kesalahan ukuran yang besar."
+    ],
+    "nms": [
+      "Dua kotak sekelas berskor 0,9 dan 0,8 memiliki IoU 0,6. Apa pengaruh ambang NMS?",
+      "Jika hanya ada dua kandidat, ambang 0,5 membuat kotak kedua tersingkir. Pada ambang 0,7 keduanya bertahan. IoU di sini membandingkan dua prediksi, sedangkan evaluasi deteksi membandingkan prediksi dengan anotasi acuan."
+    ],
+    "yolo": [
+      "Jika kisi berukuran 7 × 7 dengan tiga anchor per sel, berapa kandidat awalnya?",
+      "Satu skala ini menghasilkan 7 × 7 × 3 = 147 kandidat sebelum penyaringan. Banyak kandidat dapat menunjuk objek yang sama. Perhitungan ini berlaku untuk rancangan berbasis anchor dengan satu prediksi per anchor."
+    ]
+  },
+  "nlp/rnn": {
+    "forward": [
+      "Jika h baru = tanh(x + 0,5h lama), apakah masukan x = 0 selalu menghasilkan nol?",
+      "Dengan keadaan awal 0, hasilnya 0. Dengan keadaan awal 1, hasilnya tanh(0,5) ≈ 0,462. Masukan yang sama bisa membawa informasi berbeda karena keadaan sebelumnya."
+    ],
+    "gradient": [
+      "Pada RNN skalar dengan aktivasi tanh, apakah bobot rekuren 2 selalu memperbesar gradien?",
+      "Turunan lokal terhadap keadaan sebelumnya adalah 2(1 − h²). Pada h = 0 nilainya 2, tetapi pada h = 0,9 nilainya 0,38. Saturasi aktivasi dapat mengimbangi pengaruh bobot besar."
+    ],
+    "representation": [
+      "Jika dua keadaan skalar adalah 1 dan 3, informasi apa yang hilang saat dirata-ratakan?",
+      "Urutan [1, 3] dan [3, 1] sama-sama menghasilkan 2, sedangkan keadaan terakhirnya berbeda. Pada RNN, menukar urutan kata juga dapat mengubah nilai setiap keadaan karena konteksnya berubah."
+    ]
+  },
+  "nlp/lstm-attention": {
+    "gates": [
+      "Keadaan sel lama 4, gerbang lupa 0,75, gerbang masukan 0,2, dan kandidat 0,5. Berapa memori barunya?",
+      "Dalam LSTM, nilai sel baru 0,75 × 4 + 0,2 × 0,5 = 3,1. Untuk memperoleh keluaran tersembunyi, terapkan tanh pada nilai sel lalu kalikan dengan gerbang keluaran. Nilai sel dapat melebihi satu."
+    ],
+    "attention": [
+      "Dua keadaan sumber bernilai 2 dan 8 dengan bobot 0,75 dan 0,25. Apa yang diterima decoder?",
+      "Konteksnya 0,75 × 2 + 0,25 × 8 = 3,5. Jika kedua bobot bertukar, konteks menjadi 6,5. Decoder dapat menerima informasi berbeda pada langkah berikutnya meskipun keadaan sumber tetap."
+    ]
+  },
+  "nlp/self-attention": {
+    "matrix": [
+      "Satu kueri memiliki tiga skor sama, tetapi kunci terakhir ditutupi. Bagaimana pembagian bobotnya?",
+      "Masker diterapkan sebelum softmax sehingga posisi terlarang mendapat bobot nol dan dua posisi lain masing-masing 0,5. Menghapus bobot terakhir setelah softmax tanpa normalisasi ulang membuat jumlahnya hanya 2/3."
+    ],
+    "qkv": [
+      "Dua skor setelah penskalaan adalah 0 dan ln 3. Jika value masing-masing 4 dan 8, berapa hasilnya?",
+      "Eksponensial kedua skor adalah 1 dan 3 sehingga bobotnya ¼ dan ¾. Hasilnya ¼ × 4 + ¾ × 8 = 7. Mengganti value kedua menjadi 12 sambil mempertahankan query dan key akan mengubah hasil menjadi 10 dengan bobot yang sama."
+    ],
+    "multihead": [
+      "Enam token diproses oleh empat kepala dengan dimensi value delapan per kepala. Berapa ukuran hasil penggabungan?",
+      "Setiap kepala menghasilkan matriks 6 × 8. Penggabungan pada sumbu fitur menghasilkan 6 × 32 sebelum proyeksi keluaran. Jumlah posisi tetap enam walaupun jumlah fitur bertambah."
+    ]
+  },
+  "nlp/transformer": {
+    "full": [
+      "Kalimat sumber berisi lima token dan decoder memproses tiga posisi target. Apa ukuran matriks perhatian silang satu kepala?",
+      "Tiga kueri target masing-masing dibandingkan dengan lima kunci sumber, sehingga matriks skor berukuran 3 × 5. Setiap baris membagi perhatian satu posisi target ke posisi sumber yang diizinkan."
+    ],
+    "encoder": [
+      "Empat token berdimensi 8 masuk ke lapisan feed-forward 8 → 32 → 8. Apa yang berubah?",
+      "Bentuk perantara 4 × 32 lalu kembali menjadi 4 × 8. Parameter transformasi yang sama diterapkan pada setiap baris. Bentuk akhir yang sesuai memungkinkan penjumlahan residual dengan masukan lapisan."
+    ],
+    "decoder": [
+      "Jika targetnya “saya makan”, apa masukan decoder saat melatih prediksi kata “makan”?",
+      "Urutan masukan dimulai dengan token awal lalu “saya” dan “makan”. Posisi yang memprediksi “makan” hanya melihat token awal dan “saya”. Pergeseran target dan masker kausal bekerja bersama agar kata jawaban tidak terlihat pada posisi itu."
+    ]
+  },
+  "nlp/tokenisasi-indonesia": {
+    "single": [
+      "Apakah dua tokenizer yang sama-sama menghasilkan tiga potongan untuk “makanan” pasti setara?",
+      "Satu kosakata mungkin memberi potongan “ma”, “kan”, “an”, sedangkan kosakata lain memberi “mak”, “ana”, “n”. Hitungannya sama, tetapi batas potongnya berbeda. Contoh rekaan ini menunjukkan mengapa jumlah token saja belum mengukur kualitas pemenggalan."
+    ]
+  },
+  "nlp/word-embeddings": {
+    "scatter": [
+      "Dua vektor (1, 2, 0) dan (1, 2, 5) diproyeksikan dengan membuang koordinat ketiga. Apa yang terlihat?",
+      "Keduanya tampak sebagai titik (1, 2), padahal jarak asalnya 5. Proyeksi ini sengaja sederhana untuk menunjukkan hilangnya informasi. Periksa jarak di dimensi penuh sebelum menyimpulkan dua kata memiliki representasi serupa."
+    ],
+    "analogy": [
+      "Jika A = (1, 1), B = (3, 2), dan C = (4, 1), di mana letak sasaran analogi A ke B seperti C ke apa?",
+      "Perpindahan B − A adalah (2, 1). Tambahkan ke C untuk memperoleh (6, 2). Kosakata mungkin tidak memiliki titik tepat di sana sehingga hasil pencarian bergantung pada kandidat dan ukuran kemiripan."
+    ],
+    "similarity": [
+      "Dua vektor (1, 0) dan (100, 0) sangat berjauhan. Mengapa kosinusnya tetap 1?",
+      "Hasil kali titik 100 dibagi hasil kali panjang 1 × 100 menghasilkan 1. Jarak Euclidean kedua vektor adalah 99. Kosinus mempertahankan informasi arah sambil mengabaikan perbedaan skala positif."
+    ]
+  },
+  "nlp/text-classification": {
+    "pipeline": [
+      "Apa risiko menghapus kata “tidak” dari “makanan ini tidak enak”?",
+      "Hasilnya menjadi “makanan ini enak”. Jika fitur yang tersisa sama dengan kalimat positif, pengklasifikasi yang hanya melihat fitur itu tidak dapat membedakan keduanya. Uji daftar kata yang dihapus dengan pasangan kalimat bernegasi."
+    ],
+    "boundary": [
+      "Dengan skor 2x − y − 1, apa yang terjadi pada titik (1, 0,9) jika y naik 0,2?",
+      "Skor awal 0,1 menjadi −0,1 sehingga titik berpindah sisi pada ambang nol. Kenaikan y yang sama dari titik (2, 0,9) masih menyisakan skor positif. Pengaruh perubahan fitur bergantung pada jarak awal dari batas."
+    ],
+    "bert": [
+      "Jika seluruh encoder dibekukan, bagian mana yang masih belajar dari label sentimen?",
+      "Bobot lapisan klasifikasi masih dapat diperbarui dari galat label. Representasi encoder berasal dari parameter pralatih yang tetap. Untuk menilai manfaat membuka sebagian encoder, bandingkan kedua strategi pada data validasi yang sama."
+    ]
+  },
+  "nlp/ner": {
+    "iob2": [
+      "Bagaimana menandai “Ayu Putri” jika itu satu nama dan jika itu dua orang berbeda?",
+      "Satu nama memakai B-PER lalu I-PER. Dua nama terpisah memakai B-PER lalu B-PER. Jenis token sama-sama orang, tetapi posisi awal menentukan berapa entitas yang dibaca sistem."
+    ],
+    "eval": [
+      "Acuannya “Ayu Putri” dan “Solo”. Model hanya menemukan “Ayu” dan “Solo” dengan jenis yang tepat. Berapa F1 entitas ketat?",
+      "Hanya “Solo” yang cocok penuh. Ada satu prediksi benar, satu positif palsu, dan satu negatif palsu. Precision dan recall masing-masing ½ sehingga F1 juga ½. Kecocokan sebagian nama tidak memperoleh kredit pada aturan ini."
+    ]
+  },
+  "nlp/summarization": {
+    "models": [
+      "Sumber menyebut “Rina membantah kabar bahwa acara batal”. Apa masalah ringkasan “acara batal”?",
+      "Semua kata ringkasan muncul dalam sumber, tetapi konteks bantahan hilang. Ekstraksi potongan asli pun dapat mengubah makna. Periksa siapa yang menyatakan klaim dan apakah sumber menerima atau menyangkalnya."
+    ],
+    "metrics": [
+      "Acuan “rapat mulai pukul delapan” dan kandidat “rapat mulai pukul sembilan” memiliki skor ROUGE-L F1 berapa?",
+      "Dengan token berbasis spasi, tiga dari empat token cocok dalam urutan yang sama. Precision dan recall masing-masing 0,75 sehingga F1 juga 0,75. Perubahan satu token waktu tetap membuat informasi pokok keliru."
+    ]
+  },
+  "nlp/question-answering": {
+    "span": [
+      "Skor awal tertinggi berada di token 5 dan skor akhir tertinggi di token 3. Bisakah keduanya dipilih?",
+      "Rentang 5 sampai 3 tidak sah. Bandingkan pasangan yang memenuhi awal ≤ akhir dan batas panjang, misalnya (2, 3) atau (5, 6). Memilih dua maksimum secara terpisah bisa gagal walaupun masing-masing skornya tinggi."
+    ],
+    "rag": [
+      "Jawaban berada di token 9 sampai 12. Apa yang terjadi jika dokumen dipotong setiap sepuluh token?",
+      "Potongan 1–10 dan 11–20 memisahkan jawaban. Dengan jendela kedua 8–17, seluruh jawaban tersedia dalam satu potongan. Sistem masih perlu menemukan potongan itu dan menggunakannya dengan tepat."
+    ]
+  },
+  "nlp/rag-berbukti": {
+    "single": [
+      "Dokumen menyebut jam buka observatorium, tetapi pertanyaan meminta tanggal kunjungan sekolah. Apakah sumber ini cukup?",
+      "Kesamaan kata “observatorium” bisa membuat dokumen berada di peringkat atas. Namun jam buka tidak menetapkan tanggal kunjungan. Jika tidak ada bukti lain, jawaban yang dapat dipertanggungjawabkan adalah menyatakan bahwa tanggal belum tersedia."
+    ]
+  },
+  "nlp/evaluasi-generatif": {
+    "single": [
+      "Sumber menyebut 20 peserta. Ringkasan menyebut 20 peserta dan acara berlangsung dua jam. Bagaimana menilai kedua klaim?",
+      "Jumlah peserta didukung. Jika sumber tidak menyebut durasi, klaim dua jam belum dapat diverifikasi. Klaim itu baru bertentangan jika ada bukti yang tidak sesuai, misalnya sumber menyatakan acara hanya berlangsung satu jam."
+    ]
+  }
+}

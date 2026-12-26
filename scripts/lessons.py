@@ -36,7 +36,7 @@ LESSONS = {
 'kecerdasan-komputasional/penalaran-ketidakpastian':('Probabilitas bersyarat dan himpunan',35,'Probabilitas dan massa kepercayaan merupakan contoh pedagogis, bukan data diagnosis klinis.','Probabilitas, faktor kepastian, dan massa Dempster-Shafer memiliki makna berbeda. Massa pada himpunan bukan probabilitas satu anggota. Konflik total membuat normalisasi tidak terdefinisi.','Mengapa posterior harus dinormalisasi?','Bandingkan konflik tinggi dengan bukti yang benar-benar tidak informatif.','https://aima.cs.berkeley.edu/'),
 'kecerdasan-komputasional/jaringan-syaraf-tiruan':('Vektor dan fungsi aktivasi',40,'Perceptron, jaringan huruf sintetis, pembelajaran kompetitif tanpa label, dan SOM.','Contoh prototipe tanpa label bukan LVQ terawasi. Pembelajaran kompetitif memakai L1; SOM memakai Euclidean. Panel pendamping membandingkan train dan test huruf sintetis yang pola pikselnya terpisah; belum mengevaluasi tulisan tangan manusia.','Mengapa bobot prototipe menjadi kontinu setelah pembaruan?','Bandingkan pembaruan prototipe tanpa label dengan LVQ berlabel.',PT+'generated/torch.nn.Linear.html'),
 'kecerdasan-komputasional/algoritma-genetika':('Biner, probabilitas, dan optimasi',35,'Kromosom 18 bit dan fungsi sinus sintetis. Enam pengulangan per kombinasi parameter.','Generasi pertama dapat sudah memenuhi target. Bandingkan jumlah evaluasi fitness serta variasi, bukan generasi saja. Bedakan terbaik saat ini dan terbaik sepanjang proses.','Mengapa populasi besar mungkin lebih cepat dalam generasi namun lebih mahal?','Bandingkan keberhasilan beberapa benih pada batas evaluasi yang sama.','https://deap.readthedocs.io/en/master/tutorials/basic/part2.html'),
-'kecerdasan-komputasional/kecerdasan-kawanan-fuzzy':('Probabilitas, optimasi, dan himpunan',40,'Contoh ACO, varian ABC maksimisasi, dan fungsi keanggotaan manual.','ABC memaksimumkan fungsi pada domain terbatas. Tsukamoto dan Mamdani berbeda dalam konsekuen dan inferensi. Kelayakan satu hasil tidak membuktikan keunggulan umum metode.','Apa akibat bobot feromon awal sama tetapi panjang jalur berbeda?','Uji batas stok sebagai syarat kelayakan terpisah dari defuzzifikasi.','https://www.scholarpedia.org/article/Ant_colony_optimization'),
+'kecerdasan-komputasional/kecerdasan-kawanan-fuzzy':('Probabilitas, optimasi, dan himpunan',40,'Contoh ACO, varian ABC maksimisasi, dan fungsi keanggotaan manual.','ABC memaksimumkan fungsi pada domain terbatas. Tsukamoto dan Mamdani berbeda dalam konsekuen dan inferensi. Kelayakan satu hasil tidak membuktikan keunggulan umum metode.','Apa akibat bobot feromon awal sama tetapi panjang jalur berbeda?','Uji batas stok sebagai syarat kelayakan terpisah dari defuzzifikasi.','https://iridia.ulb.ac.be/~mdorigo/Published_papers/All_Dorigo_papers/StuLopPel-etal2012as.pdf#page=2'),
 }
 
 # path: (eksplorasi, perhitungan) yang merujuk kontrol dan hasil pada halaman itu.
@@ -83,3 +83,12 @@ from new_lessons import NEW
 for slug, lesson in NEW.items():
     LESSONS[slug]=(lesson['prereq'],25,'Simulasi sintetis deterministik; tidak menjalankan model pretrained.',lesson['note'],'Prediksi perubahan keluaran sebelum mengubah satu kontrol.','Jelaskan kapan hasil eksperimen kecil ini tidak berlaku pada data nyata.',lesson['source'])
     STEPS[slug]=('Ubah satu kontrol, amati hasil tabel, lalu reset untuk membandingkan.','Hitung satu baris hasil secara manual dan bandingkan dengan penjelasan algoritma.')
+
+from ml_modules import MODULES
+for slug, m in MODULES.items():
+    minutes = 25 if slug.startswith('ml/') else 30
+    LESSONS[slug] = (m['prereq'], minutes, 'Contoh sintetis dengan satu nilai yang diubah. Parameter lain dipertahankan agar perbandingan dapat diulang.',
+                     m['note'], m['example'][0], m['practice']['cases'][1][0], m['source'])
+    lo, hi, start = m['bounds']
+    STEPS[slug] = (f'Bandingkan hasil ketika kontrol “{m["label"]}” bernilai {lo}, {start}, dan {hi}.',
+                   f'Hitung ulang hasil untuk nilai {start} menggunakan aturan dalam pengantar. Cocokkan dengan baris pilihan pada tabel.')

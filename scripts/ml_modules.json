@@ -1,0 +1,2892 @@
+{
+  "ml/statistika": {
+    "title": "Statistika Deskriptif dan Pencilan",
+    "source": "https://www.statlearning.com/",
+    "prereq": "Pengenalan Pandas",
+    "label": "Nilai kelima",
+    "bounds": [
+      5,
+      25,
+      12
+    ],
+    "concept": "Rata-rata dan median merangkum pusat data dengan cara berbeda. Rata-rata membagi jumlah nilai dengan banyaknya pengamatan, sedangkan median mengambil nilai tengah setelah pengurutan.",
+    "task": "Empat waktu tunggu pertama adalah 1, 2, 3 dan 4 menit. Ubah waktu terakhir dan perhatikan ukuran mana yang ikut bergeser.",
+    "note": "Nilai ekstrem bisa mewakili antrean nyata. Periksa penyebabnya sebelum menghapus data.",
+    "example": [
+      "Jika waktu terakhir 20, berapa rata-rata dan median?",
+      "Jumlahnya 30 sehingga rata-rata 6 menit. Nilai tengah tetap 3 menit karena dua pengamatan berada di setiap sisinya."
+    ],
+    "checks": [
+      [
+        "Median selalu berubah ketika nilai terbesar dinaikkan.",
+        false,
+        "Angka di posisi tengah dapat tetap sama."
+      ],
+      [
+        "Mengurutkan sampel tidak mengubah rata-ratanya.",
+        true,
+        "Penjumlahan tetap sama."
+      ]
+    ],
+    "choices": [
+      [
+        "Semua pengamatan bertambah dua. Apa yang berubah?",
+        [
+          "Kedua ukuran naik dua",
+          "Hanya median naik",
+          "Hanya rata-rata naik"
+        ],
+        "Penambahan konstanta menggeser urutan dan rata-rata dengan selisih yang sama."
+      ],
+      [
+        "Median empat nilai terurut menggunakan apa?",
+        [
+          "Dua nilai tengah yang dirata-ratakan",
+          "Nilai terkecil saja",
+          "Nilai terbesar saja"
+        ],
+        "Jumlah data genap memiliki dua posisi pusat."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Angka di posisi tengah dapat tetap sama.",
+      "calculations": [
+        [
+          "Rata-rata 2, 4, 9",
+          5,
+          "15 ÷ 3"
+        ],
+        [
+          "Median 2, 4, 9",
+          4,
+          "Nilai kedua setelah diurutkan"
+        ]
+      ],
+      "cases": [
+        [
+          "Ukuran yang paling stabil saat satu waktu melonjak?",
+          [
+            "Median",
+            "Rata-rata"
+          ],
+          "Nilai tengah tidak ikut bergeser selama urutan tengah tetap."
+        ],
+        [
+          "Dua kelompok berbeda ukuran digabung. Cara menghitung rata-rata gabungan?",
+          [
+            "Timbang menurut jumlah anggota",
+            "Ambil titik tengah kedua rata-rata"
+          ],
+          "Setiap pengamatan harus mendapat bobot sama."
+        ]
+      ],
+      "experiment": "Empat waktu tunggu pertama adalah 1, 2, 3 dan 4 menit. Ubah waktu terakhir dan perhatikan ukuran mana yang ikut bergeser."
+    }
+  },
+  "ml/peluang": {
+    "title": "Peluang Bersyarat dan Frekuensi",
+    "source": "https://d2l.ai/chapter_preliminaries/probability.html",
+    "prereq": "Statistika Deskriptif dan Pencilan",
+    "label": "Pembeli dari 20 pengunjung baru",
+    "bounds": [
+      0,
+      20,
+      8
+    ],
+    "concept": "Peluang bersyarat membatasi ruang pengamatan pada kelompok yang diketahui. Frekuensi relatif dalam kelompok itu dapat dipakai untuk menaksir peluang.",
+    "task": "Dari 100 pengunjung, 20 adalah pengunjung baru dan 80 pelanggan lama. Sebanyak 16 pelanggan lama membeli sesuatu. Ubah jumlah pembeli baru dan bandingkan dua arah pengondisian.",
+    "note": "Pola pada satu sampel belum menjamin perilaku pengunjung berikutnya.",
+    "example": [
+      "Jika 4 pengunjung baru membeli, berapa proporsi pembeli di antara pengunjung baru?",
+      "Ada 4 pembeli dari 20 pengunjung baru, jadi hasilnya 20%. Untuk arah sebaliknya penyebutnya semua pembeli."
+    ],
+    "checks": [
+      [
+        "Peluang A jika B selalu sama dengan peluang B jika A.",
+        false,
+        "Kedua penyebut bisa berbeda meskipun irisannya sama."
+      ],
+      [
+        "Irisan dua kejadian dapat nol.",
+        true,
+        "Dua kejadian yang saling lepas tidak muncul bersama."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa banyak pelanggan lama pada simulasi?",
+        [
+          "80",
+          "20",
+          "100"
+        ],
+        "Kurangi 20 pengunjung baru dari total 100."
+      ],
+      [
+        "Bagian mana yang menjadi pembilang peluang A jika B?",
+        [
+          "Jumlah kejadian bersama",
+          "Jumlah semua A",
+          "Seluruh populasi"
+        ],
+        "Hanya anggota B yang juga memenuhi A dihitung."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Kedua penyebut bisa berbeda meskipun irisannya sama.",
+      "calculations": [
+        [
+          "Dari 40 siswa, 10 membawa buku. Berapa proporsinya?",
+          0.25,
+          "10 ÷ 40"
+        ],
+        [
+          "Dari 10 pembawa buku, 6 juga membawa pensil. Berapa proporsi bersyaratnya?",
+          0.6,
+          "6 ÷ 10"
+        ]
+      ],
+      "cases": [
+        [
+          "Penyebut untuk proporsi pengunjung baru di antara pembeli?",
+          [
+            "Semua pembeli",
+            "Semua pengunjung baru"
+          ],
+          "Kita membatasi populasi pada pembeli terlebih dahulu."
+        ],
+        [
+          "Tidak ada anggota kelompok acuan. Bagaimana frekuensi bersyaratnya?",
+          [
+            "Tidak terdefinisi",
+            "Selalu nol"
+          ],
+          "Penyebutnya nol."
+        ]
+      ],
+      "experiment": "Dari 100 pengunjung, 20 adalah pengunjung baru dan 80 pelanggan lama. Sebanyak 16 pelanggan lama membeli sesuatu. Ubah jumlah pembeli baru dan bandingkan dua arah pengondisian."
+    }
+  },
+  "ml/vektor-matriks": {
+    "title": "Vektor, Matriks dan Prediksi",
+    "source": "https://d2l.ai/chapter_preliminaries/linear-algebra.html",
+    "prereq": "Aritmetika dan tabel data",
+    "label": "Fitur kedua",
+    "bounds": [
+      0,
+      10,
+      3
+    ],
+    "concept": "Vektor fitur menyimpan pengukuran dalam urutan tertentu. Setiap baris matriks bobot dapat memadukan fitur tersebut menjadi satu skor.",
+    "task": "Kalikan vektor kolom (2, x) dengan matriks yang barisnya (3, 1) dan (1, 2). Setiap skor adalah jumlah hasil kali komponen yang berpasangan.",
+    "note": "Menukar urutan fitur tanpa menukar kolom bobot mengubah arti model.",
+    "example": [
+      "Jika x = 4, baris mana yang menghasilkan skor lebih tinggi?",
+      "Keduanya menghasilkan 10 karena 3 × 2 + 4 = 2 + 2 × 4. Setelah itu skor kedua tumbuh lebih cepat."
+    ],
+    "checks": [
+      [
+        "Urutan kolom bobot harus mengikuti urutan fitur.",
+        true,
+        "Setiap bobot mengalikan fitur pada posisi yang sesuai."
+      ],
+      [
+        "Jika fitur kedua nol, kedua skor pasti nol.",
+        false,
+        "Fitur pertama masih memberi kontribusi 6 dan 2."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa bentuk hasil matriks 2 × 3 dikali 3 × 4?",
+        [
+          "2 × 4",
+          "3 × 3",
+          "4 × 2"
+        ],
+        "Dimensi terluar menentukan bentuk hasil."
+      ],
+      [
+        "Operasi yang menghasilkan satu skor baris?",
+        [
+          "Hasil kali titik",
+          "Pengurutan fitur",
+          "Pengambilan median"
+        ],
+        "Setiap pasangan elemen dikalikan lalu dijumlahkan."
+      ]
+    ],
+    "practice": {
+      "foundation": "matriks",
+      "insight": "Setiap bobot mengalikan fitur pada posisi yang sesuai.",
+      "calculations": [
+        [
+          "Skor (1, 4) dikalikan vektor kolom (2, 3)",
+          14,
+          "2 + 4 × 3"
+        ],
+        [
+          "Jumlah elemen matriks 3 × 4",
+          12,
+          "3 × 4"
+        ]
+      ],
+      "cases": [
+        [
+          "Saat fitur kedua bertambah satu, skor yang naik dua satuan?",
+          [
+            "Skor kedua",
+            "Skor pertama"
+          ],
+          "Koefisien fitur kedua pada baris kedua bernilai 2."
+        ],
+        [
+          "Matriks 4 × 2 menerima vektor dengan dua fitur. Berapa komponen hasil?",
+          [
+            "Empat",
+            "Dua"
+          ],
+          "Setiap baris menghasilkan satu skor."
+        ]
+      ],
+      "experiment": "Kalikan vektor kolom (2, x) dengan matriks yang barisnya (3, 1) dan (1, 2). Setiap skor adalah jumlah hasil kali komponen yang berpasangan."
+    }
+  },
+  "ml/pembagian-data": {
+    "title": "Data Latih, Validasi dan Uji",
+    "source": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "prereq": "Peluang Bersyarat dan Frekuensi",
+    "label": "Porsi validasi dari seluruh data (%)",
+    "bounds": [
+      10,
+      40,
+      20
+    ],
+    "concept": "Pembagian data memisahkan proses belajar, pemilihan model, dan penilaian akhir. Setiap bagian memiliki tanggung jawab berbeda.",
+    "task": "Dari 200 contoh, sisihkan 20% sebagai data uji. Tentukan porsi validasi dari seluruh contoh. Sisanya dipakai untuk mempelajari parameter model.",
+    "note": "Untuk data pasien berulang, jaga agar satu pasien tidak muncul di dua bagian jika sasaran evaluasi adalah pasien baru.",
+    "example": [
+      "Berapa data latih jika validasi 25%?",
+      "Uji memakai 40 contoh dan validasi 50. Tersisa 110 untuk pelatihan."
+    ],
+    "checks": [
+      [
+        "Data uji boleh dipakai memilih model terbaik sebelum melaporkan skor pada data yang sama.",
+        false,
+        "Pemilihan ikut menyesuaikan model pada data uji dan dapat membuat skor terlalu optimistis."
+      ],
+      [
+        "Semua data validasi harus menjadi data uji juga.",
+        false,
+        "Tugas kedua himpunan berbeda."
+      ]
+    ],
+    "choices": [
+      [
+        "Mengapa memisahkan validasi dari uji?",
+        [
+          "Menjaga evaluasi akhir independen",
+          "Menambah jumlah data",
+          "Menjamin kelas seimbang"
+        ],
+        "Validasi ikut menentukan model terpilih."
+      ],
+      [
+        "Bagian yang digunakan untuk mempelajari parameter awal?",
+        [
+          "Latih",
+          "Uji",
+          "Semua sekaligus"
+        ],
+        "Pelatihan menyesuaikan parameter pada contoh latih."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Pemilihan ikut menyesuaikan model pada data uji dan dapat membuat skor terlalu optimistis.",
+      "calculations": [
+        [
+          "Jumlah contoh uji untuk 15% dari 200",
+          30,
+          "200 × 0,15"
+        ],
+        [
+          "Contoh latih dari 150 jika 20 untuk validasi dan 30 untuk uji",
+          100,
+          "150 − 20 − 30"
+        ]
+      ],
+      "cases": [
+        [
+          "Bagian untuk memilih kedalaman pohon?",
+          [
+            "Validasi",
+            "Uji akhir"
+          ],
+          "Kedalaman adalah hiperparameter yang dibandingkan sebelum penilaian akhir."
+        ],
+        [
+          "Dua rekaman berasal dari pasien yang sama dan targetnya pasien baru. Bagaimana membagi?",
+          [
+            "Tempatkan bersama",
+            "Sebarkan di latih dan uji"
+          ],
+          "Rekaman berulang bisa membawa ciri pasien yang sama."
+        ]
+      ],
+      "experiment": "Dari 200 contoh, sisihkan 20% sebagai data uji. Tentukan porsi validasi dari seluruh contoh. Sisanya dipakai untuk mempelajari parameter model."
+    }
+  },
+  "ml/imputasi": {
+    "title": "Imputasi Nilai Hilang",
+    "source": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "prereq": "Data Latih, Validasi dan Uji",
+    "label": "Nilai pertama di data uji",
+    "bounds": [
+      0,
+      30,
+      18
+    ],
+    "concept": "Imputasi mengganti nilai yang hilang menggunakan aturan yang dapat dipelajari dari data. Aturan ini menjadi bagian dari model yang perlu dievaluasi.",
+    "task": "Data latih berisi 2, 4, 6 dan satu nilai kosong. Bandingkan rata-rata latih dengan hasil jika satu angka uji ikut dihitung untuk mengisi sel kosong.",
+    "note": "Mengisi semua nilai kosong dengan rata-rata dapat mengecilkan variasi data dan menyamarkan pola kehilangan.",
+    "example": [
+      "Jika angka uji 20, apa akibat menggabungkannya?",
+      "Nilai pengganti yang benar tetap 4. Perhitungan gabungan menghasilkan 32/4 = 8 sehingga informasi uji masuk ke pelatihan."
+    ],
+    "checks": [
+      [
+        "Imputer perlu dipelajari ulang dari bagian latih setiap lipatan validasi.",
+        true,
+        "Setiap lipatan menyisihkan contoh yang belum boleh memengaruhi aturan imputasi."
+      ],
+      [
+        "Mengisi nol selalu mempertahankan rata-rata semula.",
+        false,
+        "Mengisi nol menambah penyebut dan bisa menggeser rata-rata."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa risiko imputasi rata-rata berulang?",
+        [
+          "Variasi mengecil",
+          "Label bertambah",
+          "Semua nilai menjadi pencilan"
+        ],
+        "Pengamatan pengganti menumpuk di pusat."
+      ],
+      [
+        "Nilai apa yang lebih tahan terhadap pencilan?",
+        [
+          "Median",
+          "Maksimum",
+          "Rata-rata"
+        ],
+        "Median bergantung pada urutan tengah."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Setiap lipatan menyisihkan contoh yang belum boleh memengaruhi aturan imputasi.",
+      "calculations": [
+        [
+          "Imputasi rata-rata pada 2, kosong, 8",
+          5,
+          "10 ÷ 2"
+        ],
+        [
+          "Imputasi median dari 1, 4, 13",
+          4,
+          "Nilai tengah"
+        ]
+      ],
+      "cases": [
+        [
+          "Ketika data uji berubah, nilai pengganti yang seharusnya dipakai?",
+          [
+            "Rata-rata latih yang tetap",
+            "Rata-rata gabungan baru"
+          ],
+          "Aturan yang sudah dipelajari tetap saat menerapkan transformasi."
+        ],
+        [
+          "Seluruh kolom latih kosong. Bisakah rata-rata kolom ditaksir langsung?",
+          [
+            "Tidak ada pengamatan dasar",
+            "Ya, pasti nol"
+          ],
+          "Jumlah pengamatan tersedia nol."
+        ]
+      ],
+      "experiment": "Data latih berisi 2, 4, 6 dan satu nilai kosong. Bandingkan rata-rata latih dengan hasil jika satu angka uji ikut dihitung untuk mengisi sel kosong."
+    }
+  },
+  "ml/standardisasi": {
+    "title": "Standardisasi dan Skala Fitur",
+    "source": "https://scikit-learn.org/stable/modules/preprocessing.html",
+    "prereq": "Statistika Deskriptif dan Pencilan",
+    "label": "Nilai pengamatan",
+    "bounds": [
+      0,
+      20,
+      14
+    ],
+    "concept": "Standardisasi menyatakan jarak dari rata-rata dalam satuan simpangan baku. Transformasi ini membantu membandingkan fitur yang memakai satuan berbeda.",
+    "task": "Misalkan rata-rata latih 10 dan simpangan bakunya 2. Hitung z = (x − 10)/2. Bandingkan dengan penskalaan min–maks menggunakan batas latih 0 dan 20.",
+    "note": "Standardisasi tidak menjamin bentuk distribusi normal. Nilai di luar rentang latih juga dapat melewati batas skala min–maks.",
+    "example": [
+      "Apa arti z = −2?",
+      "Pengamatan berada dua simpangan baku di bawah rata-rata. Dengan statistik ini nilai asalnya 10 − 4 = 6."
+    ],
+    "checks": [
+      [
+        "Nilai standar dapat negatif.",
+        true,
+        "Nilai di bawah rata-rata menghasilkan pembilang negatif."
+      ],
+      [
+        "Standardisasi menjamin data menjadi normal.",
+        false,
+        "Pergeseran dan penskalaan tidak menghapus kemencengan."
+      ]
+    ],
+    "choices": [
+      [
+        "Jika x tepat sama dengan rata-rata dan simpangan positif, berapa z?",
+        [
+          "0",
+          "1",
+          "−1"
+        ],
+        "Selisih dengan pusat adalah nol."
+      ],
+      [
+        "Simpangan baku positif menjadi berapa setelah standardisasi dengan statistik yang sama?",
+        [
+          "1",
+          "0",
+          "−1"
+        ],
+        "Pembagian oleh simpangan baku menormalkan skala."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Nilai di bawah rata-rata menghasilkan pembilang negatif.",
+      "calculations": [
+        [
+          "Skor z untuk x = 18, rata-rata 12 dan simpangan baku 3",
+          2,
+          "(18 − 12) ÷ 3"
+        ],
+        [
+          "Hasil min–maks untuk 8 di rentang 4 hingga 12",
+          0.5,
+          "(8 − 4) ÷ 8"
+        ]
+      ],
+      "cases": [
+        [
+          "Statistik untuk mengubah contoh uji?",
+          [
+            "Statistik latih",
+            "Statistik uji yang dihitung ulang"
+          ],
+          "Memakai statistik uji membuat transformasi berubah dan dapat membocorkan informasi."
+        ],
+        [
+          "Nilai baru melewati maksimum latih. Apa hasil min–maks tanpa pemotongan?",
+          [
+            "Lebih besar dari satu",
+            "Tetap tepat satu"
+          ],
+          "Penyebutnya memakai rentang latih."
+        ]
+      ],
+      "experiment": "Misalkan rata-rata latih 10 dan simpangan bakunya 2. Hitung z = (x − 10)/2. Bandingkan dengan penskalaan min–maks menggunakan batas latih 0 dan 20."
+    }
+  },
+  "ml/encoding": {
+    "title": "Representasi Fitur Kategoris",
+    "source": "https://scikit-learn.org/stable/modules/preprocessing.html",
+    "prereq": "Pengenalan Pandas",
+    "label": "Kategori pilihan (1 bus, 2 kereta, 3 kapal)",
+    "bounds": [
+      1,
+      3,
+      2
+    ],
+    "concept": "One-hot encoding memberi satu kolom indikator untuk setiap kategori yang dikenal. Satu baris menunjukkan kategori yang aktif melalui nilai satu pada kolom terkait.",
+    "task": "Gunakan urutan bus, kereta, kapal. Geser pilihan untuk melihat posisi indikator aktif. Bandingkan jarak ke bus dengan mengamati kolom mana yang berubah.",
+    "note": "Nomor pilihan hanya mengendalikan simulasi. Memakai nomor itu sebagai fitur numerik akan memperkenalkan urutan semu.",
+    "example": [
+      "Berapa kolom yang berbeda antara bus dan kapal?",
+      "Bus memiliki vektor (1, 0, 0) dan kapal (0, 0, 1). Dua kolom berubah, sama seperti antara bus dan kereta."
+    ],
+    "checks": [
+      [
+        "Kode kapal 3 membuktikan kapal tiga kali lebih besar dari bus.",
+        false,
+        "Nomor di sini hanya pengenal kategori."
+      ],
+      [
+        "Kode kategori dapat dipilih berdasarkan urutan alfabet.",
+        true,
+        "Urutan kolom boleh dipilih bebas jika pemetaan konsisten."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa jarak Euclidean dua kategori berbeda dengan one-hot penuh?",
+        [
+          "√2",
+          "1",
+          "2"
+        ],
+        "Ada dua selisih satuan yang dikuadratkan."
+      ],
+      [
+        "Apakah satu kolom bisa dihapus untuk kategori acuan?",
+        [
+          "Bisa dengan penyandian yang sesuai",
+          "Tidak pernah",
+          "Harus menghapus semua"
+        ],
+        "Kategori acuan bisa diwakili semua nol jika kebijakan kategori asing jelas."
+      ]
+    ],
+    "practice": {
+      "foundation": "vektor",
+      "insight": "Nomor di sini hanya pengenal kategori.",
+      "calculations": [
+        [
+          "Kolom one-hot penuh untuk 5 kategori",
+          5,
+          "Satu per kategori"
+        ],
+        [
+          "Jumlah komponen bernilai satu pada satu kategori yang dikenal",
+          1,
+          "Satu indikator aktif"
+        ]
+      ],
+      "cases": [
+        [
+          "Representasi untuk jenis kendaraan tanpa tingkatan?",
+          [
+            "Indikator per kategori",
+            "Urutan berdasarkan nomor"
+          ],
+          "Indikator menghindari asumsi tingkatan antarkendaraan."
+        ],
+        [
+          "Ada kategori baru saat inferensi. Apa tindakan yang konsisten?",
+          [
+            "Gunakan kebijakan kategori asing yang ditetapkan saat pelatihan",
+            "Tambahkan kolom baru langsung ke masukan model lama"
+          ],
+          "Model lama mengharapkan dimensi fitur yang tetap."
+        ]
+      ],
+      "experiment": "Gunakan urutan bus, kereta, kapal. Geser pilihan untuk melihat posisi indikator aktif. Bandingkan jarak ke bus dengan mengamati kolom mana yang berubah."
+    }
+  },
+  "ml/galat-regresi": {
+    "title": "MAE, MSE dan RMSE",
+    "source": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "prereq": "Linear Regression",
+    "label": "Besar galat ketiga",
+    "bounds": [
+      0,
+      15,
+      5
+    ],
+    "concept": "Metrik regresi meringkas selisih antara target dan prediksi. MAE merata-ratakan besar galat, sedangkan MSE merata-ratakan kuadratnya.",
+    "task": "Dua galat pertama adalah 1 dan −2. Ubah galat terakhir untuk melihat perubahan MAE, MSE dan akar MSE atau RMSE. Bandingkan MAE dengan RMSE dalam satuan target.",
+    "note": "MSE memiliki satuan kuadrat. Besar angkanya tidak dapat dibandingkan langsung dengan MAE sebagai ukuran mutu.",
+    "example": [
+      "Jika galat ketiga 4, berapa MSE?",
+      "Kuadrat galat adalah 1, 4 dan 16. Rata-ratanya 7 sehingga RMSE sekitar 2,65."
+    ],
+    "checks": [
+      [
+        "RMSE memiliki satuan yang sama dengan target.",
+        true,
+        "Akar kuadrat mengembalikan satuan asal."
+      ],
+      [
+        "Galat negatif mengurangi MAE secara langsung.",
+        false,
+        "Nilai absolut menghilangkan tanda."
+      ]
+    ],
+    "choices": [
+      [
+        "Kapan MAE bernilai nol?",
+        [
+          "Semua residual nol",
+          "Jumlah residual nol",
+          "Ada residual negatif"
+        ],
+        "Nilai absolut tidak saling meniadakan."
+      ],
+      [
+        "Jika semua besar galat sama, bagaimana MAE dan RMSE?",
+        [
+          "Sama",
+          "RMSE selalu lebih kecil",
+          "MAE selalu nol"
+        ],
+        "Akar rata-rata kuadrat nilai seragam mengembalikan besarnya."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Akar kuadrat mengembalikan satuan asal.",
+      "calculations": [
+        [
+          "MAE untuk galat −3 dan 5",
+          4,
+          "(3 + 5) ÷ 2"
+        ],
+        [
+          "RMSE jika MSE = 16",
+          4,
+          "√16"
+        ]
+      ],
+      "cases": [
+        [
+          "Ukuran yang memberi penalti kuadrat sebelum dirata-ratakan?",
+          [
+            "MSE",
+            "MAE"
+          ],
+          "Huruf S pada MSE merujuk pada kuadrat."
+        ],
+        [
+          "Satu galat besar sangat mahal. Ukuran mana lebih menekankannya?",
+          [
+            "RMSE",
+            "MAE"
+          ],
+          "Proses penguadratan memperbesar kontribusi galat besar."
+        ]
+      ],
+      "experiment": "Dua galat pertama adalah 1 dan −2. Ubah galat terakhir untuk melihat perubahan MAE, MSE dan akar MSE atau RMSE. Bandingkan MAE dengan RMSE dalam satuan target."
+    }
+  },
+  "ml/knn": {
+    "title": "K-Nearest Neighbors",
+    "source": "https://scikit-learn.org/stable/modules/neighbors.html",
+    "prereq": "Ukuran Jarak dan Kemiripan",
+    "label": "Jumlah tetangga k",
+    "bounds": [
+      1,
+      7,
+      3
+    ],
+    "concept": "KNN memprediksi kelas dari label contoh latih terdekat. Pada pemungutan suara seragam, setiap tetangga memberi satu suara.",
+    "task": "Dari jarak terkecil ke terbesar, label tetangga adalah A, B, B, A, A, B, A. Ambil k label pertama dan hitung suara kedua kelas. Jika seri, simulasi menahan keputusan.",
+    "note": "Pilihan skala fitur dapat mengubah urutan tetangga. Urutan pada contoh ini sudah ditetapkan.",
+    "example": [
+      "Mengapa k = 1 dan k = 3 berbeda hasil?",
+      "Tetangga pertama memilih A. Dua tetangga berikutnya memilih B sehingga hasil tiga suara adalah B."
+    ],
+    "checks": [
+      [
+        "K yang lebih besar selalu meningkatkan akurasi.",
+        false,
+        "Tetangga yang jauh bisa berasal dari kelompok lain dan mengaburkan pola lokal."
+      ],
+      [
+        "KNN dapat memakai suara berbobot jarak.",
+        true,
+        "Contoh yang dekat dapat diberi pengaruh lebih besar."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang menentukan tetangga terdekat?",
+        [
+          "Metrik pada ruang fitur",
+          "Nomor urut kelas",
+          "Nama kolom"
+        ],
+        "Metrik menentukan urutan kedekatan."
+      ],
+      [
+        "Jika k melampaui jumlah contoh latih, apa yang terjadi?",
+        [
+          "Tidak cukup tetangga",
+          "Prediksi pasti tepat",
+          "Kelas baru terbentuk"
+        ],
+        "Jumlah kandidat terbatas pada contoh latih tersedia."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Tetangga yang jauh bisa berasal dari kelompok lain dan mengaburkan pola lokal.",
+      "calculations": [
+        [
+          "Suara A pada A, B, A, A, B",
+          3,
+          "Tiga tetangga A"
+        ],
+        [
+          "Proporsi B pada B, B, A, B",
+          0.75,
+          "3 ÷ 4"
+        ]
+      ],
+      "cases": [
+        [
+          "Data yang dipakai mencari tetangga untuk prediksi baru?",
+          [
+            "Contoh latih berlabel",
+            "Label uji yang dirahasiakan"
+          ],
+          "Tetangga dipilih dari data yang labelnya sudah tersedia saat prediksi."
+        ],
+        [
+          "Dua kelas mendapat suara sama. Apa yang diperlukan?",
+          [
+            "Aturan pemecah seri",
+            "Label asli contoh uji"
+          ],
+          "Keputusan harus dapat dibuat tanpa label uji."
+        ]
+      ],
+      "experiment": "Dari jarak terkecil ke terbesar, label tetangga adalah A, B, B, A, A, B, A. Ambil k label pertama dan hitung suara kedua kelas. Jika seri, simulasi menahan keputusan."
+    }
+  },
+  "ml/precision-recall": {
+    "title": "Precision, Recall dan F1",
+    "source": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "prereq": "Evaluasi Model dan Data Leakage",
+    "label": "Positif palsu",
+    "bounds": [
+      0,
+      16,
+      4
+    ],
+    "concept": "Precision mengukur ketepatan prediksi positif. Recall mengukur bagian positif aktual yang ditemukan. F1 menyatukan keduanya melalui rata-rata harmonik.",
+    "task": "Model menemukan 8 dari 10 kasus positif. Variasikan jumlah alarm palsu sambil menahan 8 temuan benar dan 2 kasus terlewat.",
+    "note": "Mengubah satu sel secara terpisah merupakan ilustrasi rumus. Menggeser ambang model nyata dapat mengubah beberapa sel sekaligus.",
+    "example": [
+      "Jika ada dua alarm palsu, berapa F1?",
+      "Precision dan recall sama-sama 8/10, sehingga rata-rata harmoniknya juga 0,8."
+    ],
+    "checks": [
+      [
+        "Menambah positif palsu selalu mengubah recall meskipun TP dan FN tetap.",
+        false,
+        "Recall memakai TP dibagi TP ditambah FN."
+      ],
+      [
+        "F1 bernilai satu ketika precision dan recall keduanya satu.",
+        true,
+        "Tidak ada alarm palsu atau kasus positif terlewat."
+      ]
+    ],
+    "choices": [
+      [
+        "Jika precision dan recall sama positif, berapa F1?",
+        [
+          "Sama dengan keduanya",
+          "Dua kali lipat",
+          "Selalu satu"
+        ],
+        "Rata-rata harmonik dua nilai sama tetap bernilai sama."
+      ],
+      [
+        "Apa yang membuat recall turun saat TP positif tetap?",
+        [
+          "FN naik",
+          "FP naik",
+          "TN naik"
+        ],
+        "Penyebut recall bertambah dengan FN."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Recall memakai TP dibagi TP ditambah FN.",
+      "calculations": [
+        [
+          "Precision saat TP = 9 dan FP = 3",
+          0.75,
+          "9 ÷ 12"
+        ],
+        [
+          "Recall saat TP = 9 dan FN = 1",
+          0.9,
+          "9 ÷ 10"
+        ]
+      ],
+      "cases": [
+        [
+          "Metrik yang menjawab berapa bagian alarm yang benar?",
+          [
+            "Precision",
+            "Recall"
+          ],
+          "Precision membatasi penyebut pada semua alarm."
+        ],
+        [
+          "Targetnya menemukan sebanyak mungkin kasus positif. Metrik yang diprioritaskan?",
+          [
+            "Recall",
+            "Precision saja"
+          ],
+          "Kasus terlewat masuk penyebut recall."
+        ]
+      ],
+      "experiment": "Model menemukan 8 dari 10 kasus positif. Variasikan jumlah alarm palsu sambil menahan 8 temuan benar dan 2 kasus terlewat."
+    }
+  },
+  "ml/validasi-silang": {
+    "title": "Validasi Silang K-Fold",
+    "source": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "prereq": "Data Latih, Validasi dan Uji",
+    "label": "Akurasi lipatan keempat (%)",
+    "bounds": [
+      40,
+      100,
+      70
+    ],
+    "concept": "Validasi silang mengulang pelatihan dengan bagian validasi yang bergilir. Setiap contoh mendapat kesempatan menjadi data validasi satu kali dalam satu putaran K-fold.",
+    "task": "Empat lipatan sama besar memberi tiga skor awal 80%, 86%, dan 74%. Ubah skor keempat dan bandingkan rata-rata, nilai terendah, dan nilai tertinggi.",
+    "note": "Lipatan berbagi sebagian data latih. Rentang skor memberi petunjuk variasi dan tidak langsung menjadi interval kepercayaan.",
+    "example": [
+      "Jika skor terakhir 80%, berapa rata-ratanya?",
+      "Jumlah empat skor 320 poin persentase. Rata-ratanya 80%, dengan rentang 74% hingga 86%."
+    ],
+    "checks": [
+      [
+        "Setiap lipatan membutuhkan pelatihan ulang.",
+        true,
+        "Model setiap putaran hanya boleh melihat bagian latih putaran tersebut."
+      ],
+      [
+        "Validasi silang menghilangkan kebutuhan menjaga data uji akhir saat memilih model.",
+        false,
+        "Proses seleksi masih dapat terlalu menyesuaikan skor lipatan."
+      ]
+    ],
+    "choices": [
+      [
+        "Dalam satu putaran lima lipatan, berapa kali tiap contoh menjadi validasi?",
+        [
+          "Satu",
+          "Empat",
+          "Lima"
+        ],
+        "Lipatan validasi bergantian tanpa tumpang tindih."
+      ],
+      [
+        "Jika satu lipatan berisi 20 dari 100 contoh, berapa yang dilatih?",
+        [
+          "80",
+          "20",
+          "100"
+        ],
+        "Sisa data setelah 20 disisihkan adalah 80."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Model setiap putaran hanya boleh melihat bagian latih putaran tersebut.",
+      "calculations": [
+        [
+          "Ukuran validasi tiap lipatan dari 120 contoh pada 6 lipatan sama besar",
+          20,
+          "120 ÷ 6"
+        ],
+        [
+          "Jumlah contoh latih per putaran pada pembagian tadi",
+          100,
+          "120 − 20"
+        ]
+      ],
+      "cases": [
+        [
+          "Kapan mempelajari skala fitur?",
+          [
+            "Di dalam setiap lipatan latih",
+            "Sekali sebelum seluruh pembagian"
+          ],
+          "Pengolahan ikut dipelajari sehingga harus terisolasi di setiap putaran."
+        ],
+        [
+          "Sebagian kelas sangat langka. Bagaimana menjaga proporsi bila sampel cukup dan independen?",
+          [
+            "Gunakan pembagian berstrata",
+            "Urutkan semua label lalu potong berurutan"
+          ],
+          "Stratifikasi menjaga proporsi kelas mendekati asalnya."
+        ]
+      ],
+      "experiment": "Empat lipatan sama besar memberi tiga skor awal 80%, 86%, dan 74%. Ubah skor keempat dan bandingkan rata-rata, nilai terendah, dan nilai tertinggi."
+    }
+  },
+  "ml/bias-varians": {
+    "title": "Bias dan Varians",
+    "source": "https://www.statlearning.com/",
+    "prereq": "Validasi Silang K-Fold",
+    "label": "Prediksi ketiga",
+    "bounds": [
+      0,
+      12,
+      8
+    ],
+    "concept": "Bias menggambarkan selisih antara rata-rata prediksi model dan fungsi target. Varians menggambarkan seberapa jauh prediksi berubah saat data pelatihan berganti.",
+    "task": "Tiga model pada satu titik memberikan prediksi 4, 6, dan nilai pilihan Anda. Dengan target tanpa derau 6, uraikan galat kuadrat rata-rata menjadi bias kuadrat dan varians empiris.",
+    "note": "Contoh menggunakan pembagi tiga untuk distribusi empiris tiga prediksi. Data nyata juga bisa memiliki derau yang tidak dapat dihilangkan.",
+    "example": [
+      "Apakah rata-rata prediksi yang tepat menjamin galat nol?",
+      "Prediksi 4, 6, 8 memiliki rata-rata 6. Biasnya nol, tetapi variansnya 8/3 sehingga rata-rata galat kuadrat tetap positif."
+    ],
+    "checks": [
+      [
+        "Model dengan bias nol selalu memberi prediksi identik.",
+        false,
+        "Bias mengukur pusat prediksi dan tidak membatasi penyebarannya."
+      ],
+      [
+        "Varians empiris bisa nol meski prediksi salah.",
+        true,
+        "Prediksi konstan yang keliru memiliki bias."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang ditahan tetap saat membandingkan variasi prediksi?",
+        [
+          "Titik masukan",
+          "Semua set latih",
+          "Semua prediksi"
+        ],
+        "Kita membandingkan model berbeda di lokasi yang sama."
+      ],
+      [
+        "Jika semua prediksi dan target sama, berapa MSE?",
+        [
+          "0",
+          "1",
+          "Tidak terdefinisi"
+        ],
+        "Semua selisih nol."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Bias mengukur pusat prediksi dan tidak membatasi penyebarannya.",
+      "calculations": [
+        [
+          "Bias kuadrat jika rata-rata prediksi 8 dan target 5",
+          9,
+          "(8 − 5)²"
+        ],
+        [
+          "Varians empiris prediksi 2 dan 6 dengan pembagi dua",
+          4,
+          "(4 + 4) ÷ 2"
+        ]
+      ],
+      "cases": [
+        [
+          "Komponen yang menangkap perubahan antarpelatihan?",
+          [
+            "Varians",
+            "Bias"
+          ],
+          "Varians mengukur sebaran prediksi di sekitar rata-ratanya."
+        ],
+        [
+          "Model selalu memprediksi 4 untuk target 9. Komponen apa yang dominan?",
+          [
+            "Bias kuadrat",
+            "Varians prediksi"
+          ],
+          "Prediksi tidak berubah meski salah secara sistematis."
+        ]
+      ],
+      "experiment": "Tiga model pada satu titik memberikan prediksi 4, 6, dan nilai pilihan Anda. Dengan target tanpa derau 6, uraikan galat kuadrat rata-rata menjadi bias kuadrat dan varians empiris."
+    }
+  },
+  "ml/jarak": {
+    "title": "Ukuran Jarak dan Kemiripan",
+    "source": "https://scikit-learn.org/stable/modules/metrics.html",
+    "prereq": "Vektor, Matriks dan Prediksi",
+    "label": "Koordinat vertikal",
+    "bounds": [
+      0,
+      12,
+      4
+    ],
+    "concept": "Pilihan metrik menentukan pasangan mana yang dianggap berdekatan. Jarak Euclidean mengukur garis lurus, sedangkan Manhattan menjumlahkan perpindahan per sumbu.",
+    "task": "Dari titik asal menuju (3, y), bandingkan √(9 + y²) dengan 3 + y. Bayangkan perjalanan langsung dan perjalanan melalui ruas tegak lurus.",
+    "note": "Kedua fitur diasumsikan memiliki satuan yang sebanding. Perubahan skala dapat mengubah tetangga terdekat.",
+    "example": [
+      "Kapan kedua jarak ini sama?",
+      "Ketika y = 0, seluruh perjalanan berada pada satu sumbu sehingga keduanya bernilai 3."
+    ],
+    "checks": [
+      [
+        "Jarak Manhattan selalu lebih kecil daripada Euclidean.",
+        false,
+        "Untuk selisih 3 dan 4, Manhattan bernilai 7 sedangkan Euclidean 5."
+      ],
+      [
+        "Mengubah satuan fitur dapat mengubah jarak.",
+        true,
+        "Setiap selisih masuk ke perhitungan."
+      ]
+    ],
+    "choices": [
+      [
+        "Jika dua koordinat identik, berapa jaraknya?",
+        [
+          "0",
+          "1",
+          "Tergantung label"
+        ],
+        "Semua selisih nol."
+      ],
+      [
+        "Mengapa tanda selisih tidak mengurangi Manhattan?",
+        [
+          "Nilai absolut digunakan",
+          "Semua label positif",
+          "Jarak dibagi dua"
+        ],
+        "Setiap sumbu menyumbang panjang nonnegatif."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Untuk selisih 3 dan 4, Manhattan bernilai 7 sedangkan Euclidean 5.",
+      "calculations": [
+        [
+          "Euclidean untuk selisih 6 dan 8",
+          10,
+          "√100"
+        ],
+        [
+          "Manhattan untuk selisih −6 dan 8",
+          14,
+          "6 + 8"
+        ]
+      ],
+      "cases": [
+        [
+          "Jarak untuk perjalanan terbatas pada kisi tanpa rintangan?",
+          [
+            "Manhattan",
+            "Garis lurus yang memotong blok"
+          ],
+          "Perjalanan pada kisi menjumlahkan panjang ruas horizontal dan vertikal."
+        ],
+        [
+          "Mengubah meter menjadi sentimeter pada satu fitur. Apa dampak tanpa penskalaan?",
+          [
+            "Tetangga terdekat bisa berubah",
+            "Urutan pasti tetap"
+          ],
+          "Kontribusi numerik fitur itu membesar."
+        ]
+      ],
+      "experiment": "Dari titik asal menuju (3, y), bandingkan √(9 + y²) dengan 3 + y. Bayangkan perjalanan langsung dan perjalanan melalui ruas tegak lurus."
+    }
+  },
+  "ml-lanjut/ridge": {
+    "title": "Regresi Ridge",
+    "source": "https://scikit-learn.org/stable/modules/linear_model.html",
+    "prereq": "Linear Regression dan standardisasi",
+    "label": "Kekuatan penalti λ",
+    "bounds": [
+      0,
+      12,
+      2
+    ],
+    "concept": "Ridge menambahkan penalti kuadrat koefisien pada jumlah kuadrat galat. Penalti membatasi besarnya bobot ketika beberapa solusi memberi kecocokan serupa.",
+    "task": "Untuk model satu fitur tanpa intersep dengan jumlah x² = 4 dan jumlah xy = 12, solusi minimumnya w = 12/(4 + λ). Bandingkan dengan koefisien tanpa penalti.",
+    "note": "Nilai λ dipilih dengan validasi. Skala fitur menentukan besar penalti efektif.",
+    "example": [
+      "Berapa λ untuk mengurangi koefisien awal menjadi separuh?",
+      "Koefisien awal 3. Dengan λ = 4, penyebut menjadi 8 sehingga hasilnya 1,5."
+    ],
+    "checks": [
+      [
+        "Ridge menjamin semua bobot kecil menjadi tepat nol.",
+        false,
+        "Penyusutan kuadrat umumnya masih menyisakan nilai kecil."
+      ],
+      [
+        "Pada ilustrasi ini, λ naik membuat besar koefisien turun.",
+        true,
+        "Penyebut membesar dan pembilang tetap."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa hasil pada λ nol untuk contoh ini?",
+        [
+          "Kuadrat terkecil biasa",
+          "Semua koefisien nol",
+          "Prediksi kelas mayoritas"
+        ],
+        "Suku penalti menghilang."
+      ],
+      [
+        "Apa akibat penalti terlalu besar?",
+        [
+          "Model bisa terlalu sederhana",
+          "Galat validasi selalu nol",
+          "Jumlah fitur pasti bertambah"
+        ],
+        "Koefisien bisa menyusut berlebihan."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Penyusutan kuadrat umumnya masih menyisakan nilai kecil.",
+      "calculations": [
+        [
+          "Bobot Ridge 12/(4 + λ) saat λ = 2",
+          2,
+          "12 ÷ 6"
+        ],
+        [
+          "Penalti λw² jika λ = 3 dan w = −2",
+          12,
+          "3 × 4"
+        ]
+      ],
+      "cases": [
+        [
+          "Penalti yang dipakai Ridge?",
+          [
+            "Jumlah kuadrat bobot",
+            "Jumlah nilai absolut bobot"
+          ],
+          "Ridge memakai norma L2 kuadrat."
+        ],
+        [
+          "Dua model hampir sama galatnya. Mana yang lebih sedikit terkena penalti Ridge pada λ sama positif?",
+          [
+            "Norma bobot kecil",
+            "Norma bobot besar"
+          ],
+          "Penalti sebanding kuadrat norma."
+        ]
+      ],
+      "experiment": "Untuk model satu fitur tanpa intersep dengan jumlah x² = 4 dan jumlah xy = 12, solusi minimumnya w = 12/(4 + λ). Bandingkan dengan koefisien tanpa penalti."
+    }
+  },
+  "ml-lanjut/lasso": {
+    "title": "Regresi Lasso dan Seleksi Fitur",
+    "source": "https://scikit-learn.org/stable/modules/linear_model.html",
+    "prereq": "Regresi Ridge",
+    "label": "Kekuatan penalti λ",
+    "bounds": [
+      0,
+      8,
+      2
+    ],
+    "concept": "Lasso menggunakan penalti nilai absolut bobot. Bentuk penalti di sekitar nol memungkinkan koefisien menjadi tepat nol.",
+    "task": "Untuk fitur ortonormal dan tujuan setengah jumlah kuadrat galat ditambah λ kali norma L1, kurangi besar setiap koefisien awal 6, 3, dan 1 sebesar λ hingga batas nol.",
+    "note": "Rumus sederhana ini mengandalkan kolom ortonormal. Fitur berkorelasi dapat membuat pilihan fitur tidak stabil.",
+    "example": [
+      "Apa yang tersisa saat λ = 3?",
+      "Tiga koefisien menjadi 3, 0, dan 0. Hanya fitur pertama yang masih menyumbang pada prediksi."
+    ],
+    "checks": [
+      [
+        "Lasso dapat menghasilkan koefisien tepat nol.",
+        true,
+        "Operator ambang lunak meniadakan koefisien yang besarnya tidak melebihi λ dalam contoh ini."
+      ],
+      [
+        "Lasso selalu mempertahankan seluruh prediktor.",
+        false,
+        "Sebagian koefisien bisa mencapai nol."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa arti koefisien nol dalam model linear tanpa interaksi?",
+        [
+          "Fitur itu tidak menyumbang langsung",
+          "Fitur selalu konstan",
+          "Target selalu nol"
+        ],
+        "Hasil kali fitur dan nol selalu nol."
+      ],
+      [
+        "Apa dampak λ nol pada bentuk fungsi tujuan?",
+        [
+          "Penalti hilang",
+          "Semua bobot nol",
+          "Data berubah"
+        ],
+        "Suku norma L1 dikalikan nol."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Operator ambang lunak meniadakan koefisien yang besarnya tidak melebihi λ dalam contoh ini.",
+      "calculations": [
+        [
+          "Norma L1 dari (−3, 2)",
+          5,
+          "3 + 2"
+        ],
+        [
+          "Ambang lunak 2 pada koefisien awal 7",
+          5,
+          "7 − 2"
+        ]
+      ],
+      "cases": [
+        [
+          "Saat λ naik pada contoh ini, bobot yang pertama hilang?",
+          [
+            "Koefisien awal 1",
+            "Koefisien awal 6"
+          ],
+          "Koefisien terkecil lebih dulu mencapai ambang."
+        ],
+        [
+          "Dua fitur hampir identik dan satu dieliminasi. Apakah fitur terbuang pasti tidak berguna?",
+          [
+            "Belum tentu",
+            "Pasti tidak berguna"
+          ],
+          "Informasi serupa bisa sudah dibawa fitur yang bertahan."
+        ]
+      ],
+      "experiment": "Untuk fitur ortonormal dan tujuan setengah jumlah kuadrat galat ditambah λ kali norma L1, kurangi besar setiap koefisien awal 6, 3, dan 1 sebesar λ hingga batas nol."
+    }
+  },
+  "ml-lanjut/polinomial": {
+    "title": "Regresi Polinomial",
+    "source": "https://scikit-learn.org/stable/modules/preprocessing.html",
+    "prereq": "Linear Regression",
+    "label": "Nilai x",
+    "bounds": [
+      0,
+      6,
+      2
+    ],
+    "concept": "Fitur polinomial memungkinkan kurva dipelajari dengan model yang linear terhadap koefisien. Kolom baru berasal dari pangkat atau interaksi fitur semula.",
+    "task": "Gunakan koefisien tetap untuk membandingkan 1 + 2x dengan 1 + 2x + x². Perhatikan bagaimana kontribusi kuadrat berubah di ujung rentang.",
+    "note": "Kurva yang lentur dapat mengikuti derau. Ekstrapolasi jauh dari rentang pelatihan memerlukan pemeriksaan tersendiri.",
+    "example": [
+      "Berapa selisih prediksi saat x = 3?",
+      "Kedua model berbagi bagian linear 7. Tambahan x² menaikkan prediksi kedua sebesar 9 menjadi 16."
+    ],
+    "checks": [
+      [
+        "Model polinomial harus nonlinear terhadap koefisiennya.",
+        false,
+        "Setiap koefisien masih mengalikan satu fitur yang sudah dibentuk."
+      ],
+      [
+        "Fitur x² dapat membedakan besar nilai namun menyamakan x dengan −x.",
+        true,
+        "Kuadrat keduanya identik."
+      ]
+    ],
+    "choices": [
+      [
+        "Derajat berapa yang diperlukan untuk memuat x³?",
+        [
+          "Minimal tiga",
+          "Satu",
+          "Dua"
+        ],
+        "Pangkat tertinggi menentukan derajat minimal."
+      ],
+      [
+        "Untuk membedakan 2 dan −2, fitur mana yang membantu?",
+        [
+          "x",
+          "x²",
+          "Konstanta"
+        ],
+        "Suku berderajat ganjil mempertahankan tanda."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Setiap koefisien masih mengalikan satu fitur yang sudah dibentuk.",
+      "calculations": [
+        [
+          "Nilai x² saat x = −4",
+          16,
+          "(−4)²"
+        ],
+        [
+          "Nilai 2 + x + x² saat x = 3",
+          14,
+          "2 + 3 + 9"
+        ]
+      ],
+      "cases": [
+        [
+          "Cara menangkap interaksi x dan z?",
+          [
+            "Tambahkan fitur xz",
+            "Hapus kedua fitur"
+          ],
+          "Perkalian memberi fitur yang bergantung pada dua nilai sekaligus."
+        ],
+        [
+          "Kinerja latih membaik saat derajat naik. Bagaimana memilih derajat?",
+          [
+            "Bandingkan pada validasi",
+            "Selalu gunakan derajat tertinggi"
+          ],
+          "Derajat tinggi bisa menyesuaikan derau."
+        ]
+      ],
+      "experiment": "Gunakan koefisien tetap untuk membandingkan 1 + 2x dengan 1 + 2x + x². Perhatikan bagaimana kontribusi kuadrat berubah di ujung rentang."
+    }
+  },
+  "ml-lanjut/svm": {
+    "title": "Support Vector Machine dan Margin",
+    "source": "https://scikit-learn.org/stable/modules/svm.html",
+    "prereq": "Vektor, Matriks dan Prediksi",
+    "label": "Posisi x untuk kelas positif",
+    "bounds": [
+      0,
+      8,
+      3
+    ],
+    "concept": "SVM linear mencari pemisah dengan margin lebar sambil mengendalikan pelanggaran margin. Skor bertanda mengukur sisi tempat contoh berada.",
+    "task": "Untuk kelas +1 dan skor x − 3, hitung hinge loss = maksimum antara 0 dan 1 dikurangi skor. Lihat perbedaan antara melewati batas kelas dan memenuhi margin.",
+    "note": "Skor keputusan SVM belum berupa probabilitas. Simulasi menggunakan pemisah tetap.",
+    "example": [
+      "Mengapa titik tepat di batas memiliki kerugian 1?",
+      "Di x = 3 skor nol. Titik belum mencapai margin satu sehingga hinge loss bernilai 1."
+    ],
+    "checks": [
+      [
+        "Semua titik di luar margin pada sisi yang benar memberi hinge loss nol.",
+        true,
+        "Skor bertanda minimal satu membuat suku pelanggaran tidak positif."
+      ],
+      [
+        "Skor negatif pada kelas positif menghasilkan hinge loss lebih dari satu.",
+        true,
+        "Mengurangi bilangan negatif menambah nilai."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa ambang skor bertanda agar hinge loss nol?",
+        [
+          "Minimal 1",
+          "Minimal 0",
+          "Tepat −1"
+        ],
+        "Persamaan 1 dikurangi skor harus tidak positif."
+      ],
+      [
+        "Apa arah normal batas linear?",
+        [
+          "Vektor bobot",
+          "Indeks contoh",
+          "Ukuran sampel"
+        ],
+        "Bobot tegak lurus permukaan dengan skor tetap."
+      ]
+    ],
+    "practice": {
+      "foundation": "vektor",
+      "insight": "Skor bertanda minimal satu membuat suku pelanggaran tidak positif.",
+      "calculations": [
+        [
+          "Hinge loss untuk skor bertanda −2",
+          3,
+          "1 − (−2)"
+        ],
+        [
+          "Hinge loss untuk skor bertanda 3",
+          0,
+          "max(0, 1 − 3)"
+        ]
+      ],
+      "cases": [
+        [
+          "Titik yang tepat memenuhi margin positif?",
+          [
+            "x = 4",
+            "x = 3"
+          ],
+          "Margin terpenuhi ketika x − 3 mencapai satu."
+        ],
+        [
+          "Label benar tetapi skor bertanda 0,4. Apa statusnya?",
+          [
+            "Masih melanggar margin",
+            "Sudah bebas kerugian"
+          ],
+          "Skor positif belum mencapai satu."
+        ]
+      ],
+      "experiment": "Untuk kelas +1 dan skor x − 3, hitung hinge loss = maksimum antara 0 dan 1 dikurangi skor. Lihat perbedaan antara melewati batas kelas dan memenuhi margin."
+    }
+  },
+  "ml-lanjut/kernel-rbf": {
+    "title": "Kernel Radial Basis Function",
+    "source": "https://scikit-learn.org/stable/modules/metrics.html",
+    "prereq": "Support Vector Machine dan Margin",
+    "label": "Jarak antartitik",
+    "bounds": [
+      0,
+      6,
+      2
+    ],
+    "concept": "Kernel RBF mengubah kuadrat jarak menjadi kemiripan lokal. Parameter gamma mengatur seberapa cepat pengaruh sebuah titik berkurang.",
+    "task": "Bandingkan exp(−γd²) pada tiga gamma untuk jarak d yang sama. Nilai gamma besar membuat kemiripan turun lebih cepat saat jarak meningkat.",
+    "note": "Kernel sangat peka terhadap skala fitur. Gamma yang sesuai pada satu skala belum tentu sesuai setelah perubahan satuan.",
+    "example": [
+      "Apa hasil ketika kedua titik berimpit?",
+      "Jarak nol membuat eksponen nol untuk semua gamma positif. Ketiga kemiripan bernilai satu."
+    ],
+    "checks": [
+      [
+        "Gamma besar memperluas jangkauan kemiripan tinggi.",
+        false,
+        "Untuk jarak positif yang sama, gamma besar membuat eksponen lebih negatif."
+      ],
+      [
+        "Kernel RBF bernilai negatif untuk jarak besar.",
+        false,
+        "Eksponensial bilangan riil selalu positif."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa nilai RBF maksimum untuk gamma positif?",
+        [
+          "1",
+          "Tak terbatas",
+          "0"
+        ],
+        "Eksponen tak positif mencapai nol pada jarak nol."
+      ],
+      [
+        "Apa efek gamma mendekati nol untuk jarak tetap?",
+        [
+          "Kemiripan mendekati satu",
+          "Menjadi sangat negatif",
+          "Menuju tak hingga"
+        ],
+        "Eksponen mendekati nol."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Untuk jarak positif yang sama, gamma besar membuat eksponen lebih negatif.",
+      "calculations": [
+        [
+          "Kuadrat jarak untuk jarak 3",
+          9,
+          "3²"
+        ],
+        [
+          "Nilai exp(−γd²) saat d = 0",
+          1,
+          "exp(0)"
+        ]
+      ],
+      "cases": [
+        [
+          "Ketika jarak naik dan gamma tetap positif, kemiripan?",
+          [
+            "Menurun",
+            "Meningkat"
+          ],
+          "Eksponen makin negatif sehingga kemiripan menyusut."
+        ],
+        [
+          "Dua titik sama jauh dari pusat. Bagaimana nilai RBF untuk gamma sama?",
+          [
+            "Sama",
+            "Ditentukan label"
+          ],
+          "Kernel ini hanya memakai kuadrat jarak."
+        ]
+      ],
+      "experiment": "Bandingkan exp(−γd²) pada tiga gamma untuk jarak d yang sama. Nilai gamma besar membuat kemiripan turun lebih cepat saat jarak meningkat."
+    }
+  },
+  "ml-lanjut/bagging": {
+    "title": "Bootstrap dan Bagging",
+    "source": "https://scikit-learn.org/stable/modules/ensemble.html",
+    "prereq": "Decision Tree dan rata-rata",
+    "label": "Prediksi model ketiga",
+    "bounds": [
+      0,
+      20,
+      12
+    ],
+    "concept": "Bagging melatih beberapa model pada sampel bootstrap dan menggabungkan hasilnya. Sampel bootstrap biasa diambil dengan pengembalian sehingga satu baris dapat muncul berulang.",
+    "task": "Untuk regresi, gabungkan prediksi 8, 10, dan satu nilai yang dapat diubah. Bandingkan prediksi rata-rata dengan target 10 dan hitung galat absolutnya.",
+    "note": "Prediksi tiga model ditentukan untuk ilustrasi. Jika semua model melakukan kesalahan serupa, merata-ratakan keluaran tidak menghilangkan kesalahan bersama.",
+    "example": [
+      "Bagaimana perubahan 3 satuan pada satu prediksi memengaruhi gabungan?",
+      "Dengan tiga bobot sama, perubahan gabungan hanya 3/3 = 1 satuan."
+    ],
+    "checks": [
+      [
+        "Bootstrap memungkinkan satu contoh terambil lebih dari sekali.",
+        true,
+        "Setelah satu undian, contoh tetap tersedia pada undian berikutnya."
+      ],
+      [
+        "Bagging harus melatih model secara berurutan berdasarkan residual sebelumnya.",
+        false,
+        "Setiap model dapat dilatih terpisah pada sampelnya."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang mendorong manfaat perataan?",
+        [
+          "Kesalahan yang tidak selalu searah",
+          "Semua model identik",
+          "Urutan nama model"
+        ],
+        "Sebagian galat dapat saling mengimbangi."
+      ],
+      [
+        "Jika satu dari empat prediksi naik 8, berapa kenaikan rata-rata?",
+        [
+          "2",
+          "4",
+          "8"
+        ],
+        "Perubahan dibagi jumlah prediksi."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Setelah satu undian, contoh tetap tersedia pada undian berikutnya.",
+      "calculations": [
+        [
+          "Rata-rata prediksi 3, 4, 8",
+          5,
+          "15 ÷ 3"
+        ],
+        [
+          "Banyak undian untuk 4 sampel bootstrap masing-masing 20 baris",
+          80,
+          "4 × 20"
+        ]
+      ],
+      "cases": [
+        [
+          "Penggabungan standar untuk bagging regresi?",
+          [
+            "Rata-rata prediksi",
+            "Nilai terbesar"
+          ],
+          "Rata-rata menggabungkan semua nilai dengan bobot sama."
+        ],
+        [
+          "Prediksi semua model sama. Apa dampak merata-ratakan?",
+          [
+            "Hasil tetap",
+            "Galat pasti hilang"
+          ],
+          "Rata-rata nilai identik adalah nilai itu sendiri."
+        ]
+      ],
+      "experiment": "Untuk regresi, gabungkan prediksi 8, 10, dan satu nilai yang dapat diubah. Bandingkan prediksi rata-rata dengan target 10 dan hitung galat absolutnya."
+    }
+  },
+  "ml-lanjut/adaboost": {
+    "title": "AdaBoost dan Bobot Contoh",
+    "source": "https://scikit-learn.org/stable/modules/ensemble.html",
+    "prereq": "Decision Tree dan peluang",
+    "label": "Galat berbobot (%)",
+    "bounds": [
+      1,
+      49,
+      20
+    ],
+    "concept": "AdaBoost menaikkan perhatian pada contoh yang salah pada putaran sebelumnya. Dalam klasifikasi biner, pengaruh model lemah bergantung pada galat berbobotnya.",
+    "task": "Hitung bobot suara α = ½ ln((1 − e)/e). Untuk contoh salah, bobot dikali exp(α), sedangkan contoh benar dikali exp(−α) sebelum normalisasi.",
+    "note": "Rumus memakai label ±1 dan laju belajar satu. Galat nol dan galat minimal setengah memerlukan penanganan khusus.",
+    "example": [
+      "Jika e = 0,2, bagaimana perbandingan kedua faktor?",
+      "Rasio faktor salah terhadap benar adalah exp(2α) = 0,8/0,2 = 4. Sampel salah mendapat penekanan relatif empat kali."
+    ],
+    "checks": [
+      [
+        "Bobot suara mengecil saat galat mendekati setengah dari bawah.",
+        true,
+        "Rasio (1 − e)/e mendekati satu sehingga logaritmanya mendekati nol."
+      ],
+      [
+        "Contoh benar memperoleh faktor lebih besar daripada contoh salah saat α positif.",
+        false,
+        "Eksponensial negatif lebih kecil daripada eksponensial positif."
+      ]
+    ],
+    "choices": [
+      [
+        "Untuk label ±1, agregasi memakai apa?",
+        [
+          "Suara berbobot",
+          "Suara terakhir",
+          "Pohon paling dalam"
+        ],
+        "Setiap pembelajar menyumbang sesuai koefisiennya."
+      ],
+      [
+        "Mengapa bobot dinormalisasi setelah diperbarui?",
+        [
+          "Agar jumlahnya satu",
+          "Agar semua sama",
+          "Agar semua negatif"
+        ],
+        "Bobot digunakan sebagai distribusi atas contoh."
+      ]
+    ],
+    "practice": {
+      "foundation": "log",
+      "insight": "Rasio (1 − e)/e mendekati satu sehingga logaritmanya mendekati nol.",
+      "calculations": [
+        [
+          "Rasio (1 − e)/e untuk e = 0,25",
+          3,
+          "0,75 ÷ 0,25"
+        ],
+        [
+          "Galat berbobot jika dua contoh salah memiliki bobot 0,1 dan 0,2 dari total satu",
+          0.3,
+          "0,1 + 0,2"
+        ]
+      ],
+      "cases": [
+        [
+          "Contoh yang bobot relatifnya naik?",
+          [
+            "Salah klasifikasi",
+            "Benar klasifikasi"
+          ],
+          "Faktor untuk kesalahan lebih besar."
+        ],
+        [
+          "Galat pembelajar biner tepat 50%. Berapa bobot suara menurut rumus?",
+          [
+            "Nol",
+            "Satu"
+          ],
+          "Logaritma satu bernilai nol."
+        ]
+      ],
+      "experiment": "Hitung bobot suara α = ½ ln((1 − e)/e). Untuk contoh salah, bobot dikali exp(α), sedangkan contoh benar dikali exp(−α) sebelum normalisasi."
+    }
+  },
+  "ml-lanjut/gradient-boosting": {
+    "title": "Gradient Boosting untuk Regresi",
+    "source": "https://scikit-learn.org/stable/modules/ensemble.html",
+    "prereq": "Regresi dan galat kuadrat",
+    "label": "Laju belajar (%)",
+    "bounds": [
+      0,
+      100,
+      30
+    ],
+    "concept": "Gradient boosting menambahkan model kecil secara bertahap untuk memperbaiki prediksi sebelumnya. Pada setengah galat kuadrat, gradien negatif sama dengan residual.",
+    "task": "Target 12, prediksi awal 4 dan koreksi pohon 6. Kalikan koreksi dengan laju belajar lalu tambahkan ke prediksi awal. Amati sisa galat.",
+    "note": "Pohon pendamping hanya mendekati residual. Fungsi kerugian lain menghasilkan sasaran koreksi yang berbeda.",
+    "example": [
+      "Apa prediksi baru jika laju belajar 50%?",
+      "Koreksi efektif 0,5 × 6 = 3, sehingga prediksi menjadi 7 dan residualnya 5."
+    ],
+    "checks": [
+      [
+        "Semua pohon boosting dilatih secara independen pada sasaran identik.",
+        false,
+        "Sasaran koreksi bergantung pada hasil tahap sebelumnya."
+      ],
+      [
+        "Gradien negatif memberi arah perbaikan lokal.",
+        true,
+        "Langkah yang cukup kecil menurunkan fungsi mulus pada gradien tak nol."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa akibat laju belajar nol pada satu tahap?",
+        [
+          "Prediksi tetap",
+          "Koreksi penuh",
+          "Galat selalu nol"
+        ],
+        "Pengali koreksi nol."
+      ],
+      [
+        "Jika target telah tercapai, berapa residual?",
+        [
+          "0",
+          "1",
+          "Sama dengan target"
+        ],
+        "Prediksi dan aktual berimpit."
+      ]
+    ],
+    "practice": {
+      "foundation": "gradien",
+      "insight": "Sasaran koreksi bergantung pada hasil tahap sebelumnya.",
+      "calculations": [
+        [
+          "Residual untuk aktual 7 dan prediksi 10",
+          -3,
+          "7 − 10"
+        ],
+        [
+          "Prediksi baru dari 10 dengan koreksi −4 dan laju 0,25",
+          9,
+          "10 − 1"
+        ]
+      ],
+      "cases": [
+        [
+          "Untuk setengah galat kuadrat, target koreksi ideal?",
+          [
+            "Aktual dikurangi prediksi",
+            "Prediksi dikurangi aktual"
+          ],
+          "Turunan terhadap prediksi adalah prediksi dikurangi aktual."
+        ],
+        [
+          "Koreksi positif terlalu besar. Bagaimana memperkecil langkah yang sama?",
+          [
+            "Turunkan laju belajar",
+            "Naikkan laju belajar"
+          ],
+          "Laju mengalikan koreksi setiap tahap."
+        ]
+      ],
+      "experiment": "Target 12, prediksi awal 4 dan koreksi pohon 6. Kalikan koreksi dengan laju belajar lalu tambahkan ke prediksi awal. Amati sisa galat."
+    }
+  },
+  "ml-lanjut/pca": {
+    "title": "Principal Component Analysis",
+    "source": "https://scikit-learn.org/stable/modules/decomposition.html",
+    "prereq": "Standardisasi, vektor dan matriks",
+    "label": "Varians komponen ketiga",
+    "bounds": [
+      0,
+      3,
+      1
+    ],
+    "concept": "PCA mencari arah saling tegak lurus yang menangkap variasi terbesar pada data yang dipusatkan. Rasio varians menjelaskan bagian variasi yang dipertahankan oleh proyeksi.",
+    "task": "Tiga komponen memiliki varians 9, 4, dan nilai pilihan. Hitung persentase kumulatif ketika mempertahankan satu, dua, atau tiga komponen.",
+    "note": "Varians tinggi belum menjamin kemampuan memisahkan kelas. Skala fitur ikut menentukan arah komponen.",
+    "example": [
+      "Jika varians ketiga nol, berapa informasi varians yang tertangkap dua komponen?",
+      "Keduanya menangkap 13 dari 13 satuan varians. Semua variasi sampel berada pada bidang dua dimensi."
+    ],
+    "checks": [
+      [
+        "PCA standar memerlukan label kelas.",
+        false,
+        "Arah utama dihitung dari variasi fitur tanpa memerlukan label."
+      ],
+      [
+        "Rasio varians komponen selalu negatif.",
+        false,
+        "Varians dan total positif menghasilkan rasio nonnegatif."
+      ]
+    ],
+    "choices": [
+      [
+        "Bagaimana hubungan arah komponen utama yang dipilih secara ortonormal?",
+        [
+          "Tegak lurus",
+          "Selalu sama",
+          "Sejajar"
+        ],
+        "Basis komponen memiliki hasil kali titik nol antararah."
+      ],
+      [
+        "Apa arti rasio kumulatif 0,95?",
+        [
+          "95% variasi data terwakili",
+          "95% label benar",
+          "5% fitur selalu tersisa"
+        ],
+        "Ukuran ini merangkum varians dan tidak mengukur akurasi."
+      ]
+    ],
+    "practice": {
+      "foundation": "matriks",
+      "insight": "Arah utama dihitung dari variasi fitur tanpa memerlukan label.",
+      "calculations": [
+        [
+          "Rasio varians utama untuk varians 6, 3, 1",
+          0.6,
+          "6 ÷ 10"
+        ],
+        [
+          "Persentase kumulatif dua komponen pertama untuk 6, 3, 1",
+          90,
+          "100 × 9 ÷ 10"
+        ]
+      ],
+      "cases": [
+        [
+          "Penyebut rasio varians komponen?",
+          [
+            "Jumlah seluruh varians komponen",
+            "Jumlah label"
+          ],
+          "Semua komponen menyumbang pada variasi total."
+        ],
+        [
+          "Komponen kecil membedakan dua kelas. Apa risiko membuangnya?",
+          [
+            "Klasifikasi dapat memburuk",
+            "Akurasi pasti tetap"
+          ],
+          "PCA tidak mengoptimalkan pemisahan label."
+        ]
+      ],
+      "experiment": "Tiga komponen memiliki varians 9, 4, dan nilai pilihan. Hitung persentase kumulatif ketika mempertahankan satu, dua, atau tiga komponen."
+    }
+  },
+  "ml-lanjut/seleksi-fitur": {
+    "title": "Seleksi Fitur dengan Ambang Varians",
+    "source": "https://scikit-learn.org/stable/modules/feature_selection.html",
+    "prereq": "Statistika deskriptif dan validasi silang",
+    "label": "Ambang varians",
+    "bounds": [
+      0,
+      6,
+      1
+    ],
+    "concept": "Penyaringan varians membuang kolom yang hampir tidak berubah. Metode ini melihat penyebaran fitur tanpa memeriksa target.",
+    "task": "Tiga fitur memiliki varians 0, 2, dan 5. Hanya nilai yang lebih besar secara ketat daripada ambang yang dipertahankan. Bandingkan jumlah fitur lolos dan gugur.",
+    "note": "Fitur langka dapat sangat informatif. Jika semua fitur gugur, model memerlukan ambang baru atau fitur lain.",
+    "example": [
+      "Apa yang terjadi jika ambang tepat 2?",
+      "Kolom bervarians 2 ikut gugur karena syaratnya lebih besar. Hanya kolom bervarians 5 yang bertahan."
+    ],
+    "checks": [
+      [
+        "Fitur konstan memiliki varians nol.",
+        true,
+        "Semua nilai sama dengan rata-ratanya sehingga setiap deviasi nol."
+      ],
+      [
+        "Varians di atas ambang menjamin fitur relevan dengan label.",
+        false,
+        "Fitur bervariasi bisa berupa derau."
+      ]
+    ],
+    "choices": [
+      [
+        "Ambang nol mempertahankan kolom seperti apa?",
+        [
+          "Varians positif",
+          "Hanya konstan",
+          "Semua termasuk konstan"
+        ],
+        "Syaratnya lebih besar secara ketat."
+      ],
+      [
+        "Apa pengaruh menaikkan ambang?",
+        [
+          "Jumlah lolos tidak bertambah",
+          "Selalu makin banyak fitur",
+          "Semua varians berubah"
+        ],
+        "Himpunan yang memenuhi ambang lebih tinggi adalah bagian dari himpunan semula."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Semua nilai sama dengan rata-ratanya sehingga setiap deviasi nol.",
+      "calculations": [
+        [
+          "Fitur lolos jika varians 1, 2, 3 dan ambang 1",
+          2,
+          "Dua nilai lebih besar dari satu"
+        ],
+        [
+          "Varians kolom berisi 7, 7, 7",
+          0,
+          "Semua deviasi nol"
+        ]
+      ],
+      "cases": [
+        [
+          "Sumber untuk memilih fitur sebelum evaluasi?",
+          [
+            "Data latih",
+            "Seluruh data termasuk uji"
+          ],
+          "Seleksi adalah bagian dari proses pelatihan."
+        ],
+        [
+          "Semua fitur sudah distandardisasi ke varians satu. Bisakah ambang tunggal mengurutkan kepentingannya?",
+          [
+            "Tidak",
+            "Ya, selalu"
+          ],
+          "Semua nilai varians kini sama."
+        ]
+      ],
+      "experiment": "Tiga fitur memiliki varians 0, 2, dan 5. Hanya nilai yang lebih besar secara ketat daripada ambang yang dipertahankan. Bandingkan jumlah fitur lolos dan gugur."
+    }
+  },
+  "ml-lanjut/dbscan": {
+    "title": "DBSCAN dan Kepadatan Lokal",
+    "source": "https://scikit-learn.org/stable/modules/clustering.html",
+    "prereq": "Ukuran Jarak dan Kemiripan",
+    "label": "Radius ε",
+    "bounds": [
+      0,
+      6,
+      2
+    ],
+    "concept": "DBSCAN membentuk kelompok dari wilayah padat yang terhubung. Titik inti memiliki cukup banyak sampel di dalam radiusnya, termasuk dirinya sendiri dalam konvensi ini.",
+    "task": "Pada garis bilangan terdapat titik 0, 1, 2, 6 dan 10. Untuk minimum tiga sampel, hitung tetangga tiap titik lalu bedakan titik inti, batas, dan derau.",
+    "note": "Titik batas harus berada dalam radius suatu inti. Status derau dapat berubah saat skala atau parameter berubah.",
+    "example": [
+      "Pada radius satu, mengapa titik nol bukan derau?",
+      "Titik nol hanya mencakup dua sampel tetapi berada di dekat inti 1 yang mencakup tiga sampel. Jadi titik nol merupakan titik batas."
+    ],
+    "checks": [
+      [
+        "Semua titik yang bukan inti otomatis derau.",
+        false,
+        "Titik yang cukup dekat dengan inti masih dapat menjadi titik batas."
+      ],
+      [
+        "DBSCAN memerlukan jumlah kelompok di awal.",
+        false,
+        "Jumlah muncul dari wilayah padat yang terhubung."
+      ]
+    ],
+    "choices": [
+      [
+        "Parameter yang mengatur jangkauan tetangga?",
+        [
+          "Epsilon",
+          "Jumlah kelas",
+          "Koefisien regresi"
+        ],
+        "Radius menentukan titik yang terjangkau."
+      ],
+      [
+        "Jika radius naik dan minimum tetap, apa yang terjadi pada jumlah tetangga titik tetap?",
+        [
+          "Tidak berkurang",
+          "Pasti turun",
+          "Selalu nol"
+        ],
+        "Lingkungan lama tercakup dalam lingkungan baru."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Titik yang cukup dekat dengan inti masih dapat menjadi titik batas.",
+      "calculations": [
+        [
+          "Jumlah tetangga titik 2 termasuk dirinya pada 1, 2, 3, 8 dengan radius 1",
+          3,
+          "Titik 1, 2, 3"
+        ],
+        [
+          "Jumlah inti dari tiga titik saling berjarak maksimal satu jika radius 1 dan minimum 4",
+          0,
+          "Hanya tiga contoh tersedia"
+        ]
+      ],
+      "cases": [
+        [
+          "Sampel yang ikut dihitung dalam lingkungannya sendiri?",
+          [
+            "Titik pusat",
+            "Hanya titik lain"
+          ],
+          "Konvensi yang dipakai memasukkan titik itu sendiri."
+        ],
+        [
+          "Radius terlalu kecil untuk menjangkau siapa pun selain diri sendiri dan minimum tiga. Hasilnya?",
+          [
+            "Semua derau",
+            "Semua inti"
+          ],
+          "Tak ada titik yang memenuhi jumlah minimum."
+        ]
+      ],
+      "experiment": "Pada garis bilangan terdapat titik 0, 1, 2, 6 dan 10. Untuk minimum tiga sampel, hitung tetangga tiap titik lalu bedakan titik inti, batas, dan derau."
+    }
+  },
+  "ml-lanjut/hierarkis": {
+    "title": "Clustering Hierarkis dan Linkage",
+    "source": "https://scikit-learn.org/stable/modules/clustering.html",
+    "prereq": "Ukuran Jarak dan Kemiripan",
+    "label": "Posisi titik terakhir",
+    "bounds": [
+      5,
+      12,
+      8
+    ],
+    "concept": "Pengelompokan aglomeratif menyatukan kelompok secara bertahap. Linkage menentukan cara meringkas jarak antarpasangan anggota dua kelompok.",
+    "task": "Kelompok kiri berisi 0 dan 2, kelompok kanan 5 dan x. Hitung empat jarak silang. Bandingkan minimum, rata-rata, dan maksimum sebagai tiga pilihan linkage.",
+    "note": "Satu jarak kecil dapat menghubungkan kelompok yang memanjang pada single linkage. Dendrogram juga bergantung pada metrik dasar.",
+    "example": [
+      "Ketika x = 9, berapa complete linkage?",
+      "Empat jaraknya 5, 9, 3, dan 7. Nilai terbesar adalah 9, meskipun pasangan terdekat hanya berjarak 3."
+    ],
+    "checks": [
+      [
+        "Single linkage memakai pasangan terdekat.",
+        true,
+        "Definisinya adalah minimum jarak lintas kelompok."
+      ],
+      [
+        "Complete linkage ditentukan jarak terkecil.",
+        false,
+        "Complete linkage memakai jarak terbesar."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa bentuk hasil penggabungan bertingkat?",
+        [
+          "Dendrogram",
+          "Kurva ROC",
+          "Matriks kebingungan"
+        ],
+        "Dendrogram menampilkan riwayat penggabungan."
+      ],
+      [
+        "Proses aglomeratif dimulai dari apa pada versi standar?",
+        [
+          "Setiap titik sebagai kelompok",
+          "Satu kelompok penuh",
+          "Hanya dua pusat"
+        ],
+        "Kelompok kecil disatukan bertahap."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Definisinya adalah minimum jarak lintas kelompok.",
+      "calculations": [
+        [
+          "Single linkage dari jarak 3, 5, 7",
+          3,
+          "Minimum"
+        ],
+        [
+          "Average linkage dari jarak 3, 5, 7",
+          5,
+          "15 ÷ 3"
+        ]
+      ],
+      "cases": [
+        [
+          "Ukuran yang mempertimbangkan seluruh pasangan secara rata?",
+          [
+            "Average linkage",
+            "Complete linkage"
+          ],
+          "Average linkage merata-ratakan jarak silang."
+        ],
+        [
+          "Satu pasangan dekat menghubungkan dua kelompok panjang. Metode mana paling peka?",
+          [
+            "Single linkage",
+            "Complete linkage"
+          ],
+          "Hanya jarak minimum menentukan penyatuan."
+        ]
+      ],
+      "experiment": "Kelompok kiri berisi 0 dan 2, kelompok kanan 5 dan x. Hitung empat jarak silang. Bandingkan minimum, rata-rata, dan maksimum sebagai tiga pilihan linkage."
+    }
+  },
+  "ml-lanjut/gmm": {
+    "title": "Gaussian Mixture Model",
+    "source": "https://scikit-learn.org/stable/modules/mixture.html",
+    "prereq": "Peluang bersyarat dan clustering",
+    "label": "Posisi pengamatan",
+    "bounds": [
+      0,
+      10,
+      4
+    ],
+    "concept": "Model campuran Gaussian menggabungkan beberapa distribusi dengan bobot tertentu. Tanggung jawab komponen adalah peluang keanggotaan bersyarat setelah melihat pengamatan.",
+    "task": "Dua komponen berbobot sama berpusat di 3 dan 7 dengan simpangan baku 2. Normalkan kedua kepadatan relatif untuk melihat pergeseran peluang keanggotaan.",
+    "note": "Kedua simpangan baku dan prior sengaja disamakan. Mengubah keduanya dapat memindahkan batas keputusan.",
+    "example": [
+      "Mengapa pengamatan 5 terbagi rata?",
+      "Jarak ke kedua pusat sama, begitu juga bobot dan simpangan baku. Kedua komponen menyumbang peluang 0,5."
+    ],
+    "checks": [
+      [
+        "Satu titik dapat memiliki peluang positif pada dua komponen.",
+        true,
+        "Kepadatan Gaussian saling bertumpang tindih sehingga keanggotaan bersifat lunak."
+      ],
+      [
+        "Komponen dengan bobot nol selalu mendominasi.",
+        false,
+        "Kontribusinya nol jika kepadatan berhingga."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa jumlah peluang keanggotaan semua komponen pada satu titik?",
+        [
+          "1",
+          "Jumlah titik",
+          "Jumlah dimensi"
+        ],
+        "Normalisasi membagi setiap kontribusi dengan total."
+      ],
+      [
+        "Apa yang mengatur lebar Gaussian satu dimensi?",
+        [
+          "Simpangan baku",
+          "Nama kelas",
+          "Nomor komponen"
+        ],
+        "Simpangan baku menentukan sebaran."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Kepadatan Gaussian saling bertumpang tindih sehingga keanggotaan bersifat lunak.",
+      "calculations": [
+        [
+          "Tanggung jawab komponen pertama jika kontribusinya 3 dan lainnya 1",
+          0.75,
+          "3 ÷ 4"
+        ],
+        [
+          "Peluang komponen kedua jika yang pertama 0,8 dan hanya ada dua",
+          0.2,
+          "1 − 0,8"
+        ]
+      ],
+      "cases": [
+        [
+          "Untuk titik 3, komponen yang lebih mungkin?",
+          [
+            "Pusat 3",
+            "Pusat 7"
+          ],
+          "Kepadatan terbesar untuk komponen pertama terjadi di pusat 3."
+        ],
+        [
+          "Dua kepadatan sama, tetapi bobot pertama lebih tinggi. Siapa lebih mungkin?",
+          [
+            "Komponen pertama",
+            "Keduanya selalu sama"
+          ],
+          "Kepadatan dikalikan bobot sebelum normalisasi."
+        ]
+      ],
+      "experiment": "Dua komponen berbobot sama berpusat di 3 dan 7 dengan simpangan baku 2. Normalkan kedua kepadatan relatif untuk melihat pergeseran peluang keanggotaan."
+    }
+  },
+  "ml-lanjut/anomali": {
+    "title": "Deteksi Anomali dengan Skor Jarak",
+    "source": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+    "prereq": "K-Nearest Neighbors",
+    "label": "Lokasi pengamatan baru",
+    "bounds": [
+      0,
+      16,
+      10
+    ],
+    "concept": "Skor anomali mengukur seberapa tidak lazim sebuah pengamatan terhadap data acuan. Salah satu pendekatan memakai jarak ke tetangga terdekat.",
+    "task": "Gunakan titik acuan 2, 3, 5 dan 6. Cari dua jarak terkecil dari lokasi baru. Tandai pengamatan jika rata-rata keduanya lebih besar dari 3.",
+    "note": "Ambang dipilih untuk ilustrasi. Anomali bisa merupakan kejadian sah yang membutuhkan pemeriksaan lebih lanjut.",
+    "example": [
+      "Apakah titik 9 ditandai?",
+      "Dua jarak terkecil adalah 3 dan 4. Rata-ratanya 3,5 sehingga melewati ambang."
+    ],
+    "checks": [
+      [
+        "Semua anomali boleh langsung dihapus.",
+        false,
+        "Kejadian langka dapat mewakili informasi yang justru hendak ditemukan."
+      ],
+      [
+        "Pengamatan yang jauh dari kedua tetangga mendapat skor lebih tinggi daripada yang dekat dengan keduanya.",
+        true,
+        "Skor adalah rata-rata dua jarak tersebut."
+      ]
+    ],
+    "choices": [
+      [
+        "Jika skor sama dengan ambang pada ilustrasi ini, bagaimana hasilnya?",
+        [
+          "Tidak ditandai",
+          "Ditandai dua kali",
+          "Dihapus"
+        ],
+        "Syaratnya lebih besar secara ketat."
+      ],
+      [
+        "Apa yang perlu disiapkan untuk menilai titik baru?",
+        [
+          "Sampel acuan",
+          "Jawaban masa depan",
+          "Urutan nama"
+        ],
+        "Jarak dihitung terhadap acuan."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Kejadian langka dapat mewakili informasi yang justru hendak ditemukan.",
+      "calculations": [
+        [
+          "Rata-rata dua jarak terkecil dari 4, 2, 8",
+          3,
+          "(2 + 4) ÷ 2"
+        ],
+        [
+          "Banyak skor yang melebihi 3 dari 1, 3, 4, 6",
+          2,
+          "Skor 4 dan 6"
+        ]
+      ],
+      "cases": [
+        [
+          "Saat titik makin jauh dari seluruh acuan, skor jaraknya?",
+          [
+            "Meningkat",
+            "Menurun"
+          ],
+          "Rata-rata ikut naik ketika kedua jarak terkecil naik."
+        ],
+        [
+          "Kelompok kecil berisi transaksi sah ditandai. Apa langkah berikutnya?",
+          [
+            "Periksa konteks kelompok",
+            "Langsung hapus semuanya"
+          ],
+          "Kelangkaan belum membuktikan kesalahan."
+        ]
+      ],
+      "experiment": "Gunakan titik acuan 2, 3, 5 dan 6. Cari dua jarak terkecil dari lokasi baru. Tandai pengamatan jika rata-rata keduanya lebih besar dari 3."
+    }
+  },
+  "ml-lanjut/pencarian-parameter": {
+    "title": "Grid Search dan Anggaran Pelatihan",
+    "source": "https://scikit-learn.org/stable/modules/grid_search.html",
+    "prereq": "Validasi Silang K-Fold",
+    "label": "Banyak pilihan kedalaman",
+    "bounds": [
+      1,
+      10,
+      4
+    ],
+    "concept": "Grid search mencoba seluruh kombinasi nilai hiperparameter pada kisi yang ditentukan. Validasi silang memperkirakan performa tiap kombinasi.",
+    "task": "Gabungkan pilihan kedalaman dengan tiga ukuran daun dan lima lipatan. Hitung kandidat, pelatihan validasi, lalu total setelah satu pelatihan ulang model terbaik.",
+    "note": "Kandidat terbaik pada kisi belum tentu optimal di luar rentang. Gunakan data uji terpisah untuk penilaian akhir.",
+    "example": [
+      "Jika tersedia dua kedalaman, berapa kali model dilatih?",
+      "Ada 2 × 3 = 6 kandidat. Lima lipatan memerlukan 30 pelatihan ditambah satu pelatihan akhir sehingga totalnya 31."
+    ],
+    "checks": [
+      [
+        "Menambah jumlah lipatan meningkatkan jumlah pelatihan per kandidat.",
+        true,
+        "Setiap lipatan membutuhkan model tersendiri."
+      ],
+      [
+        "Kisi terbatas menjamin optimum global di semua nilai kontinu.",
+        false,
+        "Pencarian hanya mencoba kandidat yang dicantumkan."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa banyak model akhir jika hanya kandidat terbaik dilatih ulang satu kali?",
+        [
+          "Satu",
+          "Sebanyak lipatan",
+          "Sebanyak kandidat"
+        ],
+        "Hanya konfigurasi terpilih dilatih ulang."
+      ],
+      [
+        "Apa dampak menambah satu pilihan pada satu parameter?",
+        [
+          "Jumlah kombinasi meningkat",
+          "Jumlah lipatan wajib berubah",
+          "Data uji berubah"
+        ],
+        "Nilai baru dipasangkan dengan pilihan parameter lain."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Setiap lipatan membutuhkan model tersendiri.",
+      "calculations": [
+        [
+          "Jumlah kombinasi 4 kedalaman dan 5 ukuran daun",
+          20,
+          "4 × 5"
+        ],
+        [
+          "Pelatihan untuk 6 kandidat dan 4 lipatan tanpa pelatihan akhir",
+          24,
+          "6 × 4"
+        ]
+      ],
+      "cases": [
+        [
+          "Dasar pemilihan kandidat?",
+          [
+            "Skor validasi",
+            "Skor uji akhir"
+          ],
+          "Skor validasi dipakai sebelum evaluasi uji."
+        ],
+        [
+          "Dua parameter masing-masing bertambah dua kali pilihan. Ukuran kisi menjadi berapa kali?",
+          [
+            "Empat",
+            "Dua"
+          ],
+          "Kedua jumlah pilihan dikalikan."
+        ]
+      ],
+      "experiment": "Gabungkan pilihan kedalaman dengan tiga ukuran daun dan lima lipatan. Hitung kandidat, pelatihan validasi, lalu total setelah satu pelatihan ulang model terbaik."
+    }
+  },
+  "ml-lanjut/kurva-belajar": {
+    "title": "Kurva Belajar dan Generalisasi",
+    "source": "https://scikit-learn.org/stable/modules/learning_curve.html",
+    "prereq": "Bias dan Varians",
+    "label": "Akurasi validasi pada sampel besar (%)",
+    "bounds": [
+      50,
+      95,
+      85
+    ],
+    "concept": "Kurva belajar membandingkan skor pelatihan dan validasi ketika ukuran data latih bertambah. Jarak antarkurva membantu menilai apakah tambahan data layak dicoba.",
+    "task": "Pada sampel kecil, skor latih dan validasi 98% dan 65%. Pada sampel besar, skor latih 95%. Atur skor validasi akhir untuk membandingkan kedua kesenjangan.",
+    "note": "Dua ukuran sampel hanya memberi gambaran awal. Ulangi pembagian dan gunakan beberapa ukuran untuk menilai pola yang konsisten.",
+    "example": [
+      "Apakah kesenjangan kecil selalu menandakan model baik?",
+      "Jika kedua skor hanya 55%, kesenjangan nol tetapi kinerja bisa rendah. Periksa juga tingkat skor terhadap pembanding sederhana."
+    ],
+    "checks": [
+      [
+        "Kesenjangan besar dapat menandakan overfitting.",
+        true,
+        "Model jauh lebih berhasil pada data yang dipakai untuk pelatihan."
+      ],
+      [
+        "Skor validasi wajib selalu naik ketika data bertambah.",
+        false,
+        "Komposisi sampel dapat menyebabkan fluktuasi."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa pembanding untuk skor validasi pada tiap ukuran?",
+        [
+          "Skor latih pada ukuran itu",
+          "Jumlah kolom",
+          "Nama algoritma"
+        ],
+        "Pasangan skor memperlihatkan kesenjangan generalisasi."
+      ],
+      [
+        "Bagaimana mengurangi pengaruh satu pembagian kebetulan?",
+        [
+          "Ulangi pembagian yang sesuai",
+          "Pilih hanya percobaan terbaik",
+          "Hapus skor rendah"
+        ],
+        "Sebaran pengulangan memberi gambaran kestabilan."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Model jauh lebih berhasil pada data yang dipakai untuk pelatihan.",
+      "calculations": [
+        [
+          "Selisih skor latih 92% dan validasi 75% dalam poin persentase",
+          17,
+          "92 − 75"
+        ],
+        [
+          "Tambahan contoh dari 200 ke 450",
+          250,
+          "450 − 200"
+        ]
+      ],
+      "cases": [
+        [
+          "Yang diubah pada sumbu ukuran data?",
+          [
+            "Jumlah contoh latih",
+            "Jumlah label kelas"
+          ],
+          "Kurva belajar mengukur perubahan kinerja menurut ukuran latihan."
+        ],
+        [
+          "Kedua kurva rendah dan mendatar. Apa yang layak dicoba?",
+          [
+            "Perbaiki representasi atau kapasitas",
+            "Asumsikan tambahan data pasti cukup"
+          ],
+          "Model bisa terlalu sederhana untuk menangkap pola."
+        ]
+      ],
+      "experiment": "Pada sampel kecil, skor latih dan validasi 98% dan 65%. Pada sampel besar, skor latih 95%. Atur skor validasi akhir untuk membandingkan kedua kesenjangan."
+    }
+  },
+  "ml-lanjut/kalibrasi": {
+    "title": "Kalibrasi Probabilitas",
+    "source": "https://scikit-learn.org/stable/modules/calibration.html",
+    "prereq": "Logistic Regression dan peluang",
+    "label": "Kejadian positif dalam 100 kasus",
+    "bounds": [
+      0,
+      100,
+      60
+    ],
+    "concept": "Model terkalibrasi menghasilkan peluang yang sesuai dengan frekuensi kejadian pada kelompok prediksi serupa. Akurasi klasifikasi saja tidak mengukur kesesuaian itu.",
+    "task": "Seratus kasus masing-masing diberi peluang 0,8. Ubah jumlah kejadian positif dan hitung selisih absolut antara frekuensi aktual dan prediksi dalam poin persentase.",
+    "note": "Satu kelompok skor belum cukup untuk menyimpulkan kalibrasi keseluruhan. Periksa kelompok lain pada data yang tidak dipakai melatih model.",
+    "example": [
+      "Jika hanya 50 kejadian positif, apa maknanya?",
+      "Prediksi 80% melebihi frekuensi 50% sebesar 30 poin persentase. Pada kelompok ini model terlalu yakin terhadap kelas positif."
+    ],
+    "checks": [
+      [
+        "Probabilitas 0,8 menjamin setiap kasus akan positif.",
+        false,
+        "Maknanya diuji melalui frekuensi pada banyak kasus serupa."
+      ],
+      [
+        "Model dapat terkalibrasi di satu kelompok dan meleset di kelompok lain.",
+        false,
+        "Frekuensi perlu diperiksa pada beberapa rentang peluang."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang dibandingkan pada diagram reliabilitas?",
+        [
+          "Rata-rata peluang dan frekuensi positif",
+          "Dua nomor baris",
+          "Dua ukuran data latih"
+        ],
+        "Kalibrasi menguji kesesuaian peluang dan kejadian."
+      ],
+      [
+        "Pola apa pada diagram reliabilitas ideal?",
+        [
+          "Garis diagonal",
+          "Semua skor nol",
+          "Garis vertikal"
+        ],
+        "Frekuensi teramati sama dengan peluang yang diperkirakan."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Maknanya diuji melalui frekuensi pada banyak kasus serupa.",
+      "calculations": [
+        [
+          "Frekuensi 18 positif dari 30 kasus",
+          0.6,
+          "18 ÷ 30"
+        ],
+        [
+          "Selisih absolut prediksi 70% dan aktual 50% dalam poin persentase",
+          20,
+          "70 − 50"
+        ]
+      ],
+      "cases": [
+        [
+          "Frekuensi yang sesuai dengan peluang 0,8?",
+          [
+            "80 dari 100",
+            "8 dari 100"
+          ],
+          "Delapan puluh persen berarti delapan puluh dari seratus dalam jangka panjang."
+        ],
+        [
+          "Semua skor naik tanpa mengubah urutan. Apakah kalibrasi dapat berubah?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Kalibrasi bergantung pada nilai peluang."
+        ]
+      ],
+      "experiment": "Seratus kasus masing-masing diberi peluang 0,8. Ubah jumlah kejadian positif dan hitung selisih absolut antara frekuensi aktual dan prediksi dalam poin persentase."
+    }
+  },
+  "ml-lanjut/biaya-kelas": {
+    "title": "Kelas Tidak Seimbang dan Biaya Kesalahan",
+    "source": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "prereq": "Precision, Recall dan F1",
+    "label": "Biaya satu negatif palsu",
+    "bounds": [
+      1,
+      15,
+      5
+    ],
+    "concept": "Dua model dengan akurasi serupa dapat memiliki konsekuensi operasional berbeda. Matriks biaya memberi bobot pada jenis kesalahan sesuai dampaknya.",
+    "task": "Kebijakan A menghasilkan 4 positif palsu dan 5 negatif palsu. Kebijakan B menghasilkan 16 positif palsu dan 1 negatif palsu. Setiap positif palsu berbiaya satu.",
+    "note": "Biaya diasumsikan seragam di dalam setiap jenis kesalahan. Kapasitas penanganan dan perbedaan dampak antarindividu belum dimodelkan.",
+    "example": [
+      "Pada biaya berapa kedua kebijakan setara?",
+      "Persamaan 4 + 5c = 16 + c memberi c = 3. Biaya keduanya 19, lalu kebijakan B menjadi lebih murah ketika c naik."
+    ],
+    "checks": [
+      [
+        "Kebijakan termurah dapat berubah tanpa perubahan prediksi.",
+        true,
+        "Bobot biaya mengubah kontribusi setiap kesalahan terhadap total."
+      ],
+      [
+        "Akurasi saja cukup untuk menentukan biaya dengan semua matriks biaya.",
+        false,
+        "Jenis kesalahan perlu diketahui saat biayanya berbeda."
+      ]
+    ],
+    "choices": [
+      [
+        "Kesalahan apa saat kasus positif dilewatkan?",
+        [
+          "Negatif palsu",
+          "Positif palsu",
+          "Negatif benar"
+        ],
+        "Prediksinya negatif padahal label aktual positif."
+      ],
+      [
+        "Jika semua biaya kesalahan sama, apa yang diminimalkan pada sampel tetap?",
+        [
+          "Jumlah kesalahan",
+          "Jumlah fitur",
+          "Ukuran kelas positif"
+        ],
+        "Biaya total sebanding dengan banyak kesalahan."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Bobot biaya mengubah kontribusi setiap kesalahan terhadap total.",
+      "calculations": [
+        [
+          "Biaya tiga negatif palsu dengan biaya satuan 7",
+          21,
+          "3 × 7"
+        ],
+        [
+          "Total biaya 2 positif palsu berbiaya 1 dan 4 negatif palsu berbiaya 3",
+          14,
+          "2 + 4 × 3"
+        ]
+      ],
+      "cases": [
+        [
+          "Saat negatif palsu sangat mahal, kebijakan yang diuntungkan?",
+          [
+            "B dengan satu kasus terlewat",
+            "A dengan lima kasus terlewat"
+          ],
+          "Kebijakan B mengurangi kesalahan yang mahal."
+        ],
+        [
+          "Memperbanyak alarm menaikkan beban pemeriksa. Apa yang perlu dibatasi?",
+          [
+            "Jumlah kasus yang bisa ditangani",
+            "Jumlah nama fitur"
+          ],
+          "Kapasitas operasional membatasi kebijakan yang layak."
+        ]
+      ],
+      "experiment": "Kebijakan A menghasilkan 4 positif palsu dan 5 negatif palsu. Kebijakan B menghasilkan 16 positif palsu dan 1 negatif palsu. Setiap positif palsu berbiaya satu."
+    }
+  },
+  "ml-lanjut/permutasi": {
+    "title": "Permutation Importance",
+    "source": "https://scikit-learn.org/stable/modules/permutation_importance.html",
+    "prereq": "Validasi silang dan metrik evaluasi",
+    "label": "Akurasi setelah pengacakan (%)",
+    "bounds": [
+      40,
+      100,
+      65
+    ],
+    "concept": "Permutation importance mengukur penurunan skor ketika hubungan satu fitur dengan pengamatan lain diputus lewat pengacakan kolom. Model tetap sama selama pengujian.",
+    "task": "Akurasi awal 85%. Ubah akurasi setelah kolom diacak dan hitung penurunan skor. Nilai negatif berarti hasil pengacakan kali ini lebih tinggi.",
+    "note": "Fitur berkorelasi bisa saling menggantikan. Ulangi pengacakan pada data validasi sebelum menafsirkan besar penurunan.",
+    "example": [
+      "Apa arti skor setelah pengacakan 90%?",
+      "Selisihnya −5 poin persentase. Satu hasil seperti ini bisa berasal dari variasi sampel sehingga perlu pengulangan."
+    ],
+    "checks": [
+      [
+        "Fitur dengan importance tinggi pasti menyebabkan perubahan target.",
+        false,
+        "Ukuran ini menggambarkan ketergantungan prediksi model pada fitur dalam data tertentu."
+      ],
+      [
+        "Skor importance bisa negatif pada satu pengacakan.",
+        true,
+        "Skor sesudah pengacakan kadang lebih tinggi."
+      ]
+    ],
+    "choices": [
+      [
+        "Untuk skor akurasi, importance dihitung bagaimana?",
+        [
+          "Skor awal dikurangi skor acak",
+          "Jumlah dua skor",
+          "Selalu nilai absolut selisih"
+        ],
+        "Selisih bertanda mempertahankan arah perubahan."
+      ],
+      [
+        "Mengapa mengacak satu fitur setiap kali?",
+        [
+          "Mengukur perubahan terkait fitur itu",
+          "Mengubah label asli",
+          "Melatih ulang semua model"
+        ],
+        "Kolom lain dan model tetap."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Ukuran ini menggambarkan ketergantungan prediksi model pada fitur dalam data tertentu.",
+      "calculations": [
+        [
+          "Penurunan 90% ke 83% dalam poin persentase",
+          7,
+          "90 − 83"
+        ],
+        [
+          "Penurunan bertanda dari 75% ke 78% dalam poin persentase",
+          -3,
+          "75 − 78"
+        ]
+      ],
+      "cases": [
+        [
+          "Yang dipertahankan selama pengacakan?",
+          [
+            "Parameter model",
+            "Pasangan asli fitur dan baris"
+          ],
+          "Bobot model tidak dilatih ulang saat mengukur ketergantungan."
+        ],
+        [
+          "Dua fitur duplikat sama-sama mendapat importance rendah. Mengapa?",
+          [
+            "Satu bisa menggantikan yang lain",
+            "Keduanya pasti tidak relevan"
+          ],
+          "Pengacakan satu kolom menyisakan informasi pada kolom lain."
+        ]
+      ],
+      "experiment": "Akurasi awal 85%. Ubah akurasi setelah kolom diacak dan hitung penurunan skor. Nilai negatif berarti hasil pengacakan kali ini lebih tinggi."
+    }
+  },
+  "ml-lanjut/pdp": {
+    "title": "Partial Dependence dan ICE",
+    "source": "https://scikit-learn.org/stable/modules/partial_dependence.html",
+    "prereq": "Regresi dan interaksi fitur",
+    "label": "Nilai fitur x",
+    "bounds": [
+      0,
+      8,
+      3
+    ],
+    "concept": "Kurva ICE mengikuti perubahan prediksi satu pengamatan ketika satu fitur divariasikan. Partial dependence merata-ratakan prediksi tersebut pada beberapa pengamatan.",
+    "task": "Dua profil memiliki fungsi prediksi 2x dan 16 − 2x. Ubah x lalu bandingkan respons tiap profil dengan rata-ratanya. Perhatikan arah perubahan yang berlawanan.",
+    "note": "Mengganti satu fitur secara terpisah bisa menghasilkan kombinasi tidak realistis. Kurva ini mendeskripsikan model dan tidak membuktikan efek kausal.",
+    "example": [
+      "Mengapa rata-rata prediksi bisa datar?",
+      "Kenaikan 2 pada profil pertama tepat diimbangi penurunan 2 pada profil kedua. Rata-ratanya selalu 8."
+    ],
+    "checks": [
+      [
+        "PDP datar berarti setiap profil pasti tidak terpengaruh.",
+        false,
+        "Efek yang berlawanan dapat saling meniadakan saat dirata-ratakan."
+      ],
+      [
+        "PDP dapat dihitung dari beberapa profil.",
+        true,
+        "Prediksi masing-masing profil dirata-ratakan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang dirata-ratakan untuk PDP pada nilai x tertentu?",
+        [
+          "Prediksi seluruh profil pada x itu",
+          "Nama fitur",
+          "Gradien terakhir"
+        ],
+        "Setiap profil menyumbang satu prediksi."
+      ],
+      [
+        "Mengapa melihat ICE bersama PDP?",
+        [
+          "Melihat variasi efek antarprofil",
+          "Menghapus semua interaksi",
+          "Menjamin kausalitas"
+        ],
+        "Rata-rata dapat menyembunyikan efek berbeda."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Efek yang berlawanan dapat saling meniadakan saat dirata-ratakan.",
+      "calculations": [
+        [
+          "Rata-rata prediksi 6 dan 14",
+          10,
+          "20 ÷ 2"
+        ],
+        [
+          "Perubahan prediksi 2x jika x naik 3",
+          6,
+          "2 × 3"
+        ]
+      ],
+      "cases": [
+        [
+          "Kurva yang memperlihatkan respons satu profil?",
+          [
+            "ICE",
+            "PDP rata-rata"
+          ],
+          "ICE mengikuti prediksi pada satu pengamatan."
+        ],
+        [
+          "Dua fitur sangat berkorelasi. Apa risiko mengubah hanya satu?",
+          [
+            "Kombinasi di luar data yang lazim",
+            "Semua kombinasi pasti valid"
+          ],
+          "Nilai pengganti bisa tidak sesuai fitur pendamping."
+        ]
+      ],
+      "experiment": "Dua profil memiliki fungsi prediksi 2x dan 16 − 2x. Ubah x lalu bandingkan respons tiap profil dengan rata-ratanya. Perhatikan arah perubahan yang berlawanan."
+    }
+  },
+  "ml-lanjut/validasi-waktu": {
+    "title": "Validasi Deret Waktu",
+    "source": "https://otexts.com/fpp3/tscv.html",
+    "prereq": "Data Latih, Validasi dan Uji",
+    "label": "Periode terakhir pelatihan",
+    "bounds": [
+      4,
+      10,
+      6
+    ],
+    "concept": "Validasi deret waktu menghormati urutan pengamatan. Pada jendela yang meluas, model memakai seluruh masa lalu yang tersedia sebelum meramalkan blok berikutnya.",
+    "task": "Tersedia 12 periode dan horizon evaluasi dua periode. Geser akhir data latih. Tentukan awal dan akhir blok validasi serta banyak periode yang belum digunakan.",
+    "note": "Fitur harus sudah tersedia saat ramalan dibuat. Jika label terlambat diketahui, sisakan jeda pengaman sebelum validasi.",
+    "example": [
+      "Jika pelatihan berakhir pada periode 8, kapan evaluasi dilakukan?",
+      "Validasi dimulai pada periode 9 dan selesai di 10. Periode 11 dan 12 masih dapat disisihkan untuk penilaian berikutnya."
+    ],
+    "checks": [
+      [
+        "Pengacakan seluruh waktu selalu aman untuk meramal masa depan.",
+        false,
+        "Informasi masa depan bisa masuk ke pelatihan saat urutan diabaikan."
+      ],
+      [
+        "Fitur yang baru diketahui setelah prediksi boleh digunakan tanpa penyesuaian.",
+        false,
+        "Ketersediaan data pada waktu prediksi menentukan fitur yang sah."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa arti horizon dua periode pada contoh ini?",
+        [
+          "Dua periode mendatang dinilai",
+          "Dua fitur dibuang",
+          "Dua model wajib dipakai"
+        ],
+        "Horizon mengatur panjang rentang ramalan."
+      ],
+      [
+        "Dalam jendela meluas, apa yang terjadi pada awal pelatihan?",
+        [
+          "Tetap",
+          "Bergeser tiap saat",
+          "Selalu sesudah validasi"
+        ],
+        "Akhir pelatihan maju sementara awal dipertahankan."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Informasi masa depan bisa masuk ke pelatihan saat urutan diabaikan.",
+      "calculations": [
+        [
+          "Periode validasi pertama jika data latih berakhir pada 12 tanpa jeda",
+          13,
+          "12 + 1"
+        ],
+        [
+          "Periode evaluasi terakhir jika mulai 8 dan horizon 4",
+          11,
+          "8 + 4 − 1"
+        ]
+      ],
+      "cases": [
+        [
+          "Arah pergeseran batas pelatihan dalam evaluasi berjalan?",
+          [
+            "Menuju periode berikutnya",
+            "Melompat acak ke masa lampau"
+          ],
+          "Waktu validasi harus tetap sesudah data yang dipakai belajar."
+        ],
+        [
+          "Rata-rata bergerak untuk meramal besok memakai harga besok. Apa masalahnya?",
+          [
+            "Kebocoran masa depan",
+            "Fitur historis yang sah"
+          ],
+          "Harga besok belum diketahui saat prediksi dibuat."
+        ]
+      ],
+      "experiment": "Tersedia 12 periode dan horizon evaluasi dua periode. Geser akhir data latih. Tentukan awal dan akhir blok validasi serta banyak periode yang belum digunakan."
+    }
+  }
+}

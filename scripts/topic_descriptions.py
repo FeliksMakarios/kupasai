@@ -40,3 +40,7 @@ DESCRIPTIONS = {
 'kecerdasan-komputasional/algoritma-genetika': 'Algoritma genetika mencari solusi dengan mengembangkan populasi kandidat melalui seleksi dan variasi. Anda akan menelusuri penyandian kromosom, perhitungan fitness, seleksi, crossover, serta mutasi. Eksperimen parameter memperlihatkan hubungan antara ukuran populasi, jumlah generasi, variasi hasil, dan biaya evaluasi fitness. Setelah mempelajarinya, Anda diharapkan mampu menjelaskan satu siklus evolusi serta membandingkan konfigurasi dengan anggaran evaluasi yang setara.',
 'kecerdasan-komputasional/kecerdasan-kawanan-fuzzy': 'Topik ini memperkenalkan optimasi berbasis kawanan dan penalaran menggunakan himpunan fuzzy. Anda akan menelusuri Ant Colony Optimization, Artificial Bee Colony, serta contoh inferensi Tsukamoto dan Mamdani. Perhitungan peluang pemilihan jalur, derajat keanggotaan, dan keluaran aturan membantu menghubungkan perilaku visual dengan mekanisme setiap metode. Setelah mempelajarinya, Anda diharapkan mampu membedakan proses pencarian solusi dari inferensi fuzzy serta memeriksa kelayakan hasil terhadap batas masalah.',
 }
+
+from ml_modules import MODULES
+for slug, module in MODULES.items():
+    DESCRIPTIONS[slug] = module['concept'] + ' ' + module['task']

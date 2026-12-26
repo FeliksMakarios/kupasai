@@ -10,7 +10,7 @@ function number(key,label,min,max,step,value){const l=document.createElement('la
 function choice(key,label,options){const l=document.createElement('label'),e=document.createElement('select');e.id='experiment-'+key;l.htmlFor=e.id;l.textContent=label;for(const[k,v]of options){const o=document.createElement('option');o.value=k;o.textContent=v;e.appendChild(o);}const field=document.createElement('div');field.append(l,e);controls.append(field);inputs[key]=e;e.addEventListener('change',()=>update());return e;}
 const value=k=>Math.max(+inputs[k].min,Math.min(+inputs[k].max,Number(inputs[k].value)||0));
 function p(s){const e=document.createElement('p');e.textContent=s;output.appendChild(e);}
-function table(head,rows){const wrap=document.createElement('div');wrap.className='table-scroll';const t=document.createElement('table');t.className='topic-table';const tr=t.createTHead().insertRow();head.forEach(x=>{const th=document.createElement('th');th.scope='col';th.textContent=x;if(!/\s/.test(String(x)))th.className='nowrap';tr.appendChild(th);});rows.forEach(row=>{const tr=t.insertRow();row.forEach(v=>{const cell=tr.insertCell();cell.textContent=v;if(!/\s/.test(String(v)))cell.className='nowrap';});});wrap.appendChild(t);output.appendChild(wrap);}
+function table(head,rows){const wrap=document.createElement('div');wrap.className='table-scroll';const t=document.createElement('table');t.className='topic-table';const tr=t.createTHead().insertRow();head.forEach(x=>{const th=document.createElement('th');th.scope='col';th.textContent=x;if(!/\s/.test(String(x)))th.className='nowrap';tr.appendChild(th);});const body=t.createTBody();rows.forEach(row=>{const tr=body.insertRow();row.forEach(v=>{const cell=tr.insertCell();cell.textContent=v;if(!/\s/.test(String(v)))cell.className='nowrap';});});wrap.appendChild(t);output.appendChild(wrap);}
 const fmt=x=>Number.isFinite(x)?x.toFixed(5):'tidak terdefinisi';
 if(slug==='logistic-regression'){
  number('threshold','Ambang kelas versicolor',.01,.99,.01,.5);
@@ -42,9 +42,37 @@ if(slug==='logistic-regression'){
  number('n','Jumlah transaksi',1,10000,1,100);number('a','Transaksi berisi A',0,10000,1,20);number('b','Transaksi berisi B',0,10000,1,90);number('ab','Transaksi berisi A dan B',0,10000,1,18);
  update=()=>{output.replaceChildren();const n=Math.round(value('n')),a=Math.round(value('a')),b=Math.round(value('b')),ab=Math.round(value('ab'));if(a>n||b>n||ab>Math.min(a,b)||ab<Math.max(0,a+b-n)){p('Hitungan tidak konsisten: 0≤AB≤min(A,B)≤N dan AB≥A+B−N.');return;}table(['Support A∩B','Confidence A→B','Lift','Jumlah bukti'],[[fmt(ab/n),a?fmt(ab/a):'Tidak terdefinisi',a&&b?fmt(ab*n/(a*b)):'Tidak terdefinisi',ab]]);p('Preset awal memiliki confidence 0.9 tetapi lift 1: B memang muncul pada 90% transaksi. Aturan dengan sedikit bukti lebih rentan berubah pada sampel baru.');};
 }else if(slug==='linear-regression'){
- update=()=>{output.replaceChildren();const rows=LR_DATA.simple.residuals,n=rows.length,mae=rows.reduce((s,r)=>s+Math.abs(r.residual),0)/n,rmse=Math.sqrt(rows.reduce((s,r)=>s+r.residual**2,0)/n);p('Dihitung dari residual data uji yang sama: MAE='+fmt(mae)+', RMSE='+fmt(rmse)+'. Satuan sama dengan target.');const actual=[1,2,3],predicted=[6,6,6],mean=2,sse=actual.reduce((s,y,i)=>s+(y-predicted[i])**2,0),sst=actual.reduce((s,y)=>s+(y-mean)**2,0);p('Contoh tandingan sintetis: aktual [1,2,3], prediksi [6,6,6]. R²=1−'+sse+'/'+sst+'='+fmt(1-sse/sst)+'. R² negatif diperbolehkan.');};
+ choice('predictionMode','Prediksi pada data sintetis',[['constant','Satu nilai tetap'],['exact','Prediksi tepat']]);
+ number('constant','Nilai prediksi tetap',-10,10,.5,6);
+ update=()=>{
+  output.replaceChildren();
+  const rows=LR_DATA.simple.residuals,n=rows.length;
+  const mae=rows.reduce((s,r)=>s+Math.abs(r.residual),0)/n;
+  const rmse=Math.sqrt(rows.reduce((s,r)=>s+r.residual**2,0)/n);
+  p('Data uji model asli menghasilkan MAE = '+fmt(mae)+' dan RMSE = '+fmt(rmse)+'. Keduanya memakai satuan target.');
+  const actual=[1,2,3],exact=inputs.predictionMode.value==='exact';
+  inputs.constant.disabled=exact;
+  const predicted=actual.map(y=>exact?y:value('constant'));
+  const mean=2,sse=actual.reduce((s,y,i)=>s+(y-predicted[i])**2,0),sst=actual.reduce((s,y)=>s+(y-mean)**2,0);
+  p('Percobaan terpisah dengan tiga pengamatan sintetis dan rata-rata 2.');
+  table(['Aktual','Prediksi','Residual','Kuadrat residual'],actual.map((y,i)=>[y,predicted[i],y-predicted[i],(y-predicted[i])**2]));
+  p('R² = 1 − '+sse+' / '+sst+' = '+fmt(1-sse/sst)+'. '+(sse===0?'Semua prediksi tepat.':sse===sst?'Galat kuadrat sama dengan prediksi rata-rata.':'Galat kuadrat lebih besar daripada jika selalu memprediksi rata-rata.'));
+ };
 }else if(slug==='regularization'){
- update=()=>{output.replaceChildren();table(['Kondisi','Rata-rata accuracy test','SD sampel (n−1)'],['baseline','dropout'].map(k=>{const values=REG_DATA.repeats.map(r=>r[k]),mean=values.reduce((a,b)=>a+b,0)/values.length,sd=Math.sqrt(values.reduce((s,v)=>s+(v-mean)**2,0)/(values.length-1));return[k,fmt(mean),fmt(sd)];}));p('Hanya tiga seed pada split data tetap. Simpangan baku antar seed bukan interval kepercayaan atas semua populasi data. Tidak ada metode yang dinyatakan pemenang universal.');};
+ number('dropProbability','Peluang dropout pada ilustrasi (0–0,95)',0,.95,.05,.25);
+ update=()=>{
+  output.replaceChildren();
+  table(['Kondisi','Rata-rata akurasi uji','SD sampel (n−1)'],['baseline','dropout'].map(k=>{
+   const values=REG_DATA.repeats.map(r=>r[k]),mean=values.reduce((a,b)=>a+b,0)/values.length;
+   const sd=Math.sqrt(values.reduce((s,v)=>s+(v-mean)**2,0)/(values.length-1));
+   return [k,fmt(mean),fmt(sd)];
+  }));
+  p('Tabel merangkum tiga seed pada pembagian data tetap. Simpangan baku antar-seed belum menggambarkan variasi pada pembagian data lain.');
+  const drop=value('dropProbability'),keep=1-drop,scaled=6/keep;
+  p('Ilustrasi terpisah untuk satu aktivasi bernilai 6. Mengubah peluang di sini tidak melatih ulang model pada tabel.');
+  table(['Kondisi','Peluang','Keluaran saat latihan'],[['Dibuang',fmt(drop),0],['Dipertahankan',fmt(keep),fmt(scaled)]]);
+  p('Nilai harapan = '+fmt(drop)+' × 0 + '+fmt(keep)+' × '+fmt(scaled)+' ≈ '+fmt(keep*scaled)+'. Saat evaluasi, aktivasi 6 diteruskan tanpa pengacakan.');
+ };
 }else if(slug==='random-forest'){
  number('forest-seed','Seed bootstrap dan kandidat fitur',0,999,1,42);choice('forest-query','Input untuk forest mini',[['0,0','[0,0]'],['0,1','[0,1]'],['1,0','[1,0]'],['1,1','[1,1]']]);
  number('prob1','P(kelas 1) pohon 1',0,1,.01,.51);number('prob2','P(kelas 1) pohon 2',0,1,.01,.51);number('prob3','P(kelas 1) pohon 3',0,1,.01,.01);
@@ -59,7 +87,9 @@ if(slug==='logistic-regression'){
  number('budget','Anggaran evaluasi fitness',10,10000,10,1000);number('population','Ukuran populasi',2,200,1,20);
  update=()=>{output.replaceChildren();const budget=Math.round(value('budget')),n=Math.round(value('population'));p('Jika seluruh n individu dievaluasi pada inisialisasi dan tiap generasi tanpa cache, anggaran '+budget+' memungkinkan '+Math.max(0,Math.floor(budget/n)-1)+' generasi lengkap setelah inisialisasi'+(budget<n?' (anggaran bahkan belum cukup untuk populasi awal)':'')+'. Konvensi biaya ini dinyatakan eksplisit; implementasi caching/elitisme dapat berbeda.');p('Best-so-far adalah maksimum semua fitness yang pernah diamati dan tidak menurun. Best-current hanya maksimum populasi saat ini dan dapat menurun tanpa elitisme. Bandingkan keberhasilan beberapa seed pada anggaran evaluasi yang sama.');};}else if(slug==='word-embeddings'){
  const words=['raja','ratu','guru','dosen','ayah','ibu'];choice('a','Kata pertama',words.map(w=>[w,w]));choice('b','Kata kedua',words.map(w=>[w,w]));inputs.b.value='ratu';
- update=()=>{output.replaceChildren();const pairs=[['Manual',EMBEDDING_DATA.words.map(w=>({word:w.word,vector:w.vector,xy:[w.x,w.y]}))],['Dilatih pada korpus mini',window.EmbeddingCompanion.words]];table(['Representasi','Jarak dimensi penuh','Jarak proyeksi 2D'],pairs.map(([label,rows])=>{const a=rows.find(w=>w.word===inputs.a.value),b=rows.find(w=>w.word===inputs.b.value),distance=(x,y)=>Math.sqrt(x.reduce((s,v,i)=>s+(v-y[i])**2,0));return[label,fmt(distance(a.vector,b.vector)),fmt(distance(a.xy,b.xy))];}));p('Snapshot terlatih: cooccurrence jendela 2 → PPMI → SVD 8 dimensi, dari 30 kalimat sintetis berlisensi MIT. Bukan word2vec atau model bahasa Indonesia produksi. Dimensi manual pada panel utama adalah pilihan penulis, bukan sifat objektif kelompok manusia. Skala dua representasi berbeda; koordinat manual juga dinormalisasi untuk tampilan. Jarak proyeksi bukan pengganti jarak embedding asli.');const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Lihat seluruh korpus latihan';details.append(summary);window.EmbeddingCompanion.corpus.forEach(line=>{const row=document.createElement('p');row.textContent=line;details.appendChild(row);});output.appendChild(details);};
+ update=()=>{output.replaceChildren();const pairs=[['Manual',EMBEDDING_DATA.words.map(w=>({word:w.word,vector:w.vector,xy:[w.x,w.y]}))],['Dilatih pada korpus mini',window.EmbeddingCompanion.words]];table(['Representasi','Jarak dimensi penuh','Jarak proyeksi 2D','Kosinus dimensi penuh'],pairs.map(([label,rows])=>{const a=rows.find(w=>w.word===inputs.a.value),b=rows.find(w=>w.word===inputs.b.value),distance=(x,y)=>Math.sqrt(x.reduce((s,v,i)=>s+(v-y[i])**2,0));const norm=Math.hypot(...a.vector)*Math.hypot(...b.vector);
+  const dot=a.vector.reduce((s,x,i)=>s+x*b.vector[i],0);
+  return[label,fmt(distance(a.vector,b.vector)),fmt(distance(a.xy,b.xy)),norm?fmt(dot/norm):'tidak terdefinisi'];}));p('Snapshot terlatih: cooccurrence jendela 2 → PPMI → SVD 8 dimensi, dari 30 kalimat sintetis berlisensi MIT. Bukan word2vec atau model bahasa Indonesia produksi. Dimensi manual pada panel utama adalah pilihan penulis, bukan sifat objektif kelompok manusia. Skala dua representasi berbeda; koordinat manual juga dinormalisasi untuk tampilan. Jarak proyeksi bukan pengganti jarak embedding asli.');const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Lihat seluruh korpus latihan';details.append(summary);window.EmbeddingCompanion.corpus.forEach(line=>{const row=document.createElement('p');row.textContent=line;details.appendChild(row);});output.appendChild(details);};
 }else if(slug==='clustering'){
  choice('scaling','Skala fitur',[['true','Standardisasi'],['false','Satuan asli']]);choice('seed','Seed',[['42','42'],['43','43'],['44','44']]);choice('k','Jumlah cluster',[['2','2'],['3','3'],['4','4'],['5','5']]);number('route','Indeks rute',0,CLUSTER_DATA.flights.length-1,1,0);
  update=()=>{output.replaceChildren();const D=CLUSTER_DATA,row=D.experiments.find(r=>r.scaled===(inputs.scaling.value==='true')&&r.seed===+inputs.seed.value&&r.k===+inputs.k.value),i=Math.round(value('route')),f=D.flights[i],x=[f.durasi,f.jarak].map((v,j)=>row.scaled?(v-D.scaler.mean[j])/D.scaler.scale[j]:v),distances=row.centers.map((c,k)=>[k,Math.sqrt(c.reduce((s,v,j)=>s+(v-x[j])**2,0))]);p('K-means, n_init=10. Inertia='+fmt(row.inertia)+', silhouette='+fmt(row.silhouette)+'. Nilai inertia antar skala tidak langsung sebanding; silhouette juga memakai geometri skala yang dipilih.');p('Rute '+f.kode+': '+f.asal+' → '+f.tujuan+'. Label cluster '+row.labels[i]+'. Label angka dapat bertukar antar seed tanpa mengubah pembagian.');table(['Centroid','Jarak Euclidean dalam skala terpilih'],distances.map(([k,d])=>[k,fmt(d)]));};

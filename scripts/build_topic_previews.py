@@ -19,4 +19,4 @@ for topic in [{'slug':'home','title':'Belajar AI dan Data Science dalam Bahasa I
  for line in lines:draw.text((76,y),line,font=face(56),fill='#163a6b');y+=72
  draw.text((76,548),'Visualisasi interaktif • Bahasa Indonesia',font=face(29),fill='#ffffff')
  image.save(ROOT/'assets/img'/('og-'+topic['slug'].replace('/','-')+'.png'),optimize=True)
-print('Generated 39 topic preview cards')
+print('Generated topic preview cards')

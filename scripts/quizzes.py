@@ -84,3 +84,9 @@ CHOICES = {
 'rag-berbukti':[('Urutan tahap pipeline RAG yang benar adalah…',['mengambil dokumen yang relevan, lalu menyusun jawaban dari dokumen itu','menyusun jawaban, lalu mencari dokumen pendukung','melatih ulang model untuk setiap pertanyaan'],'Jawaban disusun dari bukti yang diambil, sehingga mutu pengambilan membatasi mutu jawaban.'),('Recall@k untuk sebuah pertanyaan bernilai 1 jika…',['dokumen acuan termasuk dalam k dokumen teratas','jawaban akhirnya benar','semua k dokumen relevan'],'Recall@k menilai tahap pengambilan, bukan kebenaran jawaban.')],
 'evaluasi-generatif':[('ROUGE-L didasarkan pada…',['subsekuens bersama terpanjang (LCS)','jumlah kata kandidat','kesamaan embedding'],'LCS memperhitungkan urutan kata tanpa menuntut kata-katanya berdampingan.'),('Parafrasa yang setia pada sumber dapat memperoleh ROUGE rendah karena…',['metriknya membandingkan kata, bukan makna','parafrasa selalu salah fakta','ROUGE hanya menghitung angka'],'Sinonim dan perubahan urutan kata mengurangi kecocokan leksikal walaupun maknanya sama.')],
 }
+
+from ml_modules import MODULES
+for slug, module in MODULES.items():
+    key = slug.split('/')[-1]
+    CHECKS[key] = module['checks']
+    CHOICES[key] = module['choices']

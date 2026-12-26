@@ -47,6 +47,14 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
    if(active)assert.equal(await page.locator('.tab-btn.active').getAttribute('data-tab'),active,file);
    if(await reflection.count())assert.equal(await reflection.inputValue(),'Catatan uji tema',file);
   }
+  current='ML series';
+  await page.goto(base+'ml/statistika/');
+  await page.locator('#lab-variable').fill('20');
+  assert((await page.locator('#lab-result').innerText()).includes('6'));
+  await page.locator('#lab-reset').click();
+  assert.equal(await page.locator('#lab-variable').inputValue(),'12');
+  assert.equal(await page.locator('#lab-figure svg').count(),1);
+  assert.equal(await page.locator('#lab-figure circle').count(),42);
   current='audit regressions';await page.goto(base+'ml-lanjut/object-detection/');
   const expectedIoU=['0.829','0.354','0.000'];
   for(let i=0;i<3;i++){await page.locator('.iou-preset-btn').nth(i).click();assert((await page.locator('#iou-verdict').innerText()).includes(expectedIoU[i]));}
@@ -57,7 +65,12 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await page.goto(base+'ml-lanjut/regularization/');await page.locator('[data-tab="dropout"]').click();await page.locator('#dropout-regenerate').click();
   const mask=await page.locator('#dropout-mask-demo circle').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('stroke-dasharray')));await toggleTheme();assert.deepEqual(await page.locator('#dropout-mask-demo circle').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('stroke-dasharray'))),mask);
   await page.goto(base+'ml/evaluasi-model/laboratorium/?tab=uji');await page.locator('input[name="concept-0"][value="false"]').check();await page.locator('input[name="concept-1"][value="true"]').check();
-  for(const [index,choice] of (await page.evaluate(()=>window.KupasCatalog.find(t=>t.slug==='ml/evaluasi-model').choices)).entries())await page.locator('input[name="concept-'+(index+2)+'"][value="'+choice[2]+'"]').check();
+  for(const [index,choice] of (await page.evaluate(()=>{const t=window.KupasCatalog.find(t=>t.slug==='ml/evaluasi-model');return t.choices.concat(t.cases)})).entries())await page.locator('input[name="concept-'+(index+2)+'"][value="'+choice[2]+'"]').check();
+  for(const [i,value] of ['0,75','0.6'].entries()){
+   const form=page.locator('#concept-checks form').nth(i);
+   await form.locator('input').fill(value);
+   await form.locator('button').click();
+  }
   assert((await page.locator('#quiz-status').innerText()).includes('selesai'));
   await page.goto(base+'nlp/rag-berbukti/');await page.locator('#lab-evidence').uncheck();assert((await page.locator('#lab-result').innerText()).includes('tidak dapat menjawab'));
   // Empty and object-key strings must be finite, never a perfect empty BLEU score.
@@ -148,7 +161,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   // Course lists show one sentence, the rest on demand, and mark finished topics.
   current='course list';await page.goto(base+'ml/');
   assert.equal(await page.locator('.topic-more[open]').count(),0);await page.locator('.topic-more summary').first().click();assert.equal(await page.locator('.topic-more[open]').count(),1);
-  assert((await page.locator('.progress-summary[data-progress="ml"]').innerText()).includes('1 dari 7'));
+  assert((await page.locator('.progress-summary[data-progress="ml"]').innerText()).includes('1 dari 20'));
   assert.equal(await page.locator('.topic-entry[data-slug="ml/evaluasi-model"] .topic-complete').count(),1);
   // The chosen track is remembered without the address.
   current='track memory';await page.goto(base+'trek-belajar/');assert(await page.locator('input[value="mahasiswa"]').isChecked());assert.equal(await page.locator('#track-course').inputValue(),'nlp');
@@ -160,7 +173,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   current='navbar mobile';await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
   assert((await page.evaluate(()=>document.querySelector('.navbar').getBoundingClientRect().height))<=64);
   assert(await page.locator('.page-meta-mobile').isVisible());
-  for(const topic of ['','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
+  for(const topic of ['','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
    current='accessibility '+topic;await page.goto(base+topic);
    const name=topic.replace(/[^a-z0-9-]/gi,'-')||'home';
    for(const theme of ['light','dark']){
@@ -181,7 +194,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await context.setOffline(true);await page.reload();assert(await page.locator('#lab-result').isVisible());
   await page.locator('#lab-threshold').fill('0.9');assert((await page.locator('#lab-result').innerText()).includes('0.9'));
   await page.locator('#theme-toggle').click();assert(await page.locator('#lab-result').isVisible());
-  await page.goto(base+'ml/evaluasi-model/');assert(await page.locator('#lab-figure').isVisible());await page.goto(base+'ml/');assert((await page.locator('.topic-entry').count())===7);
+  await page.goto(base+'ml/evaluasi-model/');assert(await page.locator('#lab-figure').isVisible());await page.goto(base+'ml/');assert((await page.locator('.topic-entry').count())===20);
   await page.goto(base);assert(await page.locator('.course-grid').isVisible());
   const unsaved=await page.goto(base+'nlp/ner/');assert.equal(unsaved.status(),503);assert((await page.locator('h1').innerText()).includes('belum disimpan'));
   errors.splice(0,errors.length,...errors.filter(e=>!(e.startsWith('offline persistence:')&&e.includes('503'))));await context.setOffline(false);

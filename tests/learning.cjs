@@ -1,3 +1,4 @@
+require('./ml-series.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'..');
@@ -9,6 +10,34 @@ function load(slug,query=''){
  const scripts=[...w.document.querySelectorAll('script')].sort((a,b)=>Number(a.defer)-Number(b.defer));
  for(const script of scripts){if(script.type&&script.type!=='text/javascript')continue;const src=script.getAttribute('src');if(src&&/theme\.js|learning\.js/.test(src))continue;const code=src?fs.readFileSync(src.startsWith('/kupasai/')?path.join(root,src.slice(9)):path.join(root,slug,src),'utf8'):script.textContent;vm.runInContext(code,dom.getInternalVMContext(),{filename:src||'inline'});}
  return {dom,w,d:w.document,errors};
+}
+{
+ const {dom,d,w}=load('ml/linear-regression/laboratorium');
+ const panel=d.querySelector('#extra-experiment');
+ assert(panel.textContent.includes('= -24.00000'));
+ const x=d.getElementById('experiment-constant');
+ x.value='2';x.dispatchEvent(new w.Event('input'));
+ assert(panel.textContent.includes('= 0.00000'));
+ const mode=d.getElementById('experiment-predictionMode');
+ mode.value='exact';mode.dispatchEvent(new w.Event('change'));
+ assert(x.disabled && panel.textContent.includes('= 1.00000'));
+ dom.window.close();
+}
+{
+ const {dom,d,w}=load('ml-lanjut/regularization/laboratorium');
+ const x=d.getElementById('experiment-dropProbability');
+ x.value='0.5';x.dispatchEvent(new w.Event('input'));
+ assert(d.querySelector('#extra-experiment').textContent.includes('0.50000 × 12.00000 ≈ 6.00000'));
+ dom.window.close();
+}
+{
+ const {dom,d,w}=load('nlp/word-embeddings/laboratorium');
+ const b=d.getElementById('experiment-b');
+ b.value='raja';b.dispatchEvent(new w.Event('change'));
+ const cells=d.querySelectorAll('#extra-experiment tbody td:last-child');
+ assert.equal(cells.length,2);
+ cells.forEach(c=>assert.equal(c.textContent,'1.00000'));
+ dom.window.close();
 }
 {
  const {dom,d}=load('ml-lanjut/object-detection');const actual=[];
@@ -31,19 +60,53 @@ function load(slug,query=''){
  assert.equal(w.localStorage.getItem('kupasai-progress:ml/evaluasi-model'),null);
  d.querySelector('input[name="concept-0"][value="false"]').click();d.querySelector('input[name="concept-1"][value="true"]').click();
  // Two true/false answers are not enough: the two multiple-choice questions must be right as well.
- assert.equal(w.localStorage.getItem('kupasai-progress:ml/evaluasi-model'),null);assert.equal(d.querySelectorAll('#concept-checks fieldset').length,4);
+ assert.equal(w.localStorage.getItem('kupasai-progress:ml/evaluasi-model'),null);assert.equal(d.querySelectorAll('#concept-checks fieldset').length,8);
  const choices=w.KupasCatalog.find(t=>t.slug==='ml/evaluasi-model').choices;
  d.querySelector('input[name="concept-2"][value="'+((choices[0][2]+1)%choices[0][1].length)+'"]').click();d.querySelector('input[name="concept-3"][value="'+choices[1][2]+'"]').click();
- assert.equal(w.localStorage.getItem('kupasai-progress:ml/evaluasi-model'),null);assert(d.getElementById('quiz-status').textContent.includes('3/4'));
- d.querySelector('input[name="concept-2"][value="'+choices[0][2]+'"]').click();assert.equal(w.localStorage.getItem('kupasai-progress:ml/evaluasi-model'),'complete');dom.window.close();
+ assert.equal(w.localStorage.getItem('kupasai-progress:ml/evaluasi-model'),null);assert(d.getElementById('quiz-status').textContent.includes('3/8'));
+ d.querySelector('input[name="concept-2"][value="'+choices[0][2]+'"]').click();
+ const topic=w.KupasCatalog.find(t=>t.slug==='ml/evaluasi-model');
+ topic.cases.forEach((c,i)=>d.querySelector('input[name="concept-'+(i+4)+'"][value="'+c[2]+'"]').click());
+ const forms=d.querySelectorAll('#concept-checks form');
+ for(const value of ['', 'NaN', '0,7,5','0,75']){
+  forms[0].querySelector('input').value=value;
+  forms[0].querySelector('button').click();
+  assert(d.getElementById('result-6').textContent.startsWith(value==='0,75'?'Benar':'Masukkan'));
+ }
+ assert.equal(w.localStorage.getItem('kupasai-progress:ml/evaluasi-model'),null);
+ forms[1].querySelector('input').value='0.6';
+ forms[1].querySelector('button').click();
+ assert.equal(w.localStorage.getItem('kupasai-progress:ml/evaluasi-model'),'complete');dom.window.close();
 }
 {
  const {dom,d,errors}=load('nlp/evaluasi-generatif','?state='+encodeURIComponent(JSON.stringify([{id:'lab-candidate',value:'does-not-exist'}])));
  assert.equal(d.querySelector('#lab-candidate').value,'faithful');assert.deepEqual(errors,[]);dom.window.close();
 }
 const catalogue=JSON.parse(fs.readFileSync(path.join(root,'assets/lessons.json'),'utf8'));
-for(const {slug:topicSlug}of catalogue)for(const slug of [topicSlug,topicSlug+'/laboratorium']){const {dom,d,w,errors}=load(slug);for(const e of d.querySelectorAll('input[type=range],input[type=number]')){for(const value of [e.min,e.max]){e.value=value;e.dispatchEvent(new w.Event('input',{bubbles:true}));}}for(const select of d.querySelectorAll('select')){for(let i=0;i<select.options.length;i++){select.selectedIndex=i;select.dispatchEvent(new w.Event('change',{bubbles:true}));}}assert.deepEqual(errors,[],slug);assert.equal(d.querySelectorAll('#concept-checks fieldset').length,slug.endsWith('/laboratorium')?4:0,slug);if(!slug.endsWith('/laboratorium'))assert.equal(d.querySelector('#reflection'),null,slug);dom.window.close();}
-console.log('39 visualizations and 39 companion labs: control boundaries, IoU DOM presets, NER literal tokens, quizzes, and lab numerical invariants passed.');
+// Exercise each answer key, including zero and negative values, in a fresh lab.
+for(const topic of catalogue){
+ const {dom,d,w,errors}=load(topic.slug+'/laboratorium','?tab=uji');
+ const key='kupasai-progress:'+topic.slug;
+ const values=[...topic.questions.map(q=>q[1]),...topic.choices.concat(topic.cases).map(q=>q[2])];
+ values.forEach((v,i)=>d.querySelector('input[name="concept-'+i+'"][value="'+v+'"]').click());
+ const forms=d.querySelectorAll('#concept-checks form');
+ assert.equal(forms.length,2);
+ forms.forEach((form,i)=>{
+  assert.equal(w.localStorage.getItem(key),null);
+  const input=form.querySelector('input');
+  input.value=String(topic.calculations[i][1]).replace('.',',').replace('-','−');
+  form.querySelector('button').click();
+  assert(d.getElementById('result-'+(6+i)).textContent.startsWith('Benar.'),topic.slug);
+ });
+ assert.equal(w.localStorage.getItem(key),'complete');
+ forms[0].querySelector('input').dispatchEvent(new w.Event('input',{bubbles:true}));
+ assert(d.getElementById('quiz-status').textContent.includes('7/8'));
+ assert.equal(w.localStorage.getItem(key),'complete');
+ assert.deepEqual(errors,[],topic.slug);
+ dom.window.close();
+}
+for(const {slug:topicSlug}of catalogue)for(const slug of [topicSlug,topicSlug+'/laboratorium']){const {dom,d,w,errors}=load(slug);for(const e of d.querySelectorAll('input[type=range],input[type=number]')){for(const value of [e.min,e.max]){e.value=value;e.dispatchEvent(new w.Event('input',{bubbles:true}));}}for(const select of d.querySelectorAll('select')){for(let i=0;i<select.options.length;i++){select.selectedIndex=i;select.dispatchEvent(new w.Event('change',{bubbles:true}));}}assert.deepEqual(errors,[],slug);assert.equal(d.querySelectorAll('#concept-checks fieldset').length,slug.endsWith('/laboratorium')?8:0,slug);if(!slug.endsWith('/laboratorium'))assert.equal(d.querySelector('#reflection'),null,slug);dom.window.close();}
+console.log('73 visualizations and 73 companion labs: control boundaries, IoU DOM presets, NER literal tokens, quizzes, and lab numerical invariants passed.');
 
 // Lab links share state independently of visualization tabs.
 {

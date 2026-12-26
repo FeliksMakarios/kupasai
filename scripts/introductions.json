@@ -19,7 +19,7 @@
     ],
     "multi": [
       "Memisahkan pengaruh beberapa fitur",
-      "Regresi berganda memakai beberapa fitur dalam satu persamaan. Koefisien sebuah fitur menunjukkan perubahan prediksi ketika fitur lain dipertahankan. Jika dua fitur membawa informasi yang hampir sama, koefisiennya bisa berubah tajam meski prediksinya mirip. Bandingkan korelasi antarfitur dengan galat pada data uji sebelum menyimpulkan bahwa fitur tambahan berguna.",
+      "Regresi berganda memakai beberapa fitur dalam satu persamaan. Koefisien sebuah fitur menunjukkan perubahan prediksi ketika fitur lain dipertahankan. Jika dua fitur membawa informasi yang hampir sama, koefisiennya bisa berubah tajam meski prediksinya mirip. Bandingkan galat model dengan dan tanpa fitur tambahan pada data validasi yang sama. Gunakan data uji untuk menilai model yang sudah dipilih.",
       "https://www.statlearning.com/"
     ]
   },
@@ -105,12 +105,12 @@
   "ml/churn-prediction": {
     "model": [
       "Memilih model untuk pelanggan berisiko",
-      "Churn berarti pelanggan berhenti menggunakan layanan dalam periode yang ditentukan. Model menghasilkan skor risiko yang dapat dipakai untuk mengurutkan pelanggan sebelum tim menentukan siapa yang akan dihubungi. Bandingkan model pada pelanggan uji yang sama. Jika kapasitas terbatas, periksa berapa banyak pelanggan berisiko yang dapat dijangkau pada ambang pilihan.",
+      "Churn berarti pelanggan berhenti menggunakan layanan dalam periode yang ditentukan. Model menghasilkan skor risiko yang dapat dipakai untuk mengurutkan pelanggan sebelum tim menentukan siapa yang akan dihubungi. Bandingkan model pada kelompok pelanggan validasi yang sama sebelum menilai pilihan akhir pada data uji. Jika kapasitas terbatas, periksa berapa banyak pelanggan berisiko yang dapat dijangkau pada ambang pilihan.",
       "https://scikit-learn.org/stable/modules/model_evaluation.html"
     ],
     "predict": [
       "Menghitung biaya keputusan",
-      "Ketika ambang diturunkan, lebih banyak pelanggan diprediksi akan berhenti. Sebagian benar-benar berisiko, sebagian lain mungkin tetap bertahan tanpa intervensi. Precision mengukur proporsi prediksi positif yang benar, sementara recall mengukur proporsi pelanggan yang berhenti dan berhasil ditemukan. Gunakan keduanya untuk menimbang biaya menghubungi pelanggan dan risiko melewatkan kasus.",
+      "Menurunkan ambang dapat menambah pelanggan yang diprediksi akan berhenti jika ada skor di antara kedua ambang. Sebagian benar-benar berisiko, sebagian lain mungkin tetap bertahan tanpa intervensi. Precision mengukur proporsi prediksi positif yang benar, sementara recall mengukur proporsi pelanggan yang berhenti dan berhasil ditemukan. Gunakan keduanya untuk menimbang biaya menghubungi pelanggan dan risiko melewatkan kasus.",
       "https://scikit-learn.org/stable/modules/model_evaluation.html"
     ]
   },
@@ -216,7 +216,7 @@
     "aco": [
       "Menemukan rute melalui jejak bersama",
       "Semut buatan membangun rute dengan mempertimbangkan jejak feromon dan daya tarik langkah berikutnya. Rute yang baik dapat menerima penguatan lebih besar sehingga lebih sering dipilih kemudian. Penguapan mengurangi pengaruh pengalaman lama. Perhatikan bagaimana keseimbangan kedua proses ini memengaruhi keragaman rute.",
-      "https://www.scholarpedia.org/article/Ant_colony_optimization"
+      "https://iridia.ulb.ac.be/~mdorigo/Published_papers/All_Dorigo_papers/StuLopPel-etal2012as.pdf#page=2"
     ],
     "abc": [
       "Membagi tugas dalam pencarian",
@@ -237,7 +237,7 @@
   "kecerdasan-komputasional/jaringan-syaraf-tiruan": {
     "garis": [
       "Memisahkan kelas dengan satu neuron",
-      "Neuron linear menjumlahkan hasil kali input dan bobot lalu menambahkan bias. Dalam dua dimensi, titik dengan skor nol membentuk garis yang memisahkan dua keputusan berdasarkan tanda skor. Bobot menentukan arah garis dan bias menggeser letaknya. Perhatikan pola titik yang tetap tidak terpisah meski garis dipindahkan.",
+      "Neuron linear menjumlahkan hasil kali input dan bobot lalu menambahkan bias. Dalam dua dimensi, titik dengan skor nol membentuk garis yang memisahkan dua keputusan berdasarkan tanda skor. Vektor bobot yang tak nol menentukan arah tegak lurus garis dan bias menggeser letaknya. Perhatikan pola titik yang tetap tidak terpisah meski garis dipindahkan.",
       "https://www.deeplearningbook.org/contents/mlp.html"
     ],
     "forward": [
@@ -370,7 +370,7 @@
     ],
     "es": [
       "Menentukan kapan pelatihan dihentikan",
-      "Early stopping memantau metrik validasi selama pelatihan dan menyimpan keadaan terbaik yang ditemukan. Parameter kesabaran menentukan berapa lama kita menunggu perbaikan sebelum berhenti. Akibatnya, epoch penghentian dapat berbeda dari epoch terbaik. Periksa kedua posisi itu untuk memahami bobot mana yang layak dipulihkan.",
+      "Early stopping memantau metrik validasi selama pelatihan. Penyimpanan dan pemulihan bobot terbaik bergantung pada pengaturan pelatihan. Parameter kesabaran menentukan berapa lama kita menunggu perbaikan sebelum berhenti. Akibatnya, epoch penghentian dapat berbeda dari epoch terbaik. Periksa kedua posisi itu untuk memahami bobot mana yang layak dipulihkan.",
       "https://d2l.ai/"
     ],
     "dropout": [
@@ -416,7 +416,7 @@
     ],
     "gradient": [
       "Ketika pengaruh awal memudar",
-      "Untuk memperbaiki keputusan pada akhir urutan, gradien perlu melewati pembaruan keadaan sebelumnya. Setiap langkah melibatkan perkalian dengan turunan lokal yang dapat mengecilkan sinyal. Jika efek itu berulang, informasi tentang kesalahan hampir tidak mencapai langkah awal. Bandingkan besar gradien pada posisi yang dekat dan jauh dari keluaran.",
+      "Untuk memperbaiki keputusan pada akhir urutan, gradien perlu melewati pembaruan keadaan sebelumnya. Setiap langkah melibatkan perkalian dengan turunan lokal yang dapat mengecilkan sinyal. Jika efek itu berulang, informasi tentang kesalahan hampir tidak mencapai langkah awal. Sebaliknya, penguatan yang berulang dapat membuat gradien membesar tajam. Bandingkan besar gradien pada posisi yang dekat dan jauh dari keluaran.",
       "https://d2l.ai/"
     ],
     "representation": [
@@ -508,7 +508,7 @@
     ],
     "bert": [
       "Menyesuaikan BERT dengan tugas baru",
-      "BERT sudah mempelajari representasi kontekstual dari teks sebelum diberi tugas klasifikasi tertentu. Lapisan klasifikasi mengubah representasi itu menjadi skor label. Selama fine-tuning, galat label dipakai untuk memperbarui lapisan klasifikasi dan bagian encoder yang tidak dibekukan. Amati perubahan prediksi pada contoh di luar data latih.",
+      "BERT sudah mempelajari representasi kontekstual dari teks sebelum diberi tugas klasifikasi tertentu. Lapisan klasifikasi mengubah representasi itu menjadi skor label. Selama fine-tuning, galat label dipakai untuk memperbarui lapisan klasifikasi dan bagian encoder yang tidak dibekukan. Saat membaca ilustrasi, bedakan parameter yang diperbarui dari parameter yang tetap selama pelatihan.",
       "https://huggingface.co/docs/transformers/tasks/sequence_classification"
     ]
   },

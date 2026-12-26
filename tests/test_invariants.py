@@ -134,14 +134,25 @@ class AuditRegressions(unittest.TestCase):
             self.assertAlmostEqual(tp/(tp+fn),d['metrics_'+model]['recall'],places=4)
     def test_catalogue_complete(self):
         catalogue=json.loads((ROOT/'assets/lessons.json').read_text())
-        self.assertEqual(len(catalogue),39)
-        self.assertEqual(len({d['slug'] for d in catalogue}),39)
+        self.assertEqual(len(catalogue),73)
+        self.assertEqual(len({d['slug'] for d in catalogue}),73)
         for item in catalogue:
             self.assertTrue((ROOT/item['slug']/'index.html').exists())
             self.assertEqual(len(item['questions']),2)
             for question,answer,explanation in item['questions']:
                 self.assertIsInstance(answer,bool)
                 self.assertTrue(question and explanation)
+            self.assertEqual(len(item['cases']),2)
+            self.assertEqual(len(item['calculations']),2)
+            for question,options,correct,explanation in item['cases']:
+                self.assertTrue(question and explanation)
+                self.assertEqual(len(set(options)),2)
+                self.assertIn(correct,range(len(options)))
+            for question,value,solution in item['calculations']:
+                self.assertTrue(question and solution)
+                self.assertIsInstance(value,(int,float))
+            for page in ['index.html','laboratorium/index.html']:
+                self.assertEqual((ROOT/item['slug']/page).read_text().count('class="foundation"'),1)
             self.assertEqual(len(item['choices']),2)
             for question,options,correct,explanation in item['choices']:
                 self.assertTrue(question and explanation)
@@ -182,6 +193,7 @@ class LearningSpaces(unittest.TestCase):
         for topic in json.loads((ROOT/'assets/lessons.json').read_text()):
             slug=topic['slug'];visual=(ROOT/slug/'index.html').read_text();lab=(ROOT/slug/'laboratorium/index.html').read_text()
             self.assertEqual(visual.count('class="concept-intro"'),max(1,visual.count('role="tabpanel"')),slug)
+            self.assertEqual(visual.count('class="worked-example"'),visual.count('class="concept-intro"'),slug)
             self.assertNotIn('concept-checks',visual)
             self.assertNotIn('learning-aid:start',visual)
             self.assertIn('id="reflection"',lab)
