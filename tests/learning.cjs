@@ -54,6 +54,28 @@ function load(slug,query=''){
  assert.equal(d.querySelector('#lab-candidate').value,'faithful');assert.deepEqual(errors,[]);dom.window.close();
 }
 const catalogue=JSON.parse(fs.readFileSync(path.join(root,'assets/lessons.json'),'utf8'));
+// Exercise each answer key, including zero and negative values, in a fresh lab.
+for(const topic of catalogue){
+ const {dom,d,w,errors}=load(topic.slug+'/laboratorium','?tab=uji');
+ const key='kupasai-progress:'+topic.slug;
+ const values=[...topic.questions.map(q=>q[1]),...topic.choices.concat(topic.cases).map(q=>q[2])];
+ values.forEach((v,i)=>d.querySelector('input[name="concept-'+i+'"][value="'+v+'"]').click());
+ const forms=d.querySelectorAll('#concept-checks form');
+ assert.equal(forms.length,2);
+ forms.forEach((form,i)=>{
+  assert.equal(w.localStorage.getItem(key),null);
+  const input=form.querySelector('input');
+  input.value=String(topic.calculations[i][1]).replace('.',',').replace('-','−');
+  form.querySelector('button').click();
+  assert(d.getElementById('result-'+(6+i)).textContent.startsWith('Benar.'),topic.slug);
+ });
+ assert.equal(w.localStorage.getItem(key),'complete');
+ forms[0].querySelector('input').dispatchEvent(new w.Event('input',{bubbles:true}));
+ assert(d.getElementById('quiz-status').textContent.includes('7/8'));
+ assert.equal(w.localStorage.getItem(key),'complete');
+ assert.deepEqual(errors,[],topic.slug);
+ dom.window.close();
+}
 for(const {slug:topicSlug}of catalogue)for(const slug of [topicSlug,topicSlug+'/laboratorium']){const {dom,d,w,errors}=load(slug);for(const e of d.querySelectorAll('input[type=range],input[type=number]')){for(const value of [e.min,e.max]){e.value=value;e.dispatchEvent(new w.Event('input',{bubbles:true}));}}for(const select of d.querySelectorAll('select')){for(let i=0;i<select.options.length;i++){select.selectedIndex=i;select.dispatchEvent(new w.Event('change',{bubbles:true}));}}assert.deepEqual(errors,[],slug);assert.equal(d.querySelectorAll('#concept-checks fieldset').length,slug.endsWith('/laboratorium')?8:0,slug);if(!slug.endsWith('/laboratorium'))assert.equal(d.querySelector('#reflection'),null,slug);dom.window.close();}
 console.log('39 visualizations and 39 companion labs: control boundaries, IoU DOM presets, NER literal tokens, quizzes, and lab numerical invariants passed.');
 

@@ -144,3 +144,4 @@ main > .concept-intro {width:min(88ch,90%); margin:1.5rem auto}
 .topic-tools form button{cursor:pointer;font-weight:600}
 .foundation{margin:1rem 0;line-height:1.65}
 .foundation summary{cursor:pointer;font-weight:600}
+#panduan h3 a,.foundation a{text-decoration:underline;text-underline-offset:.15em}
