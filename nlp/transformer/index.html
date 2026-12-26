@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Lanjut · 35 menit</span>
@@ -97,7 +96,7 @@
 </div>
 
 <!-- ====== TAB 1: FULL ARCHITECTURE ====== -->
-<div class="tab-content active" id="tab-full" role="tabpanel" aria-labelledby="tabbtn-full" tabindex="0">
+<div class="tab-content active" id="tab-full" role="tabpanel" aria-labelledby="tabbtn-full" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Perjalanan informasi dalam Transformer</h2><p>Transformer asli memetakan urutan sumber ke urutan tujuan dengan encoder dan decoder. Informasi posisi ditambahkan agar model dapat membedakan urutan token. Encoder membangun representasi sumber, sementara decoder menghasilkan distribusi token berikutnya dari konteks yang tersedia. Ikuti jalur informasi yang menyeberang dari encoder ke decoder.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="arch-hint" id="full-hint">Klik komponen untuk melihat detail</div>
@@ -125,7 +124,7 @@
 </div>
 
 <!-- ====== TAB 2: ENCODER DETAIL ====== -->
-<div class="tab-content" id="tab-encoder" role="tabpanel" aria-labelledby="tabbtn-encoder" tabindex="0">
+<div class="tab-content" id="tab-encoder" role="tabpanel" aria-labelledby="tabbtn-encoder" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menyusun konteks di encoder</h2><p>Self-attention pada encoder memungkinkan setiap posisi mengambil informasi dari posisi sumber lain yang tidak ditutupi. Jaringan feed-forward kemudian mengolah tiap posisi secara terpisah menggunakan parameter yang sama. Koneksi residual menyediakan jalur langsung untuk membawa representasi sebelumnya. Bedakan bagian yang mencampur informasi antarposisi dari bagian yang mengolah fitur satu posisi.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="enc-dec-wrapper">
@@ -169,7 +168,7 @@
 </div>
 
 <!-- ====== TAB 3: DECODER DETAIL ====== -->
-<div class="tab-content" id="tab-decoder" role="tabpanel" aria-labelledby="tabbtn-decoder" tabindex="0">
+<div class="tab-content" id="tab-decoder" role="tabpanel" aria-labelledby="tabbtn-decoder" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menghasilkan token tanpa melihat masa depan</h2><p>Decoder autoregresif memprediksi token berikutnya menggunakan token yang sudah tersedia. Masker kausal menutup posisi masa depan saat pelatihan agar jawaban tidak bocor. Pada Transformer encoder–decoder, cross-attention juga mengambil konteks dari keluaran encoder. Bandingkan sumber key dan value di kedua jenis attention.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="enc-dec-wrapper">

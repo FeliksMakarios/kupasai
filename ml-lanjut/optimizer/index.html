@@ -57,7 +57,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 25 menit</span>
@@ -82,7 +81,7 @@
     <div class="learning-objectives"><strong>Prasyarat</strong> · Gradien dan pembaruan bobot.</div>
   </div>
 </div>
-<div class="viz-layout">
+<!-- concept:start --><section class="concept-intro"><h2>Menyesuaikan langkah tiap parameter</h2><p>Pada gradient descent biasa, satu laju belajar mengalikan setiap komponen gradien. Fitur dengan skala berbeda dapat menghasilkan gradien yang sangat berbeda pula. Adam menyimpan rata-rata bergerak gradien dan kuadratnya untuk menyesuaikan langkah tiap parameter. Bandingkan lintasan menuju minimum sambil menjaga titik awal tetap sama.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end --><div class="viz-layout">
   <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="optimizer"><h2>Coba dan bandingkan</h2><label for="lab-batch">Minibatch pada eksperimen regresi pendamping</label><select id="lab-batch"><option value="4">Batch penuh (4)</option><option value="2">Minibatch 2</option><option value="1">SGD (1)</option></select><label for="lab-method">Metode</label><select id="lab-method"><option value="gd">Gradient descent</option><option value="momentum">Momentum</option><option value="adam">Adam</option></select><label for="lab-alpha">Learning rate</label><input id="lab-alpha" type="range" min="0.001" max="0.3" step="0.001" value="0.05"><label for="lab-condition">Kurvatur k</label><input id="lab-condition" type="range" min="1" max="100" value="20"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
   <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Ini gradien batch penuh deterministik, bukan eksperimen jaringan saraf. SGD memakai estimasi gradien dari sampel/minibatch; ukuran batch mengubah variasi dan biaya tiap pembaruan. Adam memakai koreksi bias m dan v, β₁=0.9, β₂=0.999, ε=10⁻⁸.</p><p><a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Rujukan primer</a></p></div>
 </div>

@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape, unescape
 import json, re
 from lessons import LESSONS
+from introductions import introduce
 from new_lessons import NEW
 from quizzes import CHECKS, CHOICES
 from topic_descriptions import DESCRIPTIONS
@@ -34,7 +35,7 @@ def strip_block(s,name):
 
 def actions(d):
     url='/kupasai/'+d['slug']+'/'
-    return f'<div class="topic-actions"><a class="topic-button" href="{url}">Visualisasi</a><a class="topic-button secondary" href="{url}laboratorium/">Laboratorium Pendamping</a></div>'
+    return f'<div class="topic-actions"><a class="topic-button" href="{url}">Materi Belajar</a><a class="topic-button secondary" href="{url}laboratorium/">Laboratorium Pendamping</a></div>'
 
 def card(d,number=None):
     level=escape(d['level'])
@@ -74,7 +75,7 @@ for d in items:
     s=re.sub(r'href="[^"]+" class="back-link"',f'href="/kupasai/{d["field"]}/" class="back-link"',s,count=1)
     s=re.sub(r'(<main\b[^>]*?)(?: data-topic="[^"]*")?(>)',lambda m: re.sub(r' data-topic="[^"]*"','',m[1])+f' data-topic="{slug}"'+m[2],s,count=1)
     links=f'''<!-- lesson-links:start --><section class="lesson-next" aria-label="Poursuivre l'apprentissage"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kupasai/{slug}/laboratorium/">Ke Laboratorium Pendamping →</a>{utilities()}</section><!-- lesson-links:end -->'''.replace("Poursuivre l'apprentissage",'Lanjutkan belajar')
-    s=s.replace('</main>',links+'\n</main>');p.write_text(s)
+    s=s.replace('</main>',links+'\n</main>');p.write_text(introduce(s,slug))
     siblings=[x for x in items if x['field']==d['field']];i=siblings.index(d)
     sequence=' '.join(f'<a href="/kupasai/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))
     guide=learning_aid(slug)
@@ -89,10 +90,10 @@ for d in items:
         head_extra+='<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">'
         experiment=f'<section class="learning-aid laboratory" data-lab="{n["kind"]}"><h2>Eksperimen Perhitungan</h2><p>{escape(n["intro"])}</p>{n["controls"]}<button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>{escape(n["note"])}</p></section>'
         body_extra+='<script src="/kupasai/assets/js/laboratory.js"></script>'
-    tabs=''.join(f'<button class="tab-btn{" active" if ix==0 else ""}" role="tab" id="tabbtn-{key}" aria-controls="tab-{key}" aria-selected="{"true" if ix==0 else "false"}" tabindex="{0 if ix==0 else -1}" data-tab="{key}">{label}</button>' for ix,(key,label) in enumerate([('eksperimen','Eksperimen Perhitungan'),('panduan','Panduan Belajar Mandiri'),('uji','Uji Pemahaman')]))
-    panels=''.join(f'<div class="tab-content{" active" if ix==0 else ""}" id="tab-{key}" role="tabpanel" aria-labelledby="tabbtn-{key}" tabindex="0">{content}</div>' for ix,(key,content) in enumerate([('eksperimen',experiment),('panduan',guide),('uji',quiz)]))
+    tabs=''.join(f'<button class="tab-btn{" active" if ix==0 else ""}" role="tab" id="tabbtn-{key}" aria-controls="tab-{key}" aria-selected="{"true" if ix==0 else "false"}" tabindex="{0 if ix==0 else -1}" data-tab="{key}">{label}</button>' for ix,(key,label) in enumerate([('eksperimen','Eksperimen Perhitungan'),('uji','Uji Pemahaman')]))
+    panels=''.join(f'<div class="tab-content{" active" if ix==0 else ""}" id="tab-{key}" role="tabpanel" aria-labelledby="tabbtn-{key}" tabindex="0">{content}</div>' for ix,(key,content) in enumerate([('eksperimen',experiment+guide),('uji',quiz)]))
     content=f'''<main id="main-content" tabindex="-1" data-topic="{slug}" data-space="laboratorium"><div class="companion-layout">
-<header class="companion-header"><a class="back-link" href="/kupasai/{slug}/">← Kembali ke Visualisasi</a><p class="eyebrow">Laboratorium Pendamping</p><h1>{escape(d['title'])}</h1><p class="topic-meta">{escape(d['level'])} · Estimasi seluruh topik {d['minutes']} menit</p></header>
+<header class="companion-header"><a class="back-link" href="/kupasai/{slug}/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>{escape(d['title'])}</h1><p class="topic-meta">{escape(d['level'])} · Estimasi seluruh topik {d['minutes']} menit</p></header>
 <noscript><p class="noscript-note">Aktifkan JavaScript untuk eksperimen dan kuis. Panduan belajar tetap dapat dibaca di bawah.</p></noscript>
 <div class="companion-tabs" role="tablist" aria-label="Bagian laboratorium">{tabs}</div>{panels}
 <div class="companion-utilities">{utilities()}</div><nav class="lesson-sequence" aria-label="Urutan belajar">{sequence}</nav>
@@ -102,7 +103,7 @@ for d in items:
 
 for course in COURSES:
     p=ROOT/course/'index.html';s=strip_block(p.read_text(),'extras')
-    content='<!-- topic-list:start --><section class="topic-list-wrap" aria-label="Daftar topik"><p class="list-intro">Pilih Visualisasi untuk mengamati konsep, atau Laboratorium Pendamping untuk berlatih. Durasi merupakan estimasi untuk kedua bagian.</p><p class="progress-summary" data-progress="'+course+'" hidden></p><ol class="topic-list">'+''.join(card(d,i+1) for i,d in enumerate([x for x in items if x['field']==course]))+'</ol></section><!-- topic-list:end -->'
+    content='<!-- topic-list:start --><section class="topic-list-wrap" aria-label="Daftar topik"><p class="list-intro">Pilih Materi Belajar untuk memahami konsep dan mencoba simulasi, atau Laboratorium Pendamping untuk berlatih. Durasi merupakan estimasi untuk kedua bagian.</p><p class="progress-summary" data-progress="'+course+'" hidden></p><ol class="topic-list">'+''.join(card(d,i+1) for i,d in enumerate([x for x in items if x['field']==course]))+'</ol></section><!-- topic-list:end -->'
     if '<!-- topic-list:start -->' in s:s=re.sub(r'<!-- topic-list:start -->[\s\S]*?<!-- topic-list:end -->',lambda _:content,s)
     else:s=re.sub(r'<div class="topic-table-wrap">[\s\S]*?</table>\s*</div>',lambda _:content,s,count=1)
     p.write_text(s)

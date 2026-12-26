@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 25 menit</span>
@@ -96,7 +95,7 @@
 </div>
 
 <!-- ====== TAB 1: COMPUTATIONAL GRAPH ====== -->
-<div class="tab-content active" id="tab-graph" role="tabpanel" aria-labelledby="tabbtn-graph" tabindex="0">
+<div class="tab-content active" id="tab-graph" role="tabpanel" aria-labelledby="tabbtn-graph" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengapa gradien dapat menumpuk</h2><p>Autograd menyimpan hubungan antaroperasi agar turunan dapat dihitung otomatis. Di PyTorch, pemanggilan backward menambahkan kontribusi ke gradien parameter yang sudah ada. Jika setiap langkah seharusnya memakai satu batch saja, gradien sebelumnya perlu dibersihkan dahulu. Bandingkan dua pemanggilan berturut-turut untuk melihat sumber selisih.</p><small>Bacaan lanjutan · <a href="https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html" target="_blank" rel="noopener">docs.pytorch.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="mode-buttons">
@@ -137,7 +136,7 @@
 </div>
 
 <!-- ====== TAB 2: CHAIN MULTIPLICATION ====== -->
-<div class="tab-content" id="tab-chain" role="tabpanel" aria-labelledby="tabbtn-chain" tabindex="0">
+<div class="tab-content" id="tab-chain" role="tabpanel" aria-labelledby="tabbtn-chain" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menelusuri rantai perkalian</h2><p>Jika suatu nilai melewati beberapa perkalian berurutan, perubahan kecil pada nilai awal ikut dikalikan di setiap tahap. Aturan rantai menyatakan pengaruh akhir sebagai hasil kali turunan lokal di sepanjang jalur tersebut. Faktor kecil yang berulang dapat melemahkan gradien secara cepat. Ikuti besar gradien dari operasi terakhir menuju masukan.</p><small>Bacaan lanjutan · <a href="https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html" target="_blank" rel="noopener">docs.pytorch.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="preset-buttons">

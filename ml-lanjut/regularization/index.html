@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 35 menit</span>
@@ -98,7 +97,7 @@
 </div>
 
 <!-- ====== TAB 1: BASELINE OVERFITTING ====== -->
-<div class="tab-content active" id="tab-baseline" role="tabpanel" aria-labelledby="tabbtn-baseline" tabindex="0">
+<div class="tab-content active" id="tab-baseline" role="tabpanel" aria-labelledby="tabbtn-baseline" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengenali model yang terlalu menyesuaikan data</h2><p>Overfitting terjadi ketika model mengikuti rincian data latih yang tidak membantu pada contoh baru. Salah satu tandanya adalah kerugian latih terus turun ketika kerugian validasi mulai naik. Model tanpa tambahan regularisasi menjadi titik pembanding untuk percobaan berikutnya. Perhatikan kapan kedua kurva mulai berpisah.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -128,7 +127,7 @@
 </div>
 
 <!-- ====== TAB 2: EARLY STOPPING ====== -->
-<div class="tab-content" id="tab-es" role="tabpanel" aria-labelledby="tabbtn-es" tabindex="0">
+<div class="tab-content" id="tab-es" role="tabpanel" aria-labelledby="tabbtn-es" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menentukan kapan pelatihan dihentikan</h2><p>Early stopping memantau metrik validasi selama pelatihan dan menyimpan keadaan terbaik yang ditemukan. Parameter kesabaran menentukan berapa lama kita menunggu perbaikan sebelum berhenti. Akibatnya, epoch penghentian dapat berbeda dari epoch terbaik. Periksa kedua posisi itu untuk memahami bobot mana yang layak dipulihkan.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">Model &amp; data sama, tapi kita simpan checkpoint bobot terbaik berdasarkan val loss, dan berhenti bila tidak membaik selama 15 epoch berturut-turut (patience=15).</p>
@@ -157,7 +156,7 @@
 </div>
 
 <!-- ====== TAB 3: DROPOUT ====== -->
-<div class="tab-content" id="tab-dropout" role="tabpanel" aria-labelledby="tabbtn-dropout" tabindex="0">
+<div class="tab-content" id="tab-dropout" role="tabpanel" aria-labelledby="tabbtn-dropout" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menonaktifkan sebagian unit saat latihan</h2><p>Dropout mengacak unit yang keluarannya dibuat nol pada setiap langkah pelatihan. Jaringan kemudian harus belajar meski sebagian jalur tidak tersedia. Pada inverted dropout, aktivasi yang bertahan diperbesar saat latihan agar nilai harapannya tetap. Saat evaluasi, pengacakan ini dimatikan sehingga prediksi menggunakan seluruh jalur.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p>Kedua jaringan memakai 40 neuron tersembunyi, pembagian data, bobot awal, urutan batch, dan laju pembelajaran yang sama. Perlakuan pembanding hanya dropout dengan p_keep=0,5. Eksperimen diulang pada tiga benih. Dropout mempertahankan nilai harapan aktivasi, bukan total aktivasi yang persis sama pada setiap batch.</p>

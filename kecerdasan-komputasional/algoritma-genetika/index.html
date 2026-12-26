@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 35 menit</span>
@@ -100,7 +99,7 @@
 </div>
 
 <!-- ====== TAB 1: PENYANDIAN KROMOSOM ====== -->
-<div class="tab-content active" id="tab-encode" role="tabpanel" aria-labelledby="tabbtn-encode" tabindex="0">
+<div class="tab-content active" id="tab-encode" role="tabpanel" aria-labelledby="tabbtn-encode" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menyatakan solusi sebagai kromosom</h2><p>Algoritma genetika memerlukan cara menuliskan satu kandidat solusi sebagai deretan gen. Sebuah gen dapat mewakili pilihan biner, nilai angka, atau posisi dalam urutan. Cara penyandian menentukan perubahan apa yang masih menghasilkan solusi sah. Bandingkan kromosom dengan solusi yang diwakilinya sebelum menilai kualitasnya.</p><small>Bacaan lanjutan · <a href="https://deap.readthedocs.io/en/master/tutorials/basic/part2.html" target="_blank" rel="noopener">deap.readthedocs.io</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -128,7 +127,7 @@
 </div>
 
 <!-- ====== TAB 2: POPULASI & FITNESS ====== -->
-<div class="tab-content" id="tab-populasi" role="tabpanel" aria-labelledby="tabbtn-populasi" tabindex="0">
+<div class="tab-content" id="tab-populasi" role="tabpanel" aria-labelledby="tabbtn-populasi" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengukur mutu dan keragaman</h2><p>Populasi menyimpan beberapa kandidat sekaligus. Fungsi fitness memberi nilai sesuai tujuan sehingga proses seleksi dapat membedakan kandidat. Rata-rata fitness menggambarkan populasi secara umum, sementara nilai terbaik hanya menggambarkan satu anggota. Amati apakah perbaikan mutu diikuti hilangnya variasi.</p><small>Bacaan lanjutan · <a href="https://deap.readthedocs.io/en/master/tutorials/basic/part2.html" target="_blank" rel="noopener">deap.readthedocs.io</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -154,7 +153,7 @@
 </div>
 
 <!-- ====== TAB 3: SELEKSI ROULETTE WHEEL ====== -->
-<div class="tab-content" id="tab-seleksi" role="tabpanel" aria-labelledby="tabbtn-seleksi" tabindex="0">
+<div class="tab-content" id="tab-seleksi" role="tabpanel" aria-labelledby="tabbtn-seleksi" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengubah fitness menjadi peluang</h2><p>Seleksi roda rolet membagi ruang undian sebanding dengan bobot tiap individu. Jika bobotnya 1 dan 3, individu kedua mendapat tiga perempat peluang pada setiap undian. Hasil beberapa undian bisa jauh dari proporsi itu. Cara ini memerlukan bobot tidak negatif dengan jumlah positif, sehingga biaya yang ingin diminimalkan perlu diubah dahulu.</p><small>Bacaan lanjutan · <a href="https://deap.readthedocs.io/en/master/tutorials/basic/part2.html" target="_blank" rel="noopener">deap.readthedocs.io</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -180,7 +179,7 @@
 </div>
 
 <!-- ====== TAB 4: SIKLUS GA LENGKAP ====== -->
-<div class="tab-content" id="tab-siklus" role="tabpanel" aria-labelledby="tabbtn-siklus" tabindex="0">
+<div class="tab-content" id="tab-siklus" role="tabpanel" aria-labelledby="tabbtn-siklus" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Dari induk ke generasi baru</h2><p>Seleksi memilih calon induk, persilangan menggabungkan bagian kromosom, dan mutasi memperkenalkan perubahan kecil. Keturunan kemudian dinilai kembali karena dua induk yang baik bisa menghasilkan kombinasi buruk. Aturan penggantian menentukan siapa yang bertahan. Telusuri satu individu unggul untuk mengetahui apakah ia dijamin tetap ada.</p><small>Bacaan lanjutan · <a href="https://deap.readthedocs.io/en/master/tutorials/basic/part2.html" target="_blank" rel="noopener">deap.readthedocs.io</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -203,7 +202,7 @@
 </div>
 
 <!-- ====== TAB 5: EKSPERIMEN PARAMETER ====== -->
-<div class="tab-content" id="tab-eksperimen" role="tabpanel" aria-labelledby="tabbtn-eksperimen" tabindex="0">
+<div class="tab-content" id="tab-eksperimen" role="tabpanel" aria-labelledby="tabbtn-eksperimen" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Membandingkan pengaturan algoritma</h2><p>Populasi besar memberi lebih banyak kandidat per generasi sekaligus membutuhkan lebih banyak evaluasi. Mutasi yang jarang bisa membatasi eksplorasi, sedangkan mutasi berlebihan dapat merusak kombinasi berguna. Bandingkan konfigurasi dengan anggaran evaluasi setara. Gunakan beberapa pengulangan agar satu hasil yang beruntung tidak menentukan kesimpulan.</p><small>Bacaan lanjutan · <a href="https://deap.readthedocs.io/en/master/tutorials/basic/part2.html" target="_blank" rel="noopener">deap.readthedocs.io</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">

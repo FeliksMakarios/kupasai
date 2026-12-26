@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 30 menit</span>
@@ -97,7 +96,7 @@
 </div>
 
 <!-- ====== TAB 1: PIPELINE ====== -->
-<div class="tab-content active" id="tab-pipeline" role="tabpanel" aria-labelledby="tabbtn-pipeline" tabindex="0">
+<div class="tab-content active" id="tab-pipeline" role="tabpanel" aria-labelledby="tabbtn-pipeline" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menyiapkan teks untuk klasifikasi</h2><p>Klasifikasi teks memetakan dokumen ke label seperti sentimen positif atau negatif. Teks perlu diubah menjadi fitur numerik sebelum sebuah pengklasifikasi dapat mengolahnya. Bila kosakata dan bobot kata dipelajari dari korpus, gunakan hanya data latih agar evaluasi tetap adil. Ikuti satu kalimat dan lihat informasi apa yang hilang selama pengolahan.</p><small>Bacaan lanjutan · <a href="https://scikit-learn.org/stable/modules/feature_extraction.html" target="_blank" rel="noopener">scikit-learn.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="pipe-controls">
@@ -140,7 +139,7 @@
 </div>
 
 <!-- ====== TAB 2: DECISION BOUNDARIES ====== -->
-<div class="tab-content" id="tab-boundary" role="tabpanel" aria-labelledby="tabbtn-boundary" tabindex="0">
+<div class="tab-content" id="tab-boundary" role="tabpanel" aria-labelledby="tabbtn-boundary" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Memisahkan dokumen dalam ruang fitur</h2><p>Setiap dokumen dapat digambarkan sebagai titik berdasarkan nilai fiturnya. Pada pengklasifikasi linear biner, kombinasi berbobot fitur menentukan sisi batas tempat titik berada. Dokumen dekat batas lebih mudah berpindah kelas ketika satu fitur berubah. Periksa apakah dua fitur yang digambar cukup mewakili informasi penting dalam kalimat.</p><small>Bacaan lanjutan · <a href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression" target="_blank" rel="noopener">scikit-learn.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="cls-buttons" id="cls-buttons"></div>
@@ -177,7 +176,7 @@
 </div>
 
 <!-- ====== TAB 3: BERT FINE-TUNING ====== -->
-<div class="tab-content" id="tab-bert" role="tabpanel" aria-labelledby="tabbtn-bert" tabindex="0">
+<div class="tab-content" id="tab-bert" role="tabpanel" aria-labelledby="tabbtn-bert" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menyesuaikan BERT dengan tugas baru</h2><p>BERT sudah mempelajari representasi kontekstual dari teks sebelum diberi tugas klasifikasi tertentu. Lapisan klasifikasi mengubah representasi itu menjadi skor label. Selama fine-tuning, galat label dipakai untuk memperbarui lapisan klasifikasi dan bagian encoder yang tidak dibekukan. Amati perubahan prediksi pada contoh di luar data latih.</p><small>Bacaan lanjutan · <a href="https://huggingface.co/docs/transformers/tasks/sequence_classification" target="_blank" rel="noopener">huggingface.co</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <svg id="bert-plot" viewBox="0 0 700 360"></svg>

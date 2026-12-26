@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 30 menit</span>
@@ -99,7 +98,7 @@
 </div>
 
 <!-- ====== TAB 1: FORWARD PASS ====== -->
-<div class="tab-content active" id="tab-forward" role="tabpanel" aria-labelledby="tabbtn-forward" tabindex="0">
+<div class="tab-content active" id="tab-forward" role="tabpanel" aria-labelledby="tabbtn-forward" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Memperbarui memori urutan</h2><p>RNN membaca urutan satu langkah pada satu waktu. Setiap langkah menggabungkan masukan baru dengan keadaan tersembunyi sebelumnya menggunakan bobot yang sama di sepanjang urutan. Kata yang sama dapat menghasilkan keadaan berbeda karena konteks sebelumnya berbeda. Ikuti perubahan keadaan setelah tiap token masuk.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="rnn-controls">
@@ -143,7 +142,7 @@
 </div>
 
 <!-- ====== TAB 2: VANISHING GRADIENT ====== -->
-<div class="tab-content" id="tab-gradient" role="tabpanel" aria-labelledby="tabbtn-gradient" tabindex="0">
+<div class="tab-content" id="tab-gradient" role="tabpanel" aria-labelledby="tabbtn-gradient" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Ketika pengaruh awal memudar</h2><p>Untuk memperbaiki keputusan pada akhir urutan, gradien perlu melewati pembaruan keadaan sebelumnya. Setiap langkah melibatkan perkalian dengan turunan lokal yang dapat mengecilkan sinyal. Jika efek itu berulang, informasi tentang kesalahan hampir tidak mencapai langkah awal. Bandingkan besar gradien pada posisi yang dekat dan jauh dari keluaran.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <svg id="gradient-plot" viewBox="0 0 700 400"></svg>
@@ -168,7 +167,7 @@
 </div>
 
 <!-- ====== TAB 3: SENTENCE REPRESENTATION ====== -->
-<div class="tab-content" id="tab-representation" role="tabpanel" aria-labelledby="tabbtn-representation" tabindex="0">
+<div class="tab-content" id="tab-representation" role="tabpanel" aria-labelledby="tabbtn-representation" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Merangkum urutan menjadi vektor</h2><p>Setelah membaca kalimat, RNN menghasilkan satu keadaan tersembunyi untuk setiap posisi. Keadaan terakhir dapat digunakan sebagai ringkasan, tetapi harus menampung seluruh informasi relevan dalam ruang terbatas. Alternatifnya, beberapa keadaan dapat digabungkan menjadi satu representasi. Bandingkan dua kalimat yang memiliki kata serupa dalam urutan berbeda.</p><small>Bacaan lanjutan · <a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">web.stanford.edu</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="rep-method-buttons">

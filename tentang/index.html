@@ -53,7 +53,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/" class="active">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
@@ -110,6 +109,21 @@
     <a href="https://feliksmakarios.github.io" target="_blank" rel="noopener">situs pribadinya</a>.
   </p>
 
+  <section id="kontak" aria-labelledby="contact-title">
+    <h2 class="section-title" id="contact-title">Kontak</h2>
+    <p>Punya pertanyaan atau masukan, menemukan bug, atau ingin berkolaborasi mengembangkan Naturalis Lingua? Silakan hubungi saya melalui formulir ini.</p>
+    <form id="contact-form" action="mailto:feliksresearch19@gmail.com" method="post" enctype="text/plain">
+      <label>Email Anda<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <label>Subjek<select name="subject" required>
+        <option value="">Pilih subjek</option>
+        <option>Pertanyaan</option><option>Masukan</option><option>Ada Bug</option><option>Berkolaborasi</option>
+      </select></label>
+      <label>Pesan<textarea name="message" rows="6" required></textarea></label>
+      <p id="contact-info">Tombol Kirim membuka aplikasi email Anda. Periksa draf lalu kirim dari aplikasi tersebut. Jika aplikasi tidak terbuka, salin pesan dan kirim ke <a href="mailto:feliksresearch19@gmail.com">feliksresearch19@gmail.com</a>.</p>
+      <button type="submit" class="topic-button" aria-describedby="contact-info">Kirim</button>
+    </form>
+  </section>
+  <script src="/kupasai/assets/js/contact.js" defer></script>
 </div>
 
 </main>

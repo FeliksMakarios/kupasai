@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 30 menit</span>
@@ -96,7 +95,7 @@
 </div>
 
 <!-- ====== TAB 1: IOB2 & SUBWORD ====== -->
-<div class="tab-content active" id="tab-iob2" role="tabpanel" aria-labelledby="tabbtn-iob2" tabindex="0">
+<div class="tab-content active" id="tab-iob2" role="tabpanel" aria-labelledby="tabbtn-iob2" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menandai batas nama dalam teks</h2><p>IOB2 menandai awal entitas dengan B, kelanjutannya dengan I, dan token di luar entitas dengan O. Dua nama bersebelahan tetap membutuhkan dua penanda awal meski jenisnya sama. Tokenizer bisa memecah satu kata menjadi beberapa subword sehingga label dan potongan perlu diselaraskan. Ikuti satu nama dari kata asal hingga tag yang dinilai.</p><small>Bacaan lanjutan · <a href="https://github.com/chakki-works/seqeval" target="_blank" rel="noopener">seqeval</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <h2 class="section-title">Klik Token untuk Melihat Tag IOB2-nya</h2>
@@ -135,7 +134,7 @@
 </div>
 
 <!-- ====== TAB 2: ENTITY-LEVEL EVALUATION ====== -->
-<div class="tab-content" id="tab-eval" role="tabpanel" aria-labelledby="tabbtn-eval" tabindex="0">
+<div class="tab-content" id="tab-eval" role="tabpanel" aria-labelledby="tabbtn-eval" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menilai entitas secara utuh</h2><p>Evaluasi entitas yang ketat menganggap prediksi benar jika awal, akhir, dan jenis entitas semuanya cocok. Satu kesalahan batas dapat menghilangkan satu entitas acuan sekaligus menambah satu prediksi salah. Akurasi token masih bisa tinggi bila banyak token berada di luar entitas. Bandingkan hasil ketika rangkaian tag yang tidak sah dibaca dengan aturan berbeda.</p><small>Bacaan lanjutan · <a href="https://github.com/chakki-works/seqeval" target="_blank" rel="noopener">seqeval</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <h2 class="section-title">Kalkulator entity F1 (contoh IOB2)</h2>

@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 30 menit</span>
@@ -98,7 +97,7 @@
 </div>
 
 <!-- ====== TAB 1: MULTI INPUT & FREEZING ====== -->
-<div class="tab-content active" id="tab-multi-input" role="tabpanel" aria-labelledby="tabbtn-multi-input" tabindex="0">
+<div class="tab-content active" id="tab-multi-input" role="tabpanel" aria-labelledby="tabbtn-multi-input" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Memilih bobot yang boleh berubah</h2><p>Ketika satu keluaran menerima banyak fitur, setiap bobot memiliki turunan sendiri. Pada kombinasi linear, masukan yang bernilai nol tidak memberi kontribusi gradien terhadap bobotnya untuk contoh itu. Membekukan bobot mempertahankan nilainya meski gradien tersedia. Periksa apakah bobot lain masih mampu mengurangi kesalahan.</p><small>Bacaan lanjutan · <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener">deeplearningbook.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="mode-buttons">
@@ -132,7 +131,7 @@
 </div>
 
 <!-- ====== TAB 2: MULTI OUTPUT ====== -->
-<div class="tab-content" id="tab-multi-output" role="tabpanel" aria-labelledby="tabbtn-multi-output" tabindex="0">
+<div class="tab-content" id="tab-multi-output" role="tabpanel" aria-labelledby="tabbtn-multi-output" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Satu masukan untuk beberapa target</h2><p>Satu nilai masukan dapat dikalikan dengan beberapa bobot untuk menghasilkan vektor prediksi. Setiap komponen dibandingkan dengan targetnya sendiri. Jika suatu parameter dipakai bersama, kontribusi dari beberapa keluaran bertemu saat menghitung gradiennya. Telusuri tanda galat tiap keluaran sebelum melihat gabungannya.</p><small>Bacaan lanjutan · <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener">deeplearningbook.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">Input: wlrec=0.65. Bobot awal: [0.3, 0.2, 0.9] &rarr; tiga output sekaligus (hurt, win, sad). alpha=0.1.</p>
@@ -161,7 +160,7 @@
 </div>
 
 <!-- ====== TAB 3: MULTI IN/OUT MATRIX ====== -->
-<div class="tab-content" id="tab-multi-inout" role="tabpanel" aria-labelledby="tabbtn-multi-inout" tabindex="0">
+<div class="tab-content" id="tab-multi-inout" role="tabpanel" aria-labelledby="tabbtn-multi-inout" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menata koneksi dalam matriks</h2><p>Untuk tiga masukan dan dua keluaran yang terhubung penuh, diperlukan enam bobot di luar bias. Tiap keluaran memakai kombinasi berbeda dari tiga masukan yang sama. Gradien setiap sambungan bergantung pada aktivitas masukan dan sinyal galat tujuan. Cocokkan posisi satu bobot dalam matriks dengan sambungan yang diperbarui.</p><small>Bacaan lanjutan · <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener">deeplearningbook.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">Input: [toes=8.5, wlrec=0.65, nfans=1.2]. Target: [hurt=0.1, win=1, sad=0.1]. alpha=0.01.</p>

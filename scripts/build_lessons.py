@@ -17,7 +17,7 @@ def learning_aid(topic):
     prereq,minutes,origin,note,predict,transfer,reference = LESSONS[topic]
     explore,compute=STEPS[topic]
     section=f'''<!-- learning-aid:start -->
-<section class="learning-aid" aria-label="Panduan belajar mandiri">
+<section id="panduan" class="learning-aid" aria-label="Panduan belajar mandiri">
 <h2>Panduan Belajar Mandiri</h2>
 <p><strong>Prasyarat:</strong> {escape(prereq)}. <strong>Estimasi seluruh topik:</strong> sekitar {minutes} menit.</p>
 <details><summary>Asal data dan batas contoh</summary><p>{escape(origin)}</p><p>{escape(note)}</p></details>

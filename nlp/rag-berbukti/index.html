@@ -57,7 +57,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Lanjut · 25 menit</span>
@@ -82,7 +81,7 @@
     <div class="learning-objectives"><strong>Prasyarat</strong> · Pencarian informasi dan question answering.</div>
   </div>
 </div>
-<div class="viz-layout">
+<!-- concept:start --><section class="concept-intro"><h2>Memisahkan pencarian dari jawaban</h2><p>Retrieval mengambil potongan dokumen yang dianggap sesuai dengan pertanyaan. Dalam RAG, model generatif menggunakan potongan tersebut sebagai konteks untuk menyusun jawaban. Simulasi ini memakai tumpang tindih kata dan mengutip sumber secara langsung agar alur bukti mudah diperiksa. Hilangkan dokumen pendukung dan amati kapan sistem sebaiknya menahan jawaban.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end --><div class="viz-layout">
   <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="rag"><h2>Coba dan bandingkan</h2><label for="lab-rerank"><input id="lab-rerank" type="checkbox"> Rerank kandidat dengan kecocokan maksud sederhana</label><label for="lab-query">Pertanyaan</label><input id="lab-query" maxlength="300" value="Kapan kunjungan observatorium Aruna?"><label for="lab-topk">Jumlah chunk diambil</label><input id="lab-topk" type="range" min="1" max="3" value="2"><label for="lab-evidence"><input id="lab-evidence" type="checkbox" checked> Sertakan sumber yang menjawab pertanyaan contoh</label><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
   <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Demo lokal ini memakai overlap kata, tanpa embedding, reranker neural, atau LLM. Jawaban berupa kutipan sumber. Skor overlap bukan probabilitas kebenaran. Tidak ada data yang dikirim ke layanan AI.</p><p><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Rujukan primer</a></p></div>
 </div>
