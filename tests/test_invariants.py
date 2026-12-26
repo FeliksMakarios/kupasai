@@ -17,7 +17,7 @@ class Tags(HTMLParser):
     def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
 class Site(unittest.TestCase):
     def test_pages_and_assets(self):
-        pages=[p for p in ROOT.glob('**/index.html') if 'node_modules' not in p.parts];self.assertEqual(len(pages),2*len(json.loads((ROOT/"assets/lessons.json").read_text()))+4+len(json.loads((ROOT/"scripts/fields.json").read_text())))
+        pages=[p for p in ROOT.glob('**/index.html') if 'node_modules' not in p.parts];self.assertEqual(len(pages),2*len(json.loads((ROOT/"assets/lessons.json").read_text()))+3+len(json.loads((ROOT/"scripts/fields.json").read_text())))
         for p in pages:
             s=p.read_text();tags=Tags(s).tags
             ids=[a['id'] for t,a in tags if 'id' in a]
@@ -181,12 +181,13 @@ class LearningSpaces(unittest.TestCase):
     def test_companion_spaces(self):
         for topic in json.loads((ROOT/'assets/lessons.json').read_text()):
             slug=topic['slug'];visual=(ROOT/slug/'index.html').read_text();lab=(ROOT/slug/'laboratorium/index.html').read_text()
+            self.assertEqual(visual.count('class="concept-intro"'),max(1,visual.count('role="tabpanel"')),slug)
             self.assertNotIn('concept-checks',visual)
             self.assertNotIn('learning-aid:start',visual)
             self.assertIn('id="reflection"',lab)
             self.assertNotIn('src="viz.js"',lab)
-            self.assertEqual(len([a for t,a in Tags(lab).tags if a.get('role')=='tab']),3)
-            self.assertEqual(len([a for t,a in Tags(lab).tags if a.get('role')=='tabpanel']),3)
+            self.assertEqual(len([a for t,a in Tags(lab).tags if a.get('role')=='tab']),2)
+            self.assertEqual(len([a for t,a in Tags(lab).tags if a.get('role')=='tabpanel']),2)
     def test_discovery_moved_to_tracks(self):
         home=(ROOT/'index.html').read_text();track=(ROOT/'trek-belajar/index.html').read_text()
         self.assertNotIn('Mulai Belajar',home);self.assertNotIn('topic-search',home)

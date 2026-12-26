@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Lanjut · 35 menit</span>
@@ -98,7 +97,7 @@
 </div>
 
 <!-- ====== TAB 1: ATTENTION MATRIX HEATMAP ====== -->
-<div class="tab-content active" id="tab-matrix" role="tabpanel" aria-labelledby="tabbtn-matrix" tabindex="0">
+<div class="tab-content active" id="tab-matrix" role="tabpanel" aria-labelledby="tabbtn-matrix" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Membaca matriks perhatian</h2><p>Dalam self-attention, setiap token membangun representasi baru dari token dalam urutan yang sama. Satu baris matriks memperlihatkan pembagian bobot dari satu posisi kueri ke posisi kunci yang diizinkan. Softmax menormalkan baris itu sehingga jumlahnya satu sebelum pembulatan. Hubungan dua arah dapat memiliki bobot berbeda karena peran kueri dan kunci berbeda.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="att-controls">
@@ -138,7 +137,7 @@
 </div>
 
 <!-- ====== TAB 2: QKV STEP BY STEP ====== -->
-<div class="tab-content" id="tab-qkv" role="tabpanel" aria-labelledby="tabbtn-qkv" tabindex="0">
+<div class="tab-content" id="tab-qkv" role="tabpanel" aria-labelledby="tabbtn-qkv" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Membedakan pencarian dan isi</h2><p>Query mewakili informasi yang dicari, key menentukan kecocokan, dan value membawa isi yang akan digabungkan. Skor berasal dari hasil kali titik query dan key yang dibagi akar dimensi key. Setelah normalisasi, bobot dipakai untuk menjumlahkan value. Telusuri satu keluaran untuk membedakan pengaruh skor dan isi.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="att-controls">
@@ -186,7 +185,7 @@
 </div>
 
 <!-- ====== TAB 3: MULTI-HEAD ATTENTION ====== -->
-<div class="tab-content" id="tab-multihead" role="tabpanel" aria-labelledby="tabbtn-multihead" tabindex="0">
+<div class="tab-content" id="tab-multihead" role="tabpanel" aria-labelledby="tabbtn-multihead" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menggabungkan beberapa sudut pandang</h2><p>Multi-head attention memproyeksikan masukan ke beberapa kumpulan query, key, dan value. Setiap kepala menghitung distribusi bobotnya sendiri sehingga posisi yang sama dapat mengambil konteks berbeda. Keluaran digabungkan lalu diproyeksikan kembali. Bandingkan pola antarkepala tanpa menganggap setiap kepala selalu memiliki peran bahasa tertentu.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="att-controls">

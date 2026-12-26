@@ -40,7 +40,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
     for(const tab of tabs){await tab.click({force:true});assert.equal(await tab.getAttribute('aria-selected'),'true',file);checks++;if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)) errors.push(`Overflow: ${file} / ${await tab.getAttribute('data-tab')} / ${width}`);}
     if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)) errors.push(`Horizontal page overflow: ${file} at ${width}`);
    }
-   const reflection=page.locator('#reflection');if(await reflection.count()){await page.locator('[data-tab="panduan"]').click();await reflection.fill('Catatan uji tema');}
+   const reflection=page.locator('#reflection');if(await reflection.count()){await page.locator('[data-tab="eksperimen"]').click();await reflection.fill('Catatan uji tema');}
    const active=(await page.locator('.tab-btn.active').count())?await page.locator('.tab-btn.active').getAttribute('data-tab'):null;
    const before=await toggleTheme();
    assert.notEqual(await page.locator('html').getAttribute('data-theme'),before,file);
@@ -103,7 +103,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await page.locator('#topic-search').fill('tidak-ada-topik-ini');assert.equal(await page.locator('#topic-results .topic-entry').count(),0);
   await page.locator('#topic-search').fill('attention');assert((await page.locator('#topic-results .topic-entry').count())>0);
   await page.goto(base+'nlp/');await page.getByRole('link',{name:'Laboratorium Pendamping',exact:true}).first().click();assert(page.url().includes('/laboratorium/'));
-  await page.getByRole('link',{name:'Kembali ke Visualisasi'}).click();assert(!page.url().includes('/laboratorium/'));assert.equal(await page.locator('#reflection').count(),0);
+  await page.getByRole('link',{name:'Kembali ke Materi Belajar'}).click();assert(!page.url().includes('/laboratorium/'));assert.equal(await page.locator('#reflection').count(),0);
   // Phone-width diagrams keep their text readable and scroll inside their own box.
   await page.setViewportSize({width:390,height:844});current='pemodelan-pencarian mobile';
   await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');await page.locator('[data-tab="peta"]').click();

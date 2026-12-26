@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Dasar · 25 menit</span>
@@ -95,7 +94,7 @@
 </div>
 
 <!-- ====== TAB 1: K-MEANS + ELBOW ====== -->
-<div class="tab-content active" id="tab-kmeans" role="tabpanel" aria-labelledby="tabbtn-kmeans" tabindex="0">
+<div class="tab-content active" id="tab-kmeans" role="tabpanel" aria-labelledby="tabbtn-kmeans" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menentukan jumlah kelompok</h2><p>K-Means bergantian menempatkan titik ke pusat terdekat dan menghitung ulang rata-rata tiap kelompok. Jumlah kuadrat jarak titik ke pusatnya disebut inertia. Menambah pusat biasanya mengurangi nilai ini sehingga angka terkecil saja kurang berguna untuk memilih jumlah kelompok. Cari bagian kurva ketika manfaat tambahan mulai mengecil dan periksa apakah kelompoknya masuk akal.</p><small>Bacaan lanjutan · <a href="https://scikit-learn.org/stable/modules/clustering.html#k-means" target="_blank" rel="noopener">scikit-learn.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <h2 class="section-title">Elbow Method: SSE vs Jumlah Cluster</h2>
@@ -130,7 +129,7 @@
 </div>
 
 <!-- ====== TAB 2: DETAIL ====== -->
-<div class="tab-content" id="tab-detail" role="tabpanel" aria-labelledby="tabbtn-detail" tabindex="0">
+<div class="tab-content" id="tab-detail" role="tabpanel" aria-labelledby="tabbtn-detail" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Memahami anggota kelompok</h2><p>Centroid mewakili rata-rata fitur anggota kelompok dan bisa saja tidak persis sama dengan satu pengamatan pun. Pada data penerbangan, jarak dan durasi memiliki satuan yang berbeda. Fitur dengan rentang angka besar bisa mendominasi perhitungan jarak. Bandingkan rute yang dekat dengan pusat dan rute di perbatasan untuk menilai arti setiap kelompok.</p><small>Bacaan lanjutan · <a href="https://scikit-learn.org/stable/modules/clustering.html#k-means" target="_blank" rel="noopener">scikit-learn.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <h2 class="section-title">Centroid untuk K = <span id="cluster-k-label">3</span></h2>

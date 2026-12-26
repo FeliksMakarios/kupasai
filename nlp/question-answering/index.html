@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 30 menit</span>
@@ -96,7 +95,7 @@
 </div>
 
 <!-- ====== TAB 1: EXTRACTIVE QA / SPAN CLASSIFICATION ====== -->
-<div class="tab-content active" id="tab-span" role="tabpanel" aria-labelledby="tabbtn-span" tabindex="0">
+<div class="tab-content active" id="tab-span" role="tabpanel" aria-labelledby="tabbtn-span" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menemukan rentang jawaban</h2><p>Pada tanya jawab ekstraktif, sistem memilih potongan teks dari konteks yang diberikan. Model dapat memberi skor untuk awal dan akhir jawaban pada setiap token. Kedua posisi harus membentuk rentang sah dengan urutan benar dan panjang yang diizinkan. Periksa apakah rentang berskor tinggi benar-benar menjawab pertanyaan.</p><small>Bacaan lanjutan · <a href="https://huggingface.co/docs/transformers/tasks/question_answering" target="_blank" rel="noopener">huggingface.co</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <h2 class="section-title">Span Classification (Modul 11.2)</h2>
@@ -139,7 +138,7 @@
 </div>
 
 <!-- ====== TAB 2: SLIDING WINDOW & RAG ====== -->
-<div class="tab-content" id="tab-rag" role="tabpanel" aria-labelledby="tabbtn-rag" tabindex="0">
+<div class="tab-content" id="tab-rag" role="tabpanel" aria-labelledby="tabbtn-rag" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menemukan bukti dalam teks panjang</h2><p>Sliding window membagi teks panjang menjadi bagian yang saling bertumpang tindih agar jawaban dekat batas tidak mudah terpotong. Retrieval memilih bagian yang dianggap relevan untuk pertanyaan. Pada RAG, bagian terpilih menjadi konteks bagi pembuat jawaban. Telusuri apakah kegagalan terjadi saat menemukan bukti atau saat menggunakan bukti itu.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <h2 class="section-title">Sliding Window untuk Konteks Panjang</h2>

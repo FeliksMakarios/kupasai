@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 40 menit</span>
@@ -100,7 +99,7 @@
 </div>
 
 <!-- ====== TAB 1: GARIS BATAS KEPUTUSAN ====== -->
-<div class="tab-content active" id="tab-garis" role="tabpanel" aria-labelledby="tabbtn-garis" tabindex="0">
+<div class="tab-content active" id="tab-garis" role="tabpanel" aria-labelledby="tabbtn-garis" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Memisahkan kelas dengan satu neuron</h2><p>Neuron linear menjumlahkan hasil kali input dan bobot lalu menambahkan bias. Dalam dua dimensi, titik dengan skor nol membentuk garis yang memisahkan dua keputusan berdasarkan tanda skor. Bobot menentukan arah garis dan bias menggeser letaknya. Perhatikan pola titik yang tetap tidak terpisah meski garis dipindahkan.</p><small>Bacaan lanjutan · <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener">deeplearningbook.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -126,7 +125,7 @@
 </div>
 
 <!-- ====== TAB 2: PERAMBATAN MAJU ====== -->
-<div class="tab-content" id="tab-forward" role="tabpanel" aria-labelledby="tabbtn-forward" tabindex="0">
+<div class="tab-content" id="tab-forward" role="tabpanel" aria-labelledby="tabbtn-forward" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengikuti sinyal antarlapisan</h2><p>Setiap neuron menerima keluaran dari lapisan sebelumnya dan menghitung jumlah berbobot. Fungsi aktivasi lalu mengubah jumlah itu sebelum nilainya diteruskan. Pengulangan proses dari masukan ke keluaran disebut perambatan maju. Ikuti satu masukan melalui dua jalur untuk melihat bagaimana kontribusinya dapat saling memperkuat atau meniadakan.</p><small>Bacaan lanjutan · <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener">deeplearningbook.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -157,7 +156,7 @@
 </div>
 
 <!-- ====== TAB 3: DELTA & BACKPROP ====== -->
-<div class="tab-content" id="tab-delta" role="tabpanel" aria-labelledby="tabbtn-delta" tabindex="0">
+<div class="tab-content" id="tab-delta" role="tabpanel" aria-labelledby="tabbtn-delta" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Dua cara memperbaiki bobot</h2><p>Perceptron klasik mengubah bobot ketika sebuah contoh salah diklasifikasikan. Pada jaringan berlapis, kita juga perlu mengetahui kontribusi neuron tersembunyi terhadap galat. Backpropagation memakai aturan rantai untuk menghitung gradien tersebut, lalu pengoptimal menggunakannya untuk memperbarui bobot. Bedakan tahap menghitung gradien dari tahap mengubah parameter.</p><small>Bacaan lanjutan · <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener">deeplearningbook.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="mode-buttons" id="delta-mode-buttons">
@@ -186,7 +185,7 @@
 </div>
 
 <!-- ====== TAB 4: Pembelajaran Kompetitif ====== -->
-<div class="tab-content" id="tab-lvq" role="tabpanel" aria-labelledby="tabbtn-lvq" tabindex="0">
+<div class="tab-content" id="tab-lvq" role="tabpanel" aria-labelledby="tabbtn-lvq" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Belajar melalui persaingan</h2><p>Dalam pembelajaran kompetitif, beberapa unit bersaing mewakili masukan yang sama. Tiap unit menyimpan vektor prototipe yang dapat dibandingkan dengan contoh. Pada aturan pemenang tunggal, prototipe terpilih bergerak mendekati contoh yang diwakilinya. Perhatikan bagaimana pembaruan berulang membagi ruang masukan menjadi wilayah berbeda.</p><small>Bacaan lanjutan · <a href="https://web.stanford.edu/group/pdplab/pdphandbook/handbookch7.html" target="_blank" rel="noopener">web.stanford.edu</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -219,7 +218,7 @@
 </div>
 
 <!-- ====== TAB 5: KOHONEN NETWORK ====== -->
-<div class="tab-content" id="tab-som" role="tabpanel" aria-labelledby="tabbtn-som" tabindex="0">
+<div class="tab-content" id="tab-som" role="tabpanel" aria-labelledby="tabbtn-som" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menata prototipe pada peta</h2><p>Peta Kohonen menempatkan unit pada kisi dan menyimpan satu prototipe pada setiap unit. Setelah menemukan unit terdekat dengan masukan, algoritma juga memperbarui tetangga pada kisi. Pembaruan yang lebih lemah di tempat jauh membantu menjaga keteraturan lokal. Bandingkan kedekatan posisi pada kisi dengan kemiripan prototipe di ruang fitur.</p><small>Bacaan lanjutan · <a href="https://pages.hmc.edu/ruye/e161/lectures/NeuralNetworks/node14.html" target="_blank" rel="noopener">pages.hmc.edu</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">

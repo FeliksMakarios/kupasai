@@ -48,8 +48,9 @@ console.log('39 visualizations and 39 companion labs: control boundaries, IoU DO
 // Lab links share state independently of visualization tabs.
 {
  const {dom,d}=load('nlp/ner/laboratorium','?tab=panduan');
- assert.equal(d.querySelector('.tab-btn.active').dataset.tab,'panduan');assert.equal(d.querySelector('#tab-uji').hidden,true);
- d.querySelector('#tabbtn-panduan').dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'End',bubbles:true}));
+ assert.equal(d.querySelector('.tab-btn.active').dataset.tab,'eksperimen');assert.equal(d.querySelector('#tab-uji').hidden,true);
+ assert(d.querySelector('#tab-eksperimen #panduan #reflection'));
+ d.querySelector('#tabbtn-eksperimen').dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'End',bubbles:true}));
  assert.equal(d.activeElement.id,'tabbtn-uji');assert.equal(d.querySelector('#tab-uji').hidden,false);dom.window.close();
 }
 

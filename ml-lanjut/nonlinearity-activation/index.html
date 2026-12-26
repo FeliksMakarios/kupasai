@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 30 menit</span>
@@ -100,7 +99,7 @@
 </div>
 
 <!-- ====== TAB 1: LINEAR VS NON-LINEAR ====== -->
-<div class="tab-content active" id="tab-boundary" role="tabpanel" aria-labelledby="tabbtn-boundary" tabindex="0">
+<div class="tab-content active" id="tab-boundary" role="tabpanel" aria-labelledby="tabbtn-boundary" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengapa lapisan membutuhkan aktivasi</h2><p>Dua transformasi linear yang dijalankan berurutan dapat diringkas menjadi satu transformasi linear. Menambahkan bias tetap menghasilkan pemetaan afin jika tidak ada aktivasi nonlinear. Aktivasi memungkinkan jaringan membentuk perubahan arah yang berbeda di berbagai bagian ruang masukan. Bandingkan bentuk batas kelas yang dapat dihasilkan kedua jaringan.</p><small>Bacaan lanjutan · <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener">deeplearningbook.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -139,7 +138,7 @@
 </div>
 
 <!-- ====== TAB 2: DELTA PROPAGATION ====== -->
-<div class="tab-content" id="tab-delta" role="tabpanel" aria-labelledby="tabbtn-delta" tabindex="0">
+<div class="tab-content" id="tab-delta" role="tabpanel" aria-labelledby="tabbtn-delta" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Meneruskan galat melalui aktivasi</h2><p>Delta pada sebuah neuron menggambarkan kepekaan kerugian terhadap nilai sebelum aktivasi. Untuk menghitungnya, gabungkan pengaruh dari lapisan berikutnya melalui bobot lalu kalikan dengan turunan aktivasi lokal. Jika turunan lokal mendekati nol, sinyal yang diteruskan bisa sangat kecil. Amati perbedaan antara nilai aktivasi dan kemiringannya.</p><small>Bacaan lanjutan · <a href="https://www.deeplearningbook.org/contents/mlp.html" target="_blank" rel="noopener">deeplearningbook.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">
@@ -169,7 +168,7 @@
 </div>
 
 <!-- ====== TAB 3: ACTIVATION FUNCTIONS ====== -->
-<div class="tab-content" id="tab-activation" role="tabpanel" aria-labelledby="tabbtn-activation" tabindex="0">
+<div class="tab-content" id="tab-activation" role="tabpanel" aria-labelledby="tabbtn-activation" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Membaca kurva aktivasi</h2><p>Fungsi aktivasi menentukan keluaran neuron dari jumlah berbobot yang diterimanya. Sigmoid dan tanh mendatar pada masukan ekstrem, sehingga perubahan kecil hampir tidak mengubah keluaran. ReLU meneruskan nilai positif dan menghasilkan nol pada sisi negatif. Bandingkan kemiringan ketiga fungsi pada masukan yang sama untuk memahami dampaknya saat pelatihan.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="activation-legend">

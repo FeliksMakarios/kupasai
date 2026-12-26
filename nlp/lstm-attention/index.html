@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Lanjut · 30 menit</span>
@@ -96,7 +95,7 @@
 </div>
 
 <!-- ====== TAB 1: LSTM vs GRU ====== -->
-<div class="tab-content active" id="tab-gates" role="tabpanel" aria-labelledby="tabbtn-gates" tabindex="0">
+<div class="tab-content active" id="tab-gates" role="tabpanel" aria-labelledby="tabbtn-gates" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengatur informasi yang disimpan</h2><p>LSTM menggunakan keadaan sel serta gerbang untuk mengatur apa yang dilupakan, ditambahkan, dan ditampilkan. GRU menggabungkan proses penyimpanan dan pembaruan melalui keadaan tersembunyi dengan gerbang reset dan pembaruan. Nilai gerbang di antara nol dan satu memungkinkan perubahan bertahap. Ikuti satu komponen memori ketika masukan baru datang.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="predict-box">
@@ -140,7 +139,7 @@
 </div>
 
 <!-- ====== TAB 2: CLASSICAL ATTENTION ====== -->
-<div class="tab-content" id="tab-attention" role="tabpanel" aria-labelledby="tabbtn-attention" tabindex="0">
+<div class="tab-content" id="tab-attention" role="tabpanel" aria-labelledby="tabbtn-attention" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengambil konteks saat diperlukan</h2><p>Pada model penerjemahan berbasis attention, decoder dapat melihat kembali seluruh keadaan encoder pada tiap langkah. Skor kecocokan dengan keadaan decoder diubah menjadi bobot yang berjumlah satu. Rata-rata berbobot keadaan sumber menghasilkan vektor konteks. Bandingkan distribusi bobot saat kata tujuan berubah.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="qslider-row">

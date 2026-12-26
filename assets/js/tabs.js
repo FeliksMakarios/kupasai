@@ -14,6 +14,12 @@
   }
   var initial=new URLSearchParams(location.search).get('tab');
   activateTab(tabBtns.find(function(b){return b.dataset.tab===initial;}) || tabBtns.find(function(b){return b.classList.contains('active');}) || tabBtns[0], false);
+  if (initial === 'panduan' && document.getElementById('panduan')) {
+    const url = new URL(location.href);
+    url.searchParams.set('tab','eksperimen');
+    history.replaceState(null,'',url);
+    window.addEventListener('load', () => document.getElementById('panduan').scrollIntoView(), {once:true});
+  }
   tabBtns.forEach(function (btn, i) {
     btn.addEventListener('click', function () { activateTab(btn, true); btn.focus(); });
     btn.addEventListener('keydown', function (e) {

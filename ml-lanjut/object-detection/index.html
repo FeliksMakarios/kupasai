@@ -55,7 +55,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Lanjut · 30 menit</span>
@@ -98,7 +97,7 @@
 </div>
 
 <!-- ====== TAB 1: IoU ====== -->
-<div class="tab-content active" id="tab-iou" role="tabpanel" aria-labelledby="tabbtn-iou" tabindex="0">
+<div class="tab-content active" id="tab-iou" role="tabpanel" aria-labelledby="tabbtn-iou" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Mengukur kesesuaian dua kotak</h2><p>Intersection over Union membandingkan luas irisan dua kotak dengan luas gabungannya. Bagian yang bertumpuk dihitung sekali dalam gabungan sehingga kotak identik mendapat nilai satu. Kotak terpisah mendapat nol meski pusatnya berdekatan. Ubah ukuran satu kotak sambil menjaga pusatnya tetap untuk melihat pengaruh luas terhadap skor.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1612.08242" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="preset-buttons">
@@ -143,7 +142,7 @@
 </div>
 
 <!-- ====== TAB 2: NMS ====== -->
-<div class="tab-content" id="tab-nms" role="tabpanel" aria-labelledby="tabbtn-nms" tabindex="0">
+<div class="tab-content" id="tab-nms" role="tabpanel" aria-labelledby="tabbtn-nms" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menghapus deteksi berulang</h2><p>Detektor dapat mengusulkan beberapa kotak untuk objek yang sama. Non-maximum suppression memilih kotak berskor tertinggi lalu menyingkirkan kandidat yang bertumpang tindih melebihi ambang dengannya dalam kelompok yang dibandingkan. Proses diulang pada kandidat tersisa. Ambang terlalu rendah dapat ikut menghapus objek berbeda yang letaknya berdekatan.</p><small>Bacaan lanjutan · <a href="https://d2l.ai/" target="_blank" rel="noopener">d2l.ai</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">5 kandidat bounding box terdeteksi untuk 2 mobil berbeda. Ubah ambang dan aturan kelas untuk melihat kotak yang dipertahankan.</p>
@@ -183,7 +182,7 @@
 </div>
 
 <!-- ====== TAB 3: YOLO GRID ====== -->
-<div class="tab-content" id="tab-yolo" role="tabpanel" aria-labelledby="tabbtn-yolo" tabindex="0">
+<div class="tab-content" id="tab-yolo" role="tabpanel" aria-labelledby="tabbtn-yolo" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menaksir lokasi dari kotak acuan</h2><p>Pada varian YOLO berbasis anchor, setiap sel kisi memiliki beberapa bentuk kotak acuan. Jaringan memperkirakan penyesuaian posisi dan ukuran serta skor keberadaan objek dan kelasnya. Bentuk awal yang berbeda membantu menangani objek tinggi atau lebar. Perhatikan bagaimana satu sel dapat menghasilkan beberapa usulan sebelum penyaringan.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1612.08242" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <p class="section-note">Gambar dibagi grid 3&times;3. Sel yang memuat titik tengah objek (kunyit) &ldquo;bertanggung jawab&rdquo; memprediksi bounding box-nya (biru putus-putus) &mdash; box boleh lebih besar dari satu sel.</p>

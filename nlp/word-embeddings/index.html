@@ -56,7 +56,6 @@
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
-    <li><a href="/kupasai/kontak/">Kontak</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 25 menit</span>
@@ -98,7 +97,7 @@
 </div>
 
 <!-- ====== TAB 1: SCATTER PLOT ====== -->
-<div class="tab-content active" id="tab-scatter" role="tabpanel" aria-labelledby="tabbtn-scatter" tabindex="0">
+<div class="tab-content active" id="tab-scatter" role="tabpanel" aria-labelledby="tabbtn-scatter" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menempatkan kata dalam ruang vektor</h2><p>Embedding mewakili satu kata dengan sekumpulan angka yang dapat dibandingkan secara geometris. Kata yang muncul dalam konteks serupa dapat memperoleh posisi yang dekat setelah pelatihan. Gambar dua dimensi memudahkan penjelajahan tetapi dapat mengubah jarak dari ruang asal. Periksa nilai kemiripan sebelum menyimpulkan dua kata berdekatan.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <svg id="scatter-plot" viewBox="0 0 700 500"></svg>
@@ -131,7 +130,7 @@
 </div>
 
 <!-- ====== TAB 2: WORD ANALOGY EXPLORER ====== -->
-<div class="tab-content" id="tab-analogy" role="tabpanel" aria-labelledby="tabbtn-analogy" tabindex="0">
+<div class="tab-content" id="tab-analogy" role="tabpanel" aria-labelledby="tabbtn-analogy" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menyelidiki hubungan lewat selisih</h2><p>Selisih dua vektor menunjukkan arah dan besar perpindahan dari satu kata ke kata lain. Analogi vektor mencoba menerapkan perpindahan itu pada kata ketiga lalu mencari tetangga terdekat. Cara ini berguna bila relasi yang sama tercermin sebagai arah serupa dalam data. Hasil yang tampak masuk akal pada satu pasangan belum menjamin pola berlaku umum.</p><small>Bacaan lanjutan · <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">arxiv.org</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <div class="analogy-builder">
@@ -204,7 +203,7 @@
 </div>
 
 <!-- ====== TAB 3: COSINE SIMILARITY ====== -->
-<div class="tab-content" id="tab-similarity" role="tabpanel" aria-labelledby="tabbtn-similarity" tabindex="0">
+<div class="tab-content" id="tab-similarity" role="tabpanel" aria-labelledby="tabbtn-similarity" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Membandingkan arah dua vektor</h2><p>Kesamaan kosinus membagi hasil kali titik dengan hasil kali panjang kedua vektor. Untuk dua vektor tak nol, arah yang sama menghasilkan satu, arah tegak lurus menghasilkan nol, dan arah berlawanan menghasilkan minus satu. Mengalikan satu vektor dengan bilangan positif tidak mengubah arahnya. Bedakan perubahan panjang dari perubahan sudut.</p><small>Bacaan lanjutan · <a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">web.stanford.edu</a></small></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
       <svg id="sim-plot" viewBox="0 0 600 300"></svg>
