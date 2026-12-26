@@ -1,11 +1,6 @@
 """Markup shared by the page builders."""
-COURSE_LABELS={'ml':'ML INF24042','ml-lanjut':'ML Lanjut INF24141','nlp':'NLP INF20161','kecerdasan-komputasional':'Kecerdasan Komputasional INF20052'}
-
 def footer(rel):
-    """Site footer for a page path such as 'nlp/rnn' or 'trek-belajar'."""
-    label=COURSE_LABELS.get(rel.split('/')[0])
-    text='KupasAI &copy; 2026'+(' &middot; '+label if label else '')
-    return f'<footer class="footer">\n  <span>{text}</span>\n</footer>'
+    return '<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>'
 
 def ensure_footer(html,rel):
     """Add the footer after </main> when a page has none. Idempotent."""

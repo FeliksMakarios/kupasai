@@ -12,7 +12,7 @@ function topicCard(t,index){
  if(index!==undefined){const number=element('span','topic-number',String(index+1).padStart(2,'0'));number.setAttribute('aria-hidden','true');li.append(number);}
  for(const [label,suffix]of [['Visualisasi',''],['Laboratorium Pendamping','laboratorium/']]){const a=element('a','topic-button'+(suffix?' secondary':''),label);a.href='/kupasai/'+t.slug+'/'+suffix;actions.append(a);}
  const cut=t.description.indexOf('. '),lead=cut<0?t.description:t.description.slice(0,cut+1),rest=cut<0?'':t.description.slice(cut+2);
- article.append(element('h2','',t.title),element('p','topic-meta',(t.week||'Pengayaan · di luar minggu RPS')+' · Estimasi '+t.minutes+' menit'),element('p','topic-description',lead));
+ article.append(element('h2','',t.title),element('p','topic-meta',t.level+' · Estimasi '+t.minutes+' menit'),element('p','topic-description',lead));
  if(rest){const more=element('details','topic-more'),summary=element('summary','','Selengkapnya');summary.append(element('span','visually-hidden',' tentang '+t.title));more.append(summary,element('p','topic-description',rest));article.append(more);}
  article.append(actions);if(isComplete(t.slug))article.append(completeMark());
  li.append(article);return li;
@@ -27,8 +27,23 @@ function showProgress(slot,list,compact){
  slot.replaceChildren(element('span','',done?done+' dari '+list.length+' topik selesai':'Belum ada topik yang selesai. Topik ditandai selesai setelah Uji Pemahaman dijawab benar semua.'),bar);slot.hidden=false;
 }
 window.KupasProgress=showProgress;
-document.querySelectorAll('[data-progress]').forEach(slot=>showProgress(slot,topics.filter(t=>t.slug.startsWith(slot.dataset.progress+'/')),slot.classList.contains('compact')));
+document.querySelectorAll('[data-progress]').forEach(slot=>showProgress(slot,topics.filter(t=>t.field===slot.dataset.progress),slot.classList.contains('compact')));
 document.querySelectorAll('.topic-list-wrap .topic-entry[data-slug]').forEach(entry=>{if(isComplete(entry.dataset.slug))entry.querySelector('article').append(completeMark());});
+ const paths={
+  pemula:{title:'AI dari nol',description:'Mulai dari mengolah data, memahami model sederhana, lalu menilai hasilnya sebelum masuk ke jaringan saraf.',slugs:['ml/pandas','ml/linear-regression','ml/logistic-regression','ml/evaluasi-model','ml/decision-tree','ml/random-forest','ml/clustering','ml-lanjut/forward-propagation','ml-lanjut/nonlinearity-activation','ml-lanjut/gradient-descent','ml-lanjut/backprop-visualizer']},
+  praktisi:{title:'Penerapan AI',description:'Mulai dari evaluasi dan risiko kebocoran data, lanjutkan ke kasus terapan serta NLP berbasis bukti. Diasumsikan sudah memahami dasar Python dan pemelajaran mesin.',slugs:['ml/evaluasi-model','ml/churn-prediction','ml-lanjut/regularization','ml-lanjut/optimizer','nlp/tokenisasi-indonesia','nlp/word-embeddings','nlp/self-attention','nlp/transformer','nlp/rag-berbukti','nlp/evaluasi-generatif']}
+ };
+window.NaturalisPaths=paths;
+function trackContext(params,topic){
+ const role=params.get('profil'),field=params.get('kuliah');
+ const path=Object.hasOwn(paths,role)?paths[role]:null;
+ const list=path?path.slugs.map(slug=>topics.find(t=>t.slug===slug)):role==='mahasiswa'?topics.filter(t=>t.field===field):[];
+ const index=list.indexOf(topic);
+ if(index<0)return null;
+ const query=new URLSearchParams({profil:role});
+ if(!path)query.set('kuliah',field);
+ return {list,index,query:'?'+query.toString()};
+}
 // Home: pick up where the learner left off.
 const resume=document.getElementById('home-continue');
 if(resume){
@@ -36,7 +51,7 @@ if(resume){
  const t=last&&topics.find(x=>x.slug===last.slug),done=topics.filter(x=>isComplete(x.slug)).length;
  if(t||done){
   resume.append(element('h2','','Lanjutkan belajar'));
-  if(t){const link=element('a','topic-button',t.title+(last.lab?' · Laboratorium Pendamping':' · Visualisasi')+' →');link.href='/kupasai/'+t.slug+'/'+(last.lab?'laboratorium/':'');resume.append(element('p','','Terakhir Anda membuka:'),link);}
+  if(t){const link=element('a','topic-button',t.title+(last.lab?' · Laboratorium Pendamping':' · Visualisasi')+' →');link.href='/kupasai/'+t.slug+'/'+(last.lab?'laboratorium/':'')+(trackContext(new URLSearchParams(last.track||''),t)?.query||'');resume.append(element('p','','Terakhir Anda membuka:'),link);}
   const total=element('p','progress-summary');showProgress(total,topics);resume.append(total);resume.hidden=false;
  }
 }
@@ -57,7 +72,29 @@ if(search){
 }
 const panel=document.querySelector('main[data-topic]');if(!panel)return;
 const topic=topics.find(t=>t.slug===panel.dataset.topic);if(!topic)return;
-put('kupasai-last',JSON.stringify({slug:topic.slug,lab:panel.dataset.space==='laboratorium'}));
+const context=trackContext(new URLSearchParams(location.search),topic);
+if(context){
+ const {list,index,query}=context;
+ const back='/kupasai/trek-belajar/'+query+'#track-plan';
+ const label=element('a','back-link','← Kembali ke trek saya · Langkah '+(index+1)+' dari '+list.length);
+ label.href=back;
+ if(panel.dataset.space==='laboratorium')panel.querySelector('.companion-header').prepend(label,document.createElement('br'));
+ else panel.querySelector('.back-link')?.replaceWith(label);
+ document.querySelector('.navbar-links a[href="/kupasai/trek-belajar/"]').href=back;
+ for(const link of panel.querySelectorAll('.lesson-next a.topic-button,.companion-header a[href="/kupasai/'+topic.slug+'/"]'))link.search=query;
+ const nav=panel.querySelector('.lesson-sequence');
+ if(nav){
+  nav.replaceChildren();
+  for(const i of [index-1,index+1]){
+   if(i<0)continue;
+   const next=list[i];
+   const link=element('a','',next?(i<index?'← Sebelumnya · ':'Berikutnya → ')+next.title:'Lihat progres trek →');
+   link.href=next?'/kupasai/'+next.slug+'/'+query:back;
+   nav.append(link);
+  }
+ }
+}
+put('kupasai-last',JSON.stringify({slug:topic.slug,track:context?.query,lab:panel.dataset.space==='laboratorium'}));
 const checks=document.getElementById('concept-checks'),status=document.getElementById('quiz-status'),answers=new Map();
 // Two true/false statements, then two multiple-choice questions; all must be right to complete the topic.
 const quiz=checks?[...topic.questions.map(([question,correct,explanation])=>({question,explanation,options:[['Benar',correct===true],['Salah',correct===false]],values:['true','false']})),...(topic.choices||[]).map(([question,options,correct,explanation])=>({question,explanation,options:options.map((text,index)=>[text,index===correct]),values:options.map((_,index)=>String(index))}))]:[];

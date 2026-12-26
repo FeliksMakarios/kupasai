@@ -10,7 +10,7 @@ head=template[:template.index('<main')]
 head=re.sub(r'<!-- seo:start -->[\s\S]*?<!-- seo:end -->','',head)
 head=re.sub(r'<meta name="description"[^>]*>','',head)
 head=re.sub(r'<link rel="stylesheet" href="style.css">','',head)
-head=re.sub(r'<title>.*?</title>','<title>{title} — KupasAI</title>',head)
+head=re.sub(r'<title>.*?</title>','<title>{title} — Naturalis Lingua</title>',head)
 for slug,d in NEW.items():
  p=ROOT/slug;p.mkdir(exist_ok=True)
  h=head.replace('{title}',escape(d['title']))
@@ -25,7 +25,7 @@ for slug,d in NEW.items():
     <a href="/kupasai/{course}/" class="back-link">&larr; Kembali ke Daftar Topik</a>
     <h1>{escape(d['title'])}</h1>
     <p class="page-subtitle">{escape(d['intro'])}</p>
-    <div class="learning-objectives"><strong>Materi pengayaan:</strong> topik ini berada di luar minggu RPS. Prasyarat: {escape(d['prereq'])}.</div>
+    <div class="learning-objectives"><strong>Prasyarat</strong> · {escape(d['prereq'])}.</div>
   </div>
 </div>
 <div class="viz-layout">

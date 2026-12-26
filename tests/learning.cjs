@@ -52,3 +52,19 @@ console.log('39 visualizations and 39 companion labs: control boundaries, IoU DO
  d.querySelector('#tabbtn-panduan').dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'End',bubbles:true}));
  assert.equal(d.activeElement.id,'tabbtn-uji');assert.equal(d.querySelector('#tab-uji').hidden,false);dom.window.close();
 }
+
+{
+ const {dom,d}=load('ml/logistic-regression/laboratorium','?profil=pemula');
+ assert.equal(d.querySelector('.lesson-sequence a:last-child').getAttribute('href'),'/kupasai/ml/evaluasi-model/?profil=pemula');
+ assert.match(d.querySelector('.companion-header a:nth-of-type(2)').href,/profil=pemula/);
+ dom.window.close();
+}
+for(const [slug,index,expected] of [['ner',2,'0.40000'],['summarization',1,'0.80000'],['question-answering',1,'0.66667']]){
+ const {dom,d,w}=load('nlp/'+slug+'/laboratorium');
+ const select=d.querySelector('#extra-experiment select');
+ select.selectedIndex=index;
+ select.dispatchEvent(new w.Event('change'));
+ assert(d.querySelector('#extra-experiment table:last-of-type tbody') || d.querySelector('#extra-experiment table'));
+ assert(d.querySelector('#extra-experiment').textContent.includes(expected),slug);
+ dom.window.close();
+}

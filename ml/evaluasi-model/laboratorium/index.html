@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laboratorium: Evaluasi Model dan Data Leakage — KupasAI</title>
+<title>Laboratorium: Evaluasi Model dan Data Leakage — Naturalis Lingua</title>
   <!-- seo:start -->
   <link rel="canonical" href="https://feliksmakarios.github.io/kupasai/ml/evaluasi-model/laboratorium/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="KupasAI">
+  <meta property="og:site_name" content="Naturalis Lingua">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:title" content="Laboratorium: Evaluasi Model dan Data Leakage — KupasAI">
+  <meta property="og:title" content="Laboratorium: Evaluasi Model dan Data Leakage — Naturalis Lingua">
   <meta property="og:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Evaluasi Model dan Data Leakage.">
   <meta property="og:url" content="https://feliksmakarios.github.io/kupasai/ml/evaluasi-model/laboratorium/">
-  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml.png">
+  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Laboratorium: Evaluasi Model dan Data Leakage — KupasAI">
+  <meta name="twitter:title" content="Laboratorium: Evaluasi Model dan Data Leakage — Naturalis Lingua">
   <meta name="twitter:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Evaluasi Model dan Data Leakage.">
-  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml.png">
+  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-home.png">
   <!-- seo:end --><meta name="description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Evaluasi Model dan Data Leakage.">
 <link rel="stylesheet" href="/kupasai/assets/css/main.css"><link rel="stylesheet" href="/kupasai/assets/css/learning.css"><link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
 <link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">
 <script src="/kupasai/assets/js/experiments.js" defer></script><script src="/kupasai/assets/js/catalog-data.js" defer></script><script src="/kupasai/assets/js/catalog.js" defer></script><script src="/kupasai/assets/js/offline.js" defer></script>
 </head><body><nav class="navbar">
-  <a href="/kupasai/" class="navbar-brand">Kupas<span class="brand-accent">AI</span></a>
+  <a href="/kupasai/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
   <ul class="navbar-links">
     <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/kupasai/tentang/">Tentang</a></li>
@@ -52,7 +52,7 @@
   </button>
 </nav>
 <main id="main-content" tabindex="-1" data-topic="ml/evaluasi-model" data-space="laboratorium"><div class="companion-layout">
-<header class="companion-header"><a class="back-link" href="/kupasai/ml/evaluasi-model/">← Kembali ke Visualisasi</a><p class="eyebrow">Laboratorium Pendamping</p><h1>Evaluasi Model dan Data Leakage</h1><p class="topic-meta">Pengayaan · di luar minggu RPS · Estimasi seluruh topik 25 menit</p></header>
+<header class="companion-header"><a class="back-link" href="/kupasai/ml/evaluasi-model/">← Kembali ke Visualisasi</a><p class="eyebrow">Laboratorium Pendamping</p><h1>Evaluasi Model dan Data Leakage</h1><p class="topic-meta">Dasar · Estimasi seluruh topik 25 menit</p></header>
 <noscript><p class="noscript-note">Aktifkan JavaScript untuk eksperimen dan kuis. Panduan belajar tetap dapat dibaca di bawah.</p></noscript>
 <div class="companion-tabs" role="tablist" aria-label="Bagian laboratorium"><button class="tab-btn active" role="tab" id="tabbtn-eksperimen" aria-controls="tab-eksperimen" aria-selected="true" tabindex="0" data-tab="eksperimen">Eksperimen Perhitungan</button><button class="tab-btn" role="tab" id="tabbtn-panduan" aria-controls="tab-panduan" aria-selected="false" tabindex="-1" data-tab="panduan">Panduan Belajar Mandiri</button><button class="tab-btn" role="tab" id="tabbtn-uji" aria-controls="tab-uji" aria-selected="false" tabindex="-1" data-tab="uji">Uji Pemahaman</button></div><div class="tab-content active" id="tab-eksperimen" role="tabpanel" aria-labelledby="tabbtn-eksperimen" tabindex="0"><section class="learning-aid laboratory" data-lab="evaluation"><h2>Eksperimen Perhitungan</h2><p>Bedakan training, validation, dan test. Ambang dipilih pada validasi; preprocessing dipelajari hanya pada train di setiap fold. Data sintetis di bawah sengaja tidak seimbang.</p><label for="lab-threshold">Ambang klasifikasi</label><input id="lab-threshold" type="range" min="0" max="1" step="0.05" value="0.5"><label for="lab-leak">Data yang dipakai menghitung rata-rata imputasi</label><select id="lab-leak"><option value="train">Hanya train (benar)</option><option value="all">Train + test (bocor)</option></select><button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>Accuracy tinggi dapat menyembunyikan kegagalan mendeteksi kelas minoritas. Probabilitas terkalibrasi berarti frekuensi kejadian mendekati probabilitas yang diprediksi pada banyak contoh, bukan setiap prediksi pasti benar.</p></section></div><div class="tab-content" id="tab-panduan" role="tabpanel" aria-labelledby="tabbtn-panduan" tabindex="0"><!-- learning-aid:start -->
 <section class="learning-aid" aria-label="Panduan belajar mandiri">
@@ -66,12 +66,10 @@
 <label for="reflection">Catatan belajar Anda</label><textarea id="reflection" rows="3" placeholder="Prediksi, hasil pengamatan, dan penjelasan Anda" aria-describedby="reflection-status"></textarea>
 <p class="reflection-status" id="reflection-status">Catatan tersimpan otomatis di peramban ini saja.</p>
 <p><a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener">Rujukan utama</a> · <a href="https://github.com/FeliksMakarios/kupasai/tree/main/ml/evaluasi-model" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
-<p class="source-note">Nomor modul mengacu pada urutan kuliah.</p>
+<p class="source-note"></p>
 <details class="note-backup"><summary>Cadangkan catatan dan progres</summary><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details></section><!-- learning-aid:end --></div><div class="tab-content" id="tab-uji" role="tabpanel" aria-labelledby="tabbtn-uji" tabindex="0"><section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Empat latihan dengan penjelasan: dua pernyataan benar atau salah dan dua pilihan ganda. Topik ditandai selesai setelah semua jawaban benar; membuka halaman saja tidak menandai selesai.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section></div>
-<div class="companion-utilities"><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></div><nav class="lesson-sequence" aria-label="Urutan belajar"><a href="/kupasai/ml/market-basket/laboratorium/">← Sebelumnya: Market Basket Analysis</a></nav>
+<div class="companion-utilities"><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></div><nav class="lesson-sequence" aria-label="Urutan belajar"><a href="/kupasai/ml/logistic-regression/laboratorium/">← Sebelumnya: Logistic Regression</a> <a href="/kupasai/ml/decision-tree/laboratorium/">Berikutnya: Decision Tree →</a></nav>
 </div></main>
 
-<footer class="footer">
-  <span>KupasAI &copy; 2026 &middot; ML INF24042</span>
-</footer>
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
 <script src="/kupasai/assets/js/tabs.js"></script><script src="/kupasai/assets/js/laboratory.js"></script><script src="/kupasai/assets/js/theme.js"></script></body></html>
