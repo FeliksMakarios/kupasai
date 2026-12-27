@@ -2,23 +2,23 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laboratorium: Clustering Hierarkis dan Linkage — Naturalis Lingua</title>
   <!-- seo:start -->
-  <link rel="canonical" href="https://feliksmakarios.github.io/kupasai/ml-lanjut/hierarkis/laboratorium/">
+  <link rel="canonical" href="https://naturalis-lingua.github.io/ml-lanjut/hierarkis/laboratorium/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Naturalis Lingua">
   <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="Laboratorium: Clustering Hierarkis dan Linkage — Naturalis Lingua">
   <meta property="og:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Clustering Hierarkis dan Linkage.">
-  <meta property="og:url" content="https://feliksmakarios.github.io/kupasai/ml-lanjut/hierarkis/laboratorium/">
-  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-home.png">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/ml-lanjut/hierarkis/laboratorium/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Laboratorium: Clustering Hierarkis dan Linkage — Naturalis Lingua">
   <meta name="twitter:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Clustering Hierarkis dan Linkage.">
-  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-home.png">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
   <!-- seo:end --><meta name="description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Clustering Hierarkis dan Linkage.">
-<link rel="stylesheet" href="/kupasai/assets/css/main.css"><link rel="stylesheet" href="/kupasai/assets/css/learning.css"><link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
-<link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css"><link rel="stylesheet" href="/assets/css/learning.css"><link rel="stylesheet" href="/assets/css/catalog.css">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <script>
     (function() {
       try {
@@ -30,14 +30,14 @@
       } catch(e) {}
     })();
   </script>
-<script src="/kupasai/assets/js/state.js"></script><script src="/kupasai/assets/js/palette.js"></script><script src="/kupasai/assets/js/learning.js" defer></script>
-<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">
-<script src="/kupasai/assets/js/experiments.js" defer></script><script src="/kupasai/assets/js/catalog-data.js" defer></script><script src="/kupasai/assets/js/catalog.js" defer></script><script src="/kupasai/assets/js/offline.js" defer></script>
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script><script src="/assets/js/learning.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+<script src="/assets/js/experiments.js" defer></script><script src="/assets/js/catalog-data.js" defer></script><script src="/assets/js/catalog.js" defer></script><script src="/assets/js/offline.js" defer></script>
 </head><body><nav class="navbar">
-  <a href="/kupasai/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
   <ul class="navbar-links">
-    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
-    <li><a href="/kupasai/tentang/">Tentang</a></li>
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
@@ -51,7 +51,7 @@
   </button>
 </nav>
 <main id="main-content" tabindex="-1" data-topic="ml-lanjut/hierarkis" data-space="laboratorium"><div class="companion-layout">
-<header class="companion-header"><a class="back-link" href="/kupasai/ml-lanjut/hierarkis/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>Clustering Hierarkis dan Linkage</h1><p class="topic-meta">Menengah · Estimasi seluruh topik 30 menit</p></header>
+<header class="companion-header"><a class="back-link" href="/ml-lanjut/hierarkis/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>Clustering Hierarkis dan Linkage</h1><p class="topic-meta">Menengah · Estimasi seluruh topik 30 menit</p></header>
 <noscript><p class="noscript-note">Aktifkan JavaScript untuk eksperimen dan kuis. Panduan belajar tetap dapat dibaca di bawah.</p></noscript>
 <div class="companion-tabs" role="tablist" aria-label="Bagian laboratorium"><button class="tab-btn active" role="tab" id="tabbtn-eksperimen" aria-controls="tab-eksperimen" aria-selected="true" tabindex="0" data-tab="eksperimen">Eksperimen Perhitungan</button><button class="tab-btn" role="tab" id="tabbtn-uji" aria-controls="tab-uji" aria-selected="false" tabindex="-1" data-tab="uji">Uji Pemahaman</button></div><div class="tab-content active" id="tab-eksperimen" role="tabpanel" aria-labelledby="tabbtn-eksperimen" tabindex="0"><section class="learning-aid laboratory" data-lab="hierarkis"><h2>Eksperimen Perhitungan</h2><p>Kelompok kiri berisi 0 dan 2, kelompok kanan 5 dan x. Hitung empat jarak silang. Bandingkan minimum, rata-rata, dan maksimum sebagai tiga pilihan linkage.</p><label for="lab-variable">Posisi titik terakhir</label><output for="lab-variable" id="lab-current">8</output><input type="range" id="lab-variable" min="5" max="12" value="8" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>Satu jarak kecil dapat menghubungkan kelompok yang memanjang pada single linkage. Dendrogram juga bergantung pada metrik dasar.</p></section><!-- learning-aid:start -->
 <section id="panduan" class="learning-aid" aria-label="Panduan belajar mandiri">
@@ -60,18 +60,18 @@
 <details><summary>Asal data dan batas contoh</summary><p>Contoh sintetis dengan satu nilai yang diubah. Parameter lain dipertahankan agar perbandingan dapat diulang.</p><p>Satu jarak kecil dapat menghubungkan kelompok yang memanjang pada single linkage. Dendrogram juga bergantung pada metrik dasar.</p></details>
 <details class="foundation"><summary>Bekal matematika · Jarak dan arah</summary><p>Untuk jarak Euclidean, kuadratkan selisih per koordinat, jumlahkan, lalu ambil akarnya. Jarak (0, 0) ke (3, 4) adalah √(9 + 16) = 5. Dua vektor (3, 4) dan (6, 8) juga berjarak 5, tetapi arahnya sama sehingga kemiripan kosinusnya 1.</p><p><strong>Kaitan dengan topik ini</strong> — Definisinya adalah minimum jarak lintas kelompok.</p><a href="https://d2l.ai/chapter_preliminaries/linear-algebra.html">Bacaan tentang jarak dan arah</a></details>
 <p><strong>Coba di laboratorium ini</strong> — Kelompok kiri berisi 0 dan 2, kelompok kanan 5 dan x. Hitung empat jarak silang. Bandingkan minimum, rata-rata, dan maksimum sebagai tiga pilihan linkage.</p>
-<h3>Pendalaman bersama <a href="/kupasai/ml-lanjut/hierarkis/">Materi Belajar</a></h3>
+<h3>Pendalaman bersama <a href="/ml-lanjut/hierarkis/">Materi Belajar</a></h3>
 <ol><li><strong>Prediksi sebelum mencoba:</strong> Ketika x = 9, berapa complete linkage?</li>
 <li><strong>Eksplorasi:</strong> Bandingkan hasil ketika kontrol “Posisi titik terakhir” bernilai 5, 8, dan 12.</li>
 <li><strong>Perhitungan:</strong> Hitung ulang hasil untuk nilai 8 menggunakan aturan dalam pengantar. Cocokkan dengan baris pilihan pada tabel.</li>
 <li><strong>Refleksi dan transfer:</strong> Satu pasangan dekat menghubungkan dua kelompok panjang. Metode mana paling peka?</li></ol>
 <label for="reflection">Catatan belajar Anda</label><textarea id="reflection" rows="3" placeholder="Prediksi, hasil pengamatan, dan penjelasan Anda" aria-describedby="reflection-status"></textarea>
 <p class="reflection-status" id="reflection-status">Catatan tersimpan otomatis di peramban ini saja.</p>
-<p><a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">Rujukan utama</a> · <a href="https://github.com/FeliksMakarios/kupasai/tree/main/ml-lanjut/hierarkis" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">Rujukan utama</a> · <a href="https://github.com/naturalis-lingua/naturalis-lingua.github.io/tree/main/ml-lanjut/hierarkis" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
 <p class="source-note"></p>
-<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details></section><!-- learning-aid:end --></div><div class="tab-content" id="tab-uji" role="tabpanel" aria-labelledby="tabbtn-uji" tabindex="0"><section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section></div>
-<div class="companion-utilities"><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></div><nav class="lesson-sequence" aria-label="Urutan belajar"><a href="/kupasai/ml-lanjut/pca/laboratorium/">← Sebelumnya: Principal Component Analysis</a> <a href="/kupasai/ml-lanjut/dbscan/laboratorium/">Berikutnya: DBSCAN dan Kepadatan Lokal →</a></nav>
+<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><p>Sudah punya cadangan dari situs lama? Pilih Impor cadangan JSON. Catatan lokal yang berbeda tetap disimpan.</p><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details></section><!-- learning-aid:end --></div><div class="tab-content" id="tab-uji" role="tabpanel" aria-labelledby="tabbtn-uji" tabindex="0"><section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section></div>
+<div class="companion-utilities"><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></div><nav class="lesson-sequence" aria-label="Urutan belajar"><a href="/ml-lanjut/pca/laboratorium/">← Sebelumnya: Principal Component Analysis</a> <a href="/ml-lanjut/dbscan/laboratorium/">Berikutnya: DBSCAN dan Kepadatan Lokal →</a></nav>
 </div></main>
 
 <footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
-<script src="/kupasai/assets/js/tabs.js"></script><script src="/kupasai/assets/js/ml-series.js"></script><script src="/kupasai/assets/js/laboratory.js"></script><script src="/kupasai/assets/js/theme.js"></script></body></html>
+<script src="/assets/js/tabs.js"></script><script src="/assets/js/ml-series.js"></script><script src="/assets/js/laboratory.js"></script><script src="/assets/js/theme.js"></script></body></html>

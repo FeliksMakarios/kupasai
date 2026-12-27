@@ -15,15 +15,15 @@ for slug,d in NEW.items():
  p=ROOT/slug;p.mkdir(exist_ok=True)
  h=head.replace('{title}',escape(d['title']))
  h=re.sub(r'<span class="navbar-meta">.*?</span>','<span class="navbar-meta">Materi pengayaan</span>',h)
- h=h.replace('</head>','<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">\n</head>')
+ h=h.replace('</head>','<link rel="stylesheet" href="/assets/css/laboratory.css">\n</head>')
  h=h.replace('</title>',f'</title>\n  <meta name="description" content="{escape(summary(DESCRIPTIONS[slug]))}">',1)
- extra='<script src="/kupasai/assets/js/ml-series.js"></script>' if slug in MODULES else ''
+ extra='<script src="/assets/js/ml-series.js"></script>' if slug in MODULES else ''
  course=slug.split('/')[0]
  h+=f'''<main id="main-content" tabindex="-1"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
 <div class="lab-topic">
 <div class="page-header">
   <div class="page-header-content">
-    <a href="/kupasai/{course}/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <a href="/{course}/" class="back-link">&larr; Kembali ke Daftar Topik</a>
     <h1>{escape(d['title'])}</h1>
     <p class="page-subtitle">{escape(d['intro'])}</p>
     <div class="learning-objectives"><strong>Prasyarat</strong> · {escape(d['prereq'])}.</div>
@@ -33,9 +33,9 @@ for slug,d in NEW.items():
   <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="{d['kind']}"><h2>Coba dan bandingkan</h2>{d['controls']}<button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
   <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>{escape(d['note'])}</p><p><a href="{d['source']}" target="_blank" rel="noopener">Rujukan materi</a></p></div>
 </div>
-</div>{extra}<script src="/kupasai/assets/js/laboratory.js"></script></main>
+</div>{extra}<script src="/assets/js/laboratory.js"></script></main>
 
 {footer(slug)}
-<script src="/kupasai/assets/js/theme.js"></script></body></html>'''
+<script src="/assets/js/theme.js"></script></body></html>'''
  (p/'index.html').write_text('\n'.join(line.rstrip() for line in h.splitlines())+'\n')
 print('Built',len(NEW),'labs')

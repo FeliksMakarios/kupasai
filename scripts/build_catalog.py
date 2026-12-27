@@ -35,7 +35,7 @@ def strip_block(s,name):
     return re.sub(r'<!-- '+name+r':start -->[\s\S]*?<!-- '+name+r':end -->\n?','',s)
 
 def actions(d):
-    url='/kupasai/'+d['slug']+'/'
+    url='/'+d['slug']+'/'
     return f'<div class="topic-actions"><a class="topic-button" href="{url}">Materi Belajar</a><a class="topic-button secondary" href="{url}laboratorium/">Laboratorium Pendamping</a></div>'
 
 def card(d,number=None):
@@ -51,52 +51,52 @@ def utilities():
 # Reuse the site's navigation and theme bootstrap, without lesson-specific code.
 home=(ROOT/'index.html').read_text()
 nav=re.search(r'<nav class="navbar">[\s\S]*?</nav>',home)[0]
-if '/trek-belajar/' not in nav:nav=nav.replace('<ul class="navbar-links">','<ul class="navbar-links">\n    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>')
+if '/trek-belajar/' not in nav:nav=nav.replace('<ul class="navbar-links">','<ul class="navbar-links">\n    <li><a href="/trek-belajar/">Trek Belajar</a></li>')
 bootstrap=re.search(r'<script>[\s\S]*?</script>',home)[0]
 def shell(title,description,content,head_extra='',body_extra='',rel=''):
     return f'''<!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{escape(title)} — Naturalis Lingua</title><meta name="description" content="{escape(description)}">
-<link rel="stylesheet" href="/kupasai/assets/css/main.css"><link rel="stylesheet" href="/kupasai/assets/css/learning.css"><link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
-<link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css"><link rel="stylesheet" href="/assets/css/learning.css"><link rel="stylesheet" href="/assets/css/catalog.css">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 {bootstrap}
-<script src="/kupasai/assets/js/state.js"></script><script src="/kupasai/assets/js/palette.js"></script><script src="/kupasai/assets/js/learning.js" defer></script>
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script><script src="/assets/js/learning.js" defer></script>
 {head_extra}
-<script src="/kupasai/assets/js/experiments.js" defer></script><script src="/kupasai/assets/js/catalog-data.js" defer></script><script src="/kupasai/assets/js/catalog.js" defer></script><script src="/kupasai/assets/js/offline.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script><script src="/assets/js/catalog-data.js" defer></script><script src="/assets/js/catalog.js" defer></script><script src="/assets/js/offline.js" defer></script>
 </head><body>{nav}
 {content}
 
 {footer(rel)}
-{body_extra}<script src="/kupasai/assets/js/theme.js"></script></body></html>\n'''
+{body_extra}<script src="/assets/js/theme.js"></script></body></html>\n'''
 
 for d in items:
     slug=d['slug'];p=ROOT/slug/'index.html';s=p.read_text()
     for block in ['learning-aid','catalog','lesson-links']:s=strip_block(s,block)
     s=re.sub(r'<span class="navbar-meta">[^<]*</span>',f'<span class="navbar-meta">{d["level"]} · {d["minutes"]} menit</span>',s,count=1)
-    s=re.sub(r'href="[^"]+" class="back-link"',f'href="/kupasai/{d["field"]}/" class="back-link"',s,count=1)
+    s=re.sub(r'href="[^"]+" class="back-link"',f'href="/{d["field"]}/" class="back-link"',s,count=1)
     s=re.sub(r'(<main\b[^>]*?)(?: data-topic="[^"]*")?(>)',lambda m: re.sub(r' data-topic="[^"]*"','',m[1])+f' data-topic="{slug}"'+m[2],s,count=1)
-    links=f'''<!-- lesson-links:start --><section class="lesson-next" aria-label="Poursuivre l'apprentissage"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kupasai/{slug}/laboratorium/">Ke Laboratorium Pendamping →</a>{utilities()}</section><!-- lesson-links:end -->'''.replace("Poursuivre l'apprentissage",'Lanjutkan belajar')
+    links=f'''<!-- lesson-links:start --><section class="lesson-next" aria-label="Poursuivre l'apprentissage"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/{slug}/laboratorium/">Ke Laboratorium Pendamping →</a>{utilities()}</section><!-- lesson-links:end -->'''.replace("Poursuivre l'apprentissage",'Lanjutkan belajar')
     s=s.replace('</main>',links+'\n</main>');p.write_text(introduce(s,slug))
     siblings=[x for x in items if x['field']==d['field']];i=siblings.index(d)
-    sequence=' '.join(f'<a href="/kupasai/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))
+    sequence=' '.join(f'<a href="/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))
     guide=learning_aid(slug)
     quiz='<section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section>'
-    head_extra='';body_extra='<script src="/kupasai/assets/js/tabs.js"></script>'
+    head_extra='';body_extra='<script src="/assets/js/tabs.js"></script>'
     # Companion calculations use the same source data, without loading the visualization renderer.
     for filename in ['data.js','companion.js']:
-        if (ROOT/slug/filename).exists():head_extra+=f'<script src="/kupasai/{slug}/{filename}"></script>\n'
+        if (ROOT/slug/filename).exists():head_extra+=f'<script src="/{slug}/{filename}"></script>\n'
     experiment='<div id="companion-experiment"></div>'
     if slug in NEW:
         n=NEW[slug]
-        head_extra+='<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">'
+        head_extra+='<link rel="stylesheet" href="/assets/css/laboratory.css">'
         experiment=f'<section class="learning-aid laboratory" data-lab="{n["kind"]}"><h2>Eksperimen Perhitungan</h2><p>{escape(n["intro"])}</p>{n["controls"]}<button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>{escape(n["note"])}</p></section>'
         if slug in MODULES:
-            body_extra+='<script src="/kupasai/assets/js/ml-series.js"></script>'
-        body_extra+='<script src="/kupasai/assets/js/laboratory.js"></script>'
+            body_extra+='<script src="/assets/js/ml-series.js"></script>'
+        body_extra+='<script src="/assets/js/laboratory.js"></script>'
     tabs=''.join(f'<button class="tab-btn{" active" if ix==0 else ""}" role="tab" id="tabbtn-{key}" aria-controls="tab-{key}" aria-selected="{"true" if ix==0 else "false"}" tabindex="{0 if ix==0 else -1}" data-tab="{key}">{label}</button>' for ix,(key,label) in enumerate([('eksperimen','Eksperimen Perhitungan'),('uji','Uji Pemahaman')]))
     panels=''.join(f'<div class="tab-content{" active" if ix==0 else ""}" id="tab-{key}" role="tabpanel" aria-labelledby="tabbtn-{key}" tabindex="0">{content}</div>' for ix,(key,content) in enumerate([('eksperimen',experiment+guide),('uji',quiz)]))
     content=f'''<main id="main-content" tabindex="-1" data-topic="{slug}" data-space="laboratorium"><div class="companion-layout">
-<header class="companion-header"><a class="back-link" href="/kupasai/{slug}/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>{escape(d['title'])}</h1><p class="topic-meta">{escape(d['level'])} · Estimasi seluruh topik {d['minutes']} menit</p></header>
+<header class="companion-header"><a class="back-link" href="/{slug}/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>{escape(d['title'])}</h1><p class="topic-meta">{escape(d['level'])} · Estimasi seluruh topik {d['minutes']} menit</p></header>
 <noscript><p class="noscript-note">Aktifkan JavaScript untuk eksperimen dan kuis. Panduan belajar tetap dapat dibaca di bawah.</p></noscript>
 <div class="companion-tabs" role="tablist" aria-label="Bagian laboratorium">{tabs}</div>{panels}
 <div class="companion-utilities">{utilities()}</div><nav class="lesson-sequence" aria-label="Urutan belajar">{sequence}</nav>
@@ -128,17 +128,17 @@ content=f'''<main id="main-content" tabindex="-1"><div class="track-layout"><hea
 <fieldset class="audience-picker"><legend>Apa yang ingin Anda pelajari?</legend><div class="audience-options">{role_html}</div></fieldset>
 <div id="course-picker" hidden><label for="track-course">Pilih bidang pembelajaran</label><select id="track-course">{''.join(f'<option value="{k}">{v}</option>' for k,v in COURSES.items())}</select></div>
 <section id="track-plan" hidden aria-labelledby="track-title"><h2 id="track-title"></h2><p id="track-description"></p><p id="track-summary" role="status"></p><p class="progress-summary" id="track-progress" hidden></p><ol id="track-topics" class="topic-list"></ol></section>
-<noscript><p>Pilih bidang pembelajaran berikut untuk membaca urutan topik tanpa JavaScript.</p><ul>{''.join(f'<li><a href="/kupasai/{k}/">{v}</a></li>' for k,v in COURSES.items())}</ul></noscript>
+<noscript><p>Pilih bidang pembelajaran berikut untuk membaca urutan topik tanpa JavaScript.</p><ul>{''.join(f'<li><a href="/{k}/">{v}</a></li>' for k,v in COURSES.items())}</ul></noscript>
 <section class="topic-search-section"><h2>Cari topik lain</h2><label for="topic-search">Cari judul atau prasyarat</label><input id="topic-search" type="search" placeholder="Contoh: attention, gradien, evaluasi"><p id="search-status" role="status"></p><ul id="topic-results" class="topic-list"></ul></section>
 </div></main>'''
 track=ROOT/'trek-belajar';track.mkdir(exist_ok=True)
-(track/'index.html').write_text(shell('Trek Belajar','Trek belajar Naturalis Lingua untuk mahasiswa, pemula, dan praktisi, dengan urutan topik dan estimasi durasi.',content,body_extra='<script src="/kupasai/assets/js/tracks.js"></script>',rel='trek-belajar'))
+(track/'index.html').write_text(shell('Trek Belajar','Trek belajar Naturalis Lingua untuk mahasiswa, pemula, dan praktisi, dengan urutan topik dan estimasi durasi.',content,body_extra='<script src="/assets/js/tracks.js"></script>',rel='trek-belajar'))
 for p in list(ROOT.glob('**/index.html'))+[ROOT/'404.html']:
     if 'node_modules' in p.parts:continue
     s=p.read_text()
-    if '/kupasai/trek-belajar/' not in s.split('</nav>')[0]:s=s.replace('<ul class="navbar-links">','<ul class="navbar-links">\n    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>')
-    if p.parent.name=='trek-belajar' and 'href="/kupasai/trek-belajar/" class="active"' not in s:s=s.replace('<a href="/kupasai/trek-belajar/">','<a href="/kupasai/trek-belajar/" class="active">',1)
+    if '/trek-belajar/' not in s.split('</nav>')[0]:s=s.replace('<ul class="navbar-links">','<ul class="navbar-links">\n    <li><a href="/trek-belajar/">Trek Belajar</a></li>')
+    if p.parent.name=='trek-belajar' and 'href="/trek-belajar/" class="active"' not in s:s=s.replace('<a href="/trek-belajar/">','<a href="/trek-belajar/" class="active">',1)
     if p.name=='index.html':s=ensure_footer(s,p.parent.relative_to(ROOT).as_posix())
-    if 'catalog.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/kupasai/assets/css/catalog.css">\n</head>')
+    if 'catalog.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/assets/css/catalog.css">\n</head>')
     p.write_text(s)
 print('Catalogue:',len(items),'topics;',len(items),'companion labs; audience tracks built')

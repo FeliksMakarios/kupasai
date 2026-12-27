@@ -5,30 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seleksi Fitur dengan Ambang Varians — Naturalis Lingua</title>
   <!-- seo:start -->
-  <link rel="canonical" href="https://feliksmakarios.github.io/kupasai/ml-lanjut/seleksi-fitur/">
+  <link rel="canonical" href="https://naturalis-lingua.github.io/ml-lanjut/seleksi-fitur/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Naturalis Lingua">
   <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="Seleksi Fitur dengan Ambang Varians — Naturalis Lingua">
   <meta property="og:description" content="Penyaringan varians membuang kolom yang hampir tidak berubah. Metode ini melihat penyebaran fitur tanpa memeriksa target.">
-  <meta property="og:url" content="https://feliksmakarios.github.io/kupasai/ml-lanjut/seleksi-fitur/">
-  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml-lanjut-seleksi-fitur.png">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/ml-lanjut/seleksi-fitur/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-lanjut-seleksi-fitur.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Seleksi Fitur dengan Ambang Varians — Naturalis Lingua">
   <meta name="twitter:description" content="Penyaringan varians membuang kolom yang hampir tidak berubah. Metode ini melihat penyebaran fitur tanpa memeriksa target.">
-  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml-lanjut-seleksi-fitur.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Seleksi Fitur dengan Ambang Varians — Naturalis Lingua", "description": "Penyaringan varians membuang kolom yang hampir tidak berubah. Metode ini melihat penyebaran fitur tanpa memeriksa target.", "url": "https://feliksmakarios.github.io/kupasai/ml-lanjut/seleksi-fitur/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": "https://scikit-learn.org/stable/modules/feature_selection.html"}</script>
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-lanjut-seleksi-fitur.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Seleksi Fitur dengan Ambang Varians — Naturalis Lingua", "description": "Penyaringan varians membuang kolom yang hampir tidak berubah. Metode ini melihat penyebaran fitur tanpa memeriksa target.", "url": "https://naturalis-lingua.github.io/ml-lanjut/seleksi-fitur/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": "https://scikit-learn.org/stable/modules/feature_selection.html"}</script>
   <!-- seo:end -->
   <meta name="description" content="Penyaringan varians membuang kolom yang hampir tidak berubah. Metode ini melihat penyebaran fitur tanpa memeriksa target.">
 
-  <link rel="stylesheet" href="/kupasai/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
 
-  <link rel="icon" href="/kupasai/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
-  <link rel="apple-touch-icon" href="/kupasai/assets/img/apple-touch-icon.png">
-  <link rel="manifest" href="/kupasai/site.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <script>
     (function() {
       try {
@@ -40,23 +40,23 @@
       } catch(e) {}
     })();
   </script>
-<link rel="stylesheet" href="/kupasai/assets/css/learning.css">
-<script src="/kupasai/assets/js/learning.js" defer></script>
-<script src="/kupasai/assets/js/experiments.js" defer></script>
-<script src="/kupasai/assets/js/catalog-data.js" defer></script>
-<script src="/kupasai/assets/js/catalog.js" defer></script>
-<link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
-<script src="/kupasai/assets/js/state.js"></script><script src="/kupasai/assets/js/palette.js"></script>
-<script src="/kupasai/assets/js/offline.js" defer></script>
-<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
 </head>
 <body>
 
 <nav class="navbar">
-  <a href="/kupasai/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
   <ul class="navbar-links">
-    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
-    <li><a href="/kupasai/tentang/">Tentang</a></li>
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Menengah · 30 menit</span>
@@ -75,7 +75,7 @@
 <div class="lab-topic">
 <div class="page-header">
   <div class="page-header-content">
-    <a href="/kupasai/ml-lanjut/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <a href="/ml-lanjut/" class="back-link">&larr; Kembali ke Daftar Topik</a>
     <h1>Seleksi Fitur dengan Ambang Varians</h1>
     <p class="page-subtitle">Tiga fitur memiliki varians 0, 2, dan 5. Hanya nilai yang lebih besar secara ketat daripada ambang yang dipertahankan. Bandingkan jumlah fitur lolos dan gugur.</p>
     <div class="learning-objectives"><strong>Prasyarat</strong> · Statistika deskriptif dan validasi silang.</div>
@@ -85,8 +85,8 @@
   <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="seleksi-fitur"><h2>Coba dan bandingkan</h2><label for="lab-variable">Ambang varians</label><output for="lab-variable" id="lab-current">1</output><input type="range" id="lab-variable" min="0" max="6" value="1" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
   <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Fitur langka dapat sangat informatif. Jika semua fitur gugur, model memerlukan ambang baru atau fitur lain.</p><p><a href="https://scikit-learn.org/stable/modules/feature_selection.html" target="_blank" rel="noopener">Rujukan materi</a></p></div>
 </div>
-</div><script src="/kupasai/assets/js/ml-series.js"></script><script src="/kupasai/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kupasai/ml-lanjut/seleksi-fitur/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></section><!-- lesson-links:end -->
+</div><script src="/assets/js/ml-series.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/ml-lanjut/seleksi-fitur/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></section><!-- lesson-links:end -->
 </main>
 
 <footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
-<script src="/kupasai/assets/js/theme.js"></script></body></html>
+<script src="/assets/js/theme.js"></script></body></html>

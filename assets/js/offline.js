@@ -13,9 +13,9 @@ function assets(doc,pageUrl){
 button.addEventListener('click',async()=>{
  button.disabled=true;status.textContent='Menyimpan halaman dan visualisasi…';
  try{
-  await navigator.serviceWorker.register('/kupasai/sw.js',{scope:'/kupasai/'});
+  await navigator.serviceWorker.register('/sw.js',{scope:'/'});
   const worker=(await navigator.serviceWorker.ready).active;if(!worker)throw Error('Penyimpanan offline belum siap.');
-  const here=new URL(location.pathname,location.origin).href,topic=panel.dataset.topic,base=location.origin+'/kupasai/';
+  const here=new URL(location.pathname,location.origin).href,topic=panel.dataset.topic,base=location.origin+'/';
   // This page, its counterpart (visualization or lab), the course list and the home page, so navigation keeps working.
   const related=[base+topic+'/'+(panel.dataset.space==='laboratorium'?'':'laboratorium/'),base+window.KupasCatalog.find(t=>t.slug===topic).field+'/',base,base+'trek-belajar/'];
   const urls=new Set([here,...assets(document,here)]);let extra=0;

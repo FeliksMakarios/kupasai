@@ -2,23 +2,23 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laboratorium: Linear Regression — Naturalis Lingua</title>
   <!-- seo:start -->
-  <link rel="canonical" href="https://feliksmakarios.github.io/kupasai/ml/linear-regression/laboratorium/">
+  <link rel="canonical" href="https://naturalis-lingua.github.io/ml/linear-regression/laboratorium/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Naturalis Lingua">
   <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="Laboratorium: Linear Regression — Naturalis Lingua">
   <meta property="og:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Linear Regression.">
-  <meta property="og:url" content="https://feliksmakarios.github.io/kupasai/ml/linear-regression/laboratorium/">
-  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-home.png">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/ml/linear-regression/laboratorium/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Laboratorium: Linear Regression — Naturalis Lingua">
   <meta name="twitter:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Linear Regression.">
-  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-home.png">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
   <!-- seo:end --><meta name="description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Linear Regression.">
-<link rel="stylesheet" href="/kupasai/assets/css/main.css"><link rel="stylesheet" href="/kupasai/assets/css/learning.css"><link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
-<link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css"><link rel="stylesheet" href="/assets/css/learning.css"><link rel="stylesheet" href="/assets/css/catalog.css">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <script>
     (function() {
       try {
@@ -30,15 +30,15 @@
       } catch(e) {}
     })();
   </script>
-<script src="/kupasai/assets/js/state.js"></script><script src="/kupasai/assets/js/palette.js"></script><script src="/kupasai/assets/js/learning.js" defer></script>
-<script src="/kupasai/ml/linear-regression/data.js"></script>
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script><script src="/assets/js/learning.js" defer></script>
+<script src="/ml/linear-regression/data.js"></script>
 
-<script src="/kupasai/assets/js/experiments.js" defer></script><script src="/kupasai/assets/js/catalog-data.js" defer></script><script src="/kupasai/assets/js/catalog.js" defer></script><script src="/kupasai/assets/js/offline.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script><script src="/assets/js/catalog-data.js" defer></script><script src="/assets/js/catalog.js" defer></script><script src="/assets/js/offline.js" defer></script>
 </head><body><nav class="navbar">
-  <a href="/kupasai/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
   <ul class="navbar-links">
-    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
-    <li><a href="/kupasai/tentang/">Tentang</a></li>
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
@@ -52,7 +52,7 @@
   </button>
 </nav>
 <main id="main-content" tabindex="-1" data-topic="ml/linear-regression" data-space="laboratorium"><div class="companion-layout">
-<header class="companion-header"><a class="back-link" href="/kupasai/ml/linear-regression/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>Linear Regression</h1><p class="topic-meta">Dasar · Estimasi seluruh topik 25 menit</p></header>
+<header class="companion-header"><a class="back-link" href="/ml/linear-regression/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>Linear Regression</h1><p class="topic-meta">Dasar · Estimasi seluruh topik 25 menit</p></header>
 <noscript><p class="noscript-note">Aktifkan JavaScript untuk eksperimen dan kuis. Panduan belajar tetap dapat dibaca di bawah.</p></noscript>
 <div class="companion-tabs" role="tablist" aria-label="Bagian laboratorium"><button class="tab-btn active" role="tab" id="tabbtn-eksperimen" aria-controls="tab-eksperimen" aria-selected="true" tabindex="0" data-tab="eksperimen">Eksperimen Perhitungan</button><button class="tab-btn" role="tab" id="tabbtn-uji" aria-controls="tab-uji" aria-selected="false" tabindex="-1" data-tab="uji">Uji Pemahaman</button></div><div class="tab-content active" id="tab-eksperimen" role="tabpanel" aria-labelledby="tabbtn-eksperimen" tabindex="0"><div id="companion-experiment"></div><!-- learning-aid:start -->
 <section id="panduan" class="learning-aid" aria-label="Panduan belajar mandiri">
@@ -61,18 +61,18 @@
 <details><summary>Asal data dan batas contoh</summary><p>Regresi dilatih pada bensin.csv dan MLG_data.csv.</p><p>R² uji dapat turun saat fitur ditambah. Residual adalah nilai aktual dikurangi prediksi. Korelasi tidak membuktikan sebab-akibat.</p></details>
 <details class="foundation"><summary>Bekal matematika · Rata-rata</summary><p>Jumlahkan semua nilai yang disertakan, lalu bagi dengan banyaknya nilai itu. Untuk 2, 4, dan 9, rata-ratanya 15 ÷ 3 = 5. Jika 9 muncul dua kali, rata-ratanya menjadi 24 ÷ 4 = 6. Periksa apa yang dihitung sebagai satu pengamatan.</p><p><strong>Kaitan dengan topik ini</strong> — MAE merata-ratakan nilai absolut residual. Tanda residual hilang, sehingga MAE saja tidak menunjukkan apakah model cenderung memprediksi terlalu rendah.</p><a href="https://d2l.ai/chapter_preliminaries/probability.html">Bacaan tentang rata-rata</a></details>
 <p><strong>Coba di laboratorium ini</strong> — Ubah prediksi tetap dari 6 menjadi 2, lalu coba prediksi tepat. Bandingkan jumlah kuadrat galat dan jelaskan kapan R² bernilai negatif, nol, atau satu.</p>
-<h3>Pendalaman bersama <a href="/kupasai/ml/linear-regression/">Materi Belajar</a></h3>
+<h3>Pendalaman bersama <a href="/ml/linear-regression/">Materi Belajar</a></h3>
 <ol><li><strong>Prediksi sebelum mencoba:</strong> Bagaimana garis berubah bila satu pengamatan jauh dari pola umum?</li>
 <li><strong>Eksplorasi:</strong> Geser slider prediksi pada Regresi Sederhana, lalu di tab kedua bandingkan model 1 fitur, 2 fitur, dan 4 fitur.</li>
 <li><strong>Perhitungan:</strong> Ambil satu nilai liter, hitung prediksi dengan persamaan garis yang ditampilkan, lalu hitung residualnya dari nilai aktual.</li>
 <li><strong>Refleksi dan transfer:</strong> Bandingkan residual pada rentang liter rendah dan tinggi.</li></ol>
 <label for="reflection">Catatan belajar Anda</label><textarea id="reflection" rows="3" placeholder="Prediksi, hasil pengamatan, dan penjelasan Anda" aria-describedby="reflection-status"></textarea>
 <p class="reflection-status" id="reflection-status">Catatan tersimpan otomatis di peramban ini saja.</p>
-<p><a href="https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares" target="_blank" rel="noopener">Rujukan utama</a> · <a href="https://github.com/FeliksMakarios/kupasai/tree/main/ml/linear-regression" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
+<p><a href="https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares" target="_blank" rel="noopener">Rujukan utama</a> · <a href="https://github.com/naturalis-lingua/naturalis-lingua.github.io/tree/main/ml/linear-regression" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
 <p class="source-note"></p>
-<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details></section><!-- learning-aid:end --></div><div class="tab-content" id="tab-uji" role="tabpanel" aria-labelledby="tabbtn-uji" tabindex="0"><section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section></div>
-<div class="companion-utilities"><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></div><nav class="lesson-sequence" aria-label="Urutan belajar"><a href="/kupasai/ml/jarak/laboratorium/">← Sebelumnya: Ukuran Jarak dan Kemiripan</a> <a href="/kupasai/ml/galat-regresi/laboratorium/">Berikutnya: MAE, MSE dan RMSE →</a></nav>
+<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><p>Sudah punya cadangan dari situs lama? Pilih Impor cadangan JSON. Catatan lokal yang berbeda tetap disimpan.</p><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details></section><!-- learning-aid:end --></div><div class="tab-content" id="tab-uji" role="tabpanel" aria-labelledby="tabbtn-uji" tabindex="0"><section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section></div>
+<div class="companion-utilities"><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></div><nav class="lesson-sequence" aria-label="Urutan belajar"><a href="/ml/jarak/laboratorium/">← Sebelumnya: Ukuran Jarak dan Kemiripan</a> <a href="/ml/galat-regresi/laboratorium/">Berikutnya: MAE, MSE dan RMSE →</a></nav>
 </div></main>
 
 <footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
-<script src="/kupasai/assets/js/tabs.js"></script><script src="/kupasai/assets/js/theme.js"></script></body></html>
+<script src="/assets/js/tabs.js"></script><script src="/assets/js/theme.js"></script></body></html>

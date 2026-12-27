@@ -5,7 +5,7 @@ import re
 from foundations import PRACTICE, foundation
 from lessons import LESSONS, STEPS
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE='https://github.com/FeliksMakarios/kupasai/tree/main/'
+SOURCE='https://github.com/naturalis-lingua/naturalis-lingua.github.io/tree/main/'
 def rich(text):
     """Escape text, then typeset $formulas$ (x_t, h_(t−1), e^(−z)) and `code`."""
     def formula(m):
@@ -24,7 +24,7 @@ def learning_aid(topic):
 <details><summary>Asal data dan batas contoh</summary><p>{escape(origin)}</p><p>{escape(note)}</p></details>
 {foundation(topic)}
 <p><strong>Coba di laboratorium ini</strong> — {escape(PRACTICE[topic.split('/')[-1]]['experiment'])}</p>
-<h3>Pendalaman bersama <a href="/kupasai/{topic}/">Materi Belajar</a></h3>
+<h3>Pendalaman bersama <a href="/{topic}/">Materi Belajar</a></h3>
 <ol><li><strong>Prediksi sebelum mencoba:</strong> {escape(predict)}</li>
 <li><strong>Eksplorasi:</strong> {rich(explore)}</li>
 <li><strong>Perhitungan:</strong> {rich(compute)}</li>
@@ -34,7 +34,7 @@ def learning_aid(topic):
 <p><a href="{escape(reference)}" target="_blank" rel="noopener">Rujukan utama</a> · <a href="{SOURCE+topic}" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
 <p class="source-note"></p>
 </section><!-- learning-aid:end -->'''
-    backups='<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details>'
+    backups='<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><p>Sudah punya cadangan dari situs lama? Pilih Impor cadangan JSON. Catatan lokal yang berbeda tetap disimpan.</p><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details>'
     return section.replace('</section><!-- learning-aid:end -->',backups+'</section><!-- learning-aid:end -->')
 
 if __name__ == '__main__':

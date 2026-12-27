@@ -5,30 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peluang Bersyarat dan Frekuensi — Naturalis Lingua</title>
   <!-- seo:start -->
-  <link rel="canonical" href="https://feliksmakarios.github.io/kupasai/ml/peluang/">
+  <link rel="canonical" href="https://naturalis-lingua.github.io/ml/peluang/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Naturalis Lingua">
   <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="Peluang Bersyarat dan Frekuensi — Naturalis Lingua">
   <meta property="og:description" content="Peluang bersyarat membatasi ruang pengamatan pada kelompok yang diketahui. Frekuensi relatif dalam kelompok itu dapat dipakai untuk menaksir peluang.">
-  <meta property="og:url" content="https://feliksmakarios.github.io/kupasai/ml/peluang/">
-  <meta property="og:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml-peluang.png">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/ml/peluang/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-peluang.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Peluang Bersyarat dan Frekuensi — Naturalis Lingua">
   <meta name="twitter:description" content="Peluang bersyarat membatasi ruang pengamatan pada kelompok yang diketahui. Frekuensi relatif dalam kelompok itu dapat dipakai untuk menaksir peluang.">
-  <meta name="twitter:image" content="https://feliksmakarios.github.io/kupasai/assets/img/og-ml-peluang.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Peluang Bersyarat dan Frekuensi — Naturalis Lingua", "description": "Peluang bersyarat membatasi ruang pengamatan pada kelompok yang diketahui. Frekuensi relatif dalam kelompok itu dapat dipakai untuk menaksir peluang.", "url": "https://feliksmakarios.github.io/kupasai/ml/peluang/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT25M", "isAccessibleForFree": true, "citation": "https://d2l.ai/chapter_preliminaries/probability.html"}</script>
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-peluang.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Peluang Bersyarat dan Frekuensi — Naturalis Lingua", "description": "Peluang bersyarat membatasi ruang pengamatan pada kelompok yang diketahui. Frekuensi relatif dalam kelompok itu dapat dipakai untuk menaksir peluang.", "url": "https://naturalis-lingua.github.io/ml/peluang/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT25M", "isAccessibleForFree": true, "citation": "https://d2l.ai/chapter_preliminaries/probability.html"}</script>
   <!-- seo:end -->
   <meta name="description" content="Peluang bersyarat membatasi ruang pengamatan pada kelompok yang diketahui. Frekuensi relatif dalam kelompok itu dapat dipakai untuk menaksir peluang.">
 
-  <link rel="stylesheet" href="/kupasai/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
 
-  <link rel="icon" href="/kupasai/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/kupasai/assets/img/favicon.svg">
-  <link rel="apple-touch-icon" href="/kupasai/assets/img/apple-touch-icon.png">
-  <link rel="manifest" href="/kupasai/site.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <script>
     (function() {
       try {
@@ -40,23 +40,23 @@
       } catch(e) {}
     })();
   </script>
-<link rel="stylesheet" href="/kupasai/assets/css/learning.css">
-<script src="/kupasai/assets/js/learning.js" defer></script>
-<script src="/kupasai/assets/js/experiments.js" defer></script>
-<script src="/kupasai/assets/js/catalog-data.js" defer></script>
-<script src="/kupasai/assets/js/catalog.js" defer></script>
-<link rel="stylesheet" href="/kupasai/assets/css/catalog.css">
-<script src="/kupasai/assets/js/state.js"></script><script src="/kupasai/assets/js/palette.js"></script>
-<script src="/kupasai/assets/js/offline.js" defer></script>
-<link rel="stylesheet" href="/kupasai/assets/css/laboratory.css">
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
 </head>
 <body>
 
 <nav class="navbar">
-  <a href="/kupasai/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
   <ul class="navbar-links">
-    <li><a href="/kupasai/trek-belajar/">Trek Belajar</a></li>
-    <li><a href="/kupasai/tentang/">Tentang</a></li>
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
   </ul>
   <div class="navbar-spacer"></div>
   <span class="navbar-meta">Dasar · 25 menit</span>
@@ -75,7 +75,7 @@
 <div class="lab-topic">
 <div class="page-header">
   <div class="page-header-content">
-    <a href="/kupasai/ml/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <a href="/ml/" class="back-link">&larr; Kembali ke Daftar Topik</a>
     <h1>Peluang Bersyarat dan Frekuensi</h1>
     <p class="page-subtitle">Dari 100 pengunjung, 20 adalah pengunjung baru dan 80 pelanggan lama. Sebanyak 16 pelanggan lama membeli sesuatu. Ubah jumlah pembeli baru dan bandingkan dua arah pengondisian.</p>
     <div class="learning-objectives"><strong>Prasyarat</strong> · Statistika Deskriptif dan Pencilan.</div>
@@ -85,8 +85,8 @@
   <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="peluang"><h2>Coba dan bandingkan</h2><label for="lab-variable">Pembeli dari 20 pengunjung baru</label><output for="lab-variable" id="lab-current">8</output><input type="range" id="lab-variable" min="0" max="20" value="8" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
   <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Pola pada satu sampel belum menjamin perilaku pengunjung berikutnya.</p><p><a href="https://d2l.ai/chapter_preliminaries/probability.html" target="_blank" rel="noopener">Rujukan materi</a></p></div>
 </div>
-</div><script src="/kupasai/assets/js/ml-series.js"></script><script src="/kupasai/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kupasai/ml/peluang/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></section><!-- lesson-links:end -->
+</div><script src="/assets/js/ml-series.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/ml/peluang/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></section><!-- lesson-links:end -->
 </main>
 
 <footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
-<script src="/kupasai/assets/js/theme.js"></script></body></html>
+<script src="/assets/js/theme.js"></script></body></html>
