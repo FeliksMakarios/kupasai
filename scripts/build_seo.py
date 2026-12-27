@@ -6,7 +6,7 @@ from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'https://feliksmakarios.github.io/kupasai/'
+BASE = 'https://naturalis-lingua.github.io/'
 IMAGES = {'nlp': 'og-nlp.png', 'ml': 'og-ml.png', 'ml-lanjut': 'og-ml-lanjut.png', 'kecerdasan-komputasional': 'og-komp.png'}
 BLOCK = re.compile(r'\n?[ \t]*<!-- seo:start -->[\s\S]*?<!-- seo:end -->')
 

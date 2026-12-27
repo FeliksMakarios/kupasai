@@ -2,7 +2,7 @@
 
 Platform visualisasi interaktif untuk belajar AI dan Data Science dalam Bahasa Indonesia.
 
-Dari "kupas" (bongkar, jelaskan tuntas) + AI. Tujuan: membongkar konsep AI menjadi visualisasi yang benar-benar interaktif, bukan sekadar menampilkan gambar diam.
+Situs utama berada di [naturalis-lingua.github.io](https://naturalis-lingua.github.io/). Jalankan dari akar situs. Untuk memindahkan catatan dari situs lama, ekspor cadangan di Panduan Belajar Mandiri lalu impor berkas tersebut di laboratorium baru. Simpan ulang halaman yang akan digunakan secara offline.
 
 ## Tech Stack
 

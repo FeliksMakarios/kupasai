@@ -8,7 +8,7 @@ const reports=path.join(root,'test-results');fs.mkdirSync(reports,{recursive:tru
 function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||e.name==='node_modules'?[]:e.isDirectory()?pages(path.join(p,e.name)):e.name==='index.html'?[path.relative(root,path.join(p,e.name))]:[])}
 (async()=>{
  const server=http.createServer((req,res)=>{
-  const relative=decodeURIComponent(req.url.split('?')[0]).replace(/^\/kupasai\/?/,'');
+  const relative=decodeURIComponent(req.url.split('?')[0]).replace(/^\//,'');
   let file=path.resolve(root,relative||'index.html');
   if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
   if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
@@ -16,7 +16,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   res.setHeader('Content-Type',file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':file.endsWith('.html')?'text/html':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.png')?'image/png':file.endsWith('.json')?'application/json':'application/octet-stream');fs.createReadStream(file).pipe(res);
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const base=`http://127.0.0.1:${server.address().port}/kupasai/`;
+ const base=`http://127.0.0.1:${server.address().port}/`;
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']}).catch(error=>{server.close();throw error;});
  const context=await browser.newContext();
  const page=await context.newPage();

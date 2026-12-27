@@ -4,12 +4,12 @@
   "description": "Visualisasi interaktif bidang pembelajaran Computer Science dan AI dalam Bahasa Indonesia.",
   "lang": "id",
   "dir": "ltr",
-  "id": "/kupasai/",
-  "start_url": "/kupasai/",
-  "scope": "/kupasai/",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
-    { "src": "/kupasai/assets/img/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/kupasai/assets/img/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/assets/img/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
   ],
   "theme_color": "#1f4e8c",
   "background_color": "#f5f7fa",

@@ -26,7 +26,7 @@ class Site(unittest.TestCase):
                 for attr in ['src','href']:
                     url=a.get(attr,'').split('#')[0].split('?')[0]
                     if not url or ':' in url or url.startswith('//'):continue
-                    target=ROOT/url.removeprefix('/kupasai/') if url.startswith('/kupasai/') else p.parent/url
+                    target=ROOT/url.removeprefix('/') if url.startswith('/') else p.parent/url
                     self.assertTrue(target.exists(),f'{p.relative_to(ROOT)}: {url}')
             if (p.parent/'viz.js').exists():
                 self.assertNotIn('id="reflection"',s,str(p))
@@ -86,11 +86,11 @@ class Publishing(unittest.TestCase):
         sitemap=(ROOT/'sitemap.xml').read_text()
         for p in pages:
             s=p.read_text();rel=p.parent.relative_to(ROOT).as_posix()
-            url='https://feliksmakarios.github.io/kupasai/'+('' if rel=='.' else rel+'/')
+            url='https://naturalis-lingua.github.io/'+('' if rel=='.' else rel+'/')
             self.assertEqual(s.count('<meta name="description"'),1,rel)
             self.assertIn(f'<link rel="canonical" href="{url}">',s)
             self.assertIn(f'<loc>{url}</loc>',sitemap)
-            image=re.search(r'<meta property="og:image" content="https://feliksmakarios.github.io/kupasai/([^"]+)"',s)
+            image=re.search(r'<meta property="og:image" content="https://naturalis-lingua.github.io/([^"]+)"',s)
             self.assertTrue(image and (ROOT/image[1]).exists(),rel)
             self.assertEqual(s.count('<main'),1,rel)
     def test_not_found_page(self):
@@ -98,12 +98,12 @@ class Publishing(unittest.TestCase):
         self.assertIn('noindex',s)
         for tag,a in Tags(s).tags:
             url=a.get('src',a.get('href','')).split('#')[0]
-            if url.startswith('/kupasai/'):self.assertTrue((ROOT/url.removeprefix('/kupasai/')).exists(),url)
+            if url.startswith('/'):self.assertTrue((ROOT/url.removeprefix('/')).exists(),url)
 class Maintenance(unittest.TestCase):
     def test_manifest(self):
         m=json.loads((ROOT/'site.webmanifest').read_text())
         for k in ['name','short_name','description','lang','start_url','scope','icons']:self.assertIn(k,m)
-        self.assertEqual(m['start_url'],'/kupasai/');self.assertEqual(m['scope'],'/kupasai/')
+        self.assertEqual(m['start_url'],'/');self.assertEqual(m['scope'],'/')
     def test_shared_scripts_and_paths(self):
         for p in [p for p in ROOT.glob('**/*.html') if 'node_modules' not in p.parts]:
             s=p.read_text();rel=p.relative_to(ROOT)

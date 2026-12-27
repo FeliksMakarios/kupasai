@@ -10,7 +10,7 @@ function completeMark(){return element('p','topic-complete','✓ Uji pemahaman s
 function topicCard(t,index){
  const li=element('li','topic-entry'),article=document.createElement('article'),actions=element('div','topic-actions');li.dataset.slug=t.slug;
  if(index!==undefined){const number=element('span','topic-number',String(index+1).padStart(2,'0'));number.setAttribute('aria-hidden','true');li.append(number);}
- for(const [label,suffix]of [['Materi Belajar',''],['Laboratorium Pendamping','laboratorium/']]){const a=element('a','topic-button'+(suffix?' secondary':''),label);a.href='/kupasai/'+t.slug+'/'+suffix;actions.append(a);}
+ for(const [label,suffix]of [['Materi Belajar',''],['Laboratorium Pendamping','laboratorium/']]){const a=element('a','topic-button'+(suffix?' secondary':''),label);a.href='/'+t.slug+'/'+suffix;actions.append(a);}
  const cut=t.description.indexOf('. '),lead=cut<0?t.description:t.description.slice(0,cut+1),rest=cut<0?'':t.description.slice(cut+2);
  article.append(element('h2','',t.title),element('p','topic-meta',t.level+' · Estimasi '+t.minutes+' menit'),element('p','topic-description',lead));
  if(rest){const more=element('details','topic-more'),summary=element('summary','','Selengkapnya');summary.append(element('span','visually-hidden',' tentang '+t.title));more.append(summary,element('p','topic-description',rest));article.append(more);}
@@ -51,7 +51,7 @@ if(resume){
  const t=last&&topics.find(x=>x.slug===last.slug),done=topics.filter(x=>isComplete(x.slug)).length;
  if(t||done){
   resume.append(element('h2','','Lanjutkan belajar'));
-  if(t){const link=element('a','topic-button',t.title+(last.lab?' · Laboratorium Pendamping':' · Materi Belajar')+' →');link.href='/kupasai/'+t.slug+'/'+(last.lab?'laboratorium/':'')+(trackContext(new URLSearchParams(last.track||''),t)?.query||'');resume.append(element('p','','Terakhir Anda membuka:'),link);}
+  if(t){const link=element('a','topic-button',t.title+(last.lab?' · Laboratorium Pendamping':' · Materi Belajar')+' →');link.href='/'+t.slug+'/'+(last.lab?'laboratorium/':'')+(trackContext(new URLSearchParams(last.track||''),t)?.query||'');resume.append(element('p','','Terakhir Anda membuka:'),link);}
   const total=element('p','progress-summary');showProgress(total,topics);resume.append(total);resume.hidden=false;
  }
 }
@@ -75,13 +75,13 @@ const topic=topics.find(t=>t.slug===panel.dataset.topic);if(!topic)return;
 const context=trackContext(new URLSearchParams(location.search),topic);
 if(context){
  const {list,index,query}=context;
- const back='/kupasai/trek-belajar/'+query+'#track-plan';
+ const back='/trek-belajar/'+query+'#track-plan';
  const label=element('a','back-link','← Kembali ke trek saya · Langkah '+(index+1)+' dari '+list.length);
  label.href=back;
  if(panel.dataset.space==='laboratorium')panel.querySelector('.companion-header').prepend(label,document.createElement('br'));
  else panel.querySelector('.back-link')?.replaceWith(label);
- document.querySelector('.navbar-links a[href="/kupasai/trek-belajar/"]').href=back;
- for(const link of panel.querySelectorAll('.lesson-next a.topic-button,.companion-header a[href="/kupasai/'+topic.slug+'/"]'))link.search=query;
+ document.querySelector('.navbar-links a[href="/trek-belajar/"]').href=back;
+ for(const link of panel.querySelectorAll('.lesson-next a.topic-button,.companion-header a[href="/'+topic.slug+'/"]'))link.search=query;
  const nav=panel.querySelector('.lesson-sequence');
  if(nav){
   nav.replaceChildren();
@@ -89,7 +89,7 @@ if(context){
    if(i<0)continue;
    const next=list[i];
    const link=element('a','',next?(i<index?'← Sebelumnya · ':'Berikutnya → ')+next.title:'Lihat progres trek →');
-   link.href=next?'/kupasai/'+next.slug+'/'+query:back;
+   link.href=next?'/'+next.slug+'/'+query:back;
    nav.append(link);
   }
  }

@@ -3,12 +3,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'..');
 function load(slug,query=''){
- const dom=new JSDOM(fs.readFileSync(path.join(root,slug,'index.html'),'utf8'),{runScripts:'outside-only',url:'https://example.org/kupasai/'+slug+'/'+query,pretendToBeVisual:true}),w=dom.window,errors=[];
+ const dom=new JSDOM(fs.readFileSync(path.join(root,slug,'index.html'),'utf8'),{runScripts:'outside-only',url:'https://example.org/'+slug+'/'+query,pretendToBeVisual:true}),w=dom.window,errors=[];
  w.matchMedia=()=>({matches:false});w.CSS={escape:s=>s};w.URL.createObjectURL=()=> 'blob:test';w.URL.revokeObjectURL=()=>{};
  w.addEventListener('error',e=>{errors.push(e.message);e.preventDefault();});
  // Defer scripts run after non-deferred scripts, matching browser ordering.
  const scripts=[...w.document.querySelectorAll('script')].sort((a,b)=>Number(a.defer)-Number(b.defer));
- for(const script of scripts){if(script.type&&script.type!=='text/javascript')continue;const src=script.getAttribute('src');if(src&&/theme\.js|learning\.js/.test(src))continue;const code=src?fs.readFileSync(src.startsWith('/kupasai/')?path.join(root,src.slice(9)):path.join(root,slug,src),'utf8'):script.textContent;vm.runInContext(code,dom.getInternalVMContext(),{filename:src||'inline'});}
+ for(const script of scripts){if(script.type&&script.type!=='text/javascript')continue;const src=script.getAttribute('src');if(src&&/theme\.js|learning\.js/.test(src))continue;const code=src?fs.readFileSync(src.startsWith('/')?path.join(root,src.slice(1)):path.join(root,slug,src),'utf8'):script.textContent;vm.runInContext(code,dom.getInternalVMContext(),{filename:src||'inline'});}
  return {dom,w,d:w.document,errors};
 }
 {
@@ -119,7 +119,7 @@ console.log('73 visualizations and 73 companion labs: control boundaries, IoU DO
 
 {
  const {dom,d}=load('ml/logistic-regression/laboratorium','?profil=pemula');
- assert.equal(d.querySelector('.lesson-sequence a:last-child').getAttribute('href'),'/kupasai/ml/evaluasi-model/?profil=pemula');
+ assert.equal(d.querySelector('.lesson-sequence a:last-child').getAttribute('href'),'/ml/evaluasi-model/?profil=pemula');
  assert.match(d.querySelector('.companion-header a:nth-of-type(2)').href,/profil=pemula/);
  dom.window.close();
 }
