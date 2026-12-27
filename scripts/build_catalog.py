@@ -4,6 +4,7 @@ from html import escape, unescape
 import json, re
 from lessons import LESSONS
 from introductions import introduce
+from academic import PLAN, objectives, reading_list, references, validate
 from foundations import PRACTICE
 from new_lessons import NEW, MODULES
 from quizzes import CHECKS, CHOICES
@@ -15,6 +16,7 @@ COURSES={'ml': 'Pengantar Pemelajaran Mesin', 'ml-lanjut': 'Pemelajaran Mesin La
 paths=json.loads((ROOT/'scripts/fields.json').read_text())
 order=[slug for group in paths.values() for slug in group]
 assert len(order)==len(LESSONS) and set(order)==set(LESSONS)
+validate(order)
 areas={slug:key for key,group in paths.items() for slug in group}
 items=[]
 for slug,d in LESSONS.items():
@@ -25,9 +27,10 @@ items.sort(key=lambda d:order.index(d['slug']))
 def rotate(question,options,explanation):
     shift=sum(map(ord,question))%len(options)
     return [question,options[shift:]+options[:shift],(len(options)-shift)%len(options),explanation]
+titles = {item['slug']: item['title'] for item in items}
 for order,d in enumerate(items):
     key=d['slug'].split('/')[-1]
-    d.update(order=order,reviewed='2026-09-26',questions=CHECKS[key],cases=[rotate(*c) for c in PRACTICE[key]["cases"]],calculations=PRACTICE[key]["calculations"],choices=[rotate(*c) for c in CHOICES[key]])
+    d.update(order=order,outcome=PLAN[d['slug']]['outcome'],requires=PLAN[d['slug']]['requires'],references=list(references(d['slug'])),questions=CHECKS[key],cases=[rotate(*c) for c in PRACTICE[key]["cases"]],calculations=PRACTICE[key]["calculations"],choices=[rotate(*c) for c in CHOICES[key]])
 (ROOT/'assets/lessons.json').write_text(json.dumps(items,ensure_ascii=False,indent=2)+'\n')
 (ROOT/'assets/js/catalog-data.js').write_text('window.KupasCatalog='+json.dumps(items,ensure_ascii=False)+';\n')
 
@@ -75,7 +78,11 @@ for d in items:
     s=re.sub(r'<span class="navbar-meta">[^<]*</span>',f'<span class="navbar-meta">{d["level"]} · {d["minutes"]} menit</span>',s,count=1)
     s=re.sub(r'href="[^"]+" class="back-link"',f'href="/{d["field"]}/" class="back-link"',s,count=1)
     s=re.sub(r'(<main\b[^>]*?)(?: data-topic="[^"]*")?(>)',lambda m: re.sub(r' data-topic="[^"]*"','',m[1])+f' data-topic="{slug}"'+m[2],s,count=1)
-    links=f'''<!-- lesson-links:start --><section class="lesson-next" aria-label="Poursuivre l'apprentissage"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/{slug}/laboratorium/">Ke Laboratorium Pendamping →</a>{utilities()}</section><!-- lesson-links:end -->'''.replace("Poursuivre l'apprentissage",'Lanjutkan belajar')
+    s, count = re.subn(r'<div class="learning-objectives">.*?</div>',
+                       lambda _: objectives(slug, titles), s, flags=re.S)
+    if count != 1:
+        raise ValueError(f'{slug}: diperlukan satu blok tujuan belajar')
+    links=f'''<!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/{slug}/laboratorium/">Ke Laboratorium Pendamping →</a>{utilities()}{reading_list(slug)}</section><!-- lesson-links:end -->'''
     s=s.replace('</main>',links+'\n</main>');p.write_text(introduce(s,slug))
     siblings=[x for x in items if x['field']==d['field']];i=siblings.index(d)
     sequence=' '.join(f'<a href="/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))

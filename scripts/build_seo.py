@@ -72,7 +72,7 @@ for page in pages:
     ]
     if rel in catalog:
         item=catalog[rel]
-        structured={"@context":"https://schema.org","@type":"LearningResource","name":title,"description":desc,"url":url,"inLanguage":"id","learningResourceType":"Interactive lesson","timeRequired":"PT"+str(item['minutes'])+"M","isAccessibleForFree":True,"citation":item['source']}
+        structured={"@context":"https://schema.org","@type":"LearningResource","name":title,"description":desc,"url":url,"inLanguage":"id","learningResourceType":"Interactive lesson","timeRequired":"PT"+str(item['minutes'])+"M","isAccessibleForFree":True,"citation":item["references"],"teaches":item["outcome"]}
         tags.append('<script type="application/ld+json">'+json.dumps(structured,ensure_ascii=False).replace('<','\\u003c')+'</script>')
     block = '\n  <!-- seo:start -->\n' + '\n'.join('  ' + t for t in tags) + '\n  <!-- seo:end -->'
     html = re.sub(r'(</title>)', lambda m: m[1] + block, html, count=1)

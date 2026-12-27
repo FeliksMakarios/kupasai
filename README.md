@@ -78,3 +78,11 @@ Setiap topik memiliki dua alamat: `/<direktori-asal>/<topik>/` untuk visualisasi
 Trek Belajar menawarkan satu bidang, AI dari nol dan penerapan AI. Urutan lintas bidang ada di assets/js/catalog.js.
 
 Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `python scripts/build_new_lessons.py`, `python scripts/build_lessons.py`, `python scripts/build_catalog.py`, dan `python scripts/build_seo.py`. Terdapat 154 halaman index: 73 visualisasi, 73 laboratorium, lima bidang, beranda, tentang dengan formulir kontak, dan trek belajar.
+
+## Standar akademik dan alur penambahan materi
+
+- [Kurikulum](scripts/curriculum.json) menyimpan capaian yang dapat diamati, topik bekal awal, dan bacaan pendalaman. Gunakan identitas jalur lengkap dari [urutan bidang](scripts/fields.json). Bekal boleh lintas bidang dan harus muncul lebih awal dalam urutan global. Ini saran belajar, bukan syarat akses.
+- [Bibliografi](scripts/bibliography.json) memetakan URL ke judul dan penulis atau penerbit. Gunakan halaman penulis, penerbit, dokumentasi resmi, atau repositori terbuka. Periksa judul, bagian yang relevan, dan akses tanpa pembayaran. Tautan baca gratis tidak selalu mengizinkan distribusi ulang.
+- [Pembangun akademik](scripts/academic.py) menyatukan sumber materi, sumber setiap panel pengantar, dan bacaan tambahan. Cantumkan minimal dua URL berbeda per topik. Kaitkan sumber dengan panel yang benar. Sebutkan asumsi, asal data, skala, dan perbedaan dari implementasi pustaka di panduan. Jangan memakai tanggal tinjauan seragam sebagai bukti validasi.
+- Sesudah mengubah sumber, bangun ulang halaman sesuai langkah di atas. Tambahkan perhitungan pembanding di [pengujian akademik](tests/test_academic.py). Jalankan `python3 -m unittest discover -s tests` dan `npm test`. Pemeriksaan otomatis menilai konsistensi keluaran dan angka contoh. Penilaian substansi dan kecocokan sumber tetap memerlukan pembacaan isi.
+- Batas cakupan saat ini ada di [catatan audit](AUDIT_AKADEMIK.md).
