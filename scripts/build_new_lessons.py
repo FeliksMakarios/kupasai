@@ -31,7 +31,7 @@ for slug,d in NEW.items():
 </div>
 <div class="viz-layout">
   <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="{d['kind']}"><h2>Coba dan bandingkan</h2>{d['controls']}<button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
-  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>{escape(d['note'])}</p><p><a href="{d['source']}" target="_blank" rel="noopener">Rujukan materi</a></p></div>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>{escape(d['note'])}</p></div>
 </div>
 </div>{extra}<script src="/assets/js/laboratory.js"></script></main>
 

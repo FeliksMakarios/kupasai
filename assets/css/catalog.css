@@ -148,3 +148,10 @@ main > .concept-intro {width:min(88ch,90%); margin:1.5rem auto}
 .worked-example{margin:.9rem 0;padding:.85rem 1rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-secondary);color:var(--text-primary)}
 .worked-example summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
 .worked-example details p{margin:.6rem 0 0}
+
+/* Shared by lesson headers and companion labs, including narrow screens. */
+.learning-objectives a, .reading-list a { color:var(--accent); text-underline-offset:.18em; overflow-wrap:anywhere }
+.reading-list { margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border); scroll-margin-top:6rem }
+.reading-list ol { padding-inline-start:1.45rem; line-height:1.55 }
+.reading-list li { margin-block:.85rem; padding-inline-start:.25rem }
+.reading-list small { display:block; color:var(--text-secondary); margin-top:.2rem; overflow-wrap:anywhere }

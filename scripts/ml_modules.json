@@ -1,7 +1,7 @@
 {
   "ml/statistika": {
     "title": "Statistika Deskriptif dan Pencilan",
-    "source": "https://www.statlearning.com/",
+    "source": "https://www.openintro.org/book/os/",
     "prereq": "Pengenalan Pandas",
     "label": "Nilai kelima",
     "bounds": [
@@ -86,7 +86,7 @@
   },
   "ml/peluang": {
     "title": "Peluang Bersyarat dan Frekuensi",
-    "source": "https://d2l.ai/chapter_preliminaries/probability.html",
+    "source": "https://www.deeplearningbook.org/contents/prob.html",
     "prereq": "Statistika Deskriptif dan Pencilan",
     "label": "Pembeli dari 20 pengunjung baru",
     "bounds": [
@@ -171,7 +171,7 @@
   },
   "ml/vektor-matriks": {
     "title": "Vektor, Matriks dan Prediksi",
-    "source": "https://d2l.ai/chapter_preliminaries/linear-algebra.html",
+    "source": "https://www.deeplearningbook.org/contents/linear_algebra.html",
     "prereq": "Aritmetika dan tabel data",
     "label": "Fitur kedua",
     "bounds": [
@@ -1116,7 +1116,7 @@
     ],
     "concept": "Ridge menambahkan penalti kuadrat koefisien pada jumlah kuadrat galat. Penalti membatasi besarnya bobot ketika beberapa solusi memberi kecocokan serupa.",
     "task": "Untuk model satu fitur tanpa intersep dengan jumlah x² = 4 dan jumlah xy = 12, solusi minimumnya w = 12/(4 + λ). Bandingkan dengan koefisien tanpa penalti.",
-    "note": "Nilai λ dipilih dengan validasi. Skala fitur menentukan besar penalti efektif.",
+    "note": "Di sini fungsi tujuan adalah jumlah kuadrat residual ditambah λw². Nilai λ dipilih dengan validasi. Skala fitur menentukan besar penalti efektif.",
     "example": [
       "Berapa λ untuk mengurangi koefisien awal menjadi separuh?",
       "Koefisien awal 3. Dengan λ = 4, penyebut menjadi 8 sehingga hasilnya 1,5."
@@ -1201,7 +1201,7 @@
     ],
     "concept": "Lasso menggunakan penalti nilai absolut bobot. Bentuk penalti di sekitar nol memungkinkan koefisien menjadi tepat nol.",
     "task": "Untuk fitur ortonormal dan tujuan setengah jumlah kuadrat galat ditambah λ kali norma L1, kurangi besar setiap koefisien awal 6, 3, dan 1 sebesar λ hingga batas nol.",
-    "note": "Rumus sederhana ini mengandalkan kolom ortonormal. Fitur berkorelasi dapat membuat pilihan fitur tidak stabil.",
+    "note": "Rumus ini mengandalkan kolom ortonormal. Dalam Lasso scikit-learn, galat juga dibagi jumlah sampel n sehingga α = λ/n untuk contoh tanpa intersep ini. Fitur berkorelasi dapat membuat pilihan fitur tidak stabil.",
     "example": [
       "Apa yang tersisa saat λ = 3?",
       "Tiga koefisien menjadi 3, 0, dan 0. Hanya fitur pertama yang masih menyumbang pada prediksi."
@@ -1960,13 +1960,13 @@
     "prereq": "Ukuran Jarak dan Kemiripan",
     "label": "Radius ε",
     "bounds": [
-      0,
+      1,
       6,
       2
     ],
     "concept": "DBSCAN membentuk kelompok dari wilayah padat yang terhubung. Titik inti memiliki cukup banyak sampel di dalam radiusnya, termasuk dirinya sendiri dalam konvensi ini.",
     "task": "Pada garis bilangan terdapat titik 0, 1, 2, 6 dan 10. Untuk minimum tiga sampel, hitung tetangga tiap titik lalu bedakan titik inti, batas, dan derau.",
-    "note": "Titik batas harus berada dalam radius suatu inti. Status derau dapat berubah saat skala atau parameter berubah.",
+    "note": "Titik batas memiliki kurang dari tiga tetangga termasuk dirinya, tetapi berada dalam radius suatu titik inti. Status derau dapat berubah saat skala atau parameter berubah.",
     "example": [
       "Pada radius satu, mengapa titik nol bukan derau?",
       "Titik nol hanya mencakup dua sampel tetapi berada di dekat inti 1 yang mencakup tiga sampel. Jadi titik nol merupakan titik batas."
@@ -2391,7 +2391,7 @@
     ],
     "concept": "Kurva belajar membandingkan skor pelatihan dan validasi ketika ukuran data latih bertambah. Jarak antarkurva membantu menilai apakah tambahan data layak dicoba.",
     "task": "Pada sampel kecil, skor latih dan validasi 98% dan 65%. Pada sampel besar, skor latih 95%. Atur skor validasi akhir untuk membandingkan kedua kesenjangan.",
-    "note": "Dua ukuran sampel hanya memberi gambaran awal. Ulangi pembagian dan gunakan beberapa ukuran untuk menilai pola yang konsisten.",
+    "note": "Skor di sini ditentukan secara manual. Dua ukuran sampel hanya memberi gambaran awal. Ulangi pembagian dan gunakan beberapa ukuran untuk menilai pola yang konsisten.",
     "example": [
       "Apakah kesenjangan kecil selalu menandakan model baik?",
       "Jika kedua skor hanya 55%, kesenjangan nol tetapi kinerja bisa rendah. Periksa juga tingkat skor terhadap pembanding sederhana."

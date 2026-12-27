@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import re
+from academic import reading_list
 from foundations import PRACTICE, foundation
 from lessons import LESSONS, STEPS
 ROOT=Path(__file__).resolve().parents[1]
@@ -31,7 +32,8 @@ def learning_aid(topic):
 <li><strong>Refleksi dan transfer:</strong> {escape(transfer)}</li></ol>
 <label for="reflection">Catatan belajar Anda</label><textarea id="reflection" rows="3" placeholder="Prediksi, hasil pengamatan, dan penjelasan Anda" aria-describedby="reflection-status"></textarea>
 <p class="reflection-status" id="reflection-status">Catatan tersimpan otomatis di peramban ini saja.</p>
-<p><a href="{escape(reference)}" target="_blank" rel="noopener">Rujukan utama</a> · <a href="{SOURCE+topic}" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
+{reading_list(topic)}
+<p><a href="{SOURCE+topic}" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
 <p class="source-note"></p>
 </section><!-- learning-aid:end -->'''
     backups='<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><p>Sudah punya cadangan dari situs lama? Pilih Impor cadangan JSON. Catatan lokal yang berbeda tetap disimpan.</p><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details>'

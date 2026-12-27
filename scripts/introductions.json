@@ -216,7 +216,7 @@
     "aco": [
       "Menemukan rute melalui jejak bersama",
       "Semut buatan membangun rute dengan mempertimbangkan jejak feromon dan daya tarik langkah berikutnya. Rute yang baik dapat menerima penguatan lebih besar sehingga lebih sering dipilih kemudian. Penguapan mengurangi pengaruh pengalaman lama. Perhatikan bagaimana keseimbangan kedua proses ini memengaruhi keragaman rute.",
-      "https://iridia.ulb.ac.be/~mdorigo/Published_papers/All_Dorigo_papers/StuLopPel-etal2012as.pdf#page=2"
+      "https://arxiv.org/abs/2501.10810"
     ],
     "abc": [
       "Membagi tugas dalam pencarian",
@@ -287,24 +287,24 @@
     "activation": [
       "Membaca kurva aktivasi",
       "Fungsi aktivasi menentukan keluaran neuron dari jumlah berbobot yang diterimanya. Sigmoid dan tanh mendatar pada masukan ekstrem, sehingga perubahan kecil hampir tidak mengubah keluaran. ReLU meneruskan nilai positif dan menghasilkan nol pada sisi negatif. Bandingkan kemiringan ketiga fungsi pada masukan yang sama untuk memahami dampaknya saat pelatihan.",
-      "https://d2l.ai/"
+      "https://cs231n.github.io/neural-networks-1/"
     ]
   },
   "ml-lanjut/gradient-descent": {
     "compare": [
       "Mencari arah perbaikan",
       "Strategi coba-coba menggeser bobot lalu memeriksa apakah galat membaik. Untuk fungsi yang dapat diturunkan, gradien memberi informasi tentang arah kenaikan lokal tanpa mencoba kedua arah satu per satu. Gradient descent bergerak berlawanan dengan gradien. Perhatikan bahwa arah yang benar tetap memerlukan panjang langkah yang sesuai.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/optimization.html"
     ],
     "step": [
       "Membongkar satu langkah pelatihan",
       "Mulailah dengan bobot saat ini dan hitung prediksi serta kerugian terhadap target. Turunan kerugian terhadap bobot memberi gradien lokal. Kalikan gradien dengan laju belajar lalu kurangi bobot lama dengan hasil tersebut. Hitung ulang prediksi untuk melihat dampak pembaruan itu.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/optimization.html"
     ],
     "alpha": [
       "Saat langkah terlalu besar",
       "Laju belajar mengatur seberapa jauh parameter bergerak untuk gradien tertentu. Pada lembah berbentuk kuadrat, langkah kecil mendekati dasar perlahan, sedangkan langkah lebih besar bisa melampauinya. Gerak bolak-balik masih dapat menuju solusi jika jaraknya makin kecil. Bandingkan besar galat antarlangkah untuk mengenali divergensi.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/optimization.html"
     ]
   },
   "ml-lanjut/generalizing-gd": {
@@ -328,12 +328,12 @@
     "single": [
       "Belajar dari satu pengamatan",
       "Satu pola lampu memberikan satu pasangan masukan dan target. Model dapat mengurangi galat dengan mengubah bobot pada masukan yang aktif. Beberapa kombinasi bobot bisa memberi prediksi yang sama pada pola ini. Coba pola berbeda untuk melihat bagian aturan yang belum dapat disimpulkan.",
-      "https://d2l.ai/"
+      "https://cs231n.github.io/optimization-2/"
     ],
     "whole": [
       "Menemukan pola lintas contoh",
       "Melatih model pada beberapa pola memberi batasan tambahan terhadap bobot yang cocok. Satu putaran melewati seluruh data latih disebut epoch. Bila pembaruan dilakukan per contoh, langkah yang membantu satu pola bisa sementara merugikan pola lain. Bandingkan galat keseluruhan dengan kesalahan pada contoh terakhir.",
-      "https://d2l.ai/"
+      "https://cs231n.github.io/optimization-2/"
     ]
   },
   "ml-lanjut/backprop-visualizer": {
@@ -366,29 +366,29 @@
     "baseline": [
       "Mengenali model yang terlalu menyesuaikan data",
       "Overfitting terjadi ketika model mengikuti rincian data latih yang tidak membantu pada contoh baru. Salah satu tandanya adalah kerugian latih terus turun ketika kerugian validasi mulai naik. Model tanpa tambahan regularisasi menjadi titik pembanding untuk percobaan berikutnya. Perhatikan kapan kedua kurva mulai berpisah.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/regularization.html"
     ],
     "es": [
       "Menentukan kapan pelatihan dihentikan",
       "Early stopping memantau metrik validasi selama pelatihan. Penyimpanan dan pemulihan bobot terbaik bergantung pada pengaturan pelatihan. Parameter kesabaran menentukan berapa lama kita menunggu perbaikan sebelum berhenti. Akibatnya, epoch penghentian dapat berbeda dari epoch terbaik. Periksa kedua posisi itu untuk memahami bobot mana yang layak dipulihkan.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/regularization.html"
     ],
     "dropout": [
       "Menonaktifkan sebagian unit saat latihan",
       "Dropout mengacak unit yang keluarannya dibuat nol pada setiap langkah pelatihan. Jaringan kemudian harus belajar meski sebagian jalur tidak tersedia. Pada inverted dropout, aktivasi yang bertahan diperbesar saat latihan agar nilai harapannya tetap. Saat evaluasi, pengacakan ini dimatikan sehingga prediksi menggunakan seluruh jalur.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/regularization.html"
     ]
   },
   "ml-lanjut/cnn-basics": {
     "conv": [
       "Menggeser filter pada gambar",
       "Filter adalah matriks kecil yang menilai pola lokal pada sebagian gambar. Pada tiap posisi, elemen filter dikalikan dengan piksel pasangannya lalu dijumlahkan untuk menghasilkan satu nilai pada peta fitur. Operasi tanpa membalik filter ini secara teknis disebut korelasi silang. Geser filter melewati batas terang dan gelap untuk melihat bagian yang memberi respons kuat.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/convnets.html"
     ],
     "arch": [
       "Dari piksel ke kelas",
       "CNN membentuk beberapa peta fitur dengan filter yang dipakai berulang di berbagai posisi. Lapisan berikutnya dapat menggabungkan pola sederhana menjadi pola yang lebih luas. Pooling meringkas lingkungan kecil dan dapat mengurangi ukuran spasial. Ikuti perubahan tinggi, lebar, dan jumlah kanal sebelum fitur memasuki bagian klasifikasi.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/convnets.html"
     ]
   },
   "ml-lanjut/object-detection": {
@@ -400,7 +400,7 @@
     "nms": [
       "Menghapus deteksi berulang",
       "Detektor dapat mengusulkan beberapa kotak untuk objek yang sama. Non-maximum suppression memilih kotak berskor tertinggi lalu menyingkirkan kandidat yang bertumpang tindih melebihi ambang dengannya dalam kelompok yang dibandingkan. Proses diulang pada kandidat tersisa. Ambang terlalu rendah dapat ikut menghapus objek berbeda yang letaknya berdekatan.",
-      "https://d2l.ai/"
+      "https://arxiv.org/abs/1506.02640"
     ],
     "yolo": [
       "Menaksir lokasi dari kotak acuan",
@@ -412,12 +412,12 @@
     "forward": [
       "Memperbarui memori urutan",
       "RNN membaca urutan satu langkah pada satu waktu. Setiap langkah menggabungkan masukan baru dengan keadaan tersembunyi sebelumnya menggunakan bobot yang sama di sepanjang urutan. Kata yang sama dapat menghasilkan keadaan berbeda karena konteks sebelumnya berbeda. Ikuti perubahan keadaan setelah tiap token masuk.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/rnn.html"
     ],
     "gradient": [
       "Ketika pengaruh awal memudar",
       "Untuk memperbaiki keputusan pada akhir urutan, gradien perlu melewati pembaruan keadaan sebelumnya. Setiap langkah melibatkan perkalian dengan turunan lokal yang dapat mengecilkan sinyal. Jika efek itu berulang, informasi tentang kesalahan hampir tidak mencapai langkah awal. Sebaliknya, penguatan yang berulang dapat membuat gradien membesar tajam. Bandingkan besar gradien pada posisi yang dekat dan jauh dari keluaran.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/rnn.html"
     ],
     "representation": [
       "Merangkum urutan menjadi vektor",
@@ -429,12 +429,12 @@
     "gates": [
       "Mengatur informasi yang disimpan",
       "LSTM menggunakan keadaan sel serta gerbang untuk mengatur apa yang dilupakan, ditambahkan, dan ditampilkan. GRU menggabungkan proses penyimpanan dan pembaruan melalui keadaan tersembunyi dengan gerbang reset dan pembaruan. Nilai gerbang di antara nol dan satu memungkinkan perubahan bertahap. Ikuti satu komponen memori ketika masukan baru datang.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/rnn.html"
     ],
     "attention": [
       "Mengambil konteks saat diperlukan",
       "Pada model penerjemahan berbasis attention, decoder dapat melihat kembali seluruh keadaan encoder pada tiap langkah. Skor kecocokan dengan keadaan decoder diubah menjadi bobot yang berjumlah satu. Rata-rata berbobot keadaan sumber menghasilkan vektor konteks. Bandingkan distribusi bobot saat kata tujuan berubah.",
-      "https://d2l.ai/"
+      "https://www.deeplearningbook.org/contents/rnn.html"
     ]
   },
   "nlp/self-attention": {

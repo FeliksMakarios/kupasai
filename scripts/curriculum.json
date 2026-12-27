@@ -1,0 +1,666 @@
+{
+  "ml/pandas": {
+    "outcome": "Memilih baris berdasarkan posisi dan menjelaskan dampak menghapus atau mengisi nilai kosong.",
+    "requires": [],
+    "further": []
+  },
+  "ml/statistika": {
+    "outcome": "Membandingkan perubahan rata-rata dan median ketika satu pengamatan menjadi ekstrem.",
+    "requires": [
+      "ml/pandas"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml/peluang": {
+    "outcome": "Menghitung frekuensi bersyarat dengan memilih penyebut yang tepat.",
+    "requires": [
+      "ml/statistika"
+    ],
+    "further": [
+      "https://www.openintro.org/book/os/"
+    ]
+  },
+  "ml/vektor-matriks": {
+    "outcome": "Memeriksa dimensi perkalian matriks dan menghitung skor dari satu baris fitur.",
+    "requires": [
+      "ml/pandas"
+    ],
+    "further": [
+      "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html"
+    ]
+  },
+  "ml/pembagian-data": {
+    "outcome": "Memisahkan data untuk melatih, memilih, dan menguji model tanpa memakai ulang data uji.",
+    "requires": [
+      "ml/peluang"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html"
+    ]
+  },
+  "ml/imputasi": {
+    "outcome": "Menghitung nilai imputasi dari data latih dan mengenali kebocoran informasi.",
+    "requires": [
+      "ml/pembagian-data",
+      "ml/statistika"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/impute.html"
+    ]
+  },
+  "ml/standardisasi": {
+    "outcome": "Menghitung skor z dan membandingkannya dengan skala min–maks.",
+    "requires": [
+      "ml/statistika",
+      "ml/pembagian-data"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"
+    ]
+  },
+  "ml/encoding": {
+    "outcome": "Membentuk indikator kategori dan menjelaskan perlakuan terhadap kategori baru.",
+    "requires": [
+      "ml/pandas",
+      "ml/pembagian-data"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"
+    ]
+  },
+  "ml/jarak": {
+    "outcome": "Menghitung jarak Euclidean dan Manhattan untuk pasangan titik yang sama.",
+    "requires": [
+      "ml/vektor-matriks"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise_distances.html"
+    ]
+  },
+  "ml/linear-regression": {
+    "outcome": "Menghitung prediksi garis regresi dan menafsirkan tanda residual.",
+    "requires": [
+      "ml/statistika",
+      "ml/vektor-matriks"
+    ],
+    "further": []
+  },
+  "ml/galat-regresi": {
+    "outcome": "Menghitung MAE, MSE, dan RMSE serta membandingkan dampak galat besar.",
+    "requires": [
+      "ml/linear-regression"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml/logistic-regression": {
+    "outcome": "Mengubah skor linear menjadi probabilitas dan menentukan kelas pada ambang tertentu.",
+    "requires": [
+      "ml/peluang",
+      "ml/linear-regression"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml/evaluasi-model": {
+    "outcome": "Mendeteksi kebocoran data dan menghitung metrik dari matriks kebingungan.",
+    "requires": [
+      "ml/pembagian-data",
+      "ml/logistic-regression"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    ]
+  },
+  "ml/precision-recall": {
+    "outcome": "Menghitung precision, recall, dan F1 serta menjelaskan pengaruh positif palsu.",
+    "requires": [
+      "ml/evaluasi-model"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html"
+    ]
+  },
+  "ml/validasi-silang": {
+    "outcome": "Menghitung ukuran tiap lipatan dan merangkum variasi skor validasi.",
+    "requires": [
+      "ml/pembagian-data"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml/bias-varians": {
+    "outcome": "Menguraikan galat kuadrat terhadap target tanpa derau menjadi bias kuadrat dan varians.",
+    "requires": [
+      "ml/validasi-silang",
+      "ml/galat-regresi"
+    ],
+    "further": [
+      "https://www.deeplearningbook.org/contents/ml.html"
+    ]
+  },
+  "ml/knn": {
+    "outcome": "Menelusuri suara tetangga dan mengenali hasil seri ketika jumlah tetangga berubah.",
+    "requires": [
+      "ml/jarak",
+      "ml/standardisasi"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml/decision-tree": {
+    "outcome": "Menghitung pengurangan entropi dengan mempertimbangkan ukuran setiap cabang.",
+    "requires": [
+      "ml/peluang"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml/naive-bayes": {
+    "outcome": "Membandingkan skor kelas dan menjelaskan asumsi independensi bersyarat antarfitur.",
+    "requires": [
+      "ml/peluang"
+    ],
+    "further": [
+      "https://www.deeplearningbook.org/contents/prob.html"
+    ]
+  },
+  "ml/clustering": {
+    "outcome": "Memperbarui centroid dan menghitung jumlah kuadrat jarak dalam kelompok.",
+    "requires": [
+      "ml/jarak",
+      "ml/standardisasi"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/polinomial": {
+    "outcome": "Menjelaskan bagaimana fitur berpangkat menghasilkan kurva yang tetap linear terhadap koefisien.",
+    "requires": [
+      "ml/linear-regression"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/ridge": {
+    "outcome": "Menurunkan koefisien satu fitur dengan penalti kuadrat dan membandingkannya dengan kuadrat terkecil.",
+    "requires": [
+      "ml/linear-regression",
+      "ml/standardisasi"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/lasso": {
+    "outcome": "Menentukan koefisien yang menjadi nol pada contoh Lasso dengan kolom ortonormal.",
+    "requires": [
+      "ml-lanjut/ridge"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/seleksi-fitur": {
+    "outcome": "Menentukan fitur yang lolos ambang varians dan menjelaskan keterbatasannya untuk prediksi.",
+    "requires": [
+      "ml/statistika",
+      "ml/validasi-silang"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.VarianceThreshold.html"
+    ]
+  },
+  "ml-lanjut/svm": {
+    "outcome": "Menghitung hinge loss dan membedakan klasifikasi benar dari pemenuhan margin.",
+    "requires": [
+      "ml/vektor-matriks",
+      "ml/standardisasi"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/kernel-rbf": {
+    "outcome": "Membandingkan kemiripan dua titik ketika jarak atau parameter γ berubah.",
+    "requires": [
+      "ml-lanjut/svm",
+      "ml/jarak"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.rbf_kernel.html"
+    ]
+  },
+  "ml-lanjut/bagging": {
+    "outcome": "Merata-ratakan prediksi dan menjelaskan peran pengambilan sampel dengan pengembalian.",
+    "requires": [
+      "ml/decision-tree",
+      "ml/bias-varians"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml/random-forest": {
+    "outcome": "Membedakan voting kelas dari rata-rata probabilitas dan menjelaskan peran pengacakan fitur.",
+    "requires": [
+      "ml-lanjut/bagging"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/adaboost": {
+    "outcome": "Menghitung bobot suara dari galat berbobot dan membandingkan pengaruh contoh benar dan salah.",
+    "requires": [
+      "ml/decision-tree",
+      "ml/peluang"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/gradient-boosting": {
+    "outcome": "Memperbarui prediksi menggunakan koreksi pohon dan menghitung residual baru untuk galat kuadrat.",
+    "requires": [
+      "ml/linear-regression",
+      "ml/galat-regresi",
+      "ml/decision-tree"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/pencarian-parameter": {
+    "outcome": "Menghitung jumlah pelatihan dari kombinasi parameter, lipatan, dan pelatihan akhir.",
+    "requires": [
+      "ml/validasi-silang"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/cross_validation.html"
+    ]
+  },
+  "ml-lanjut/kurva-belajar": {
+    "outcome": "Membandingkan kesenjangan skor latih dan validasi pada dua ukuran sampel.",
+    "requires": [
+      "ml/bias-varians"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.learning_curve.html"
+    ]
+  },
+  "ml-lanjut/pca": {
+    "outcome": "Menghitung proporsi varians kumulatif dan menjelaskan pengaruh skala fitur.",
+    "requires": [
+      "ml/standardisasi",
+      "ml/vektor-matriks"
+    ],
+    "further": [
+      "https://www.statlearning.com/"
+    ]
+  },
+  "ml-lanjut/hierarkis": {
+    "outcome": "Membandingkan jarak minimum, rata-rata, dan maksimum di antara dua kelompok.",
+    "requires": [
+      "ml/jarak"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html"
+    ]
+  },
+  "ml-lanjut/dbscan": {
+    "outcome": "Mengklasifikasikan titik inti, batas, dan derau dengan menghitung tetangga di dalam radius.",
+    "requires": [
+      "ml/jarak"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html"
+    ]
+  },
+  "ml-lanjut/gmm": {
+    "outcome": "Menormalkan kontribusi dua komponen Gaussian untuk menaksir peluang keanggotaan.",
+    "requires": [
+      "ml/peluang",
+      "ml/clustering"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.mixture.GaussianMixture.html"
+    ]
+  },
+  "ml-lanjut/anomali": {
+    "outcome": "Menghitung skor jarak ke tetangga dan menentukan pengamatan yang melampaui ambang.",
+    "requires": [
+      "ml/knn"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.NearestNeighbors.html"
+    ]
+  },
+  "ml/market-basket": {
+    "outcome": "Menghitung support, confidence, dan lift serta membedakan asosiasi dari sebab akibat.",
+    "requires": [
+      "ml/peluang"
+    ],
+    "further": [
+      "https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/apriori/"
+    ]
+  },
+  "ml-lanjut/biaya-kelas": {
+    "outcome": "Membandingkan biaya total dua model ketika biaya negatif palsu berubah.",
+    "requires": [
+      "ml/precision-recall"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/classification_threshold.html"
+    ]
+  },
+  "ml-lanjut/kalibrasi": {
+    "outcome": "Membandingkan prediksi peluang dengan frekuensi kejadian dalam kelompok probabilitas.",
+    "requires": [
+      "ml/logistic-regression",
+      "ml/evaluasi-model"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.calibration.calibration_curve.html"
+    ]
+  },
+  "ml-lanjut/permutasi": {
+    "outcome": "Mengukur perubahan skor setelah pengacakan fitur dan menjelaskan pengaruh fitur berkorelasi.",
+    "requires": [
+      "ml/validasi-silang",
+      "ml/evaluasi-model"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.inspection.permutation_importance.html"
+    ]
+  },
+  "ml-lanjut/pdp": {
+    "outcome": "Merata-ratakan profil ICE dan mengenali efek individual yang tersembunyi di balik rata-rata.",
+    "requires": [
+      "ml/linear-regression"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.inspection.partial_dependence.html"
+    ]
+  },
+  "ml-lanjut/validasi-waktu": {
+    "outcome": "Menentukan batas jendela latih dan validasi tanpa menggunakan informasi masa depan.",
+    "requires": [
+      "ml/pembagian-data"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ]
+  },
+  "ml/churn-prediction": {
+    "outcome": "Memilih ambang prediksi pelanggan berhenti dengan mempertimbangkan biaya kesalahan.",
+    "requires": [
+      "ml/precision-recall",
+      "ml-lanjut/biaya-kelas"
+    ],
+    "further": [
+      "https://scikit-learn.org/stable/auto_examples/model_selection/plot_tuned_decision_threshold.html"
+    ]
+  },
+  "kecerdasan-komputasional/pemodelan-pencarian": {
+    "outcome": "Membandingkan biaya jalur dan menjelaskan kapan pencarian heuristik menjamin solusi optimal.",
+    "requires": [],
+    "further": [
+      "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html"
+    ]
+  },
+  "kecerdasan-komputasional/teknik-pemecahan": {
+    "outcome": "Merumuskan batasan dan menelusuri alasan suatu penugasan diterima atau ditolak.",
+    "requires": [
+      "kecerdasan-komputasional/pemodelan-pencarian"
+    ],
+    "further": [
+      "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/solving.html"
+    ]
+  },
+  "kecerdasan-komputasional/penalaran-ketidakpastian": {
+    "outcome": "Membedakan probabilitas, faktor kepastian, dan massa kepercayaan serta memeriksa konflik bukti.",
+    "requires": [
+      "ml/peluang"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/algoritma-genetika": {
+    "outcome": "Menghitung peluang seleksi dan membandingkan konfigurasi pada anggaran evaluasi yang sama.",
+    "requires": [
+      "ml/peluang",
+      "kecerdasan-komputasional/pemodelan-pencarian"
+    ],
+    "further": [
+      "https://deap.readthedocs.io/en/master/api/tools.html"
+    ]
+  },
+  "kecerdasan-komputasional/kecerdasan-kawanan-fuzzy": {
+    "outcome": "Membedakan pembaruan feromon, pencarian kawanan lebah, dan inferensi berbasis aturan fuzzy.",
+    "requires": [
+      "kecerdasan-komputasional/algoritma-genetika",
+      "kecerdasan-komputasional/penalaran-ketidakpastian"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/jaringan-syaraf-tiruan": {
+    "outcome": "Menghitung masukan berbobot sebuah neuron dan membedakan pembelajaran terawasi dari kompetisi antarneuron.",
+    "requires": [
+      "ml/vektor-matriks"
+    ],
+    "further": [
+      "https://cs231n.github.io/neural-networks-1/"
+    ]
+  },
+  "ml-lanjut/forward-propagation": {
+    "outcome": "Melacak dimensi, bobot, dan bias dari masukan sampai keluaran lapisan.",
+    "requires": [
+      "kecerdasan-komputasional/jaringan-syaraf-tiruan"
+    ],
+    "further": [
+      "https://www.deeplearningbook.org/contents/linear_algebra.html"
+    ]
+  },
+  "ml-lanjut/nonlinearity-activation": {
+    "outcome": "Membandingkan respons dan turunan fungsi aktivasi pada masukan yang sama.",
+    "requires": [
+      "ml-lanjut/forward-propagation"
+    ],
+    "further": []
+  },
+  "ml-lanjut/gradient-descent": {
+    "outcome": "Menghitung pembaruan bobot dan menjelaskan kapan langkah yang besar memperburuk galat.",
+    "requires": [
+      "ml/galat-regresi"
+    ],
+    "further": []
+  },
+  "ml-lanjut/generalizing-gd": {
+    "outcome": "Menghitung gradien matriks bobot dari masukan dan sinyal galat keluaran.",
+    "requires": [
+      "ml-lanjut/forward-propagation",
+      "ml-lanjut/gradient-descent"
+    ],
+    "further": [
+      "https://cs231n.github.io/optimization-2/"
+    ]
+  },
+  "ml-lanjut/streetlight-backprop": {
+    "outcome": "Menelusuri kontribusi setiap lampu terhadap prediksi dan pembaruan bobot.",
+    "requires": [
+      "ml-lanjut/generalizing-gd"
+    ],
+    "further": []
+  },
+  "ml-lanjut/backprop-visualizer": {
+    "outcome": "Mengalikan turunan lokal dan menjumlahkan kontribusi dari lintasan yang bertemu.",
+    "requires": [
+      "ml-lanjut/nonlinearity-activation",
+      "ml-lanjut/streetlight-backprop"
+    ],
+    "further": [
+      "https://cs231n.github.io/optimization-2/"
+    ]
+  },
+  "nlp/autograd": {
+    "outcome": "Membandingkan turunan manual dengan akumulasi gradien pada graf komputasi.",
+    "requires": [
+      "ml-lanjut/backprop-visualizer"
+    ],
+    "further": [
+      "https://cs231n.github.io/optimization-2/"
+    ]
+  },
+  "ml-lanjut/optimizer": {
+    "outcome": "Membandingkan pembaruan SGD, momentum, dan Adam ketika skala fitur berubah.",
+    "requires": [
+      "ml-lanjut/gradient-descent",
+      "nlp/autograd"
+    ],
+    "further": [
+      "https://cs231n.github.io/neural-networks-3/"
+    ]
+  },
+  "ml-lanjut/regularization": {
+    "outcome": "Membedakan perilaku dropout saat latihan dan evaluasi serta menilai kesenjangan generalisasi.",
+    "requires": [
+      "ml/bias-varians",
+      "ml-lanjut/nonlinearity-activation"
+    ],
+    "further": [
+      "https://jmlr.org/papers/v15/srivastava14a.html"
+    ]
+  },
+  "ml-lanjut/cnn-basics": {
+    "outcome": "Menghitung bentuk keluaran dan membandingkan respons filter dengan pooling.",
+    "requires": [
+      "ml-lanjut/forward-propagation",
+      "ml-lanjut/nonlinearity-activation"
+    ],
+    "further": [
+      "https://cs231n.github.io/convolutional-networks/"
+    ]
+  },
+  "ml-lanjut/object-detection": {
+    "outcome": "Menghitung IoU dan membedakan penghapusan deteksi duplikat dari evaluasi terhadap anotasi.",
+    "requires": [
+      "ml-lanjut/cnn-basics"
+    ],
+    "further": []
+  },
+  "nlp/rnn": {
+    "outcome": "Melacak keadaan tersembunyi dan pengaruh perkalian gradien sepanjang waktu.",
+    "requires": [
+      "ml-lanjut/forward-propagation",
+      "ml-lanjut/backprop-visualizer"
+    ],
+    "further": []
+  },
+  "nlp/lstm-attention": {
+    "outcome": "Menghitung kontribusi gerbang memori dan membandingkannya dengan pembobotan konteks.",
+    "requires": [
+      "nlp/rnn"
+    ],
+    "further": [
+      "https://arxiv.org/abs/1409.0473"
+    ]
+  },
+  "nlp/self-attention": {
+    "outcome": "Menghitung skor berskala dan memeriksa normalisasi bobot perhatian pada setiap baris.",
+    "requires": [
+      "ml/vektor-matriks",
+      "ml-lanjut/forward-propagation"
+    ],
+    "further": [
+      "https://distill.pub/2016/augmented-rnns/"
+    ]
+  },
+  "nlp/transformer": {
+    "outcome": "Menelusuri aliran informasi melalui beberapa kepala perhatian dan menjelaskan fungsi masker kausal.",
+    "requires": [
+      "nlp/self-attention"
+    ],
+    "further": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ]
+  },
+  "nlp/tokenisasi-indonesia": {
+    "outcome": "Membandingkan segmentasi kata dan subkata serta menghitung jumlah token pada teks Indonesia.",
+    "requires": [],
+    "further": [
+      "https://aclanthology.org/P16-1162/"
+    ]
+  },
+  "nlp/word-embeddings": {
+    "outcome": "Menghitung kemiripan kosinus dan menjelaskan keterbatasan proyeksi vektor ke dua dimensi.",
+    "requires": [
+      "nlp/tokenisasi-indonesia",
+      "ml/vektor-matriks"
+    ],
+    "further": []
+  },
+  "nlp/text-classification": {
+    "outcome": "Menghubungkan representasi fitur teks, skor klasifikasi, dan metrik evaluasi.",
+    "requires": [
+      "nlp/tokenisasi-indonesia",
+      "ml/logistic-regression"
+    ],
+    "further": []
+  },
+  "nlp/ner": {
+    "outcome": "Membentuk rentang entitas dari tag BIO dan membandingkan F1 entitas dengan akurasi token.",
+    "requires": [
+      "nlp/tokenisasi-indonesia",
+      "ml/precision-recall"
+    ],
+    "further": [
+      "https://aclanthology.org/W03-0419/"
+    ]
+  },
+  "nlp/summarization": {
+    "outcome": "Menghitung kemiripan ringkasan dan memeriksa klaim terhadap sumber secara terpisah.",
+    "requires": [
+      "nlp/tokenisasi-indonesia",
+      "nlp/transformer"
+    ],
+    "further": []
+  },
+  "nlp/question-answering": {
+    "outcome": "Menentukan batas rentang jawaban dan menghitung kecocokan token terhadap acuan.",
+    "requires": [
+      "nlp/tokenisasi-indonesia",
+      "nlp/transformer"
+    ],
+    "further": [
+      "https://aclanthology.org/D16-1264/"
+    ]
+  },
+  "nlp/rag-berbukti": {
+    "outcome": "Mengukur relevansi hasil pencarian dan memutuskan kapan bukti belum cukup untuk menjawab.",
+    "requires": [
+      "nlp/question-answering"
+    ],
+    "further": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ]
+  },
+  "nlp/evaluasi-generatif": {
+    "outcome": "Membandingkan ROUGE-L dengan proporsi klaim yang didukung sumber.",
+    "requires": [
+      "nlp/summarization",
+      "nlp/rag-berbukti"
+    ],
+    "further": [
+      "https://aclanthology.org/W04-1013/"
+    ]
+  }
+}
