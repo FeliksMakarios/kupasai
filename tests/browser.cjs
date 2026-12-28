@@ -47,6 +47,13 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
    if(active)assert.equal(await page.locator('.tab-btn.active').getAttribute('data-tab'),active,file);
    if(await reflection.count())assert.equal(await reflection.inputValue(),'Catatan uji tema',file);
   }
+  current='glossary and citations';
+  await page.goto(base+'glosarium/');
+  await page.locator('#term-search').fill('precision');
+  assert.equal(await page.locator('#terms article:visible').count(),1);
+  await page.locator('#terms article:visible a').click();
+  await page.locator('a.citation').first().click();
+  assert(await page.locator('.reading-list li:target').isVisible());
   current='ML series';
   await page.goto(base+'ml/statistika/');
   await page.locator('#lab-variable').fill('20');
@@ -173,7 +180,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   current='navbar mobile';await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
   assert((await page.evaluate(()=>document.querySelector('.navbar').getBoundingClientRect().height))<=64);
   assert(await page.locator('.page-meta-mobile').isVisible());
-  for(const topic of ['','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
+  for(const topic of ['','glosarium/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
    current='accessibility '+topic;await page.goto(base+topic);
    const name=topic.replace(/[^a-z0-9-]/gi,'-')||'home';
    for(const theme of ['light','dark']){

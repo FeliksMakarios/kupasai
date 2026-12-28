@@ -18,7 +18,7 @@ Urutan topik ada di scripts/fields.json. Pengantar Pemelajaran Mesin memuat 20 t
 
 ## Pengembangan
 
-Kesepuluh visualisasi NLP, sembilan visualisasi ML, sembilan visualisasi ML Lanjut, dan enam visualisasi Kecerdasan Komputasional sudah lengkap. Tech stack final: D3.js saja. Tidak ganti framework.
+Bangun materi dengan HTML, CSS, dan JavaScript. Visualisasi dapat memanfaatkan D3.js yang disertakan di repositori.
 
 Data numerik dibuat ulang menggunakan skrip Python. Jalankan `python scripts/regenerate.py` dari akar repositori setelah memasang `requirements.txt`. Dataset ML dikunci pada commit `41db3dc8c328eab6e7fa5f5604194ab5e49c4d05` repositori [dasar-machine-learning](https://github.com/FeliksMakarios/dasar-machine-learning/tree/41db3dc8c328eab6e7fa5f5604194ab5e49c4d05). Variabel `DASAR_ML_DIR` dapat menunjuk salinan lokal commit tersebut.
 
@@ -67,7 +67,7 @@ python scripts/build_seo.py
 
 `python scripts/regenerate.py` juga menjalankan generator data dan memerlukan akses ke dataset sumber. Pelatihan churn memakai grid search 5-fold dan dapat memakan waktu lebih lama. Snapshot embedding pendamping dibuat dengan `python scripts/generate_embedding_companion.py`: PPMI/SVD atas 30 kalimat sintetis yang disertakan, bukan benchmark embedding umum. Evaluasi huruf tambahan menolak pola piksel yang sama dengan train/test sebelumnya; hasilnya tetap terbatas pada korupsi empat template yang sama.
 
-`npm run test:learning` menjalankan pemeriksaan DOM dan numerik JavaScript tanpa browser. `npm test` menambahkan Playwright untuk seluruh 154 halaman, termasuk tab visualisasi dan laboratorium, lebar 320/390/768/1280, pemulihan tema, dan penyimpanan offline. Delapan halaman representatif diperiksa pada tema terang dan gelap dengan axe-core WCAG 2 A/AA dan 2.1 AA; ini bukan sertifikasi aksesibilitas menyeluruh. GitHub Actions menyimpan tangkapan layar dan hasil axe selama tujuh hari.
+`npm run test:learning` menjalankan pemeriksaan DOM dan numerik JavaScript tanpa browser. `npm test` menambahkan Playwright untuk seluruh 155 halaman, termasuk tab visualisasi dan laboratorium, lebar 320/390/768/1280, pemulihan tema, dan penyimpanan offline. Sejumlah halaman representatif diperiksa pada tema terang dan gelap dengan axe-core WCAG 2 A/AA dan 2.1 AA; ini bukan sertifikasi aksesibilitas menyeluruh. GitHub Actions menyimpan tangkapan layar dan hasil axe selama tujuh hari.
 
 Lihat [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY.md](THIRD_PARTY.md), dan [AUDIT_IMPLEMENTATION.md](AUDIT_IMPLEMENTATION.md) untuk perubahan, atribusi, dan batas cakupan.
 
@@ -77,7 +77,7 @@ Setiap topik memiliki dua alamat: `/<direktori-asal>/<topik>/` untuk visualisasi
 
 Trek Belajar menawarkan satu bidang, AI dari nol dan penerapan AI. Urutan lintas bidang ada di assets/js/catalog.js.
 
-Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `python scripts/build_new_lessons.py`, `python scripts/build_lessons.py`, `python scripts/build_catalog.py`, dan `python scripts/build_seo.py`. Terdapat 154 halaman index: 73 visualisasi, 73 laboratorium, lima bidang, beranda, tentang dengan formulir kontak, dan trek belajar.
+Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `python scripts/build_new_lessons.py`, `python scripts/build_lessons.py`, `python scripts/build_catalog.py`, dan `python scripts/build_seo.py`. Terdapat 155 halaman index: 73 visualisasi, 73 laboratorium, lima bidang, beranda, tentang dengan formulir kontak, trek belajar, dan glosarium.
 
 ## Standar akademik dan alur penambahan materi
 
@@ -86,3 +86,11 @@ Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `p
 - [Pembangun akademik](scripts/academic.py) menyatukan sumber materi, sumber setiap panel pengantar, dan bacaan tambahan. Cantumkan minimal dua URL berbeda per topik. Kaitkan sumber dengan panel yang benar. Sebutkan asumsi, asal data, skala, dan perbedaan dari implementasi pustaka di panduan. Jangan memakai tanggal tinjauan seragam sebagai bukti validasi.
 - Sesudah mengubah sumber, bangun ulang halaman sesuai langkah di atas. Tambahkan perhitungan pembanding di [pengujian akademik](tests/test_academic.py). Jalankan `python3 -m unittest discover -s tests` dan `npm test`. Pemeriksaan otomatis menilai konsistensi keluaran dan angka contoh. Penilaian substansi dan kecocokan sumber tetap memerlukan pembacaan isi.
 - Batas cakupan saat ini ada di [catatan audit](AUDIT_AKADEMIK.md).
+
+### Kriteria penerimaan materi baru
+
+1. Nyatakan capaian yang dapat diuji, prasyarat dan batas contoh. Pisahkan data simulasi dari hasil pelatihan.
+2. Tuliskan definisi dan contoh sebelum kontrol. Hubungkan setiap panel dengan bacaan publik berjudul melalui daftar URL setelah teks pengantar. Periksa nomor sitasi hasil pembuatan halaman. Tambahkan istilah baru di `scripts/glossary.json` bila diperlukan.
+3. Sebutkan satuan, dimensi, konvensi tanda, dan kondisi ketika rumus tidak terdefinisi. Periksa hitungan independen, batas kontrol, serta kecocokan angka di grafik dan laboratorium.
+4. Siapkan dua soal benar/salah, dua pilihan ganda, dua kasus, dan dua hitungan. Setiap soal harus menyertakan data yang diperlukan dan alasan jawaban. Periksa setiap pengecoh agar hanya satu jawaban benar.
+5. Jalankan tes Python dan JavaScript, periksa tema, tampilan ponsel dan navigasi papan ketik. Pada tinjauan substansi, catat bagian sumber pendukung dan asumsi yang belum terverifikasi.

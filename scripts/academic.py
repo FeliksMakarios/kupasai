@@ -43,14 +43,18 @@ def objectives(slug, titles):
     prior = ' · '.join(links) or escape(LESSONS[slug][0])
     return (f'<div class="learning-objectives"><strong>Tujuan belajar</strong> · '
             f'{escape(plan["outcome"])}<br><strong>Bekal awal</strong> · {prior}'
-            ' · <a href="#referensi">Lihat referensi</a></div>')
+            ' · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>')
+
+
+def citations(slug):
+    return {url: (i, BOOKS[url]) for i, url in enumerate(references(slug), 1)}
 
 
 def reading_list(slug):
     rows = []
-    for url, headings in references(slug).items():
+    for i, (url, headings) in enumerate(references(slug).items(), 1):
         scope = ' · '.join(headings) or ('Dasar materi' if not rows else 'Bacaan pendalaman')
-        rows.append(f'<li><a href="{escape(url)}" target="_blank" rel="noopener">'
+        rows.append(f'<li id="ref-{i}"><a href="{escape(url)}" target="_blank" rel="noopener">'
                     f'{escape(BOOKS[url])}</a><small>{escape(scope)}</small></li>')
     return ('<section id="referensi" class="reading-list" aria-labelledby="judul-referensi">'
             '<h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2>'

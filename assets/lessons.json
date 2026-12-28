@@ -56,7 +56,7 @@
         "(4 + 8) ÷ 2"
       ],
       [
-        "Rata-rata data yang sama jika nilai kosong diisi nol",
+        "Rata-rata [4, kosong, 8] jika nilai kosong diisi nol",
         4,
         "12 ÷ 3"
       ]
@@ -119,12 +119,12 @@
     ],
     "cases": [
       [
-        "Ukuran yang paling stabil saat satu waktu melonjak?",
+        "Pada contoh lima waktu tunggu, ukuran mana yang tetap saat nilai terbesar naik?",
         [
-          "Rata-rata",
-          "Median"
+          "Median",
+          "Rata-rata"
         ],
-        1,
+        0,
         "Nilai tengah tidak ikut bergeser selama urutan tengah tetap."
       ],
       [
@@ -151,13 +151,13 @@
     ],
     "choices": [
       [
-        "Semua pengamatan bertambah dua. Apa yang berubah?",
+        "Semua pengamatan bertambah dua. Bagaimana rata-rata dan median berubah?",
         [
-          "Kedua ukuran naik dua",
           "Hanya median naik",
-          "Hanya rata-rata naik"
+          "Hanya rata-rata naik",
+          "Kedua ukuran naik dua"
         ],
-        0,
+        2,
         "Penambahan konstanta menggeser urutan dan rata-rata dengan selisih yang sama."
       ],
       [
@@ -531,7 +531,7 @@
     "source": "https://scikit-learn.org/stable/modules/preprocessing.html",
     "field": "ml",
     "level": "Dasar",
-    "description": "Standardisasi menyatakan jarak dari rata-rata dalam satuan simpangan baku. Transformasi ini membantu membandingkan fitur yang memakai satuan berbeda. Misalkan rata-rata latih 10 dan simpangan bakunya 2. Hitung z = (x − 10)/2. Bandingkan dengan penskalaan min–maks menggunakan batas latih 0 dan 20.",
+    "description": "Untuk simpangan baku positif, skor z adalah selisih bertanda dari rata-rata dibagi simpangan baku. Nilai di bawah rata-rata memiliki skor negatif. Transformasi ini membantu membandingkan fitur yang memakai satuan berbeda. Misalkan rata-rata latih 10 dan simpangan bakunya 2. Hitung z = (x − 10)/2. Bandingkan dengan penskalaan min–maks menggunakan batas latih 0 dan 20.",
     "order": 6,
     "outcome": "Menghitung skor z dan membandingkannya dengan skala min–maks.",
     "requires": [
@@ -731,12 +731,12 @@
     ],
     "cases": [
       [
-        "Jarak untuk perjalanan terbatas pada kisi tanpa rintangan?",
+        "Jarak terpendek di kisi tanpa rintangan dengan langkah satuan hanya mendatar atau tegak?",
         [
-          "Garis lurus yang memotong blok",
-          "Manhattan"
+          "Manhattan",
+          "Garis lurus yang memotong blok"
         ],
-        1,
+        0,
         "Perjalanan pada kisi menjumlahkan panjang ruas horizontal dan vertikal."
       ],
       [
@@ -861,13 +861,13 @@
         "Residual = 12 − 15 = −3; tanda negatif berarti model memprediksi terlalu tinggi."
       ],
       [
-        "Menambah fitur pada regresi linear kuadrat terkecil akan…",
+        "Pada sampel yang sama dengan target bervariasi, menambah fitur pada regresi kuadrat terkecil tanpa penalti dan dengan intersep akan…",
         [
+          "selalu menurunkan R² pada data latih",
           "tidak menurunkan R² pada data latih, tetapi R² pada data uji bisa turun",
-          "selalu menaikkan R² pada data uji",
-          "selalu menurunkan R² pada data latih"
+          "selalu menaikkan R² pada data uji"
         ],
-        0,
+        1,
         "Pada data latih, model yang lebih besar tidak mungkin lebih buruk; pada data uji, fitur tambahan dapat menyesuaikan noise."
       ]
     ]
@@ -906,12 +906,12 @@
     ],
     "cases": [
       [
-        "Ukuran yang memberi penalti kuadrat sebelum dirata-ratakan?",
+        "Ukuran yang merata-ratakan kuadrat galat tanpa mengambil akar hasilnya?",
         [
-          "MAE",
-          "MSE"
+          "MSE",
+          "MAE"
         ],
-        1,
+        0,
         "Huruf S pada MSE merujuk pada kuadrat."
       ],
       [
@@ -987,7 +987,7 @@
         "Threshold hanya mengubah keputusan kelas dari probabilitas yang sama."
       ],
       [
-        "Menurunkan threshold tidak dapat menurunkan recall pada data tetap.",
+        "Pada data tetap dengan contoh positif dan skor tetap, menurunkan ambang klasifikasi tidak menurunkan recall.",
         true,
         "Himpunan prediksi positif bertambah atau tetap, sehingga TP tidak berkurang."
       ]
@@ -1281,7 +1281,7 @@
         "120 ÷ 6"
       ],
       [
-        "Jumlah contoh latih per putaran pada pembagian tadi",
+        "Jumlah contoh latih tiap putaran K-Fold pada 120 contoh dan 6 lipatan sama besar",
         100,
         "120 − 20"
       ]
@@ -1364,7 +1364,7 @@
     ],
     "calculations": [
       [
-        "Bias kuadrat jika rata-rata prediksi 8 dan target 5",
+        "Bias kuadrat jika rata-rata prediksi 8 dan nilai fungsi target tanpa derau 5",
         9,
         "(8 − 5)²"
       ],
@@ -2064,7 +2064,7 @@
     ],
     "calculations": [
       [
-        "Fitur lolos jika varians 1, 2, 3 dan ambang 1",
+        "Berapa fitur yang variansnya lebih besar dari 1 jika variansnya 1, 2, 3?",
         2,
         "Dua nilai lebih besar dari satu"
       ],
@@ -2668,12 +2668,12 @@
         "Skor validasi dipakai sebelum evaluasi uji."
       ],
       [
-        "Dua parameter masing-masing bertambah dua kali pilihan. Ukuran kisi menjadi berapa kali?",
+        "Jumlah pilihan untuk masing-masing dari dua parameter digandakan. Ukuran kisi menjadi berapa kali?",
         [
-          "Dua",
-          "Empat"
+          "Empat",
+          "Dua"
         ],
-        1,
+        0,
         "Kedua jumlah pilihan dikalikan."
       ]
     ],
@@ -3416,7 +3416,7 @@
     "prerequisite": "Logistic Regression dan peluang",
     "minutes": 30,
     "provenance": "Contoh sintetis dengan satu nilai yang diubah. Parameter lain dipertahankan agar perbandingan dapat diulang.",
-    "limits": "Satu kelompok skor belum cukup untuk menyimpulkan kalibrasi keseluruhan. Periksa kelompok lain pada data yang tidak dipakai melatih model.",
+    "limits": "Selisih nol pada satu kelompok skor belum cukup untuk menyimpulkan kalibrasi keseluruhan. Periksa kelompok lain pada data yang tidak dipakai melatih model.",
     "source": "https://scikit-learn.org/stable/modules/calibration.html",
     "field": "ml-lanjut",
     "level": "Menengah",
@@ -3438,9 +3438,9 @@
         "Maknanya diuji melalui frekuensi pada banyak kasus serupa."
       ],
       [
-        "Model dapat terkalibrasi di satu kelompok dan meleset di kelompok lain.",
-        false,
-        "Frekuensi perlu diperiksa pada beberapa rentang peluang."
+        "Frekuensi positif dapat cocok dengan prediksi pada satu kelompok skor dan meleset pada kelompok lain.",
+        true,
+        "Misalnya 80 dari 100 kasus berskor 0,8 positif, tetapi hanya 10 dari 100 kasus berskor 0,3 positif. Periksa beberapa kelompok dan ukuran sampelnya."
       ]
     ],
     "cases": [
@@ -3926,12 +3926,12 @@
       [
         "Dibanding minimax murni, alpha-beta pruning…",
         [
-          "menghasilkan nilai akar yang sama dengan memeriksa lebih sedikit daun",
+          "mempertahankan nilai akar dan dapat mengurangi jumlah daun yang diperiksa",
           "dapat mengubah nilai akar",
           "selalu memeriksa semua daun"
         ],
         0,
-        "Cabang yang dipangkas terbukti tidak dapat memengaruhi keputusan di akar."
+        "Pemangkasan mempertahankan nilai minimax pada kedalaman yang sama. Urutan langkah yang buruk bisa membuat semua daun tetap diperiksa."
       ]
     ]
   },
@@ -4001,7 +4001,7 @@
     ],
     "choices": [
       [
-        "Pada graf AND-OR, biaya simpul AND dihitung dengan…",
+        "Dalam contoh AND-OR dengan biaya aditif dan cabang terpisah, biaya simpul AND dihitung dengan…",
         [
           "memilih cabang termahal",
           "menjumlahkan biaya semua cabang yang harus diselesaikan",
@@ -4178,13 +4178,13 @@
     ],
     "choices": [
       [
-        "Pada seleksi roulette wheel, peluang sebuah kromosom terpilih sebanding dengan…",
+        "Pada seleksi roulette wheel dengan fitness nonnegatif dan total positif, peluang terpilih sebanding dengan…",
         [
-          "panjang kromosomnya",
           "fitness relatifnya",
-          "urutannya dalam populasi"
+          "urutannya dalam populasi",
+          "panjang kromosomnya"
         ],
-        1,
+        0,
         "Fitness relatif adalah fitness kromosom dibagi jumlah fitness populasi."
       ],
       [
@@ -4543,13 +4543,13 @@
         "ReLU(x) = x untuk x > 0, sehingga kemiringannya 1."
       ],
       [
-        "Menumpuk banyak lapisan linear tanpa fungsi aktivasi menghasilkan model yang…",
+        "Menumpuk lapisan linear tanpa bias dan tanpa fungsi aktivasi menghasilkan model yang…",
         [
-          "makin non-linear di tiap lapisan",
           "tetap linear",
-          "dapat memisahkan data berbentuk cincin"
+          "dapat memisahkan data berbentuk cincin",
+          "makin non-linear di tiap lapisan"
         ],
-        1,
+        0,
         "Komposisi transformasi linear adalah transformasi linear; non-linearitas datang dari aktivasi."
       ]
     ]
@@ -4630,14 +4630,14 @@
         "Bobot baru = 0.5 − 0.1 × 2 = 0.3."
       ],
       [
-        "Jika nilai input diperbesar sementara learning rate tetap, pembaruan bobot cenderung…",
+        "Jika besar masukan digandakan dengan delta tidak nol dan laju belajar positif tetap, besar langkah SGD biasa pada satu contoh menjadi…",
         [
-          "lebih besar dan bisa divergen",
-          "lebih kecil",
-          "tidak berubah"
+          "tidak berubah",
+          "dua kali semula",
+          "lebih kecil"
         ],
-        0,
-        "Gradien bobot = delta × input, sehingga input besar memperbesar langkah."
+        1,
+        "Besar langkah adalah laju belajar × |delta| × |masukan|. Jika delta ikut berubah, kesimpulan ini belum tentu berlaku."
       ]
     ]
   },
@@ -4709,13 +4709,13 @@
     ],
     "choices": [
       [
-        "Sebuah input bernilai 0 pada satu contoh. Apa yang terjadi pada bobot yang terhubung ke input itu?",
+        "Pada SGD tanpa momentum atau regularisasi, satu masukan bernilai nol. Bagaimana pembaruan bobot yang hanya menerima masukan itu pada langkah satu contoh ini?",
         [
+          "Tidak berubah, karena gradiennya delta × 0",
           "Berubah paling besar",
-          "Menjadi nol",
-          "Tidak berubah, karena gradiennya delta × 0"
+          "Menjadi nol"
         ],
-        2,
+        0,
         "Gradien tiap bobot adalah input dikali delta; input nol memberi gradien nol."
       ],
       [
@@ -4806,7 +4806,7 @@
         "Prediksi = 1 × 0.5 + 0 × 0.2 + 1 × (−0.3) = 0.2."
       ],
       [
-        "Jika hanya dilatih pada pola [1, 0, 1], bobot lampu tengah…",
+        "Jika hanya dilatih dengan SGD biasa tanpa penalti pada pola [1, 0, 1], bobot lampu tengah…",
         [
           "naik paling cepat",
           "menjadi negatif",
@@ -5012,6 +5012,7 @@
     ],
     "references": [
       "https://arxiv.org/abs/1412.6980",
+      "https://www.deeplearningbook.org/contents/numerical.html",
       "https://cs231n.github.io/neural-networks-3/"
     ],
     "questions": [
@@ -5070,14 +5071,14 @@
         "Akumulasi itu meredam osilasi dan mempercepat gerak pada arah yang konsisten."
       ],
       [
-        "Pada fungsi kuadratik demo dengan k = 20, gradient descent konvergen jika learning rate…",
+        "Pada kuadratik demo dengan k = 20, rentang laju belajar tetap agar gradient descent biasa menuju minimum dari setiap titik awal adalah…",
         [
-          "tepat 1",
-          "kurang dari 0.1",
-          "lebih dari 0.1"
+          "α = 0,1",
+          "0 < α < 0,1",
+          "α > 0,1"
         ],
         1,
-        "Syaratnya 0 < α < 2/k = 0.1; batas ini khusus untuk fungsi kuadratik tersebut."
+        "Kedua faktor 1 − α dan 1 − 20α harus bernilai mutlak kurang dari satu. Pada α = 0,1, komponen kedua hanya berganti tanda."
       ]
     ]
   },
@@ -5161,12 +5162,12 @@
       [
         "Saat evaluasi, dropout standar…",
         [
-          "dimatikan sehingga semua neuron aktif",
+          "meneruskan masukan tanpa pengacakan",
           "tetap mematikan separuh neuron",
           "mematikan semua neuron"
         ],
         0,
-        "Dengan inverted dropout, aktivasi sudah diskalakan saat pelatihan sehingga evaluasi memakai semua neuron."
+        "Inverted dropout menjadi fungsi identitas saat evaluasi. Nilai yang sudah nol, misalnya dari ReLU, tetap nol."
       ]
     ]
   },
@@ -5199,7 +5200,7 @@
         "Stride lebih besar biasanya mengurangi ukuran keluaran."
       ],
       [
-        "Operasi Conv2d di banyak library membalik kernel seperti konvolusi matematis.",
+        "PyTorch Conv2d membalik kernel secara spasial sebelum menggesernya di atas masukan.",
         false,
         "Umumnya digunakan cross-correlation tanpa membalik kernel."
       ]
@@ -5277,7 +5278,8 @@
     ],
     "references": [
       "https://arxiv.org/abs/1612.08242",
-      "https://arxiv.org/abs/1506.02640"
+      "https://arxiv.org/abs/1506.02640",
+      "https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html"
     ],
     "questions": [
       [
@@ -5335,13 +5337,13 @@
         "IoU = irisan/gabungan = 20/80 = 0.25."
       ],
       [
-        "Non-Max Suppression menghapus kotak yang…",
+        "Pada satu putaran NMS dalam kelas yang sama, kandidat mana yang dibuang?",
         [
-          "tidak tumpang tindih dengan kotak mana pun",
-          "IoU-nya terhadap kotak berskor lebih tinggi melebihi ambang",
-          "skornya paling tinggi"
+          "Kotak dengan IoU di atas ambang terhadap kotak yang baru dipilih",
+          "skornya paling tinggi",
+          "tidak tumpang tindih dengan kotak mana pun"
         ],
-        1,
+        0,
         "Kotak berskor tertinggi dipertahankan; duplikat yang banyak tumpang tindih dengannya dibuang, biasanya per kelas."
       ]
     ]
@@ -5600,13 +5602,13 @@
         "Pembagian ini menahan skor agar softmax tidak terlalu cepat jenuh pada dimensi besar."
       ],
       [
-        "Setiap baris matriks attention sesudah softmax berjumlah…",
+        "Jika setidaknya satu kunci diizinkan, jumlah bobot satu baris segera setelah softmax sebelum dropout adalah…",
         [
+          "1",
           "0",
-          "sebanyak jumlah token",
-          "1"
+          "sebanyak jumlah token"
         ],
-        2,
+        0,
         "Tiap baris adalah distribusi perhatian satu token terhadap semua token."
       ]
     ]
@@ -5687,13 +5689,13 @@
         "BERT hanya encoder, GPT hanya decoder, dan T5 memakai encoder serta decoder."
       ],
       [
-        "Sambungan residual pada blok Add & Norm menjumlahkan…",
+        "Pada Transformer asli dengan normalisasi sesudah penjumlahan, Add & Norm menggabungkan…",
         [
-          "semua bobot attention",
           "masukan sublapisan dengan keluarannya, lalu menormalkannya",
-          "keluaran encoder dan decoder"
+          "keluaran encoder dan decoder",
+          "semua bobot attention"
         ],
-        1,
+        0,
         "Jalur pintas ini memudahkan gradien mengalir melalui banyak lapisan."
       ]
     ]
@@ -5714,6 +5716,7 @@
     "requires": [],
     "references": [
       "https://huggingface.co/docs/transformers/tokenizer_summary",
+      "https://huggingface.co/docs/course/en/chapter6/6",
       "https://aclanthology.org/P16-1162/"
     ],
     "questions": [
@@ -5739,7 +5742,7 @@
         "Algoritma dan kosakata dapat berbeda."
       ],
       [
-        "Apa risiko menghapus kata tidak dari tidak enak?",
+        "Apa risiko menghapus “tidak” dari frasa “tidak enak”?",
         [
           "Makna dapat berbalik",
           "Tidak ada perubahan"
@@ -5762,23 +5765,23 @@
     ],
     "choices": [
       [
-        "Pada WordPiece, awalan ## pada sebuah token menandakan…",
+        "Pada WordPiece dalam demo ini, awalan ## pada sebuah token menandakan…",
         [
-          "token itu melanjutkan kata sebelumnya",
           "token tidak dikenal",
-          "awal kalimat"
+          "awal kalimat",
+          "token itu melanjutkan kata sebelumnya"
         ],
-        0,
+        2,
         "Contohnya makanan dipecah menjadi makan dan ##an."
       ],
       [
-        "Kata yang tidak dapat dipecah dengan kosakata yang ada akan menjadi…",
+        "Dalam demo WordPiece, kata yang tidak dapat dipecah sepenuhnya menjadi subkata akan diganti dengan…",
         [
+          "dihapus dari kalimat",
           "[UNK]",
-          "[CLS]",
-          "dihapus dari kalimat"
+          "[CLS]"
         ],
-        0,
+        1,
         "[UNK] menandai token tak dikenal, sehingga informasi kata itu hilang."
       ]
     ]
@@ -5895,7 +5898,7 @@
     ],
     "questions": [
       [
-        "Menghapus kata tidak aman untuk semua model sentimen.",
+        "Menghapus kata “tidak” selalu aman untuk analisis sentimen.",
         false,
         "Negasi dapat membalik makna; preprocessing harus sesuai model."
       ],
@@ -6222,7 +6225,7 @@
           "pertanyaan terlalu pendek"
         ],
         1,
-        "Konteks dipotong menjadi jendela yang saling tumpang tindih agar jawaban tidak terbelah."
+        "Konteks dipotong menjadi jendela yang saling tumpang tindih untuk mengurangi risiko jawaban terbelah."
       ]
     ]
   },
@@ -6244,6 +6247,7 @@
     ],
     "references": [
       "https://arxiv.org/abs/2005.11401",
+      "https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html",
       "https://web.stanford.edu/~jurafsky/slp3/"
     ],
     "questions": [
@@ -6302,14 +6306,14 @@
         "Jawaban disusun dari bukti yang diambil, sehingga mutu pengambilan membatasi mutu jawaban."
       ],
       [
-        "Recall@k untuk sebuah pertanyaan bernilai 1 jika…",
+        "Dengan sedikitnya satu dokumen relevan, syarat perlu dan cukup agar Recall@k bernilai 1 adalah…",
         [
-          "semua k dokumen relevan",
-          "dokumen acuan termasuk dalam k dokumen teratas",
-          "jawaban akhirnya benar"
+          "semua dokumen relevan masuk dalam k hasil teratas",
+          "jawaban akhirnya benar",
+          "semua k dokumen relevan"
         ],
-        1,
-        "Recall@k menilai tahap pengambilan, bukan kebenaran jawaban."
+        0,
+        "Bagilah banyak dokumen relevan yang ditemukan dengan jumlah seluruh dokumen relevan. Menemukan satu dari dua memberi 0,5 meski hasil pertama relevan."
       ]
     ]
   },

@@ -99,7 +99,7 @@
     const last=points.at(-1);svg.appendChild(svgEl('circle',{class:'fig-neg',cx:x(last[0]),cy:yy(last[1]),r:4.5}));
     svg.appendChild(svgEl('text',{x:(left+right)/2,y:230,'text-anchor':'middle'},'Langkah'));
     svg.appendChild(svgEl('text',{x:11,y:(top+bottom)/2,'text-anchor':'middle',transform:'rotate(-90 11 '+(top+bottom)/2+')'},'Loss (skala log)'));
-    caption('Loss fungsi kuadratik pada tiap langkah, dengan sumbu tegak berskala logaritmik. Garis yang menanjak berarti pembaruan divergen; garis yang berhenti lebih awal berarti simulasi dihentikan.');
+    caption('Loss fungsi kuadratik pada tiap langkah, dengan sumbu tegak berskala logaritmik. Kenaikan sesaat dapat terjadi saat berosilasi. Periksa tren beberapa langkah. Nilai di bawah 10⁻¹² digambar pada batas 10⁻¹².');
   }
   // HTML bars: they reflow on phones without shrinking the labels.
   function drawRetrieval(docs,scored,ranked,answer){
@@ -181,7 +181,7 @@
       else table(['Kata','Subkata'],(algorithm==='bpe'?bpe(text):wordpiece(text)).map(([w,parts])=>[w,parts.join(' | ')]));
       if(algorithm==='bpe')paragraph('Urutan merge buatan: '+merges.map(pair=>pair.join('+')).join(', ')+'. Encoding mengikuti urutan merge ini; tidak menghitung ulang pasangan terpopuler dari satu kalimat.');
       if(algorithm==='wordpiece')paragraph('Kosakata WordPiece demo: '+[...vocab].join(', ')+'. Kata yang tidak dapat disegmentasi seluruhnya menjadi [UNK].');
-      paragraph(el('negation').checked?'Kata tidak dihapus: “tidak enak” menjadi “enak”. Tokenisasi tidak membenarkan perubahan makna ini.':'Negasi dipertahankan. Jumlah token bukan jumlah kata.');
+      paragraph(el('negation').checked?'Kata “tidak” dihapus. Contohnya, “tidak enak” menjadi “enak”. Tokenisasi tidak membenarkan perubahan makna ini.':'Negasi dipertahankan. Jumlah token bukan jumlah kata.');
     }else if(kind==='optimizer'){
       const k=+el('condition').value,alpha=+el('alpha').value,rows=optimize(el('method').value,alpha,k);
       if(figure){const method=el('method').value;redraw=()=>drawLoss(rows,method);redraw();}
@@ -201,7 +201,14 @@
       const answer=ranked.find(d=>d.score>0&&d.answers.some(t=>q.has(t)));
       if(figure)drawRetrieval(docs,scored,ranked,answer);
       paragraph(answer?'Jawaban ekstraktif ['+answer.id+']: '+answer.text:'Bukti cukup tidak ditemukan oleh aturan demo; saya tidak dapat menjawab dari korpus ini.');
-      paragraph('Untuk pertanyaan contoh “Kapan kunjungan observatorium Aruna?”, chunk acuan A. Recall@k pada pertanyaan itu = '+Number(ranked.some(d=>d.id==='A'))+'. Jika pertanyaan diubah, acuan A tidak otomatis berlaku. Kebijakan jawab demo memakai daftar kata kunci terbatas, sehingga dapat abstain walau bukti ada.');
+      const original=tokens(el('query').defaultValue).join(' ');
+      if(query.join(' ')===original){
+        const hits=Number(ranked.some(d=>d.id==='A'));
+        paragraph('Recall@'+el('topk').value+' = '+hits+' / 1 = '+hits+'. Acuan tetap adalah A dalam korpus lengkap, termasuk saat A disembunyikan dari pencarian.');
+      }else{
+        paragraph('Recall@k tidak dihitung karena pertanyaan ini belum memiliki anotasi relevansi. Gunakan Reset untuk memulihkan pertanyaan contoh.');
+      }
+      paragraph('Aturan kata kunci dapat melewatkan bukti atau memilih kutipan yang tidak menjawab pertanyaan. Periksa isi kutipannya.');
     }else if(kind==='generation'){
       const source='Rina menanam 10 pohon pada hari Senin.',examples={faithful:[source,'Seluruh proposisi didukung sumber.'],false:['Rina menanam 100 pohon pada hari Senin.','Angka 100 bertentangan dengan sumber 10 meskipun overlap tinggi.'],paraphrase:['Pada Senin Rina menanam sepuluh pohon.','Makna jumlah dan waktu tetap sama; ejaan angka dan urutan kata menurunkan skor.'],abstain:['','Tidak menjawab: tidak menambahkan fakta, tetapi cakupan nol.']};
       const [candidate,assessment]=examples[el('candidate').value],score=rougeL(source,candidate);

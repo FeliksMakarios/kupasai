@@ -29,3 +29,28 @@ for(const [slug,{bounds:[lo,hi]}] of Object.entries(modules)){
   if(k==='gmm')assert(Math.abs(values[0]+values[1]-1)<1e-9);
  }
 }
+
+// Compare each control position with definitions independent of the display model.
+for (const [slug,{bounds:[lo,hi]}] of Object.entries(modules)) {
+ const kind = slug.split('/')[1];
+ for (let x=lo; x<=hi; x++) {
+  const [a,b,c] = Object.values(MLSeries[kind](x));
+  const close = (v,w) => assert(Math.abs(v-w)<1e-9,slug+' at '+x);
+  switch(kind) {
+   case 'precision-recall': close(c,2*a*b/(a+b)); break;
+   case 'pembagian-data': close(a+b+c,200); break;
+   case 'statistika': close(b,[1,2,3,4,x].sort((p,q)=>p-q)[2]); break;
+   case 'galat-regresi': close(b*b,c); assert(b>=a-1e-9); break;
+   case 'standardisasi': close(a*2+10,x); close(b*20,x); break;
+   case 'adaboost': close(b*c,1); close(x*b,(100-x)*c); break;
+   case 'gradient-boosting': close(a+b,c); break;
+   case 'permutasi': close(a+x,85); break;
+   case 'pdp': close(c,(a+b)/2); break;
+   case 'pca': assert(a<=b && b<=c && c===100); break;
+   case 'knn': close(a+b,x); break;
+   case 'kernel-rbf': assert(1>=a && a>=b && b>=c && c>0); break;
+   case 'kalibrasi': close(c,Math.abs(a-b)); break;
+   case 'validasi-waktu': close(b-a+1,2); close(b+c,12); break;
+  }
+ }
+}

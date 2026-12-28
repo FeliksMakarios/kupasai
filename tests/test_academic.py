@@ -116,3 +116,47 @@ class AcademicTests(TestCase):
                 for (_, answer, _), value in zip(item['calculations'], expected.pop(key), strict=True):
                     self.assertAlmostEqual(answer, value)
         self.assertFalse(expected)
+
+    def test_panel_citations(self):
+        from introductions import CONTENT
+        for item in CATALOG:
+            slug = item['slug']
+            html = (ROOT / slug / 'index.html').read_text()
+            panels = re.findall(r'<!-- concept:start -->(.*?)<!-- concept:end -->', html, re.S)
+            self.assertEqual(len(panels), len(CONTENT[slug]))
+            for heading, text, *urls in CONTENT[slug].values():
+                from html import escape
+                matching = [p for p in panels if f'<h2>{escape(heading)}</h2>' in p]
+                self.assertEqual(len(matching), 1, slug)
+                numbers = re.findall(r'class="citation" href="#ref-(\d+)"', matching[0])
+                self.assertTrue(numbers, (slug, heading))
+                self.assertEqual([item['references'][int(n)-1] for n in numbers],
+                                 list(dict.fromkeys(urls)), (slug, heading))
+                for n in numbers:
+                    self.assertEqual(html.count(f'id="ref-{n}"'), 1)
+                self.assertTrue(text.strip())
+
+    def test_glossary_and_question_quality(self):
+        from glossary import TERMS
+        from math import isfinite
+        self.assertEqual(len(TERMS), len({e['term'].casefold() for e in TERMS}))
+        for entry in TERMS:
+            self.assertIn(entry['topic'], TITLES)
+            self.assertTrue(all(entry[field].strip() for field in ('term','english','definition')))
+        for t in CATALOG:
+            seen = set()
+            for key in ('questions','choices','cases','calculations'):
+                for question, *answers, explanation in t[key]:
+                    prompt = question.casefold().strip()
+                    self.assertTrue(prompt and explanation.strip(), t['slug'])
+                    self.assertNotIn(prompt, seen, t['slug'])
+                    seen.add(prompt)
+                    if key == 'calculations':
+                        self.assertTrue(isfinite(answers[0]))
+                    if key in ('choices','cases'):
+                        options, correct = answers
+                        unique = {o.strip().casefold() for o in options}
+                        self.assertNotIn('', unique)
+                        self.assertEqual(len(unique), len(options))
+                        self.assertIn(correct, range(len(options)))
+            self.assertEqual(len(seen), 8, t['slug'])

@@ -1,0 +1,302 @@
+[
+  {
+    "term": "Akar galat kuadrat rata-rata",
+    "english": "Root mean squared error (RMSE)",
+    "definition": "Akar dari rata-rata kuadrat residual. Satuannya sama dengan target.",
+    "topic": "ml/galat-regresi"
+  },
+  {
+    "term": "Akurasi",
+    "english": "Accuracy",
+    "definition": "Proporsi prediksi benar dari semua contoh. Periksa juga hasil per kelas bila kelas tidak seimbang.",
+    "topic": "ml/evaluasi-model"
+  },
+  {
+    "term": "Ambang keputusan",
+    "english": "Decision threshold",
+    "definition": "Batas skor untuk menentukan kelas. Menurunkan ambang dapat menambah prediksi positif.",
+    "topic": "ml/logistic-regression"
+  },
+  {
+    "term": "Atensi diri",
+    "english": "Self-attention",
+    "definition": "Setiap posisi membentuk representasi baru dengan menggabungkan informasi dari posisi yang diizinkan dalam urutan yang sama.",
+    "topic": "nlp/self-attention"
+  },
+  {
+    "term": "Aturan rantai",
+    "english": "Chain rule",
+    "definition": "Cara menghitung turunan fungsi bersusun dengan mengalikan turunan lokal dan menjumlahkan kontribusi setiap lintasan.",
+    "topic": "ml-lanjut/backprop-visualizer"
+  },
+  {
+    "term": "Bagging",
+    "english": "Bootstrap aggregating",
+    "definition": "Menggabungkan prediksi beberapa model yang dilatih pada sampel acak dengan pengembalian.",
+    "topic": "ml-lanjut/bagging"
+  },
+  {
+    "term": "Bias prediksi",
+    "english": "Prediction bias",
+    "definition": "Selisih rata-rata prediksi dari pelatihan berulang terhadap nilai fungsi target pada masukan yang sama.",
+    "topic": "ml/bias-varians"
+  },
+  {
+    "term": "Bobot",
+    "english": "Weight",
+    "definition": "Parameter yang mengalikan masukan. Dalam neuron, hasil kali dijumlahkan bersama bias sebelum aktivasi.",
+    "topic": "ml-lanjut/forward-propagation"
+  },
+  {
+    "term": "Data latih",
+    "english": "Training set",
+    "definition": "Bagian data yang digunakan untuk menaksir parameter model dan transformasi prapemrosesan.",
+    "topic": "ml/pembagian-data"
+  },
+  {
+    "term": "Data uji",
+    "english": "Test set",
+    "definition": "Contoh yang disisihkan untuk menilai model setelah semua pilihan pemodelan ditetapkan.",
+    "topic": "ml/pembagian-data"
+  },
+  {
+    "term": "Data validasi",
+    "english": "Validation set",
+    "definition": "Data untuk membandingkan konfigurasi atau memilih kapan pelatihan dihentikan.",
+    "topic": "ml/pembagian-data"
+  },
+  {
+    "term": "Dukungan",
+    "english": "Support",
+    "definition": "Proporsi transaksi yang memuat seluruh item dalam himpunan yang diperiksa.",
+    "topic": "ml/market-basket"
+  },
+  {
+    "term": "Entitas bernama",
+    "english": "Named entity",
+    "definition": "Rentang teks yang ditandai dengan jenis tertentu, misalnya nama orang atau organisasi.",
+    "topic": "nlp/ner"
+  },
+  {
+    "term": "Entropi",
+    "english": "Entropy",
+    "definition": "Ukuran ketidakpastian distribusi. Entropi dua kelas yang sama mungkin adalah satu bit dengan logaritma basis dua.",
+    "topic": "ml/decision-tree"
+  },
+  {
+    "term": "Fitur",
+    "english": "Feature",
+    "definition": "Informasi yang digunakan sebagai masukan model, misalnya lama berlangganan.",
+    "topic": "ml-lanjut/seleksi-fitur"
+  },
+  {
+    "term": "Fungsi aktivasi",
+    "english": "Activation function",
+    "definition": "Fungsi yang diterapkan pada masukan berbobot neuron. ReLU menghasilkan nilai terbesar antara nol dan masukannya.",
+    "topic": "ml-lanjut/nonlinearity-activation"
+  },
+  {
+    "term": "Fungsi kerugian",
+    "english": "Loss function",
+    "definition": "Besaran yang ingin diperkecil saat melatih model, misalnya rata-rata kuadrat kesalahan prediksi.",
+    "topic": "ml-lanjut/gradient-descent"
+  },
+  {
+    "term": "Galat absolut rata-rata",
+    "english": "Mean absolute error (MAE)",
+    "definition": "Jumlah nilai absolut residual dibagi jumlah pengamatan. Kesalahan positif dan negatif tidak saling meniadakan.",
+    "topic": "ml/galat-regresi"
+  },
+  {
+    "term": "Generalisasi",
+    "english": "Generalization",
+    "definition": "Kemampuan menerapkan pola yang dipelajari pada contoh baru dari populasi sasaran.",
+    "topic": "ml-lanjut/kurva-belajar"
+  },
+  {
+    "term": "Gradien",
+    "english": "Gradient",
+    "definition": "Vektor turunan parsial terhadap parameter. Pada titik terdiferensialkan dengan gradien tak nol, arah negatifnya menurunkan fungsi secara lokal untuk langkah cukup kecil.",
+    "topic": "ml-lanjut/gradient-descent"
+  },
+  {
+    "term": "Hiperparameter",
+    "english": "Hyperparameter",
+    "definition": "Pengaturan proses belajar seperti kedalaman maksimum pohon yang dapat dipilih melalui validasi.",
+    "topic": "ml-lanjut/pencarian-parameter"
+  },
+  {
+    "term": "Imputasi",
+    "english": "Imputation",
+    "definition": "Pengisian nilai hilang menurut aturan tertentu. Misalnya, gunakan median yang dihitung dari data latih.",
+    "topic": "ml/imputasi"
+  },
+  {
+    "term": "Irisan atas gabungan",
+    "english": "Intersection over Union (IoU)",
+    "definition": "Luas irisan dibagi luas gabungan dua daerah bila gabungannya positif. Hasilnya satu untuk dua kotak identik dengan luas positif.",
+    "topic": "ml-lanjut/object-detection"
+  },
+  {
+    "term": "Jarak Euclidean",
+    "english": "Euclidean distance",
+    "definition": "Panjang garis lurus di antara dua titik, dihitung sebagai akar jumlah kuadrat selisih koordinat.",
+    "topic": "ml/jarak"
+  },
+  {
+    "term": "Kalibrasi",
+    "english": "Calibration",
+    "definition": "Kesesuaian probabilitas prediksi dengan frekuensi kejadian. Di antara banyak kasus berskor 0,8, sekitar 80 persen diharapkan positif.",
+    "topic": "ml-lanjut/kalibrasi"
+  },
+  {
+    "term": "Keanggotaan kabur",
+    "english": "Fuzzy membership",
+    "definition": "Derajat kecocokan suatu nilai dengan sifat seperti panas. Nilai 0,7 tidak dengan sendirinya menyatakan peluang 70 persen.",
+    "topic": "kecerdasan-komputasional/kecerdasan-kawanan-fuzzy"
+  },
+  {
+    "term": "Kebocoran data",
+    "english": "Data leakage",
+    "definition": "Informasi yang semestinya belum tersedia ikut memengaruhi pelatihan atau pemilihan model sehingga evaluasi dapat terlalu optimistis.",
+    "topic": "ml/evaluasi-model"
+  },
+  {
+    "term": "Kecocokan berlebih",
+    "english": "Overfitting",
+    "definition": "Model mengikuti rincian khusus data latih hingga kinerjanya memburuk pada data baru.",
+    "topic": "ml-lanjut/regularization"
+  },
+  {
+    "term": "Kemiripan kosinus",
+    "english": "Cosine similarity",
+    "definition": "Hasil kali titik dibagi hasil kali panjang dua vektor tak nol. Nilai satu menandakan arah yang sama.",
+    "topic": "nlp/word-embeddings"
+  },
+  {
+    "term": "Kromosom",
+    "english": "Chromosome",
+    "definition": "Representasi kandidat solusi sebagai deretan gen yang dapat disilangkan atau dimutasi.",
+    "topic": "kecerdasan-komputasional/algoritma-genetika"
+  },
+  {
+    "term": "Laju belajar",
+    "english": "Learning rate",
+    "definition": "Pengali yang mengatur ukuran langkah pembaruan parameter berdasarkan gradien atau arah yang ditentukan pengoptimal.",
+    "topic": "ml-lanjut/optimizer"
+  },
+  {
+    "term": "Masker kausal",
+    "english": "Causal mask",
+    "definition": "Aturan yang membatasi akses suatu posisi agar tidak membaca token masa depan.",
+    "topic": "nlp/transformer"
+  },
+  {
+    "term": "Matriks kebingungan",
+    "english": "Confusion matrix",
+    "definition": "Tabel jumlah prediksi menurut pasangan kelas aktual dan kelas prediksi. Periksa orientasi baris dan kolom sebelum membaca angka.",
+    "topic": "ml/evaluasi-model"
+  },
+  {
+    "term": "Negatif palsu",
+    "english": "False negative (FN)",
+    "definition": "Kasus yang sebenarnya positif tetapi diprediksi negatif.",
+    "topic": "ml/precision-recall"
+  },
+  {
+    "term": "Peluang bersyarat",
+    "english": "Conditional probability",
+    "definition": "Peluang A setelah B diketahui terjadi. Untuk peluang B positif, bagi peluang irisan A dan B dengan peluang B.",
+    "topic": "ml/peluang"
+  },
+  {
+    "term": "Pencarian melebar",
+    "english": "Breadth-first search (BFS)",
+    "definition": "Menelusuri graf per tingkat kedalaman. Jalur dengan ruas tersedikit dapat berbeda dari jalur termurah.",
+    "topic": "kecerdasan-komputasional/pemodelan-pencarian"
+  },
+  {
+    "term": "Pencilan",
+    "english": "Outlier",
+    "definition": "Pengamatan yang jauh dari pola umum menurut ukuran tertentu. Periksa asalnya sebelum memutuskan untuk menghapusnya.",
+    "topic": "ml/statistika"
+  },
+  {
+    "term": "Pengayaan generasi dengan pencarian",
+    "english": "Retrieval-augmented generation (RAG)",
+    "definition": "Sistem mengambil dokumen untuk memberi konteks kepada model generatif. Periksa kembali apakah dokumen mendukung setiap klaim.",
+    "topic": "nlp/rag-berbukti"
+  },
+  {
+    "term": "Perolehan kembali",
+    "english": "Recall",
+    "definition": "Bagian dari seluruh kasus positif yang berhasil ditemukan. Pada klasifikasi biner, rumusnya TP dibagi jumlah TP dan FN jika penyebut positif.",
+    "topic": "ml/precision-recall"
+  },
+  {
+    "term": "Positif benar",
+    "english": "True positive (TP)",
+    "definition": "Kasus positif yang juga diprediksi positif.",
+    "topic": "ml/precision-recall"
+  },
+  {
+    "term": "Positif palsu",
+    "english": "False positive (FP)",
+    "definition": "Kasus negatif yang keliru diprediksi positif.",
+    "topic": "ml/precision-recall"
+  },
+  {
+    "term": "Presisi",
+    "english": "Precision",
+    "definition": "Bagian prediksi positif yang benar. Bagi TP dengan jumlah TP dan FP jika ada prediksi positif.",
+    "topic": "ml/precision-recall"
+  },
+  {
+    "term": "Propagasi balik",
+    "english": "Backpropagation",
+    "definition": "Perhitungan gradien dari keluaran menuju parameter terdahulu menggunakan aturan rantai.",
+    "topic": "ml-lanjut/backprop-visualizer"
+  },
+  {
+    "term": "Regularisasi",
+    "english": "Regularization",
+    "definition": "Teknik untuk mengendalikan kompleksitas model atau proses belajar, misalnya penalti bobot atau dropout.",
+    "topic": "ml-lanjut/regularization"
+  },
+  {
+    "term": "Residual",
+    "english": "Residual",
+    "definition": "Nilai aktual dikurangi prediksi. Residual positif berarti prediksi lebih rendah daripada nilai aktual.",
+    "topic": "ml/linear-regression"
+  },
+  {
+    "term": "Skor F1",
+    "english": "F1 score",
+    "definition": "Rata-rata harmonik presisi dan recall. Pada klasifikasi biner, gunakan 2TP dibagi jumlah 2TP, FP, dan FN ketika penyebut positif.",
+    "topic": "ml/precision-recall"
+  },
+  {
+    "term": "Subsekuens bersama terpanjang",
+    "english": "Longest common subsequence (LCS)",
+    "definition": "Urutan terpanjang yang muncul dalam kedua teks dengan urutan relatif sama. Token yang cocok boleh terpisah.",
+    "topic": "nlp/summarization"
+  },
+  {
+    "term": "Token",
+    "english": "Token",
+    "definition": "Unit yang diproses model teks. Satu kata dapat dipecah menjadi beberapa token menurut kosakata dan aturan tokenizer.",
+    "topic": "nlp/tokenisasi-indonesia"
+  },
+  {
+    "term": "Validasi silang",
+    "english": "Cross-validation",
+    "definition": "Prosedur yang mengulang pelatihan dan validasi pada beberapa pembagian data agar kinerja dapat dibandingkan.",
+    "topic": "ml/validasi-silang"
+  },
+  {
+    "term": "Varians",
+    "english": "Variance",
+    "definition": "Rata-rata kuadrat simpangan dari nilai harapan. Pada contoh empiris di sini, setiap prediksi diberi bobot sama.",
+    "topic": "ml/bias-varians"
+  }
+]

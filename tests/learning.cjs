@@ -132,3 +132,62 @@ for(const [slug,index,expected] of [['ner',2,'0.40000'],['summarization',1,'0.80
  assert(d.querySelector('#extra-experiment').textContent.includes(expected),slug);
  dom.window.close();
 }
+
+{
+ const {dom,d,w,errors}=load('glosarium');
+ const input=d.querySelector('#term-search');
+ for(const [value,n] of [['precision',1],['Gradien',null],['tidak-ada-istilah-ini',0],['',require('../scripts/glossary.json').length]]){
+  input.value=value;
+  input.dispatchEvent(new w.Event('input'));
+  const matches=d.querySelectorAll('#terms article:not([hidden])').length;
+  if(n===null)assert(matches>=1);else assert.equal(matches,n,value);
+ }
+ assert.deepEqual(errors,[]);
+ dom.window.close();
+}
+for(const suffix of ['', '/laboratorium']){
+ const {dom,d,w,errors}=load('nlp/rag-berbukti'+suffix);
+ const result=()=>d.getElementById('lab-result').textContent;
+ assert(result().includes('Recall@2 = 1 / 1'));
+ d.getElementById('lab-evidence').click();
+ assert(result().includes('Recall@2 = 0 / 1'));
+ const query=d.getElementById('lab-query');
+ query.value='Apa jenis teleskopnya?';
+ query.dispatchEvent(new w.Event('input'));
+ assert(result().includes('tidak dihitung'));
+ assert(!result().includes('Recall@2 ='));
+ d.getElementById('lab-reset').click();
+ assert(result().includes('Recall@2 = 1 / 1'));
+ assert.deepEqual(errors,[]);
+ dom.window.close();
+}
+{
+ const {dom,d,w}=load('ml-lanjut/kalibrasi/laboratorium','?tab=uji');
+ d.querySelector('input[name="concept-1"][value="true"]').click();
+ assert(d.getElementById('quiz-status').textContent.includes('1/8'));
+ const rows=w.KupasMath.optimize('gd',.1,20,2);
+ assert.deepEqual([...rows].map(row=>row[2]),[2,-2,2]);
+ dom.window.close();
+}
+
+// Every displayed ML chart and lab must report the same selected result.
+for (const [slug,{bounds:[lo,hi,start]}] of Object.entries(require('../scripts/ml_modules.json'))) {
+ const page=load(slug),lab=load(slug+'/laboratorium');
+ for (const x of [lo,start,hi]) {
+  for (const {d,w} of [page,lab]) {
+   const input=d.querySelector('#lab-variable');
+   input.value=x;
+   input.dispatchEvent(new w.Event('input'));
+  }
+  const selected=d=>[...d.querySelectorAll('#lab-result tbody tr')]
+   .find(row=>row.cells[0].textContent.includes('(pilihan)'));
+  const row=selected(page.d);
+  assert.equal(row.textContent,selected(lab.d).textContent,slug);
+  const labels=[...page.d.querySelectorAll('#lab-figure svg text.fig-strong[text-anchor=end]')];
+  assert(labels.length>0,slug);
+  assert.deepEqual(labels.map(e=>e.textContent),[...row.cells].slice(1).map(e=>e.textContent),slug);
+ }
+ page.dom.window.close();
+ lab.dom.window.close();
+}
+console.log('Glossary, calibration, retrieval, GD boundary and 34 chart/table pairs passed.');

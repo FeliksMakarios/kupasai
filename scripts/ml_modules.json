@@ -30,7 +30,7 @@
     ],
     "choices": [
       [
-        "Semua pengamatan bertambah dua. Apa yang berubah?",
+        "Semua pengamatan bertambah dua. Bagaimana rata-rata dan median berubah?",
         [
           "Kedua ukuran naik dua",
           "Hanya median naik",
@@ -65,7 +65,7 @@
       ],
       "cases": [
         [
-          "Ukuran yang paling stabil saat satu waktu melonjak?",
+          "Pada contoh lima waktu tunggu, ukuran mana yang tetap saat nilai terbesar naik?",
           [
             "Median",
             "Rata-rata"
@@ -434,7 +434,7 @@
       20,
       14
     ],
-    "concept": "Standardisasi menyatakan jarak dari rata-rata dalam satuan simpangan baku. Transformasi ini membantu membandingkan fitur yang memakai satuan berbeda.",
+    "concept": "Untuk simpangan baku positif, skor z adalah selisih bertanda dari rata-rata dibagi simpangan baku. Nilai di bawah rata-rata memiliki skor negatif. Transformasi ini membantu membandingkan fitur yang memakai satuan berbeda.",
     "task": "Misalkan rata-rata latih 10 dan simpangan bakunya 2. Hitung z = (x − 10)/2. Bandingkan dengan penskalaan min–maks menggunakan batas latih 0 dan 20.",
     "note": "Standardisasi tidak menjamin bentuk distribusi normal. Nilai di luar rentang latih juga dapat melewati batas skala min–maks.",
     "example": [
@@ -660,7 +660,7 @@
       ],
       "cases": [
         [
-          "Ukuran yang memberi penalti kuadrat sebelum dirata-ratakan?",
+          "Ukuran yang merata-ratakan kuadrat galat tanpa mengambil akar hasilnya?",
           [
             "MSE",
             "MAE"
@@ -908,7 +908,7 @@
           "120 ÷ 6"
         ],
         [
-          "Jumlah contoh latih per putaran pada pembagian tadi",
+          "Jumlah contoh latih tiap putaran K-Fold pada 120 contoh dan 6 lipatan sama besar",
           100,
           "120 − 20"
         ]
@@ -988,7 +988,7 @@
       "insight": "Bias mengukur pusat prediksi dan tidak membatasi penyebarannya.",
       "calculations": [
         [
-          "Bias kuadrat jika rata-rata prediksi 8 dan target 5",
+          "Bias kuadrat jika rata-rata prediksi 8 dan nilai fungsi target tanpa derau 5",
           9,
           "(8 − 5)²"
         ],
@@ -1085,7 +1085,7 @@
       ],
       "cases": [
         [
-          "Jarak untuk perjalanan terbatas pada kisi tanpa rintangan?",
+          "Jarak terpendek di kisi tanpa rintangan dengan langkah satuan hanya mendatar atau tegak?",
           [
             "Manhattan",
             "Garis lurus yang memotong blok"
@@ -1923,7 +1923,7 @@
       "insight": "Semua nilai sama dengan rata-ratanya sehingga setiap deviasi nol.",
       "calculations": [
         [
-          "Fitur lolos jika varians 1, 2, 3 dan ambang 1",
+          "Berapa fitur yang variansnya lebih besar dari 1 jika variansnya 1, 2, 3?",
           2,
           "Dua nilai lebih besar dari satu"
         ],
@@ -2368,7 +2368,7 @@
           "Skor validasi dipakai sebelum evaluasi uji."
         ],
         [
-          "Dua parameter masing-masing bertambah dua kali pilihan. Ukuran kisi menjadi berapa kali?",
+          "Jumlah pilihan untuk masing-masing dari dua parameter digandakan. Ukuran kisi menjadi berapa kali?",
           [
             "Empat",
             "Dua"
@@ -2476,7 +2476,7 @@
     ],
     "concept": "Model terkalibrasi menghasilkan peluang yang sesuai dengan frekuensi kejadian pada kelompok prediksi serupa. Akurasi klasifikasi saja tidak mengukur kesesuaian itu.",
     "task": "Seratus kasus masing-masing diberi peluang 0,8. Ubah jumlah kejadian positif dan hitung selisih absolut antara frekuensi aktual dan prediksi dalam poin persentase.",
-    "note": "Satu kelompok skor belum cukup untuk menyimpulkan kalibrasi keseluruhan. Periksa kelompok lain pada data yang tidak dipakai melatih model.",
+    "note": "Selisih nol pada satu kelompok skor belum cukup untuk menyimpulkan kalibrasi keseluruhan. Periksa kelompok lain pada data yang tidak dipakai melatih model.",
     "example": [
       "Jika hanya 50 kejadian positif, apa maknanya?",
       "Prediksi 80% melebihi frekuensi 50% sebesar 30 poin persentase. Pada kelompok ini model terlalu yakin terhadap kelas positif."
@@ -2488,9 +2488,9 @@
         "Maknanya diuji melalui frekuensi pada banyak kasus serupa."
       ],
       [
-        "Model dapat terkalibrasi di satu kelompok dan meleset di kelompok lain.",
-        false,
-        "Frekuensi perlu diperiksa pada beberapa rentang peluang."
+        "Frekuensi positif dapat cocok dengan prediksi pada satu kelompok skor dan meleset pada kelompok lain.",
+        true,
+        "Misalnya 80 dari 100 kasus berskor 0,8 positif, tetapi hanya 10 dari 100 kasus berskor 0,3 positif. Periksa beberapa kelompok dan ukuran sampelnya."
       ]
     ],
     "choices": [
