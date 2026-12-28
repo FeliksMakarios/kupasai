@@ -19,3 +19,19 @@ Untuk setiap topik, pengujian membandingkan dua kunci angka dengan hitungan terp
 ## Batas antarbahasan
 
 Pembagian data, validasi silang, dan validasi waktu menjawab pertanyaan berbeda tentang pemisahan akhir, variasi skor, dan urutan waktu. Autograd melengkapi penelusuran manual pada backpropagation. Peringkasan mengukur kecocokan dengan acuan, sementara evaluasi generatif juga menguji dukungan sumber. Untuk materi baru, periksa dahulu apakah tujuan belajar berbeda dan apakah contoh baru lebih cocok sebagai panel di topik yang ada.
+
+## Fase 6B · Pemeriksaan lanjutan
+
+Katalog kini memuat 112 URL unik dan 169 penempatan rujukan. Setiap pengantar memiliki sitasi lokal bernomor sesuai urutan daftar pustaka topiknya. Sumber tambahan membahas komputasi numerik, WordPiece, NMS, dan recall penelusuran dokumen. Glosarium berisi 50 padanan istilah Indonesia–Inggris dan definisi ringkas yang terhubung dengan materi.
+
+### Perubahan hasil pemeriksaan
+
+- **Kalibrasi.** Kunci pernyataan kedua dibetulkan menjadi benar. Pada dua kelompok dengan prediksi 0,8 dan 0,3, frekuensi positif empiris dapat mencapai 0,8 dan 0,1. Kecocokan pada kelompok pertama saja belum cukup untuk menyimpulkan kalibrasi model. Lihat [diagram reliabilitas](https://scikit-learn.org/stable/modules/calibration.html).
+- **Pencarian dan generasi.** [Recall penelusuran](https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html) membutuhkan himpunan dokumen relevan per pertanyaan. Demo memakai korpus lengkap sebagai acuan, sekalipun dokumen A disembunyikan. Pertanyaan baru tanpa anotasi tidak diberi angka. Untuk alpha-beta, pemangkasan bergantung pada urutan dan tidak selalu mengurangi evaluasi daun.
+- **Optimisasi.** Untuk k ≥ 1, konvergensi dari setiap titik awal pada kuadratik demo memerlukan 0 < α < 2/k. Pada k = 20 dan α = 0,1, komponen kedua berganti tanda tanpa mengecil. Kenaikan sesaat pada grafik saja belum membuktikan divergensi. Lihat [komputasi numerik](https://www.deeplearningbook.org/contents/numerical.html).
+- **Jaringan saraf.** Dropout saat evaluasi meneruskan nilai nol. Hasil tanpa perubahan bobot untuk masukan nol dibatasi pada SGD biasa tanpa momentum dan penalti. NMS membandingkan kandidat dengan kotak yang dipertahankan pada putaran tersebut, memakai [batas IoU yang ketat](https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html).
+- **Bahasa.** Aturan penggantian seluruh kata dengan [UNK] berlaku pada [WordPiece yang dicontohkan](https://huggingface.co/docs/course/en/chapter6/6). Tanda petik membedakan kata “tidak” sebagai objek yang dihapus dari negasi dalam instruksi.
+
+### Batas verifikasi
+
+Dari 584 butir, 31 pertanyaan, pilihan atau pembahasan diperbarui. Tes mengirim setiap kunci melalui formulir dan membandingkan 146 hasil numerik dengan perhitungan terpisah. Perbandingan grafik dengan tabel mencakup 34 modul pada nilai minimum, awal, dan maksimum. Kesesuaian dua tampilan yang memakai model yang sama tidak menjamin kebenaran model. Pemeriksaan sitasi menjamin keterhubungan teknis. Pencocokan setiap klaim dengan halaman sumber, telaah independen seluruh pengecoh, dan verifikasi setiap animasi masih terbuka.

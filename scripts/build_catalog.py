@@ -4,7 +4,8 @@ from html import escape, unescape
 import json, re
 from lessons import LESSONS
 from introductions import introduce
-from academic import PLAN, objectives, reading_list, references, validate
+from glossary import render as render_glossary
+from academic import PLAN, citations, objectives, reading_list, references, validate
 from foundations import PRACTICE
 from new_lessons import NEW, MODULES
 from quizzes import CHECKS, CHOICES
@@ -72,6 +73,14 @@ def shell(title,description,content,head_extra='',body_extra='',rel=''):
 {footer(rel)}
 {body_extra}<script src="/assets/js/theme.js"></script></body></html>\n'''
 
+glossary = ROOT / 'glosarium'
+glossary.mkdir(exist_ok=True)
+(glossary / 'index.html').write_text(shell(
+    'Glosarium AI dan Data Science',
+    'Cari istilah AI dan Data Science dalam bahasa Indonesia dan Inggris, baca definisinya, lalu jelajahi materi terkait.',
+    render_glossary(titles), body_extra='<script src="/assets/js/glossary.js" defer></script>',
+    rel='glosarium'))
+
 for d in items:
     slug=d['slug'];p=ROOT/slug/'index.html';s=p.read_text()
     for block in ['learning-aid','catalog','lesson-links']:s=strip_block(s,block)
@@ -83,7 +92,7 @@ for d in items:
     if count != 1:
         raise ValueError(f'{slug}: diperlukan satu blok tujuan belajar')
     links=f'''<!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/{slug}/laboratorium/">Ke Laboratorium Pendamping →</a>{utilities()}{reading_list(slug)}</section><!-- lesson-links:end -->'''
-    s=s.replace('</main>',links+'\n</main>');p.write_text(introduce(s,slug))
+    s=s.replace('</main>',links+'\n</main>');p.write_text(introduce(s,slug,citations(slug)))
     siblings=[x for x in items if x['field']==d['field']];i=siblings.index(d)
     sequence=' '.join(f'<a href="/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))
     guide=learning_aid(slug)

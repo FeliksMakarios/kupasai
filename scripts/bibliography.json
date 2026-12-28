@@ -106,5 +106,9 @@
   "https://www.deeplearningbook.org/contents/rnn.html": "Goodfellow, Bengio & Courville · Deep Learning, bab 10, Sequence Modeling",
   "https://www.glennshafer.com/assets/downloads/articles/article48.pdf": "Shafer · Dempster-Shafer Theory (PDF)",
   "https://www.openintro.org/book/os/": "Diez, Çetinkaya-Rundel & Barr · OpenIntro Statistics",
-  "https://www.statlearning.com/": "James dkk. · An Introduction to Statistical Learning"
+  "https://www.statlearning.com/": "James dkk. · An Introduction to Statistical Learning",
+  "https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html": "TorchMetrics · Retrieval Recall",
+  "https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html": "Torchvision · Non-maximum suppression",
+  "https://huggingface.co/docs/course/en/chapter6/6": "Hugging Face · WordPiece tokenization",
+  "https://www.deeplearningbook.org/contents/numerical.html": "Goodfellow, Bengio & Courville · Deep Learning, bab 4, Numerical Computation"
 }

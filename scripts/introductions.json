@@ -132,7 +132,7 @@
     ],
     "minimax": [
       "Menimbang balasan lawan",
-      "Minimax menilai langkah dengan menganggap kedua pemain memilih hasil terbaik bagi dirinya dalam permainan jumlah nol. Nilai daun diteruskan ke atas secara bergantian melalui operasi maksimum dan minimum. Alpha-beta melewati cabang yang tak lagi dapat mengubah keputusan akhir. Urutan pemeriksaan memengaruhi banyaknya pekerjaan yang dihemat.",
+      "Minimax menilai langkah dengan menganggap kedua pemain memilih hasil terbaik bagi dirinya dalam permainan jumlah nol. Nilai daun diteruskan ke atas secara bergantian melalui operasi maksimum dan minimum. Alpha-beta melewati cabang yang tak lagi dapat mengubah keputusan akhir. Urutan pemeriksaan memengaruhi banyaknya pekerjaan yang dihemat. Dalam urutan terburuk, alpha-beta dapat mengevaluasi semua daun seperti minimax biasa.",
       "https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html"
     ]
   },
@@ -358,8 +358,9 @@
   "ml-lanjut/optimizer": {
     "single": [
       "Menyesuaikan langkah tiap parameter",
-      "Pada gradient descent biasa, satu laju belajar mengalikan setiap komponen gradien. Fitur dengan skala berbeda dapat menghasilkan gradien yang sangat berbeda pula. Adam menyimpan rata-rata bergerak gradien dan kuadratnya untuk menyesuaikan langkah tiap parameter. Bandingkan lintasan menuju minimum sambil menjaga titik awal tetap sama.",
-      "https://arxiv.org/abs/1412.6980"
+      "Pada gradient descent biasa, satu laju belajar mengalikan setiap komponen gradien. Fitur dengan skala berbeda dapat menghasilkan gradien yang sangat berbeda pula. Adam menyimpan rata-rata bergerak gradien dan kuadratnya untuk menyesuaikan langkah tiap parameter. Bandingkan lintasan menuju minimum sambil menjaga titik awal tetap sama. Untuk L = (w₁² + kw₂²)/2 dengan k ≥ 1, gradiennya (w₁, kw₂). Satu langkah biasa mengalikan tiap komponen dengan 1 − α dan 1 − αk. Agar keduanya menyusut dari sembarang titik awal, diperlukan 0 < α < 2/k. Batas ini tidak langsung berlaku untuk Adam atau momentum.",
+      "https://arxiv.org/abs/1412.6980",
+      "https://www.deeplearningbook.org/contents/numerical.html"
     ]
   },
   "ml-lanjut/regularization": {
@@ -375,8 +376,9 @@
     ],
     "dropout": [
       "Menonaktifkan sebagian unit saat latihan",
-      "Dropout mengacak unit yang keluarannya dibuat nol pada setiap langkah pelatihan. Jaringan kemudian harus belajar meski sebagian jalur tidak tersedia. Pada inverted dropout, aktivasi yang bertahan diperbesar saat latihan agar nilai harapannya tetap. Saat evaluasi, pengacakan ini dimatikan sehingga prediksi menggunakan seluruh jalur.",
-      "https://www.deeplearningbook.org/contents/regularization.html"
+      "Dropout mengacak unit yang keluarannya dibuat nol pada setiap langkah pelatihan. Jaringan kemudian harus belajar meski sebagian jalur tidak tersedia. Pada inverted dropout, aktivasi yang bertahan diperbesar saat latihan agar nilai harapannya tetap. Saat evaluasi, pengacakan ini dimatikan sehingga prediksi menggunakan seluruh jalur. Untuk peluang p < 1, nilai yang bertahan dikalikan 1/(1 − p). Saat evaluasi, lapisan ini meneruskan masukan apa adanya, termasuk nilai nol.",
+      "https://www.deeplearningbook.org/contents/regularization.html",
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.Dropout.html"
     ]
   },
   "ml-lanjut/cnn-basics": {
@@ -399,8 +401,9 @@
     ],
     "nms": [
       "Menghapus deteksi berulang",
-      "Detektor dapat mengusulkan beberapa kotak untuk objek yang sama. Non-maximum suppression memilih kotak berskor tertinggi lalu menyingkirkan kandidat yang bertumpang tindih melebihi ambang dengannya dalam kelompok yang dibandingkan. Proses diulang pada kandidat tersisa. Ambang terlalu rendah dapat ikut menghapus objek berbeda yang letaknya berdekatan.",
-      "https://arxiv.org/abs/1506.02640"
+      "Detektor dapat mengusulkan beberapa kotak untuk objek yang sama. Non-maximum suppression memilih kotak berskor tertinggi lalu menyingkirkan kandidat yang bertumpang tindih melebihi ambang dengannya dalam kelompok yang dibandingkan. Proses diulang pada kandidat tersisa. Ambang terlalu rendah dapat ikut menghapus objek berbeda yang letaknya berdekatan. Pada aturan ketat ini, kotak dengan IoU persis sama dengan ambang tetap dipertimbangkan.",
+      "https://arxiv.org/abs/1506.02640",
+      "https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html"
     ],
     "yolo": [
       "Menaksir lokasi dari kotak acuan",
@@ -474,8 +477,9 @@
   "nlp/tokenisasi-indonesia": {
     "single": [
       "Mengapa satu kata bisa menjadi beberapa token",
-      "Tokenizer membagi teks menjadi unit yang dikenal model. Imbuhan bahasa Indonesia dapat membuat satu kata terpecah menjadi beberapa bagian yang tidak selalu mengikuti batas morfem. BPE, WordPiece, dan Unigram memakai cara berbeda untuk menentukan potongan. Bandingkan kata dasar dengan bentuk berimbuhan dan ingat bahwa kosakata kecil di sini hanya contoh.",
-      "https://huggingface.co/docs/transformers/tokenizer_summary"
+      "Tokenizer membagi teks menjadi unit yang dikenal model. Imbuhan bahasa Indonesia dapat membuat satu kata terpecah menjadi beberapa bagian yang tidak selalu mengikuti batas morfem. BPE, WordPiece, dan Unigram memakai cara berbeda untuk menentukan potongan. Bandingkan kata dasar dengan bentuk berimbuhan dan ingat bahwa kosakata kecil di sini hanya contoh. Pada WordPiece dalam contoh ini, satu bagian yang gagal dicocokkan membuat seluruh kata menjadi [UNK]. BPE dalam demo masih dapat mempertahankan karakter yang belum digabung.",
+      "https://huggingface.co/docs/transformers/tokenizer_summary",
+      "https://huggingface.co/docs/course/en/chapter6/6"
     ]
   },
   "nlp/word-embeddings": {
@@ -552,8 +556,9 @@
   "nlp/rag-berbukti": {
     "single": [
       "Memisahkan pencarian dari jawaban",
-      "Retrieval mengambil potongan dokumen yang dianggap sesuai dengan pertanyaan. Dalam RAG, model generatif menggunakan potongan tersebut sebagai konteks untuk menyusun jawaban. Simulasi ini memakai tumpang tindih kata dan mengutip sumber secara langsung agar alur bukti mudah diperiksa. Hilangkan dokumen pendukung dan amati kapan sistem sebaiknya menahan jawaban.",
-      "https://arxiv.org/abs/2005.11401"
+      "Retrieval mengambil potongan dokumen yang dianggap sesuai dengan pertanyaan. Dalam RAG, model generatif menggunakan potongan tersebut sebagai konteks untuk menyusun jawaban. Simulasi ini memakai tumpang tindih kata dan mengutip sumber secara langsung agar alur bukti mudah diperiksa. Hilangkan dokumen pendukung dan amati kapan sistem sebaiknya menahan jawaban. Recall@k adalah banyaknya dokumen relevan yang masuk dalam k hasil teratas dibagi jumlah seluruh dokumen relevan untuk pertanyaan itu. Jika tiga dokumen relevan dan hanya dua yang ditemukan, nilainya 2/3. Tanpa anotasi relevansi, demo tidak dapat menghitung ukuran ini.",
+      "https://arxiv.org/abs/2005.11401",
+      "https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html"
     ]
   },
   "nlp/evaluasi-generatif": {

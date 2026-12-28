@@ -9,7 +9,7 @@
         "(4 + 8) ÷ 2"
       ],
       [
-        "Rata-rata data yang sama jika nilai kosong diisi nol",
+        "Rata-rata [4, kosong, 8] jika nilai kosong diisi nol",
         4,
         "12 ÷ 3"
       ]
@@ -1109,7 +1109,7 @@
         "Algoritma dan kosakata dapat berbeda."
       ],
       [
-        "Apa risiko menghapus kata tidak dari tidak enak?",
+        "Apa risiko menghapus “tidak” dari frasa “tidak enak”?",
         [
           "Makna dapat berbalik",
           "Tidak ada perubahan"

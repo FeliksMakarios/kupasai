@@ -155,3 +155,15 @@ main > .concept-intro {width:min(88ch,90%); margin:1.5rem auto}
 .reading-list ol { padding-inline-start:1.45rem; line-height:1.55 }
 .reading-list li { margin-block:.85rem; padding-inline-start:.25rem }
 .reading-list small { display:block; color:var(--text-secondary); margin-top:.2rem; overflow-wrap:anywhere }
+
+.concept-intro .citation { font-size:.88em; font-weight:600; white-space:nowrap; padding-inline:.15rem }
+.reading-list li { scroll-margin-top:6rem }
+.reading-list li:target { outline:2px solid var(--accent); outline-offset:.25rem; border-radius:.15rem }
+.glossary { max-width:880px }
+.glossary article { padding:1.3rem 0; border-bottom:1px solid var(--border); overflow-wrap:anywhere }
+.glossary h2 { font-size:1.2rem }
+.glossary article p { margin:.35rem 0 .6rem }
+.glossary [lang=en], #term-count { color:var(--text-secondary) }
+.glossary a,.concept-intro .citation { color:var(--accent); text-decoration:underline }
+#glossary-search { margin-top:1.4rem }
+#term-search { display:block; width:100%; padding:.75rem; font:inherit; margin:.45rem 0; color:inherit; background:var(--bg-primary); border:1px solid var(--text-secondary); border-radius:6px }
