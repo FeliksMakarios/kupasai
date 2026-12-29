@@ -24,7 +24,7 @@ items=[]
 for slug,d in LESSONS.items():
     page=(ROOT/slug/'index.html').read_text()
     title=unescape(re.sub('<[^>]+>','',re.search(r'<h1[^>]*>([\s\S]*?)</h1>',page)[1])).strip()
-    items.append(dict(slug=slug,title=title,prerequisite=d[0],minutes=d[1],provenance=d[2],limits=d[3],source=d[6],field=areas[slug],level=('Dasar' if areas[slug]=='ml' or slug in ['nlp/tokenisasi-indonesia','kecerdasan-komputasional/pemodelan-pencarian'] else 'Lanjut' if slug.split('/')[-1] in ['transformer','self-attention','rag-berbukti','evaluasi-generatif','object-detection','lstm-attention'] else 'Menengah'),description=DESCRIPTIONS[slug]))
+    items.append(dict(slug=slug,title=title,prerequisite=d[0],minutes=d[1],provenance=d[2],limits=d[3],source=d[6],field=areas[slug],level=('Dasar' if areas[slug]=='ml' or slug in ['nlp/tokenisasi-indonesia','nlp/normalisasi','nlp/bag-of-words','nlp/bigram','kecerdasan-komputasional/pemodelan-pencarian'] else 'Lanjut' if slug.split('/')[-1] in ['masker-kausal','masking','beam-search','top-p','top-k','temperatur','transformer','self-attention','rag-berbukti','evaluasi-generatif','object-detection','lstm-attention'] else 'Menengah'),description=DESCRIPTIONS[slug]))
 items.sort(key=lambda d:order.index(d['slug']))
 def rotate(question,options,explanation):
     shift=sum(map(ord,question))%len(options)

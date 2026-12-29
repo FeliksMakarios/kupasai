@@ -171,13 +171,47 @@
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/validasi-waktu/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/autograd/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/autograd/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/bag-of-words/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/bag-of-words/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/beam-search/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/beam-search/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/bigram/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/bigram/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/bleu-unigram/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/bleu-unigram/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/bpe/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/bpe/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/dependensi/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/dependensi/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/evaluasi-generatif/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/evaluasi-generatif/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/evaluasi-indonlu/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/evaluasi-indonlu/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/jarak-edit/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/jarak-edit/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/kelas-kata/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/kelas-kata/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/kosinus-teks/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/kosinus-teks/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/laplace/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/laplace/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/lstm-attention/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/lstm-attention/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/masker-kausal/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/masker-kausal/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/masking/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/masking/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/mrr/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/mrr/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/ner/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/ner/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/normalisasi/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/normalisasi/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/perpleksitas/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/perpleksitas/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/potongan-rag/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/potongan-rag/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/question-answering/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/question-answering/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/rag-berbukti/</loc><lastmod>2026-12-29</lastmod></url>
@@ -186,12 +220,22 @@
   <url><loc>https://naturalis-lingua.github.io/nlp/rnn/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/self-attention/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/self-attention/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/sentimen-indonesia/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/sentimen-indonesia/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/summarization/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/summarization/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/temperatur/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/temperatur/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/text-classification/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/text-classification/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/tf-idf/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/tf-idf/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/tokenisasi-indonesia/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/tokenisasi-indonesia/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/top-k/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/top-k/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/top-p/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/top-p/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/transformer/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/transformer/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/word-embeddings/</loc><lastmod>2026-12-29</lastmod></url>

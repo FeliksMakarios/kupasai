@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluasi Klasifikasi Teks Indonesia — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/nlp/evaluasi-indonlu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Evaluasi Klasifikasi Teks Indonesia — Naturalis Lingua">
+  <meta property="og:description" content="Dalam klasifikasi teks dengan kelas timpang, akurasi dapat menyamarkan kegagalan pada kelas kecil.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/nlp/evaluasi-indonlu/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-nlp-evaluasi-indonlu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Evaluasi Klasifikasi Teks Indonesia — Naturalis Lingua">
+  <meta name="twitter:description" content="Dalam klasifikasi teks dengan kelas timpang, akurasi dapat menyamarkan kegagalan pada kelas kecil.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-nlp-evaluasi-indonlu.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Evaluasi Klasifikasi Teks Indonesia — Naturalis Lingua", "description": "Dalam klasifikasi teks dengan kelas timpang, akurasi dapat menyamarkan kegagalan pada kelas kecil.", "url": "https://naturalis-lingua.github.io/nlp/evaluasi-indonlu/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://aclanthology.org/2020.aacl-main.85/", "https://web.stanford.edu/~jurafsky/slp3/"], "teaches": "Mengidentifikasi kinerja kelas minoritas yang tersembunyi di balik akurasi agregat."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Dalam klasifikasi teks dengan kelas timpang, akurasi dapat menyamarkan kegagalan pada kelas kecil.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="nlp/evaluasi-indonlu"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/nlp/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Evaluasi Klasifikasi Teks Indonesia</h1>
+    <p class="page-subtitle">Gunakan 90 pujian dan 10 keluhan. Model mengenali 81 pujian dengan benar. Ubah banyak keluhan yang dikenali dan bandingkan akurasi dengan rerata recall kedua kelas.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Mengidentifikasi kinerja kelas minoritas yang tersembunyi di balik akurasi agregat.<br><strong>Bekal awal</strong> · <a href="/nlp/sentimen-indonesia/">Sentimen Indonesia dan Lingkup Negasi</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Evaluasi Klasifikasi Teks Indonesia</h2><p>Dalam klasifikasi teks dengan kelas timpang, akurasi dapat menyamarkan kegagalan pada kelas kecil. Recall mengukur bagian contoh suatu kelas yang berhasil dikenali. Rerata recall per kelas memberi kedua kelas bobot sama. <a class="citation" href="#ref-1" aria-label="Referensi 1, Wilie dkk. · IndoNLU">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, Jurafsky &amp; Martin · Speech and Language Processing, draf edisi 3">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Bagaimana akurasi tetap 81 persen tanpa satu pun keluhan benar?</p><details><summary>Lihat pembahasan</summary><p>Semua prediksi benar berasal dari pujian.</p></details></div><details class="foundation"><summary>Bekal matematika · Rata-rata</summary><p>Jumlahkan semua nilai yang disertakan, lalu bagi dengan banyaknya nilai itu. Untuk 2, 4, dan 9, rata-ratanya 15 ÷ 3 = 5. Jika 9 muncul dua kali, rata-ratanya menjadi 24 ÷ 4 = 6. Periksa apa yang dihitung sebagai satu pengamatan.</p><p><strong>Kaitan dengan topik ini</strong> — Dua persentase kelas dirata-ratakan tanpa pembobotan ukuran.</p><a href="/fondasi/#varians">Coba latihan fondasi</a> · <a href="https://www.openintro.org/book/os/">Bacaan tentang rata-rata</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="evaluasi-indonlu"><h2>Coba dan bandingkan</h2><label for="lab-variable">Keluhan yang terdeteksi</label><output for="lab-variable" id="lab-current">4</output><input type="range" id="lab-variable" min="0" max="10" value="4" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Data sintetis ini tidak melaporkan skor IndoNLU. Rerata recall berbeda dari macro-F1 yang juga memperhitungkan presisi.</p></div>
+</div>
+</div><script src="/assets/js/nlp-series.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/nlp/evaluasi-indonlu/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-29">29 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://aclanthology.org/2020.aacl-main.85/" target="_blank" rel="noopener">Wilie dkk. · IndoNLU</a><small>Tugas klasifikasi bahasa Indonesia, data dan evaluasi per tugas</small><small>Cara kerja Evaluasi Klasifikasi Teks Indonesia</small></li><li id="ref-2"><a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Jurafsky &amp; Martin · Speech and Language Processing, draf edisi 3</a><small>Bab 4 · Evaluasi Klasifikasi Teks Indonesia</small><small>Cara kerja Evaluasi Klasifikasi Teks Indonesia</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

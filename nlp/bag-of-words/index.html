@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bag of Words dan Kosakata — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/nlp/bag-of-words/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Bag of Words dan Kosakata — Naturalis Lingua">
+  <meta property="og:description" content="Bag of Words menyajikan dokumen sebagai vektor hitungan kata. Posisi vektor mengikuti kosakata tetap dan setiap kemunculan menambah satu hitungan.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/nlp/bag-of-words/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-nlp-bag-of-words.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bag of Words dan Kosakata — Naturalis Lingua">
+  <meta name="twitter:description" content="Bag of Words menyajikan dokumen sebagai vektor hitungan kata. Posisi vektor mengikuti kosakata tetap dan setiap kemunculan menambah satu hitungan.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-nlp-bag-of-words.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bag of Words dan Kosakata — Naturalis Lingua", "description": "Bag of Words menyajikan dokumen sebagai vektor hitungan kata. Posisi vektor mengikuti kosakata tetap dan setiap kemunculan menambah satu hitungan.", "url": "https://naturalis-lingua.github.io/nlp/bag-of-words/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://scikit-learn.org/stable/modules/feature_extraction.html", "https://web.stanford.edu/~jurafsky/slp3/"], "teaches": "Membentuk vektor frekuensi dengan urutan kosakata yang konsisten."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Bag of Words menyajikan dokumen sebagai vektor hitungan kata. Posisi vektor mengikuti kosakata tetap dan setiap kemunculan menambah satu hitungan.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Dasar · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="nlp/bag-of-words"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/nlp/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Bag of Words dan Kosakata</h1>
+    <p class="page-subtitle">Baca bertahap “saya suka buku saya suka puisi”. Bandingkan frekuensi saya, suka dan buku. Periksa pula hitungan puisi pada rincian.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Membentuk vektor frekuensi dengan urutan kosakata yang konsisten.<br><strong>Bekal awal</strong> · <a href="/nlp/normalisasi/">Normalisasi Teks Indonesia</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Bag of Words dan Kosakata</h2><p>Bag of Words menyajikan dokumen sebagai vektor hitungan kata. Posisi vektor mengikuti kosakata tetap dan setiap kemunculan menambah satu hitungan. Dua kalimat dengan kata sama dalam urutan berbeda bisa menghasilkan vektor yang identik. <a class="citation" href="#ref-1" aria-label="Referensi 1, scikit-learn · Feature extraction">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, Jurafsky &amp; Martin · Speech and Language Processing, draf edisi 3">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Mengapa kolom puisi mula-mula nol?</p><details><summary>Lihat pembahasan</summary><p>Kata itu baru muncul di posisi keenam.</p></details></div><details class="foundation"><summary>Bekal matematika · Hasil kali titik</summary><p>Vektor menyimpan deretan angka dalam urutan tertentu. Kalikan komponen yang berpasangan, lalu jumlahkan hasilnya. Untuk (2, −1) dan (3, 4), hasilnya 2 × 3 − 1 × 4 = 2. Kontribusi negatif dapat mengurangi total walaupun komponen lain besar.</p><p><strong>Kaitan dengan topik ini</strong> — Satu dimensi disediakan untuk setiap jenis kata.</p><a href="/fondasi/#produk-titik">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/linear_algebra.html">Bacaan tentang hasil kali titik</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="bag-of-words"><h2>Coba dan bandingkan</h2><label for="lab-variable">Token yang dibaca</label><output for="lab-variable" id="lab-current">4</output><input type="range" id="lab-variable" min="1" max="6" value="4" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Pemisahan mengikuti spasi dan tidak ada kata di luar kosakata. Urutan dan peran sintaksis hilang.</p></div>
+</div>
+</div><script src="/assets/js/nlp-series.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/nlp/bag-of-words/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-29">29 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://scikit-learn.org/stable/modules/feature_extraction.html" target="_blank" rel="noopener">scikit-learn · Feature extraction</a><small>Text feature extraction, CountVectorizer dan variasi TF-IDF</small><small>Cara kerja Bag of Words dan Kosakata</small></li><li id="ref-2"><a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Jurafsky &amp; Martin · Speech and Language Processing, draf edisi 3</a><small>Bab 4 · Bag of Words dan Kosakata</small><small>Cara kerja Bag of Words dan Kosakata</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

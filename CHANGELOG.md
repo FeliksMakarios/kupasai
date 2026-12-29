@@ -1,3 +1,9 @@
+## Fase 8E
+
+- Perluas jalur NLP menjadi 30 topik dari tokenisasi sampai evaluasi generatif.
+- Tambahkan 22 eksperimen, laboratorium dan 176 soal. Tampilkan proses penggabungan subkata, jarak edit, masker kausal, seleksi kandidat dan pemotongan dokumen.
+- Uji perhitungan di semua posisi penggeser NLP serta perpindahan ambang top-p di peramban.
+
 ## Fase 13A dan 8D
 
 - Satukan validasi modul, pembangunan halaman dan pengujian kesesuaian materi dengan laboratorium.

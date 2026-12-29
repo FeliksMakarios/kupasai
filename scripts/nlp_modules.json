@@ -1,0 +1,1938 @@
+{
+  "nlp/normalisasi": {
+    "title": "Normalisasi Teks Indonesia",
+    "prereq": "Tokenisasi Bahasa Indonesia",
+    "source": "https://aclanthology.org/2020.aacl-main.85/",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      4,
+      2
+    ],
+    "label": "Jumlah aturan aktif",
+    "concept": "Normalisasi menyatukan variasi penulisan agar mesin dapat mengenali bentuk yang berkaitan. Dalam pesan “Aku gak bisa ke Solo nih”, kapital pada Solo memberi petunjuk nama tempat. Menyederhanakan semua bentuk sekaligus dapat menghilangkan petunjuk itu.",
+    "task": "Terapkan berurutan penggantian gak menjadi tidak, penghapusan nih, pengubahan ke huruf kecil dan penghapusan tidak. Hitung token tersisa dan penanda negasi eksplisit.",
+    "note": "Aturan terakhir sengaja merusak makna untuk menunjukkan risiko. Contoh buatan ini tidak meniru prosedur praproses IndoNLU.",
+    "example": [
+      "Mengapa simpan teks asli?",
+      "Anda dapat memeriksa apakah Solo merujuk pada kota."
+    ],
+    "checks": [
+      [
+        "Menghapus tidak dapat membalikkan maksud.",
+        true,
+        "“Tidak bisa” dan “bisa” menyatakan kemampuan yang berbeda."
+      ],
+      [
+        "Semua partikel boleh dibuang untuk setiap tugas.",
+        false,
+        "Partikel bisa menandai gaya atau sikap."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa pengganti gak di sini?",
+        [
+          "tidak",
+          "sudah",
+          "ingin"
+        ],
+        "Keduanya menandai negasi."
+      ],
+      [
+        "Apa yang berubah pada Solo di tahap ketiga?",
+        [
+          "Kapitalisasi",
+          "Jumlah huruf",
+          "Urutan kata"
+        ],
+        "Huruf S menjadi kecil."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "“Tidak bisa” dan “bisa” menyatakan kemampuan yang berbeda.",
+      "calculations": [
+        [
+          "Berapa token awal jika dipisah spasi?",
+          6,
+          "Aku, gak, bisa, ke, Solo, nih."
+        ],
+        [
+          "Berapa token setelah keempat aturan?",
+          4,
+          "Dua penghapusan mengurangi panjang."
+        ]
+      ],
+      "cases": [
+        [
+          "Analisis sentimen “gak bagus” perlu mempertahankan apa?",
+          [
+            "Negasi",
+            "Hanya bagus"
+          ],
+          "Negasi mengubah arah penilaian."
+        ],
+        [
+          "Untuk pengenalan nama kota, apa yang disimpan?",
+          [
+            "Kapital asli",
+            "Hanya teks kecil"
+          ],
+          "Kapital dapat membantu mengenali nama."
+        ]
+      ],
+      "experiment": "Terapkan berurutan penggantian gak menjadi tidak, penghapusan nih, pengubahan ke huruf kecil dan penghapusan tidak. Hitung token tersisa dan penanda negasi eksplisit."
+    }
+  },
+  "nlp/jarak-edit": {
+    "title": "Jarak Edit Levenshtein",
+    "prereq": "Normalisasi Teks Indonesia",
+    "source": "https://www.nltk.org/api/nltk.metrics.distance.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      4,
+      3
+    ],
+    "label": "Panjang awalan buku",
+    "concept": "Jarak Levenshtein menghitung biaya minimum untuk mengubah satu string menjadi string lain. Penyisipan, penghapusan dan penggantian masing-masing berbiaya satu. Setiap sel tabel menyimpan solusi untuk dua awalan sehingga perhitungan sebelumnya bisa dipakai kembali.",
+    "task": "Bandingkan kata baku dengan awalan kata buku. Isi baris baru dengan biaya terkecil dari kiri tambah satu, atas tambah satu atau diagonal tambah biaya penggantian. Huruf sama berbiaya nol.",
+    "note": "Jarak karakter tidak menilai kesamaan makna. Baku dan buku sama-sama kata yang sah.",
+    "example": [
+      "Mengapa baku dekat dengan buku?",
+      "Hanya vokal kedua yang diganti."
+    ],
+    "checks": [
+      [
+        "Menukar dua huruf bersebelahan selalu satu operasi.",
+        false,
+        "Transposisi tidak termasuk tiga operasi di sini."
+      ],
+      [
+        "Jarak dua string identik nol.",
+        true,
+        "Semua langkah diagonal dapat mengikuti huruf yang sama."
+      ]
+    ],
+    "choices": [
+      [
+        "Dari string kosong ke kata, operasi apa diperlukan?",
+        [
+          "Sisip",
+          "Hapus",
+          "Ganti"
+        ],
+        "Belum ada huruf untuk diganti."
+      ],
+      [
+        "Apa arti nilai sel paling kanan bawah?",
+        [
+          "Jarak kedua string",
+          "Jumlah vokal",
+          "Jumlah kata"
+        ],
+        "Sel itu memakai dua awalan lengkap."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Semua langkah diagonal dapat mengikuti huruf yang sama.",
+      "calculations": [
+        [
+          "Jarak dari kosong ke buku?",
+          4,
+          "Perlu empat penyisipan."
+        ],
+        [
+          "Jarak baku ke buku?",
+          1,
+          "Ganti a dengan u."
+        ]
+      ],
+      "cases": [
+        [
+          "Apakah baku otomatis salah eja?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Perlu konteks untuk menilai maksud."
+        ],
+        [
+          "Dari aku menjadi baku, langkah termurah?",
+          [
+            "Sisip b",
+            "Hapus a"
+          ],
+          "Awalan b menghasilkan kata sasaran."
+        ]
+      ],
+      "experiment": "Bandingkan kata baku dengan awalan kata buku. Isi baris baru dengan biaya terkecil dari kiri tambah satu, atas tambah satu atau diagonal tambah biaya penggantian. Huruf sama berbiaya nol."
+    }
+  },
+  "nlp/bpe": {
+    "title": "Segmentasi Subkata dengan BPE",
+    "prereq": "Tokenisasi Bahasa Indonesia",
+    "source": "https://aclanthology.org/P16-1162/",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      4,
+      2
+    ],
+    "label": "Jumlah penggabungan",
+    "concept": "Byte Pair Encoding membangun unit subkata dengan menggabungkan pasangan simbol yang sering berdampingan. Saat pelatihan, frekuensi di korpus menentukan urutan aturan. Saat pemakaian, urutan yang sudah dipelajari digunakan kembali untuk memecah kata baru.",
+    "task": "Mulai dari karakter pada membaca. Terapkan m+e, me+m, b+a, dan ba+c secara berurutan. Bandingkan jumlah unit dan panjang unit terpanjang.",
+    "note": "Urutan ini ilustratif dan tanpa penanda batas kata. Pecahan BPE tidak harus sesuai dengan morfem bahasa Indonesia.",
+    "example": [
+      "Mengapa bac belum mencakup a terakhir?",
+      "Belum ada aturan bac+a."
+    ],
+    "checks": [
+      [
+        "Penggabungan memendekkan urutan simbol.",
+        true,
+        "Dua simbol yang bertetangga menjadi satu unit."
+      ],
+      [
+        "BPE selalu memulihkan akar kata.",
+        false,
+        "Frekuensi pasangan dapat berbeda dari batas morfologi."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang menentukan urutan saat inferensi?",
+        [
+          "Aturan terlatih",
+          "Arti kata",
+          "Urutan alfabet"
+        ],
+        "Aturan dipakai menurut prioritasnya."
+      ],
+      [
+        "Apa hasil dua langkah awal?",
+        [
+          "mem b a c a",
+          "me mb a c a",
+          "m em b a c a"
+        ],
+        "me bergabung dengan m."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Dua simbol yang bertetangga menjadi satu unit.",
+      "calculations": [
+        [
+          "Jumlah simbol awal membaca?",
+          7,
+          "Satu simbol per huruf."
+        ],
+        [
+          "Jumlah simbol setelah empat penggabungan tunggal?",
+          3,
+          "Setiap penggabungan mengurangi satu simbol."
+        ]
+      ],
+      "cases": [
+        [
+          "Apakah aturan me+m bisa dipakai sebelum me terbentuk?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kedua unit harus sudah ada."
+        ],
+        [
+          "Jika unit baru tidak pernah bertetangga, apakah digabung?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Pasangan harus bersebelahan."
+        ]
+      ],
+      "experiment": "Mulai dari karakter pada membaca. Terapkan m+e, me+m, b+a, dan ba+c secara berurutan. Bandingkan jumlah unit dan panjang unit terpanjang."
+    }
+  },
+  "nlp/bag-of-words": {
+    "title": "Bag of Words dan Kosakata",
+    "prereq": "Normalisasi Teks Indonesia",
+    "source": "https://scikit-learn.org/stable/modules/feature_extraction.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      6,
+      4
+    ],
+    "label": "Token yang dibaca",
+    "concept": "Bag of Words menyajikan dokumen sebagai vektor hitungan kata. Posisi vektor mengikuti kosakata tetap dan setiap kemunculan menambah satu hitungan. Dua kalimat dengan kata sama dalam urutan berbeda bisa menghasilkan vektor yang identik.",
+    "task": "Baca bertahap “saya suka buku saya suka puisi”. Bandingkan frekuensi saya, suka dan buku. Periksa pula hitungan puisi pada rincian.",
+    "note": "Pemisahan mengikuti spasi dan tidak ada kata di luar kosakata. Urutan dan peran sintaksis hilang.",
+    "example": [
+      "Mengapa kolom puisi mula-mula nol?",
+      "Kata itu baru muncul di posisi keenam."
+    ],
+    "checks": [
+      [
+        "Kata yang berulang membuat dimensi baru.",
+        false,
+        "Kemunculan berikut menambah nilai dimensi yang sama."
+      ],
+      [
+        "Ukuran vektor mengikuti ukuran kosakata.",
+        true,
+        "Satu dimensi disediakan untuk setiap jenis kata."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang hilang dalam representasi ini?",
+        [
+          "Urutan",
+          "Hitungan",
+          "Identitas dimensi"
+        ],
+        "Hitungan tidak merekam posisi."
+      ],
+      [
+        "Apa yang menentukan arti dimensi kedua?",
+        [
+          "Kosakata terurut",
+          "Panjang kalimat",
+          "Frekuensi tertinggi"
+        ],
+        "Urutan kolom harus sama di setiap dokumen."
+      ]
+    ],
+    "practice": {
+      "foundation": "vektor",
+      "insight": "Satu dimensi disediakan untuk setiap jenis kata.",
+      "calculations": [
+        [
+          "Berapa jenis kata setelah enam token?",
+          4,
+          "Saya dan suka berulang."
+        ],
+        [
+          "Jumlah frekuensi saya dan suka di akhir?",
+          4,
+          "Masing-masing muncul dua kali."
+        ]
+      ],
+      "cases": [
+        [
+          "Apakah “ibu memanggil anak” dan “anak memanggil ibu” dapat dibedakan dari hitungan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Ketiga kata memiliki frekuensi sama."
+        ],
+        [
+          "Mengapa memakai kosakata latih pada data uji?",
+          [
+            "Agar kolom sepadan",
+            "Agar semua frekuensi sama"
+          ],
+          "Makna setiap kolom harus tetap."
+        ]
+      ],
+      "experiment": "Baca bertahap “saya suka buku saya suka puisi”. Bandingkan frekuensi saya, suka dan buku. Periksa pula hitungan puisi pada rincian."
+    }
+  },
+  "nlp/tf-idf": {
+    "title": "Pembobotan TF-IDF",
+    "prereq": "Bag of Words dan Kosakata",
+    "source": "https://scikit-learn.org/stable/modules/feature_extraction.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      8,
+      2
+    ],
+    "label": "Dokumen yang memuat kata",
+    "concept": "TF-IDF memberi bobot pada kata berdasarkan frekuensinya dalam dokumen dan kelangkaannya dalam koleksi. Di sini TF adalah hitungan mentah dan IDF adalah logaritma basis dua dari jumlah dokumen dibagi frekuensi dokumen. Kata yang tersebar luas memberi lebih sedikit informasi pembeda.",
+    "task": "Dalam delapan dokumen, kata batik muncul tiga kali di dokumen sasaran. Variasikan banyak dokumen yang memuat batik dan kalikan IDF dengan tiga.",
+    "note": "Contoh tanpa penghalusan atau normalisasi panjang. Nilai bawaan scikit-learn menggunakan konvensi lain.",
+    "example": [
+      "Mengapa IDF bisa nol?",
+      "Jika semua dokumen memuat kata itu, log₂(1) bernilai nol."
+    ],
+    "checks": [
+      [
+        "Satu dokumen menyumbang paling banyak satu pada DF.",
+        true,
+        "DF menghitung dokumen unik yang memuat kata."
+      ],
+      [
+        "Menaikkan DF selalu menaikkan IDF.",
+        false,
+        "Penyebut yang lebih besar mengecilkan rasio."
+      ]
+    ],
+    "choices": [
+      [
+        "Mana yang tetap di sini?",
+        [
+          "TF",
+          "DF",
+          "IDF"
+        ],
+        "Kata muncul tiga kali di dokumen sasaran."
+      ],
+      [
+        "Apa basis logaritma di contoh?",
+        [
+          "2",
+          "10",
+          "8"
+        ],
+        "Rasio dua memberi satu bit."
+      ]
+    ],
+    "practice": {
+      "foundation": "log",
+      "insight": "DF menghitung dokumen unik yang memuat kata.",
+      "calculations": [
+        [
+          "IDF jika dua dari delapan dokumen memuat kata?",
+          2.0,
+          "Logaritma basis dua dari empat."
+        ],
+        [
+          "Bobot saat TF tiga dan DF empat dari delapan?",
+          3.0,
+          "Tiga kali satu."
+        ]
+      ],
+      "cases": [
+        [
+          "Kata muncul lima kali dalam satu dokumen saja. Berapa DF?",
+          [
+            "Satu",
+            "Lima"
+          ],
+          "Semua kemunculan berasal dari satu dokumen."
+        ],
+        [
+          "Bolehkah membandingkan angka langsung dengan pustaka berpenghalusan?",
+          [
+            "Periksa rumus dahulu",
+            "Selalu boleh"
+          ],
+          "Faktor tambahan mengubah skala."
+        ]
+      ],
+      "experiment": "Dalam delapan dokumen, kata batik muncul tiga kali di dokumen sasaran. Variasikan banyak dokumen yang memuat batik dan kalikan IDF dengan tiga."
+    }
+  },
+  "nlp/bigram": {
+    "title": "Model Bahasa Bigram",
+    "prereq": "Bag of Words dan Kosakata",
+    "source": "https://www.nltk.org/api/nltk.lm.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      10,
+      6
+    ],
+    "label": "Jumlah pasangan saya makan",
+    "concept": "Bigram memperkirakan kata selanjutnya dari satu kata sebelumnya. Estimasi kemungkinan maksimum membagi hitungan pasangan dengan jumlah semua kelanjutan konteks. Jika konteks jarang, sedikit data bisa sangat mengubah perkiraan.",
+    "task": "Dari sepuluh kelanjutan saya, sebagian berbunyi makan dan sisanya tidur. Ubah hitungan makan lalu bandingkan dua peluang bersyarat.",
+    "note": "Korpus buatan hanya memuat dua kelanjutan. Peluang nol bisa berarti pasangan belum teramati.",
+    "example": [
+      "Mengapa kedua peluang berjumlah satu?",
+      "Semua kelanjutan masuk salah satu dari dua kategori."
+    ],
+    "checks": [
+      [
+        "Peluang nol membuktikan kalimat mustahil.",
+        false,
+        "Data terbatas bisa melewatkan pasangan yang sah."
+      ],
+      [
+        "Urutan pasangan penting.",
+        true,
+        "Konteks saya berbeda dari konteks makan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa penyebut estimasi ini?",
+        [
+          "Jumlah kelanjutan saya",
+          "Seluruh jenis kata",
+          "Jumlah huruf"
+        ],
+        "Kita mengondisikan pada saya."
+      ],
+      [
+        "Apa konteks pada pasangan saya makan?",
+        [
+          "saya",
+          "makan",
+          "saya makan"
+        ],
+        "Token pertama menjadi kondisi untuk token kedua."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Konteks saya berbeda dari konteks makan.",
+      "calculations": [
+        [
+          "Peluang makan jika muncul enam dari sepuluh kali?",
+          0.6,
+          "Enam dibagi sepuluh."
+        ],
+        [
+          "Jumlah tidur jika makan muncul tujuh kali?",
+          3,
+          "Kurangi dari sepuluh."
+        ]
+      ],
+      "cases": [
+        [
+          "Dua kelanjutan sama sering. Mana lebih mungkin?",
+          [
+            "Keduanya setara",
+            "Makan"
+          ],
+          "Hitungannya sama."
+        ],
+        [
+          "Korpus tidak memuat saya lari. Apakah estimasi tanpa penghalusan memberi peluang positif?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Pembilang nol menghasilkan peluang nol."
+        ]
+      ],
+      "experiment": "Dari sepuluh kelanjutan saya, sebagian berbunyi makan dan sisanya tidur. Ubah hitungan makan lalu bandingkan dua peluang bersyarat."
+    }
+  },
+  "nlp/laplace": {
+    "title": "Penghalusan Laplace",
+    "prereq": "Model Bahasa Bigram",
+    "source": "https://www.nltk.org/api/nltk.lm.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      2,
+      10,
+      4
+    ],
+    "label": "Ukuran kosakata",
+    "concept": "Penghalusan Laplace memberi satu hitungan tambahan pada setiap calon kelanjutan. Dengan N pengamatan dan V jenis token, peluang baru menjadi (c + 1) dibagi (N + V). Tambahan di penyebut menjaga jumlah peluang tetap satu.",
+    "task": "Dalam enam pengamatan, satu kata muncul enam kali dan sisanya belum terlihat. Tambahkan jenis kata baru ke kosakata dan amati peluang satu kata yang belum terlihat.",
+    "note": "Kata yang belum muncul tetap harus termasuk kosakata. Tambah satu dapat memberi terlalu banyak massa pada peristiwa langka.",
+    "example": [
+      "Mengapa penyebut bertambah V?",
+      "Ada V tambahan masing-masing satu."
+    ],
+    "checks": [
+      [
+        "Semua calon mendapat tambahan yang sama.",
+        true,
+        "Laplace menambahkan satu pada tiap hitungan."
+      ],
+      [
+        "Penyebut tetap enam sesudah penghalusan.",
+        false,
+        "Jumlah hitungan baru mencakup semua tambahan."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa pembilang untuk kata baru?",
+        [
+          "1",
+          "0",
+          "6"
+        ],
+        "Hitungan nol ditambah satu."
+      ],
+      [
+        "Apa yang terjadi pada peluang kata lama setelah penghalusan jika V lebih dari satu?",
+        [
+          "Berkurang",
+          "Tetap satu",
+          "Lebih dari satu"
+        ],
+        "Sebagian massa dialihkan ke calon lain."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Laplace menambahkan satu pada tiap hitungan.",
+      "calculations": [
+        [
+          "Peluang kata baru bila V empat?",
+          0.1,
+          "Satu dari sepuluh."
+        ],
+        [
+          "Peluang kata lama bila V empat?",
+          0.7,
+          "Enam ditambah satu dibagi sepuluh."
+        ]
+      ],
+      "cases": [
+        [
+          "Kosakata diperbesar dengan N tetap. Apa yang terjadi pada peluang satu kata baru?",
+          [
+            "Turun",
+            "Naik"
+          ],
+          "Penyebut membesar."
+        ],
+        [
+          "Jika ada empat jenis kata, apakah cukup menambah satu hanya pada penyebut?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Empat hitungan baru perlu dinormalisasi."
+        ]
+      ],
+      "experiment": "Dalam enam pengamatan, satu kata muncul enam kali dan sisanya belum terlihat. Tambahkan jenis kata baru ke kosakata dan amati peluang satu kata yang belum terlihat."
+    }
+  },
+  "nlp/perpleksitas": {
+    "title": "Perpleksitas Model Bahasa",
+    "prereq": "Model Bahasa Bigram",
+    "source": "https://huggingface.co/docs/transformers/perplexity",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      9,
+      5
+    ],
+    "label": "Peluang token kedua dalam persepuluh",
+    "concept": "Perpleksitas mengukur seberapa sulit model memprediksi token acuan. Ambil rata-rata log peluang negatif per token dalam bit, lalu pangkatkan dua dengan nilai itu. Semakin kecil peluang yang diberikan pada acuan, semakin besar hukumannya.",
+    "task": "Tetapkan peluang bersyarat token pertama pada 0,5 dan ubah peluang token kedua. Bandingkan rata-rata bit dengan perpleksitas untuk dua prediksi.",
+    "note": "Bandingkan model pada data, tokenisasi dan aturan konteks yang setara. Metrik ini tidak memeriksa kebenaran fakta.",
+    "example": [
+      "Apa arti satu bit per token?",
+      "Perpleksitasnya dua."
+    ],
+    "checks": [
+      [
+        "Perpleksitas rendah menjamin jawaban faktual.",
+        false,
+        "Model dapat memberi peluang besar pada klaim keliru."
+      ],
+      [
+        "Peluang acuan yang lebih besar mengurangi kerugian.",
+        true,
+        "Log peluang negatif turun ketika peluang naik."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa satuan log basis dua?",
+        [
+          "Bit",
+          "Token",
+          "Persen"
+        ],
+        "Basis dua menyatakan informasi dalam bit."
+      ],
+      [
+        "Apa efek satu token acuan berpeluang mendekati nol?",
+        [
+          "Kerugian membesar",
+          "Kerugian nol",
+          "Kerugian negatif"
+        ],
+        "Logaritma peluang sangat kecil bernilai sangat negatif."
+      ]
+    ],
+    "practice": {
+      "foundation": "log",
+      "insight": "Log peluang negatif turun ketika peluang naik.",
+      "calculations": [
+        [
+          "Perpleksitas untuk dua bit per token?",
+          4,
+          "Dua pangkat dua."
+        ],
+        [
+          "Kerugian dalam bit untuk peluang 0,25?",
+          2.0,
+          "Negatif logaritma basis dua."
+        ]
+      ],
+      "cases": [
+        [
+          "Dua model memakai tokenisasi berbeda. Apakah angka langsung sebanding?",
+          [
+            "Belum tentu",
+            "Selalu"
+          ],
+          "Unit prediksinya berbeda."
+        ],
+        [
+          "Bisakah dua model dengan perpleksitas sama membuat kesalahan pada token berbeda?",
+          [
+            "Bisa",
+            "Tidak"
+          ],
+          "Rata-rata tidak mengungkap pembagian kerugian per token."
+        ]
+      ],
+      "experiment": "Tetapkan peluang bersyarat token pertama pada 0,5 dan ubah peluang token kedua. Bandingkan rata-rata bit dengan perpleksitas untuk dua prediksi."
+    }
+  },
+  "nlp/kosinus-teks": {
+    "title": "Kemiripan Kosinus Antarteks",
+    "prereq": "Word Embeddings & Vector Space",
+    "source": "https://scikit-learn.org/stable/modules/feature_extraction.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      8,
+      3
+    ],
+    "label": "Frekuensi kata laut",
+    "concept": "Kemiripan kosinus mengukur keselarasan arah dua vektor. Bagi hasil kali titik dengan perkalian panjang kedua vektor. Dua dokumen yang berbeda panjang bisa memiliki arah yang sama.",
+    "task": "Gunakan kosakata pantai dan laut. Vektor kueri adalah (1, 1) dan dokumen (2, x). Ubah x dan amati kapan kedua vektor sejajar.",
+    "note": "Hitungan ini mengabaikan urutan, sinonim dan negasi. Vektor nol memerlukan penanganan khusus.",
+    "example": [
+      "Kapan arah sama persis?",
+      "Pada x sama dengan dua, dokumen adalah dua kali kueri."
+    ],
+    "checks": [
+      [
+        "Mengalikan vektor dengan konstanta positif mempertahankan arah.",
+        true,
+        "Pembilang dan penyebut berubah dengan faktor yang sama."
+      ],
+      [
+        "Hasil kali titik terbesar selalu menghasilkan kosinus terbesar.",
+        false,
+        "Normalisasi panjang dapat mengubah urutan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa pembilang di sini?",
+        [
+          "2 + x",
+          "2x",
+          "x kuadrat"
+        ],
+        "Jumlahkan hasil kali tiap koordinat."
+      ],
+      [
+        "Ketika x dua, apa hubungan kedua vektor?",
+        [
+          "Sejajar",
+          "Tegak lurus",
+          "Berlawanan"
+        ],
+        "Dokumen sama dengan dua kali kueri."
+      ]
+    ],
+    "practice": {
+      "foundation": "vektor",
+      "insight": "Pembilang dan penyebut berubah dengan faktor yang sama.",
+      "calculations": [
+        [
+          "Hasil kali titik ketika x tiga?",
+          5,
+          "Satu kali dua ditambah satu kali tiga."
+        ],
+        [
+          "Kosinus saat x dua?",
+          1.0,
+          "Kedua vektor sejajar."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika dokumen digandakan seluruhnya, apakah kosinus berubah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Proporsi kedua kata tetap."
+        ],
+        [
+          "Bisakah rumus langsung dipakai jika kueri kosong?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Panjang nol menyebabkan pembagian dengan nol."
+        ]
+      ],
+      "experiment": "Gunakan kosakata pantai dan laut. Vektor kueri adalah (1, 1) dan dokumen (2, x). Ubah x dan amati kapan kedua vektor sejajar."
+    }
+  },
+  "nlp/sentimen-indonesia": {
+    "title": "Sentimen Indonesia dan Lingkup Negasi",
+    "prereq": "Text Classification Pipeline",
+    "source": "https://aclanthology.org/2020.aacl-main.85/",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      4,
+      2
+    ],
+    "label": "Jangkauan negasi",
+    "concept": "Analisis sentimen memperkirakan sikap penulis terhadap sasaran. Dalam kalimat “tidak terlalu bagus tetapi murah”, satu negasi dapat mengubah penilaian atas bagus. Kata tetapi menandai peralihan yang dapat membatasi jangkauan negasi.",
+    "task": "Beri bagus dan murah masing-masing skor positif satu. Balik tanda kata penilaian dalam jangkauan setelah tidak. Bandingkan dengan aturan yang berhenti sebelum tetapi.",
+    "note": "Ini simulasi berbasis kamus. Skor nol bisa berasal dari dua penilaian yang bertentangan dan belum tentu netral.",
+    "example": [
+      "Mengapa dua aturan berbeda pada jangkauan empat?",
+      "Aturan berbatas klausa melindungi murah dari pembalikan."
+    ],
+    "checks": [
+      [
+        "Skor nol selalu berarti tidak ada pendapat.",
+        false,
+        "Dua skor berlawanan bisa saling meniadakan."
+      ],
+      [
+        "Kata tetapi dapat membantu membatasi cakupan negasi.",
+        true,
+        "Klausa kedua dapat membawa penilaian tersendiri."
+      ]
+    ],
+    "choices": [
+      [
+        "Mana kata penilaian pertama?",
+        [
+          "bagus",
+          "terlalu",
+          "tidak"
+        ],
+        "Bagus mendapat skor dasar satu."
+      ],
+      [
+        "Kata mana yang memisahkan dua penilaian?",
+        [
+          "tetapi",
+          "terlalu",
+          "murah"
+        ],
+        "Tetapi mengawali bagian penilaian yang baru."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Klausa kedua dapat membawa penilaian tersendiri.",
+      "calculations": [
+        [
+          "Skor awal tanpa pembalikan?",
+          2,
+          "Dua kata bernilai positif."
+        ],
+        [
+          "Skor jika keduanya dibalik?",
+          -2,
+          "Keduanya menjadi negatif."
+        ]
+      ],
+      "cases": [
+        [
+          "Pada jangkauan satu apakah bagus dibalik?",
+          [
+            "Belum",
+            "Sudah"
+          ],
+          "Terlalu mengisi posisi pertama."
+        ],
+        [
+          "Dua ulasan sama-sama berskor nol. Apakah keduanya pasti netral?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Ulasan campuran juga dapat menghasilkan nol."
+        ]
+      ],
+      "experiment": "Beri bagus dan murah masing-masing skor positif satu. Balik tanda kata penilaian dalam jangkauan setelah tidak. Bandingkan dengan aturan yang berhenti sebelum tetapi."
+    }
+  },
+  "nlp/kelas-kata": {
+    "title": "Kelas Kata dan Ambiguitas Bisa",
+    "prereq": "Tokenisasi Bahasa Indonesia",
+    "source": "https://universaldependencies.org/treebanks/id_gsd/index.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      10,
+      4
+    ],
+    "label": "Contoh bisa sebagai nomina",
+    "concept": "Pelabelan kelas kata memilih fungsi gramatikal token berdasarkan konteks. Dalam “bisa ular”, bisa merujuk pada racun, sedangkan dalam “dia bisa berenang” kata itu menyatakan kemampuan. Tebakan berdasarkan frekuensi saja memberi label yang sama pada kedua konteks.",
+    "task": "Gunakan sepuluh contoh berlabel nomina atau modal. Ubah komposisinya dan pilih kelas terbanyak untuk semua contoh. Jika seri pilih nomina.",
+    "note": "Dua kategori ini disederhanakan untuk latihan. Angka berasal dari contoh sintetis tanpa mengambil distribusi dari Indonesian GSD.",
+    "example": [
+      "Mengapa konteks ular penting?",
+      "Kata itu membantu memilih makna racun."
+    ],
+    "checks": [
+      [
+        "Satu bentuk tulisan dapat menjalankan fungsi berbeda.",
+        true,
+        "Konteks membantu menentukan kelas kata."
+      ],
+      [
+        "Akurasi tinggi pada kelas dominan membuktikan pemahaman konteks.",
+        false,
+        "Tebakan konstan dapat benar hanya karena satu label dominan."
+      ]
+    ],
+    "choices": [
+      [
+        "Informasi apa yang diabaikan tebakan ini?",
+        [
+          "Kata di sekitar",
+          "Frekuensi label",
+          "Ukuran sampel"
+        ],
+        "Semua token mendapat label yang sama."
+      ],
+      [
+        "Apa makna bisa dalam bisa ular?",
+        [
+          "Racun",
+          "Kemampuan",
+          "Gerakan"
+        ],
+        "Konteks ular mendukung makna nominal."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Konteks membantu menentukan kelas kata.",
+      "calculations": [
+        [
+          "Jumlah benar saat tiga contoh nomina?",
+          7,
+          "Tujuh modal menjadi mayoritas."
+        ],
+        [
+          "Akurasi dalam persen saat seri?",
+          50.0,
+          "Lima dari sepuluh benar."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika delapan contoh adalah nomina, prediksi untuk dia bisa berenang apa?",
+          [
+            "Nomina",
+            "Modal"
+          ],
+          "Aturan mayoritas mengabaikan konteks sehingga salah di sini."
+        ],
+        [
+          "Jika semua contoh latihan berupa nomina, apakah contoh kemampuan sudah terwakili?",
+          [
+            "Belum",
+            "Sudah"
+          ],
+          "Data hanya memperlihatkan satu fungsi."
+        ]
+      ],
+      "experiment": "Gunakan sepuluh contoh berlabel nomina atau modal. Ubah komposisinya dan pilih kelas terbanyak untuk semua contoh. Jika seri pilih nomina."
+    }
+  },
+  "nlp/dependensi": {
+    "title": "Pohon Dependensi Bahasa Indonesia",
+    "prereq": "Kelas Kata dan Ambiguitas Bisa",
+    "source": "https://universaldependencies.org/treebanks/id_gsd/index.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      4,
+      3
+    ],
+    "label": "Posisi token",
+    "concept": "Dependensi menghubungkan sebuah kata dengan kepala sintaksisnya. Pada “Rina membaca buku baru”, membaca menjadi akar kalimat dan baru menerangkan buku. Arah hubungan membantu membedakan pelaku, objek dan pewatas.",
+    "task": "Pilih satu token bernomor mulai dari satu. Telusuri kepalanya sampai akar. Bandingkan jarak posisi ke kepala langsung dengan jumlah hubungan menuju akar.",
+    "note": "Akar diberi indeks kepala nol dan jarak nol secara khusus. Contoh dibuat untuk latihan dengan label Universal Dependencies.",
+    "example": [
+      "Kata mana yang diterangkan baru?",
+      "Buku menjadi kepala langsungnya."
+    ],
+    "checks": [
+      [
+        "Semua token harus langsung terhubung ke akar.",
+        false,
+        "Pewatas dapat bergantung pada nomina yang menjadi objek."
+      ],
+      [
+        "Dua token berbeda bisa memiliki kepala sama.",
+        true,
+        "Rina dan buku bergantung pada membaca."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa relasi Rina dengan membaca?",
+        [
+          "nsubj",
+          "obj",
+          "amod"
+        ],
+        "Rina berperan sebagai subjek."
+      ],
+      [
+        "Apa relasi baru terhadap buku?",
+        [
+          "amod",
+          "nsubj",
+          "root"
+        ],
+        "Baru adalah pewatas adjektival."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Rina dan buku bergantung pada membaca.",
+      "calculations": [
+        [
+          "Kedalaman baru dari akar?",
+          2,
+          "Dua hubungan melalui buku."
+        ],
+        [
+          "Indeks kepala buku?",
+          2,
+          "Membaca berada di posisi kedua."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika baru menerangkan buku, apakah langsung bergantung pada membaca?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Jalurnya melewati buku."
+        ],
+        [
+          "Bisakah Rina dan buku memiliki kepala sama meski perannya berbeda?",
+          [
+            "Bisa",
+            "Tidak"
+          ],
+          "Kepala keduanya membaca dengan relasi berbeda."
+        ]
+      ],
+      "experiment": "Pilih satu token bernomor mulai dari satu. Telusuri kepalanya sampai akar. Bandingkan jarak posisi ke kepala langsung dengan jumlah hubungan menuju akar."
+    }
+  },
+  "nlp/masking": {
+    "title": "BERT dan Prediksi Token Tersamar",
+    "prereq": "Word Embeddings & Vector Space",
+    "source": "https://aclanthology.org/N19-1423/",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      9,
+      6
+    ],
+    "label": "Peluang buku dalam persepuluh",
+    "concept": "Model bahasa tersamar menggunakan konteks di kedua sisi untuk memperkirakan token yang disembunyikan. Pada “Rina membaca [MASK] baru”, buku merupakan target latihan. Kerugian logaritmik menilai seberapa besar peluang yang dialokasikan ke target.",
+    "task": "Bagikan peluang antara buku dan jalan. Ubah peluang buku dan amati kerugian −log₂ P(buku) serta token dengan peluang tertinggi. Jika seri pilih buku.",
+    "note": "Dua pilihan ini ilustratif. BERT sebenarnya memakai kosakata besar dan strategi perusakan masukan yang lebih beragam.",
+    "example": [
+      "Mengapa prediksi benar masih bisa memiliki kerugian?",
+      "Peluang target dapat lebih kecil dari satu."
+    ],
+    "checks": [
+      [
+        "Konteks kanan dapat dipakai untuk menebak token tersamar.",
+        true,
+        "Seluruh kalimat yang rusak tersedia bagi encoder."
+      ],
+      [
+        "Token terbaik selalu memiliki peluang satu.",
+        false,
+        "Sisa peluang dapat terbagi pada token lain."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa token acuan?",
+        [
+          "buku",
+          "jalan",
+          "baru"
+        ],
+        "Buku sengaja disembunyikan."
+      ],
+      [
+        "Bagian mana yang menjadi petunjuk di kanan target?",
+        [
+          "baru",
+          "Rina",
+          "membaca"
+        ],
+        "Baru mengikuti posisi tersamar."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Seluruh kalimat yang rusak tersedia bagi encoder.",
+      "calculations": [
+        [
+          "Kerugian dalam bit untuk peluang acuan setengah?",
+          1.0,
+          "Negatif log basis dua dari setengah."
+        ],
+        [
+          "Peluang jalan dalam persen jika buku 70 persen?",
+          30,
+          "Dua peluang berjumlah seratus persen."
+        ]
+      ],
+      "cases": [
+        [
+          "Peluang buku naik dari 0,6 ke 0,8. Bagaimana kerugian?",
+          [
+            "Turun",
+            "Naik"
+          ],
+          "Log negatif mengecil."
+        ],
+        [
+          "Apakah kata teratas pasti kata asli jika peluangnya 0,6?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Prediksi masih bisa keliru."
+        ]
+      ],
+      "experiment": "Bagikan peluang antara buku dan jalan. Ubah peluang buku dan amati kerugian −log₂ P(buku) serta token dengan peluang tertinggi. Jika seri pilih buku."
+    }
+  },
+  "nlp/masker-kausal": {
+    "title": "Masker Kausal pada Transformer",
+    "prereq": "Transformer Architecture",
+    "source": "https://arxiv.org/abs/1706.03762",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      6,
+      3
+    ],
+    "label": "Posisi kueri",
+    "concept": "Transformer autoregresif harus memprediksi token berikutnya tanpa melihat masa depan. Masker kausal menutup posisi kunci setelah posisi kueri sebelum softmax. Bagian yang dapat diakses membentuk segitiga pada matriks perhatian.",
+    "task": "Pilih posisi pada “hari ini kami belajar bahasa Indonesia”. Izinkan posisi itu dan seluruh posisi sebelumnya. Hitung banyak kunci terbuka serta tertutup.",
+    "note": "Kunci terbuka belum tentu mendapat perhatian besar. Contoh tanpa padding dan tanpa perhitungan skor.",
+    "example": [
+      "Mengapa posisi kini ikut terbuka?",
+      "Target prediksi adalah token setelahnya."
+    ],
+    "checks": [
+      [
+        "Setiap kunci terbuka mendapat bobot sama.",
+        false,
+        "Skor perhatian menentukan pembagian bobot."
+      ],
+      [
+        "Token terakhir bisa mengakses seluruh awalan.",
+        true,
+        "Semua posisi sebelumnya sudah tersedia."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa bentuk area terbuka jika kueri menjadi baris?",
+        [
+          "Segitiga bawah",
+          "Diagonal saja",
+          "Segitiga atas"
+        ],
+        "Kolom kunci tidak melebihi nomor baris."
+      ],
+      [
+        "Kapan tidak ada posisi tertutup?",
+        [
+          "Posisi terakhir",
+          "Posisi pertama",
+          "Posisi kedua"
+        ],
+        "Tidak ada kunci di masa depan setelah posisi terakhir."
+      ]
+    ],
+    "practice": {
+      "foundation": "matriks",
+      "insight": "Semua posisi sebelumnya sudah tersedia.",
+      "calculations": [
+        [
+          "Kunci tertutup di posisi kedua?",
+          4,
+          "Empat posisi masih di depan."
+        ],
+        [
+          "Jumlah sel terbuka untuk tiga posisi pertama?",
+          6,
+          "Satu ditambah dua ditambah tiga."
+        ]
+      ],
+      "cases": [
+        [
+          "Bolehkah kami melihat belajar pada posisi tiga?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Belajar berada sesudah kami."
+        ],
+        [
+          "Jika dua kunci terbuka, apakah masing-masing wajib berbobot setengah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Skor sebelum softmax dapat berbeda."
+        ]
+      ],
+      "experiment": "Pilih posisi pada “hari ini kami belajar bahasa Indonesia”. Izinkan posisi itu dan seluruh posisi sebelumnya. Hitung banyak kunci terbuka serta tertutup."
+    }
+  },
+  "nlp/temperatur": {
+    "title": "Temperatur dalam Generasi Teks",
+    "prereq": "Masker Kausal pada Transformer",
+    "source": "https://arxiv.org/abs/1904.09751",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      20,
+      10
+    ],
+    "label": "Temperatur dalam persepuluh",
+    "concept": "Temperatur mengatur ketajaman distribusi token berikutnya. Softmax membagi setiap logit dengan T positif sebelum eksponensiasi dan normalisasi. Suhu rendah memperbesar perbedaan peluang tanpa menukar urutan logit.",
+    "task": "Sesudah “saya membaca”, gunakan logit ln(4), ln(2) dan 0 untuk buku, berita dan pesan. Ubah T dan bandingkan peluang tiap token.",
+    "note": "Logit dipilih manual. Menaikkan keragaman tidak menjamin jawaban lebih benar.",
+    "example": [
+      "Mengapa buku tetap teratas?",
+      "Pembagian oleh T positif mempertahankan urutan."
+    ],
+    "checks": [
+      [
+        "Temperatur besar meratakan distribusi.",
+        true,
+        "Perbedaan logit yang dibagi T menjadi kecil."
+      ],
+      [
+        "Temperatur positif menukar dua logit teratas.",
+        false,
+        "Urutan logit tetap saat skalanya positif."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa langkah sesudah eksponensiasi?",
+        [
+          "Bagi dengan jumlah bobot",
+          "Ambil median",
+          "Hapus semua kecuali satu"
+        ],
+        "Normalisasi membuat jumlah peluang satu."
+      ],
+      [
+        "Apa akibat menurunkan T mendekati nol?",
+        [
+          "Peluang buku mendekati satu",
+          "Semua peluang sama",
+          "Pesan menjadi teratas"
+        ],
+        "Perbedaan logit makin besar setelah pembagian."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Perbedaan logit yang dibagi T menjadi kecil.",
+      "calculations": [
+        [
+          "Jumlah bobot sebelum normalisasi saat T satu?",
+          7,
+          "Eksponen log alami memulihkan bobot."
+        ],
+        [
+          "Rasio peluang buku terhadap berita saat T satu?",
+          2.0,
+          "Penyebut bersama saling menghapus."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika hanya mengambil maksimum, apakah token berubah saat T naik?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Buku tetap memiliki logit tertinggi."
+        ],
+        [
+          "Apakah T nol dapat langsung dimasukkan ke rumus ini?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Pembagian dengan nol tidak terdefinisi."
+        ]
+      ],
+      "experiment": "Sesudah “saya membaca”, gunakan logit ln(4), ln(2) dan 0 untuk buku, berita dan pesan. Ubah T dan bandingkan peluang tiap token."
+    }
+  },
+  "nlp/top-k": {
+    "title": "Sampling Top-k",
+    "prereq": "Temperatur dalam Generasi Teks",
+    "source": "https://huggingface.co/docs/transformers/generation_strategies",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      5,
+      3
+    ],
+    "label": "Jumlah kandidat k",
+    "concept": "Top-k mempertahankan k token dengan peluang tertinggi. Token lain mendapat peluang nol dan peluang tersisa dinormalisasi kembali. Pengambilan sampel dilakukan dari distribusi yang sudah dipangkas.",
+    "task": "Gunakan lima kandidat berpeluang 40, 30, 15, 10 dan 5 persen. Ubah k dan hitung massa yang dipertahankan serta peluang baru kandidat pertama.",
+    "note": "Contoh menampilkan distribusi sebelum pengundian. Kandidat paling mungkin belum tentu terpilih saat k lebih dari satu.",
+    "example": [
+      "Mengapa k satu deterministik di sini?",
+      "Hanya kandidat pertama yang tersisa."
+    ],
+    "checks": [
+      [
+        "Top-k selalu mempertahankan massa peluang yang sama.",
+        false,
+        "Massa yang tersisa bergantung pada distribusi."
+      ],
+      [
+        "Menambah k dapat memulihkan kandidat yang disisihkan.",
+        true,
+        "Batas jumlah kandidat bertambah."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang ditetapkan k?",
+        [
+          "Banyak kandidat",
+          "Ambang peluang kumulatif",
+          "Jumlah kalimat"
+        ],
+        "Top-k menetapkan ukuran himpunan."
+      ],
+      [
+        "Kapan distribusi awal tetap utuh?",
+        [
+          "k sama dengan lima",
+          "k satu",
+          "k dua"
+        ],
+        "Semua lima kandidat tetap ada."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Batas jumlah kandidat bertambah.",
+      "calculations": [
+        [
+          "Massa dalam persen saat k tiga?",
+          85,
+          "Jumlah tiga peluang terbesar."
+        ],
+        [
+          "Peluang teratas dalam persen saat k satu?",
+          100.0,
+          "Seluruh massa baru milik satu token."
+        ]
+      ],
+      "cases": [
+        [
+          "Saat k dua, apakah token ketiga masih dapat diundi?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Peluangnya menjadi nol."
+        ],
+        [
+          "Jika k dua, apakah berita dapat terpilih meski buku paling mungkin?",
+          [
+            "Bisa",
+            "Tidak"
+          ],
+          "Berita masih memiliki massa positif."
+        ]
+      ],
+      "experiment": "Gunakan lima kandidat berpeluang 40, 30, 15, 10 dan 5 persen. Ubah k dan hitung massa yang dipertahankan serta peluang baru kandidat pertama."
+    }
+  },
+  "nlp/top-p": {
+    "title": "Nucleus Sampling atau Top-p",
+    "prereq": "Sampling Top-k",
+    "source": "https://arxiv.org/abs/1904.09751",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      20,
+      16
+    ],
+    "label": "Ambang p dalam kelipatan 5 persen",
+    "concept": "Top-p memilih awalan terkecil dari kandidat terurut yang massa peluangnya mencapai ambang p. Token yang membuat jumlah melewati ambang tetap masuk. Banyak kandidat dapat berubah mengikuti bentuk distribusi.",
+    "task": "Pakai peluang 40, 30, 15, 10 dan 5 persen seperti pada top-k. Geser ambang dan cari kapan kandidat ketiga mulai diperlukan.",
+    "note": "Urutan unik pada contoh ini menghindari persoalan seri. Pengambilan sampel aktual tidak dijalankan.",
+    "example": [
+      "Mengapa ambang 80 persen mempertahankan 85 persen?",
+      "Dua token hanya memberi 70 persen sehingga token ketiga diperlukan."
+    ],
+    "checks": [
+      [
+        "Massa terpilih dapat melampaui ambang.",
+        true,
+        "Kandidat terakhir masuk secara utuh."
+      ],
+      [
+        "Top-p selalu menyisakan jumlah token tetap.",
+        false,
+        "Jumlah kandidat bergantung pada peluang kumulatif."
+      ]
+    ],
+    "choices": [
+      [
+        "Kapan berhenti menambahkan kandidat?",
+        [
+          "Saat massa mencapai ambang",
+          "Sesudah satu token",
+          "Sebelum ambang tercapai"
+        ],
+        "Ambang adalah batas bawah."
+      ],
+      [
+        "Apa perbedaan pokok dari top-k?",
+        [
+          "Batas massa kumulatif",
+          "Pengurutan alfabet",
+          "Penghapusan token teratas"
+        ],
+        "Top-p memilih ukuran berdasarkan jumlah peluang."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Kandidat terakhir masuk secara utuh.",
+      "calculations": [
+        [
+          "Jumlah kandidat untuk ambang 90 persen?",
+          4,
+          "Tiga token memberi 85 persen dan empat memberi 95 persen."
+        ],
+        [
+          "Massa terpilih dalam persen untuk ambang 50 persen?",
+          70,
+          "Kandidat pertama belum cukup."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika p tepat 70 persen apakah token ketiga diperlukan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Dua token sudah cukup."
+        ],
+        [
+          "Jika satu token berpeluang 90 persen dan p sebesar 80 persen, apakah token kedua diperlukan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Token pertama sudah melewati ambang."
+        ]
+      ],
+      "experiment": "Pakai peluang 40, 30, 15, 10 dan 5 persen seperti pada top-k. Geser ambang dan cari kapan kandidat ketiga mulai diperlukan."
+    }
+  },
+  "nlp/beam-search": {
+    "title": "Beam Search dan Skor Urutan",
+    "prereq": "Masker Kausal pada Transformer",
+    "source": "https://huggingface.co/docs/transformers/generation_strategies",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      9,
+      6
+    ],
+    "label": "Peluang awalan A dalam persepuluh",
+    "concept": "Beam search menyimpan beberapa awalan dengan skor tertinggi agar alternatif tetap tersedia. Skor urutan adalah hasil kali peluang bersyarat pada setiap langkah. Pilihan terbaik di awal belum tentu menghasilkan urutan terbaik di akhir.",
+    "task": "Bandingkan awalan A dan B yang peluangnya berjumlah satu. Peluang kelanjutan terbaik masing-masing 0,5 dan 0,9. Bandingkan lebar satu dengan dua untuk keluaran dua langkah. Saat seri utamakan A.",
+    "note": "Pohon kecil ini memiliki panjang tetap. Lebar dua tidak menjamin hasil optimal pada pohon yang lebih besar.",
+    "example": [
+      "Pada peluang A sebesar 0,6 mengapa B menang?",
+      "Skor B sebesar 0,36 melebihi skor A sebesar 0,30."
+    ],
+    "checks": [
+      [
+        "Awalan teratas selalu memberi skor akhir tertinggi.",
+        false,
+        "Peluang langkah kedua dapat membalik peringkat."
+      ],
+      [
+        "Lebar satu memilih awalan paling mungkin.",
+        true,
+        "Hanya satu awalan yang dipertahankan."
+      ]
+    ],
+    "choices": [
+      [
+        "Bagaimana skor dua langkah dihitung?",
+        [
+          "Perkalian",
+          "Penjumlahan peluang",
+          "Selisih"
+        ],
+        "Gunakan aturan rantai peluang."
+      ],
+      [
+        "Mengapa awalan kedua berguna?",
+        [
+          "Kelanjutannya dapat lebih kuat",
+          "Panjang pasti lebih pendek",
+          "Skornya selalu tertinggi"
+        ],
+        "Skor akhir mempertimbangkan kedua langkah."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Hanya satu awalan yang dipertahankan.",
+      "calculations": [
+        [
+          "Skor jalur A untuk peluang awal 0,8?",
+          0.4,
+          "Kalikan dengan setengah."
+        ],
+        [
+          "Skor jalur B untuk peluang awal B sebesar 0,2?",
+          0.18000000000000002,
+          "Kalikan dengan 0,9."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika A berpeluang 0,6, mana pilihan awal rakus?",
+          [
+            "A",
+            "B"
+          ],
+          "Nilai 0,6 melebihi 0,4."
+        ],
+        [
+          "Jika jalur dibuang di langkah awal, apakah beam search biasa mengunjunginya lagi?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Hanya awalan yang dipertahankan yang diperluas."
+        ]
+      ],
+      "experiment": "Bandingkan awalan A dan B yang peluangnya berjumlah satu. Peluang kelanjutan terbaik masing-masing 0,5 dan 0,9. Bandingkan lebar satu dengan dua untuk keluaran dua langkah. Saat seri utamakan A."
+    }
+  },
+  "nlp/bleu-unigram": {
+    "title": "Presisi Termodifikasi pada BLEU",
+    "prereq": "Text Summarization",
+    "source": "https://aclanthology.org/P02-1040/",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      6,
+      3
+    ],
+    "label": "Jumlah pengulangan buku",
+    "concept": "BLEU membatasi kredit pengulangan dengan jumlah kemunculan dalam acuan. Untuk satu acuan, hitungan cocok setiap unigram adalah minimum hitungan kandidat dan acuan. Bagilah total kecocokan dengan panjang kandidat untuk mendapatkan presisi termodifikasi.",
+    "task": "Bandingkan acuan “saya baca buku” dengan kandidat “saya baca” diikuti beberapa salinan buku. Ubah pengulangan dan bandingkan presisi biasa berbasis kehadiran dengan presisi yang dibatasi.",
+    "note": "Ini hanya komponen unigram. BLEU lengkap menggabungkan beberapa orde n-gram dan penalti kependekan pada tingkat korpus.",
+    "example": [
+      "Mengapa buku hanya dihitung satu kali?",
+      "Acuan memuat satu buku."
+    ],
+    "checks": [
+      [
+        "Kandidat lebih panjang bisa menurunkan presisi.",
+        true,
+        "Penyebut membesar tanpa tambahan kecocokan."
+      ],
+      [
+        "Presisi unigram sempurna menjamin urutan tepat.",
+        false,
+        "Hitungan unigram mengabaikan posisi."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa batas kredit satu kata di sini?",
+        [
+          "Hitungan dalam acuan",
+          "Panjang alfabet",
+          "Jumlah kalimat"
+        ],
+        "Setiap kata memiliki batas sendiri."
+      ],
+      [
+        "Apa fungsi penalti kependekan dalam BLEU lengkap?",
+        [
+          "Menurunkan skor terjemahan terlalu pendek",
+          "Menentukan kelas kata",
+          "Menghitung jumlah sinonim"
+        ],
+        "Presisi saja bisa tinggi pada fragmen pendek."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Penyebut membesar tanpa tambahan kecocokan.",
+      "calculations": [
+        [
+          "Jumlah kecocokan dibatasi untuk lima salinan buku beserta saya baca?",
+          3,
+          "Dua kata awal dan satu buku."
+        ],
+        [
+          "Presisi termodifikasi dalam persen untuk empat salinan buku?",
+          50.0,
+          "Tiga dari enam token."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika semua kata acuan dibalik urutannya, apakah presisi unigram berubah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Hitungan per kata tetap."
+        ],
+        [
+          "Jika acuan berisi dua buku dan kandidat tiga buku, apakah ketiganya mendapat kredit?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Batasnya dua sesuai acuan."
+        ]
+      ],
+      "experiment": "Bandingkan acuan “saya baca buku” dengan kandidat “saya baca” diikuti beberapa salinan buku. Ubah pengulangan dan bandingkan presisi biasa berbasis kehadiran dengan presisi yang dibatasi."
+    }
+  },
+  "nlp/potongan-rag": {
+    "title": "Pemotongan Dokumen untuk RAG",
+    "prereq": "Question Answering",
+    "source": "https://arxiv.org/abs/2005.11401",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      4,
+      2
+    ],
+    "label": "Tumpang tindih token",
+    "concept": "Sistem pencarian dapat membagi dokumen panjang menjadi potongan yang diindeks sendiri. Dua potongan berurutan dapat berbagi token agar frasa pada batas potongan tetap utuh. Semakin besar irisan, semakin sering sebagian teks diproses ulang.",
+    "task": "Bagi dua belas token menjadi potongan berkapasitas lima. Geser awal sebesar lima dikurangi irisan dan berhenti begitu ujung dokumen tercakup. Cari frasa “Danau Toba” pada posisi lima dan enam.",
+    "note": "Pemotongan ini kebijakan ilustratif. Keberadaan frasa utuh tidak menjamin potongannya ditemukan.",
+    "example": [
+      "Mengapa tanpa irisan frasa terpisah?",
+      "Potongan pertama berakhir tepat setelah Danau."
+    ],
+    "checks": [
+      [
+        "Semakin besar irisan selalu semakin baik.",
+        false,
+        "Memproses ulang token membutuhkan ruang tambahan."
+      ],
+      [
+        "Irisan dapat mempertahankan frasa lintas batas.",
+        true,
+        "Sebagian token sebelumnya hadir kembali."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa panjang langkah saat irisan dua?",
+        [
+          "Tiga",
+          "Dua",
+          "Lima"
+        ],
+        "Kurangi kapasitas dengan irisan."
+      ],
+      [
+        "Token mana di awal potongan kedua jika irisan satu?",
+        [
+          "Danau",
+          "Toba",
+          "kami"
+        ],
+        "Potongan kedua dimulai pada posisi kelima."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Sebagian token sebelumnya hadir kembali.",
+      "calculations": [
+        [
+          "Banyak potongan tanpa irisan?",
+          3,
+          "Dua potongan penuh dan satu potongan pendek."
+        ],
+        [
+          "Langkah bila irisan empat?",
+          1,
+          "Awal bergerak satu token."
+        ]
+      ],
+      "cases": [
+        [
+          "Bolehkah irisan sama dengan kapasitas dalam algoritma ini?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Langkah nol menghentikan kemajuan."
+        ],
+        [
+          "Apakah frasa utuh dalam indeks menjamin jawaban benar?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Sistem masih harus mengambil dan memakai bukti dengan tepat."
+        ]
+      ],
+      "experiment": "Bagi dua belas token menjadi potongan berkapasitas lima. Geser awal sebesar lima dikurangi irisan dan berhenti begitu ujung dokumen tercakup. Cari frasa “Danau Toba” pada posisi lima dan enam."
+    }
+  },
+  "nlp/mrr": {
+    "title": "Mean Reciprocal Rank untuk Pencarian",
+    "prereq": "Pemotongan Dokumen untuk RAG",
+    "source": "https://lightning.ai/docs/torchmetrics/stable/retrieval/mrr.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      5,
+      2
+    ],
+    "label": "Peringkat relevan pertama kueri ketiga",
+    "concept": "Reciprocal rank memberi skor satu dibagi peringkat hasil relevan pertama. Jika tidak ada hasil relevan dalam batas pemeriksaan, skornya nol. Mean Reciprocal Rank atau MRR merata-ratakan skor tersebut di seluruh kueri.",
+    "task": "Dua kueri pertama menemukan bukti pada peringkat satu dan dua. Ubah peringkat untuk kueri ketiga dalam lima hasil teratas. Posisi nol berarti bukti tidak ditemukan.",
+    "note": "Setiap kueri memiliki bukti relevan di koleksi. Metrik ini tidak menghitung semua dokumen relevan yang berhasil ditemukan.",
+    "example": [
+      "Apa akibat berpindah dari peringkat satu ke dua?",
+      "Skor kueri turun dari satu ke setengah."
+    ],
+    "checks": [
+      [
+        "Posisi awal lebih dihargai.",
+        true,
+        "Kebalikan peringkat lebih besar untuk posisi dekat awal."
+      ],
+      [
+        "Semua hasil relevan menyumbang pada reciprocal rank.",
+        false,
+        "Hanya hasil relevan pertama yang menentukan skor."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa skor jika bukti tidak ditemukan?",
+        [
+          "0",
+          "1",
+          "5"
+        ],
+        "Kueri tetap masuk rata-rata dengan skor nol."
+      ],
+      [
+        "Metrik mana yang lebih tepat untuk cakupan semua bukti relevan?",
+        [
+          "Recall pada k",
+          "Peringkat pertama saja",
+          "Panjang jawaban"
+        ],
+        "Recall menilai bagian bukti relevan yang ditemukan."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Kebalikan peringkat lebih besar untuk posisi dekat awal.",
+      "calculations": [
+        [
+          "Reciprocal rank peringkat empat?",
+          0.25,
+          "Ambil kebalikan empat."
+        ],
+        [
+          "MRR bila kueri ketiga gagal?",
+          0.5,
+          "Jumlah satu setengah dibagi tiga."
+        ]
+      ],
+      "cases": [
+        [
+          "Ada bukti pada peringkat dua dan empat. Mana yang digunakan?",
+          [
+            "Dua",
+            "Empat"
+          ],
+          "Pilih temuan pertama."
+        ],
+        [
+          "Jika bukti kedua naik peringkat tetapi tetap di bawah bukti pertama, apakah MRR naik?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Peringkat pertama tidak berubah."
+        ]
+      ],
+      "experiment": "Dua kueri pertama menemukan bukti pada peringkat satu dan dua. Ubah peringkat untuk kueri ketiga dalam lima hasil teratas. Posisi nol berarti bukti tidak ditemukan."
+    }
+  },
+  "nlp/evaluasi-indonlu": {
+    "title": "Evaluasi Klasifikasi Teks Indonesia",
+    "prereq": "Sentimen Indonesia dan Lingkup Negasi",
+    "source": "https://aclanthology.org/2020.aacl-main.85/",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      10,
+      4
+    ],
+    "label": "Keluhan yang terdeteksi",
+    "concept": "Dalam klasifikasi teks dengan kelas timpang, akurasi dapat menyamarkan kegagalan pada kelas kecil. Recall mengukur bagian contoh suatu kelas yang berhasil dikenali. Rerata recall per kelas memberi kedua kelas bobot sama.",
+    "task": "Gunakan 90 pujian dan 10 keluhan. Model mengenali 81 pujian dengan benar. Ubah banyak keluhan yang dikenali dan bandingkan akurasi dengan rerata recall kedua kelas.",
+    "note": "Data sintetis ini tidak melaporkan skor IndoNLU. Rerata recall berbeda dari macro-F1 yang juga memperhitungkan presisi.",
+    "example": [
+      "Bagaimana akurasi tetap 81 persen tanpa satu pun keluhan benar?",
+      "Semua prediksi benar berasal dari pujian."
+    ],
+    "checks": [
+      [
+        "Recall makro selalu sama dengan akurasi.",
+        false,
+        "Perbedaan ukuran kelas dapat memisahkan kedua angka."
+      ],
+      [
+        "Setiap kelas memiliki bobot sama dalam rerata recall makro.",
+        true,
+        "Dua persentase kelas dirata-ratakan tanpa pembobotan ukuran."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa penyebut recall keluhan?",
+        [
+          "10",
+          "90",
+          "100"
+        ],
+        "Ada sepuluh keluhan sebenarnya."
+      ],
+      [
+        "Berapa bobot kelas keluhan dalam recall makro dua kelas?",
+        [
+          "Setengah",
+          "Sepersepuluh",
+          "Sembilan persepuluh"
+        ],
+        "Kedua kelas berkontribusi sama."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Dua persentase kelas dirata-ratakan tanpa pembobotan ukuran.",
+      "calculations": [
+        [
+          "Akurasi dalam persen untuk enam keluhan benar?",
+          87,
+          "Ada 87 prediksi benar dari seratus."
+        ],
+        [
+          "Rerata recall dalam persen jika lima keluhan benar?",
+          70.0,
+          "Rata-rata 90 dan 50 persen."
+        ]
+      ],
+      "cases": [
+        [
+          "Untuk mengetahui keluhan terlewat, metrik apa yang langsung relevan?",
+          [
+            "Recall keluhan",
+            "Akurasi saja"
+          ],
+          "Recall keluhan menghitung cakupan kelas tersebut."
+        ],
+        [
+          "Jika jumlah pujian digandakan dengan recall tiap kelas tetap, apakah recall makro berubah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Rata-rata kelas tidak menggunakan ukuran kelas."
+        ]
+      ],
+      "experiment": "Gunakan 90 pujian dan 10 keluhan. Model mengenali 81 pujian dengan benar. Ubah banyak keluhan yang dikenali dan bandingkan akurasi dengan rerata recall kedua kelas."
+    }
+  }
+}
