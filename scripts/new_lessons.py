@@ -7,5 +7,5 @@ NEW = {
 'nlp/evaluasi-generatif':dict(title='Evaluasi Teks Generatif',kind='generation',source='https://aclanthology.org/2020.acl-main.173/',prereq='Ringkasan dan metrik teks',intro='Pisahkan kesamaan teks, cakupan informasi, dan dukungan faktual. ROUGE-L memakai longest common subsequence. Skor tinggi dapat muncul pada teks yang salah fakta; sinonim dapat menghasilkan skor lebih rendah walaupun maknanya benar.',note='Penilaian fakta di contoh tersimpan dibuat manual dari sumber. Untuk teks bebas, demo hanya menghitung metrik leksikal; jangan menganggapnya pemeriksa fakta otomatis. Uji negasi, angka, parafrasa, konteks kosong, dan sumber yang bertentangan.',controls='<label for="lab-candidate">Kandidat ringkasan</label><select id="lab-candidate"><option value="faithful">Ringkasan setia</option><option value="false">Angka salah</option><option value="paraphrase">Parafrasa setia</option><option value="abstain">Tidak menjawab</option></select>'),
 }
 
-from ml_modules import MODULES, experiment
+from modules import MODULES, experiment
 NEW.update({slug: experiment(slug, module) for slug, module in MODULES.items()})

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greedy Best-First Search — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/kecerdasan-komputasional/greedy-search/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Greedy Best-First Search — Naturalis Lingua">
+  <meta property="og:description" content="Pencarian greedy mengutamakan taksiran biaya tersisa h. Biaya perjalanan yang sudah dibayar tidak masuk ke prioritas.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/kecerdasan-komputasional/greedy-search/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-greedy-search.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Greedy Best-First Search — Naturalis Lingua">
+  <meta name="twitter:description" content="Pencarian greedy mengutamakan taksiran biaya tersisa h. Biaya perjalanan yang sudah dibayar tidak masuk ke prioritas.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-greedy-search.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Greedy Best-First Search — Naturalis Lingua", "description": "Pencarian greedy mengutamakan taksiran biaya tersisa h. Biaya perjalanan yang sudah dibayar tidak masuk ke prioritas.", "url": "https://naturalis-lingua.github.io/kecerdasan-komputasional/greedy-search/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html", "https://artint.info/3e/html/ArtInt3e.html"], "teaches": "Menunjukkan contoh kegagalan greedy pada graf berbobot."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Pencarian greedy mengutamakan taksiran biaya tersisa h. Biaya perjalanan yang sudah dibayar tidak masuk ke prioritas.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="kecerdasan-komputasional/greedy-search"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/kecerdasan-komputasional/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Greedy Best-First Search</h1>
+    <p class="page-subtitle">Dari S ke A biayanya 1 dan ke B biayanya 3. Dari A ke G biayanya x, dari B ke G biayanya 2. Ubah x dan amati rute saat G keluar. Jika seri, entri terdahulu dipilih. Gunakan h(A) = 1, h(B) = 2 dan h(G) = 0.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Menunjukkan contoh kegagalan greedy pada graf berbobot.<br><strong>Bekal awal</strong> · <a href="/kecerdasan-komputasional/ucs/">Pencarian Biaya Seragam (UCS)</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Greedy Best-First Search</h2><p>Pencarian greedy mengutamakan taksiran biaya tersisa h. Biaya perjalanan yang sudah dibayar tidak masuk ke prioritas. Kandidat yang terlihat dekat dapat menghasilkan rute mahal walaupun heuristik tidak melebihi sisa biaya sebenarnya. <a class="citation" href="#ref-1" aria-label="Referensi 1, UC Berkeley CS 188 · Informed Search">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, Poole &amp; Mackworth · Artificial Intelligence: Foundations of Computational Agents, edisi 3">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Apakah menaikkan x membuat B dipilih lebih dahulu?</p><details><summary>Lihat pembahasan</summary><p>Tidak. h(A) tetap 1, lebih kecil dari 2. G dari A langsung mendapat prioritas nol.</p></details></div><details class="foundation"><summary>Bekal matematika · Simpul dan sisi</summary><p>Graf menghubungkan simpul melalui sisi. Pada peta, biaya rute A → B → C dengan biaya sisi 2 dan 5 adalah 7. Pada pewarnaan graf, sisi bisa berarti dua simpul harus berbeda warna. Tentukan arti sisi sebelum memilih cara mencari solusi.</p><p><strong>Kaitan dengan topik ini</strong> — Ia mengabaikan biaya yang sudah terkumpul saat membandingkan kandidat.</p><a href="/fondasi/#matriks">Coba latihan fondasi</a> · <a href="https://artint.info/3e/html/ArtInt3e.html">Bacaan tentang simpul dan sisi</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="greedy-search"><h2>Coba dan bandingkan</h2><label for="lab-variable">Biaya x dari A ke G</label><output for="lab-variable" id="lab-current">7</output><input type="range" id="lab-variable" min="1" max="10" value="7" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Heuristik pada contoh sengaja tetap saat biaya jalan berubah. Nilai h bukan biaya total.</p></div>
+</div>
+</div><script src="/assets/js/kk-series.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kecerdasan-komputasional/greedy-search/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-29">29 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html" target="_blank" rel="noopener">UC Berkeley CS 188 · Informed Search</a><small>Greedy search, A* dan syarat heuristik</small><small>Cara kerja Greedy Best-First Search</small></li><li id="ref-2"><a href="https://artint.info/3e/html/ArtInt3e.html" target="_blank" rel="noopener">Poole &amp; Mackworth · Artificial Intelligence: Foundations of Computational Agents, edisi 3</a><small>Bab 3 · strategi pencarian</small><small>Cara kerja Greedy Best-First Search</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

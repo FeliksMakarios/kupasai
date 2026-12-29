@@ -9,9 +9,9 @@ CONTENT = json.loads(Path(__file__).with_name('introductions.json').read_text())
 
 
 EXAMPLES = json.loads(Path(__file__).with_name('examples.json').read_text())
-from ml_modules import MODULES
+from modules import MODULES
 for slug, m in MODULES.items():
-    CONTENT[slug] = {'single': ['Cara kerja ' + m['title'], m['concept'], m['source']]}
+    CONTENT[slug] = {'single': ['Cara kerja ' + m['title'], m['concept'], m['source'], *m.get('citations', [])]}
     EXAMPLES[slug] = {'single': m['example']}
 assert EXAMPLES.keys() == CONTENT.keys()
 

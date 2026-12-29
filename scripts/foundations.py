@@ -36,5 +36,5 @@ def foundation(slug):
             f'<p>{escape(body)}</p><p><strong>Kaitan dengan topik ini</strong> — {escape(item["insight"])}</p>'
             f'<a href="/fondasi/#{unit}">Coba latihan fondasi</a> · <a href="{url}">Bacaan tentang {escape(title.lower())}</a></details>')
 
-from ml_modules import MODULES
+from modules import MODULES
 PRACTICE.update({slug.split('/')[-1]: m['practice'] for slug, m in MODULES.items()})

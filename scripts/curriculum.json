@@ -662,5 +662,152 @@
     "further": [
       "https://aclanthology.org/W04-1013/"
     ]
+  },
+  "kecerdasan-komputasional/bfs": {
+    "outcome": "Menelusuri antrean BFS dan membedakan jumlah kunjungan dari biaya jalur.",
+    "requires": [
+      "kecerdasan-komputasional/pemodelan-pencarian"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/dfs": {
+    "outcome": "Merekonstruksi urutan DFS dan menilai dampak urutan cabang.",
+    "requires": [
+      "kecerdasan-komputasional/bfs"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/ucs": {
+    "outcome": "Membandingkan prioritas biaya kumulatif dengan urutan penemuan tujuan.",
+    "requires": [
+      "kecerdasan-komputasional/bfs"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/greedy-search": {
+    "outcome": "Menunjukkan contoh kegagalan greedy pada graf berbobot.",
+    "requires": [
+      "kecerdasan-komputasional/ucs"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/a-star": {
+    "outcome": "Menghitung f dan membandingkan keputusan A* dengan greedy.",
+    "requires": [
+      "kecerdasan-komputasional/greedy-search"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/hill-climbing": {
+    "outcome": "Membedakan puncak lokal dari puncak global melalui lintasan.",
+    "requires": [
+      "kecerdasan-komputasional/dfs"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/simulated-annealing": {
+    "outcome": "Menghitung keputusan penerimaan saat biaya meningkat.",
+    "requires": [
+      "kecerdasan-komputasional/hill-climbing"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/minimax": {
+    "outcome": "Menelusuri cadangan nilai dari daun ke akar permainan.",
+    "requires": [
+      "kecerdasan-komputasional/pemodelan-pencarian"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/alpha-beta": {
+    "outcome": "Menentukan kapan daun terakhir dapat dilewati tanpa mengubah nilai akar.",
+    "requires": [
+      "kecerdasan-komputasional/minimax"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/pewarnaan-graf": {
+    "outcome": "Menghitung penugasan sah pada segitiga.",
+    "requires": [
+      "kecerdasan-komputasional/teknik-pemecahan"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/konsistensi-busur": {
+    "outcome": "Menentukan nilai domain yang kehilangan dukungan.",
+    "requires": [
+      "kecerdasan-komputasional/pewarnaan-graf"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/pembaruan-bayes": {
+    "outcome": "Menjelaskan pengaruh peluang awal terhadap peluang posterior.",
+    "requires": [
+      "kecerdasan-komputasional/penalaran-ketidakpastian"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/seleksi-roulette": {
+    "outcome": "Menormalisasi bobot dan membedakan peluang seleksi dari kepastian.",
+    "requires": [
+      "kecerdasan-komputasional/algoritma-genetika"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/pindah-silang": {
+    "outcome": "Menghasilkan dua keturunan dan memeriksa jumlah bit satu.",
+    "requires": [
+      "kecerdasan-komputasional/seleksi-roulette"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/mutasi-bit": {
+    "outcome": "Menghitung peluang kromosom bertahan tanpa mutasi.",
+    "requires": [
+      "kecerdasan-komputasional/pindah-silang"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/pso": {
+    "outcome": "Menguraikan kontribusi inersia dan kedua tarikan pada pembaruan PSO.",
+    "requires": [
+      "kecerdasan-komputasional/kecerdasan-kawanan-fuzzy"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/aco": {
+    "outcome": "Menghitung kompromi antara jarak dan kekuatan feromon.",
+    "requires": [
+      "kecerdasan-komputasional/kecerdasan-kawanan-fuzzy"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/abc": {
+    "outcome": "Memisahkan pembangkitan kandidat dari keputusan seleksi.",
+    "requires": [
+      "kecerdasan-komputasional/kecerdasan-kawanan-fuzzy"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/himpunan-kabur": {
+    "outcome": "Menentukan derajat hangat dan komplemennya pada dua sisi segitiga.",
+    "requires": [
+      "kecerdasan-komputasional/kecerdasan-kawanan-fuzzy"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/mamdani": {
+    "outcome": "Menghitung kekuatan aturan dan batas atas fungsi keluaran.",
+    "requires": [
+      "kecerdasan-komputasional/himpunan-kabur"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/defuzzifikasi": {
+    "outcome": "Menghitung pusat massa diskret serta mengenali penyebut nol.",
+    "requires": [
+      "kecerdasan-komputasional/mamdani"
+    ],
+    "further": []
   }
 }

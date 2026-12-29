@@ -233,7 +233,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   current='navbar mobile';await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
   assert((await page.evaluate(()=>document.querySelector('.navbar').getBoundingClientRect().height))<=64);
   assert(await page.locator('.page-meta-mobile').isVisible());
-  for(const topic of ['','glosarium/','fondasi/#gradien','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
+  for(const topic of ['','glosarium/', 'fondasi/#gradien','kecerdasan-komputasional/bfs/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
    current='accessibility '+topic;await page.goto(base+topic);
    const name=topic.replace(/[^a-z0-9-]/gi,'-')||'home';
    for(const theme of ['light','dark']){

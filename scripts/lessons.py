@@ -84,7 +84,7 @@ for slug, lesson in NEW.items():
     LESSONS[slug]=(lesson['prereq'],25,'Simulasi sintetis deterministik; tidak menjalankan model pretrained.',lesson['note'],'Prediksi perubahan keluaran sebelum mengubah satu kontrol.','Jelaskan kapan hasil eksperimen kecil ini tidak berlaku pada data nyata.',lesson['source'])
     STEPS[slug]=('Ubah satu kontrol, amati hasil tabel, lalu reset untuk membandingkan.','Hitung satu baris hasil secara manual dan bandingkan dengan penjelasan algoritma.')
 
-from ml_modules import MODULES
+from modules import MODULES
 for slug, m in MODULES.items():
     minutes = 25 if slug.startswith('ml/') else 30
     LESSONS[slug] = (m['prereq'], minutes, 'Contoh sintetis dengan satu nilai yang diubah. Parameter lain dipertahankan agar perbandingan dapat diulang.',

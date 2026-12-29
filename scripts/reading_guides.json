@@ -8,7 +8,15 @@
   "https://artint.info/3e/html/ArtInt3e.html": {
     "pemodelan-pencarian": "Bab 3 · pencarian solusi dan biaya jalur",
     "teknik-pemecahan": "Bab 4 dan 5 · kendala, fakta dan aturan",
-    "penalaran-ketidakpastian": "Bab 9 · penalaran dengan ketidakpastian"
+    "penalaran-ketidakpastian": "Bab 9 · penalaran dengan ketidakpastian",
+    "bfs": "Bab 3 · strategi pencarian",
+    "dfs": "Bab 3 · strategi pencarian",
+    "ucs": "Bab 3 · strategi pencarian",
+    "greedy-search": "Bab 3 · strategi pencarian",
+    "a-star": "Bab 3 · strategi pencarian",
+    "hill-climbing": "Bab 4 · kendala dan pencarian lokal",
+    "simulated-annealing": "Bab 3 · strategi pencarian",
+    "pewarnaan-graf": "Bab 4 · kendala dan pencarian lokal"
   },
   "https://arxiv.org/abs/1301.3781": "Arsitektur CBOW dan Skip-gram untuk representasi kata",
   "https://arxiv.org/abs/1409.0473": "Bagian 3.1 · penyelarasan dan jumlah berbobot keadaan encoder",
@@ -136,7 +144,8 @@
   "https://www.mdpi.com/1099-4300/21/2/211": "Bagian 2.1 · fungsi massa, belief, plausibility dan konflik pada aturan Dempster",
   "https://www.openintro.org/book/os/": {
     "statistika": "Bab 2 · ringkasan data numerik dan pencilan",
-    "peluang": "Bab 3 · peluang bersyarat dan independensi"
+    "peluang": "Bab 3 · peluang bersyarat dan independensi",
+    "pembaruan-bayes": "Bab 3 · tabel kontingensi dan aturan Bayes"
   },
   "https://www.statlearning.com/": {
     "statistika": "ISLR edisi 2 · bab 2 (data dan pemelajaran statistik)",
@@ -161,5 +170,13 @@
   "https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html": "Definisi recall pada k hasil teratas dan kasus tanpa acuan positif",
   "https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html": "Ambang IoU, urutan skor dan indeks kotak yang dipertahankan",
   "https://huggingface.co/docs/course/en/chapter6/6": "Bagian Tokenization algorithm · pemotongan terpanjang dan token tak dikenal",
-  "https://www.deeplearningbook.org/contents/numerical.html": "Bab 4 · optimisasi berbasis gradien dan kestabilan numerik"
+  "https://www.deeplearningbook.org/contents/numerical.html": "Bab 4 · optimisasi berbasis gradien dan kestabilan numerik",
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html": "Perbandingan antrean, tumpukan dan prioritas biaya jalur",
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html": "Hill climbing dan aturan penerimaan simulated annealing",
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html": "Revisi domain dan konsistensi busur",
+  "https://courses.grainger.illinois.edu/cs440/fa2020/lectures/games4.html": "Pemangkasan cabang dalam pencarian permainan",
+  "https://pyswarms.readthedocs.io/en/latest/api/pyswarms.single.html": "GlobalBestPSO · persamaan kecepatan dan posisi",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5500974/": "General ant colony optimization (ACO), persamaan 1 tentang peluang perpindahan",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7582589/": "Artificial Bee Colony Algorithm, fase lebah pekerja dan seleksi kandidat",
+  "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html": "trimf, fuzzy_and, defuzz dan centroid"
 }

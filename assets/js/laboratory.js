@@ -117,7 +117,37 @@
     }));
     caption('Batang utama: jumlah kata pertanyaan yang muncul di chunk. Sambungan di ujung batang: tambahan skor dari rerank. Hanya chunk berstatus diambil yang diteruskan ke penyusun jawaban.');
   }
-  function exploreSeries(model){
+  // Use the trace computed by the model, including tie-breaking and early stops.
+  function searchDiagram(add, trace){
+    const node=(x,y,label,active,goal)=>{
+      add('circle',{cx:x,cy:y,r:16,fill:active?'var(--bg-secondary)':'var(--bg-primary)',
+        stroke:active?'var(--viz-data)':'var(--text-muted)','stroke-width':active?3:1});
+      if(goal)add('circle',{cx:x,cy:y,r:20,fill:'none',stroke:'var(--text-primary)'});
+      add('text',{x,y:y+4,'text-anchor':'middle',class:'fig-strong'},label);
+    };
+    const line=(a,b,active)=>add('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],
+      stroke:active?'var(--viz-data)':'var(--border)','stroke-width':active?3:1});
+    if(trace.order){
+      const positions=[null];
+      for(let i=1;i<=15;i++){
+        const level=Math.floor(Math.log2(i)), count=2**level;
+        positions.push([350*(i-count+.5)/count,24+level*50]);
+        if(i>1)line(positions[i>>1],positions[i],trace.order.includes(i));
+      }
+      for(let i=1;i<=15;i++)node(...positions[i],i,trace.order.includes(i),i===trace.goal);
+    }else{
+      const coords={S:[30,98],A:[175,26],B:[175,170],G:[320,98]};
+      for(const [start,links] of Object.entries(trace.edges)){
+        for(const [end,cost] of links){
+          const a=coords[start],b=coords[end];
+          line(a,b,trace.path.includes(start+' → '+end));
+          add('text',{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2+(a[1]+b[1]<196?-10:20),'text-anchor':'middle'},cost);
+        }
+      }
+      for(const [id,pos] of Object.entries(coords))node(...pos,id,trace.path.includes(id),id==='G');
+    }
+  }
+  function exploreSeries(model,trace){
     const control=el('variable'),x=Number(control.value),lo=Number(control.min),hi=Number(control.max);
     const points=Array.from({length:hi-lo+1},(_,i)=>model(lo+i));
     const keys=Object.keys(points[0]),selected=points[x-lo];
@@ -125,28 +155,31 @@
     el('current').textContent=number(x);
     const name=control.labels[0].textContent;
     if(figure){
-      const svg=canvas(350,keys.length*121+12,'Perubahan hasil menurut '+name+'. Nilai terpilih tersedia dalam tabel.');
+      const offset=trace?204:0;
+      const hint=trace?(trace.order?'Garis tebal menunjukkan simpul yang dikunjungi. ':'Baca dari kiri ke kanan. Garis tebal menunjukkan rute terpilih dan angka menunjukkan biaya sisi. ')+'Lingkaran ganda menandai tujuan. ':'';
+      const svg=canvas(350,keys.length*121+12+offset,hint+'Perubahan hasil menurut '+name+'. Nilai terpilih tersedia dalam tabel.');
       const add=(tag,attrs,text)=>svg.appendChild(svgEl(tag,attrs,text));
-      const horizontal=i=>48+284*i/(hi-lo);
+      if(trace)searchDiagram(add,trace);
+      const horizontal=i=>76+256*i/(hi-lo);
       keys.forEach((key,j)=>{
-        const values=points.map(p=>p[key]),top=34+121*j;
+        const values=points.map(p=>p[key]),top=offset+34+121*j;
         const min=Math.min(0,...values),max=Math.max(0,...values);
         const y=v=>top+60*(max-v)/(max-min||1);
         add('text',{x:4,y:top-13,class:'fig-strong'},key);
         add('text',{x:344,y:top-13,'text-anchor':'end',class:'fig-strong'},number(selected[key]));
-        add('line',{x1:48,x2:332,y1:y(0),y2:y(0),class:'fig-axis'});
-        for(const v of [min,max])add('text',{x:41,y:y(v)+4,'text-anchor':'end'},number(v));
+        add('line',{x1:76,x2:332,y1:y(0),y2:y(0),class:'fig-axis'});
+        for(const v of new Set([min,max]))add('text',{x:69,y:y(v)+4,'text-anchor':'end'},number(v));
         const pos=horizontal(x-lo);
         add('line',{x1:pos,x2:pos,y1:top,y2:top+60,stroke:'currentColor','stroke-dasharray':'3 3'});
-        if(!['encoding','dbscan','knn','seleksi-fitur'].includes(kind)){
+        if(!window.KKSeries && !['encoding','dbscan','knn','seleksi-fitur'].includes(kind)){
           add('polyline',{points:values.map((v,i)=>horizontal(i)+','+y(v)).join(' '),stroke:'var(--viz-data)',fill:'none','stroke-width':2});
         }
         values.forEach((v,i)=>{
-          if(values.length<=25||i===x-lo)add('circle',{cx:horizontal(i),cy:y(v),r:i===x-lo?5:2.6,fill:i===x-lo?'var(--text-primary)':'var(--viz-data)'});
+          if(window.KKSeries || values.length<=25||i===x-lo)add('circle',{cx:horizontal(i),cy:y(v),r:i===x-lo?5:2.6,fill:i===x-lo?'var(--text-primary)':'var(--viz-data)'});
         });
         for(const n of [lo,hi])add('text',{x:horizontal(n-lo),y:top+79,'text-anchor':'middle'},number(n));
       });
-      caption('Sumbu mendatar mengikuti kontrol di atas. Titik besar menandai pilihan Anda. Perhatikan skala vertikal setiap grafik.');
+      caption(hint+'Sumbu mendatar mengikuti kontrol di atas. Titik besar menandai pilihan Anda. Perhatikan skala vertikal setiap grafik.');
     }
     const summarize=v=>keys.map(k=>number(v[k]));
     const indices=figure?[x]:[...new Set([lo,Math.max(lo,x-1),x,Math.min(hi,x+1),hi])];
@@ -157,6 +190,14 @@
     if(kind==='seleksi-fitur'&&!selected.Lolos)paragraph('Tidak ada fitur yang lolos. Turunkan ambang sebelum melatih model.');
   }
   function render(){result.replaceChildren();
+    if(window.KKSeries?.[kind]){
+      const control=el('variable');
+      const model=window.KKSeries[kind];
+      const current=model(+control.value);
+      exploreSeries(x=>model(x).metrics,current.trace);
+      paragraph(current.detail);
+      return;
+    }
     if(window.MLSeries?.[kind])return exploreSeries(window.MLSeries[kind]);
     if(kind==='evaluation'){
       const y=[0,0,0,0,0,0,0,0,1,1],p=[.05,.15,.2,.25,.3,.4,.55,.7,.45,.8],threshold=+el('threshold').value;
