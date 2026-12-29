@@ -23,12 +23,18 @@ NOTES = {
 }
 
 
+UNITS = {'rata':'varians', 'fungsi':'fungsi', 'peluang':'bersyarat', 'log':'entropi',
+         'jarak':'vektor', 'graf':'matriks', 'vektor':'produk-titik', 'matriks':'matriks',
+         'gradien':'gradien', 'rantai':'rantai', 'luas':'fungsi', 'urutan':'vektor'}
+
+
 def foundation(slug):
     item = PRACTICE[slug.split('/')[-1]]
     title, body, url = NOTES[item['foundation']]
+    unit = UNITS[item['foundation']]
     return (f'<details class="foundation"><summary>Bekal matematika · {escape(title)}</summary>'
             f'<p>{escape(body)}</p><p><strong>Kaitan dengan topik ini</strong> — {escape(item["insight"])}</p>'
-            f'<a href="{url}">Bacaan tentang {escape(title.lower())}</a></details>')
+            f'<a href="/fondasi/#{unit}">Coba latihan fondasi</a> · <a href="{url}">Bacaan tentang {escape(title.lower())}</a></details>')
 
 from ml_modules import MODULES
 PRACTICE.update({slug.split('/')[-1]: m['practice'] for slug, m in MODULES.items()})

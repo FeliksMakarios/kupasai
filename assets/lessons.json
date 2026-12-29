@@ -21,7 +21,7 @@
       [
         "isnull() menghapus baris kosong.",
         false,
-        "isnull() menghasilkan mask boolean; dropna() yang menghapus baris."
+        "isnull() menandai setiap sel yang kosong dengan True. Untuk menyisihkan baris yang mengandung nilai kosong, gunakan dropna() dengan pengaturan bawaan."
       ],
       [
         "Mengisi nilai kosong dengan nol adalah keputusan pemodelan.",
@@ -158,7 +158,7 @@
           "Kedua ukuran naik dua"
         ],
         2,
-        "Penambahan konstanta menggeser urutan dan rata-rata dengan selisih yang sama."
+        "Urutan pengamatan tetap. Nilai tengah dan rata-rata masing-masing bertambah dua karena semua pengamatan bertambah dua."
       ],
       [
         "Median empat nilai terurut menggunakan apa?",
@@ -199,7 +199,7 @@
         "Kedua penyebut bisa berbeda meskipun irisannya sama."
       ],
       [
-        "Irisan dua kejadian dapat nol.",
+        "Peluang irisan dua kejadian dapat bernilai nol.",
         true,
         "Dua kejadian yang saling lepas tidak muncul bersama."
       ]
@@ -248,10 +248,10 @@
         "Kurangi 20 pengunjung baru dari total 100."
       ],
       [
-        "Bagian mana yang menjadi pembilang peluang A jika B?",
+        "Saat menaksir P(A | B) sebagai proporsi dari sampel dengan anggota B, apa pembilangnya?",
         [
           "Seluruh populasi",
-          "Jumlah kejadian bersama",
+          "Jumlah pengamatan yang memenuhi A dan B",
           "Jumlah semua A"
         ],
         1,
@@ -565,12 +565,12 @@
         "Memakai statistik uji membuat transformasi berubah dan dapat membocorkan informasi."
       ],
       [
-        "Nilai baru melewati maksimum latih. Apa hasil min–maks tanpa pemotongan?",
+        "Rentang latih positif dipetakan ke [0, 1]. Jika nilai baru lebih besar dari maksimum latih, apa hasil min–maks tanpa pemotongan?",
         [
-          "Lebih besar dari satu",
-          "Tetap tepat satu"
+          "Tetap tepat satu",
+          "Lebih besar dari satu"
         ],
-        0,
+        1,
         "Penyebutnya memakai rentang latih."
       ]
     ],
@@ -1201,7 +1201,7 @@
     ],
     "choices": [
       [
-        "Jika precision dan recall sama positif, berapa F1?",
+        "Jika precision dan recall bernilai sama dan lebih besar dari nol, berapa F1?",
         [
           "Sama dengan keduanya",
           "Dua kali lipat",
@@ -1288,13 +1288,13 @@
     ],
     "choices": [
       [
-        "Dalam satu putaran lima lipatan, berapa kali tiap contoh menjadi validasi?",
+        "Dalam satu siklus lengkap validasi silang lima lipatan biasa, berapa kali tiap contoh masuk bagian validasi?",
         [
+          "Empat",
           "Lima",
-          "Satu",
-          "Empat"
+          "Satu"
         ],
-        1,
+        2,
         "Lipatan validasi bergantian tanpa tumpang tindih."
       ],
       [
@@ -1733,7 +1733,7 @@
           "Menggabungkan dua cluster terdekat"
         ],
         1,
-        "Dua langkah itu tidak pernah menaikkan SSE, sehingga proses berhenti di sebuah optimum lokal."
+        "Untuk K tetap, memilih pusat terdekat lalu menghitung rata-rata setiap kelompok tak kosong tidak menaikkan SSE. Hasil akhirnya dapat bergantung pada pusat awal."
       ],
       [
         "Pada metode siku (elbow), K dipilih di titik ketika…",
@@ -1743,7 +1743,7 @@
           "penurunan SSE mulai melandai"
         ],
         2,
-        "SSE selalu turun saat K bertambah; siku menandai tambahan cluster yang manfaatnya kecil. Ini petunjuk, bukan aturan pasti."
+        "Pada data dan skala fitur yang sama, SSE minimum global tidak bertambah jika K naik. Nilainya bisa tetap, misalnya jika semua titik sudah tepat di pusat. Pelatihan dari pusat awal berbeda bisa mencapai minimum lokal, sehingga perlu membandingkan beberapa inisialisasi."
       ]
     ]
   },
@@ -2132,7 +2132,7 @@
     ],
     "cases": [
       [
-        "Titik yang tepat memenuhi margin positif?",
+        "Untuk kelas +1 dan skor x − 3, pada nilai x mana skor tepat mencapai margin 1?",
         [
           "x = 3",
           "x = 4"
@@ -2434,7 +2434,7 @@
           "membagi data menjadi bagian yang tidak tumpang tindih"
         ],
         1,
-        "Karena dengan pengembalian, sebagian baris muncul berulang dan sebagian tidak terpilih (out-of-bag)."
+        "Setiap baris bisa terpilih lagi. Baris yang kebetulan tidak pernah terpilih disebut out-of-bag untuk pohon itu. Semua baris juga mungkin terambil tepat sekali."
       ],
       [
         "Mengapa kandidat fitur diacak pada tiap pemisahan?",
@@ -2444,7 +2444,7 @@
           "Agar pohon-pohon kurang berkorelasi sehingga gabungannya lebih stabil"
         ],
         2,
-        "Pohon yang berbeda membuat kesalahan yang berbeda; agregasi mengurangi varians."
+        "Jika varians antarpohon sebanding, semakin rendah korelasi prediksi antarpohon, semakin besar pengurangan varians melalui perataan."
       ]
     ]
   },
@@ -2483,13 +2483,13 @@
     ],
     "cases": [
       [
-        "Contoh yang bobot relatifnya naik?",
+        "Pada AdaBoost biner dengan 0 < e < 0,5, contoh berbobot positif mana yang bobotnya naik setelah normalisasi?",
         [
-          "Benar klasifikasi",
-          "Salah klasifikasi"
+          "Salah klasifikasi",
+          "Benar klasifikasi"
         ],
-        1,
-        "Faktor untuk kesalahan lebih besar."
+        0,
+        "Total bobot contoh salah berubah dari e menjadi 0,5. Misalnya jika e = 0,2, tiap contoh salah menerima 0,5 ÷ 0,2 = 2,5 kali bobot lamanya setelah normalisasi."
       ],
       [
         "Galat pembelajar biner tepat 50%. Berapa bobot suara menurut rumus?",
@@ -2565,7 +2565,7 @@
         "Sasaran koreksi bergantung pada hasil tahap sebelumnya."
       ],
       [
-        "Gradien negatif memberi arah perbaikan lokal.",
+        "Untuk fungsi mulus dengan gradien tak nol, arah kebalikan gradien memberi penurunan lokal.",
         true,
         "Langkah yang cukup kecil menurunkan fungsi mulus pada gradien tak nol."
       ]
@@ -2614,7 +2614,7 @@
         "Pengali koreksi nol."
       ],
       [
-        "Jika target telah tercapai, berapa residual?",
+        "Jika prediksi tepat sama dengan target 12, berapa residualnya?",
         [
           "0",
           "1",
@@ -2829,7 +2829,7 @@
       [
         "Rasio varians komponen selalu negatif.",
         false,
-        "Varians dan total positif menghasilkan rasio nonnegatif."
+        "Varians tiap komponen tidak negatif. Jika total varians positif, setiap rasionya berada di antara 0 dan 1, termasuk kedua batasnya."
       ]
     ],
     "cases": [
@@ -3096,13 +3096,13 @@
     ],
     "cases": [
       [
-        "Untuk titik 3, komponen yang lebih mungkin?",
+        "Dua Gaussian memiliki bobot sama dan simpangan baku 2. Untuk pengamatan 3, komponen mana yang lebih mungkin?",
         [
           "Pusat 7",
           "Pusat 3"
         ],
         1,
-        "Kepadatan terbesar untuk komponen pertama terjadi di pusat 3."
+        "Di titik 3, kepadatan komponen berpusat 3 lebih tinggi. Karena kedua bobot sama, peluang keanggotaannya juga lebih tinggi."
       ],
       [
         "Dua kepadatan sama, tetapi bobot pertama lebih tinggi. Siapa lebih mungkin?",
@@ -3357,13 +3357,13 @@
     ],
     "cases": [
       [
-        "Saat negatif palsu sangat mahal, kebijakan yang diuntungkan?",
+        "A menghasilkan 4 positif palsu dan 5 negatif palsu. B menghasilkan 16 positif palsu dan 1 negatif palsu. Jika biaya per positif palsu 1 dan per negatif palsu 5, kebijakan mana lebih murah?",
         [
-          "A dengan lima kasus terlewat",
-          "B dengan satu kasus terlewat"
+          "A dengan biaya 29",
+          "B dengan biaya 21"
         ],
         1,
-        "Kebijakan B mengurangi kesalahan yang mahal."
+        "Biaya A = 4 + 5 × 5 = 29. Biaya B = 16 + 1 × 5 = 21. Penghematan empat kasus terlewat melebihi tambahan biaya alarm palsu."
       ],
       [
         "Memperbanyak alarm menaikkan beban pemeriksa. Apa yang perlu dibatasi?",
@@ -3399,13 +3399,13 @@
         "Prediksinya negatif padahal label aktual positif."
       ],
       [
-        "Jika semua biaya kesalahan sama, apa yang diminimalkan pada sampel tetap?",
+        "Jika setiap kesalahan berbiaya sama dan positif serta prediksi benar gratis, apa yang perlu diminimalkan pada sampel tetap?",
         [
+          "Ukuran kelas positif",
           "Jumlah kesalahan",
-          "Jumlah fitur",
-          "Ukuran kelas positif"
+          "Jumlah fitur"
         ],
-        0,
+        1,
         "Biaya total sebanding dengan banyak kesalahan."
       ]
     ]
@@ -3542,13 +3542,13 @@
         "Bobot model tidak dilatih ulang saat mengukur ketergantungan."
       ],
       [
-        "Dua fitur duplikat sama-sama mendapat importance rendah. Mengapa?",
+        "Dua fitur duplikat sama-sama mendapat skor kepentingan permutasi rendah. Apa salah satu kemungkinan penyebabnya?",
         [
           "Keduanya pasti tidak relevan",
-          "Satu bisa menggantikan yang lain"
+          "Model memanfaatkan informasi yang juga tersedia di fitur lain"
         ],
         1,
-        "Pengacakan satu kolom menyisakan informasi pada kolom lain."
+        "Mengacak satu kolom menyisakan informasi pada kolom lain. Dampaknya bergantung pada cara model yang sudah dilatih memakai kedua fitur."
       ]
     ],
     "calculations": [
@@ -3865,8 +3865,8 @@
     "requires": [],
     "references": [
       "https://artint.info/3e/html/ArtInt3e.html",
-      "https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html",
-      "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html"
+      "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html",
+      "https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html"
     ],
     "questions": [
       [
@@ -4041,7 +4041,7 @@
     "references": [
       "https://artint.info/3e/html/ArtInt3e.html",
       "https://web.stanford.edu/class/cs227/Lectures/lec09a.pdf#page=17",
-      "https://www.glennshafer.com/assets/downloads/articles/article48.pdf",
+      "https://www.mdpi.com/1099-4300/21/2/211",
       "https://scikit-learn.org/stable/modules/feature_extraction.html"
     ],
     "questions": [
@@ -4228,9 +4228,9 @@
         "Derajat keanggotaan dan probabilitas memiliki makna berbeda."
       ],
       [
-        "Pada ACO, feromon sama dan η=1/L dengan β=2 memberi bobot lebih besar pada jalur pendek.",
+        "Pada ACO, jika feromon sama dan positif, η = 1/L dengan β = 2 memberi bobot lebih besar pada jalur yang lebih pendek.",
         true,
-        "Peluang ternormalisasi sebanding η² ketika feromon sama."
+        "Bobot relatif sebanding dengan 1/L². Untuk dua jalur sepanjang 10 dan 20, perbandingan bobotnya 4 banding 1."
       ]
     ],
     "cases": [
@@ -4274,7 +4274,7 @@
           "menambah feromon di semua jalur"
         ],
         1,
-        "Tanpa penguapan, jalur yang kebetulan dipilih di awal akan terus diperkuat."
+        "Penguapan mengurangi feromon lama pada setiap putaran. Jalur yang jarang mendapat tambahan feromon akan berangsur kehilangan pengaruhnya."
       ],
       [
         "Pada aturan fuzzy dengan operator AND (MIN), derajat 0.7 dan 0.4 menghasilkan…",
@@ -4325,7 +4325,7 @@
     ],
     "cases": [
       [
-        "Jika bias meningkat sementara bobot tetap, apa yang bergeser?",
+        "Pada batas w·x + b = 0, jika bias naik dan vektor bobot tetap serta tak nol, apa yang bergeser?",
         [
           "Arah normal batas",
           "Letak batas"
@@ -4374,7 +4374,7 @@
           "AND"
         ],
         1,
-        "XOR tidak terpisahkan secara linear; diperlukan lapisan tersembunyi."
+        "Untuk dua bit asli, satu garis tidak dapat memisahkan XOR. Salah satu solusi ialah menambah lapisan tersembunyi dengan aktivasi nonlinear."
       ]
     ]
   },
@@ -4401,14 +4401,14 @@
     ],
     "questions": [
       [
-        "Layer linear dengan bias menghitung Wx+b atau xW+b menurut konvensi orientasi.",
+        "Lapisan dengan bias menghitung Wx + b atau xW + b sesuai orientasi vektor dan bobot.",
         true,
-        "Dimensi input, bobot, dan bias harus cocok dengan konvensi."
+        "Untuk masukan kolom, gunakan satu baris bobot per keluaran. Untuk masukan baris, transposisikan matriks bobot dan vektor bias. Pemetaan dengan bias tak nol disebut afin."
       ],
       [
         "Dua layer linear tanpa aktivasi selalu lebih ekspresif daripada satu layer linear.",
         false,
-        "Komposisi transformasi affine tetap transformasi affine."
+        "Dua lapisan afin dapat digabung karena W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂)."
       ]
     ],
     "cases": [
@@ -4583,7 +4583,7 @@
       [
         "Untuk loss ½(wx−y)², gradien terhadap w adalah (wx−y)x.",
         true,
-        "Aturan rantai mengalikan residual dengan turunan prediksi terhadap bobot."
+        "Turunan terhadap prediksi adalah wx − y. Tandanya berlawanan dengan residual y − wx. Kalikan dengan turunan prediksi terhadap w, yaitu x."
       ]
     ],
     "cases": [
@@ -4597,7 +4597,7 @@
         "Perhatikan besar selisih terhadap target."
       ],
       [
-        "Jika gradien nol, apakah selalu minimum global?",
+        "Untuk fungsi terdiferensiasi secara umum, apakah gradien nol selalu menandakan minimum global?",
         [
           "Tidak",
           "Ya"
@@ -4630,7 +4630,7 @@
         "Bobot baru = 0.5 − 0.1 × 2 = 0.3."
       ],
       [
-        "Jika besar masukan digandakan dengan delta tidak nol dan laju belajar positif tetap, besar langkah SGD biasa pada satu contoh menjadi…",
+        "Pada model ŷ = wx, bandingkan dua contoh dengan delta ŷ − y yang sama dan tidak nol. Jika |x| digandakan, besar langkah SGD tanpa momentum atau penalti pada laju belajar positif yang sama menjadi…",
         [
           "tidak berubah",
           "dua kali semula",
@@ -4885,14 +4885,14 @@
     ],
     "choices": [
       [
-        "Sebuah neuron ReLU menerima jumlah tertimbang negatif. Gradien yang mengalir ke bobot masuknya adalah…",
+        "Sebuah neuron ReLU menerima masukan negatif setelah bias ditambahkan. Kontribusi jalur ini terhadap gradien bobot masuknya adalah…",
         [
+          "sama dengan delta output",
           "negatif besar",
-          "nol",
-          "sama dengan delta output"
+          "nol"
         ],
-        1,
-        "Turunan ReLU nol untuk masukan negatif, sehingga rantai gradien terputus di neuron itu."
+        2,
+        "Turunan ReLU pada masukan negatif adalah nol. Kontribusi jalur ini nol meskipun gradien dari lapisan berikutnya besar."
       ],
       [
         "Untuk objektif L = ½(ŷ − t)², turunan L terhadap ŷ adalah…",
@@ -4935,7 +4935,7 @@
       [
         "Memanggil backward berulang selalu mengganti gradien lama.",
         false,
-        "Framework seperti PyTorch mengakumulasi gradien leaf kecuali dikosongkan."
+        "PyTorch menambahkan gradien pada tensor daun yang memerlukannya. Hitung ulang lintasan maju sebelum backward berikutnya jika graf sebelumnya sudah dilepas."
       ]
     ],
     "cases": [
@@ -5017,9 +5017,9 @@
     ],
     "questions": [
       [
-        "Adam mengoreksi bias estimasi m dan v pada awal training.",
+        "Adam mengoreksi bias akibat inisialisasi nol pada estimasi momen pertama dan kedua.",
         true,
-        "Estimasi awal nol dikoreksi dengan faktor 1−β^t."
+        "Pada langkah t, bagi m dengan 1 − β₁ᵗ dan v dengan 1 − β₂ᵗ. Jika gradien pertama 4 dan β₁ = 0,9, maka m₁ = 0,4 dan hasil koreksinya 0,4 ÷ 0,1 = 4."
       ],
       [
         "Batas α<2/k berlaku universal untuk semua jaringan.",
@@ -5054,7 +5054,7 @@
         "0,1 × 5"
       ],
       [
-        "Momen pertama baru jika β = 0,9, m lama 2 dan gradien 4",
+        "Momen pertama Adam sebelum koreksi bias jika β₁ = 0,9, m lama 2 dan gradien 4",
         2.2,
         "0,9 × 2 + 0,1 × 4"
       ]
@@ -5065,10 +5065,10 @@
         [
           "gradien langkah ini saja",
           "nilai loss saja",
-          "akumulasi gradien dari langkah-langkah sebelumnya"
+          "gradien saat ini dan akumulasi berbobot gradien sebelumnya"
         ],
         2,
-        "Akumulasi itu meredam osilasi dan mempercepat gerak pada arah yang konsisten."
+        "Pada demo, kecepatan baru adalah 0,9 kali kecepatan lama ditambah gradien saat ini. Gradien yang searah dapat mempercepat gerak, tetapi langkah terlalu besar tetap berisiko."
       ],
       [
         "Pada kuadratik demo dengan k = 20, rentang laju belajar tetap agar gradient descent biasa menuju minimum dari setiap titik awal adalah…",
@@ -5315,7 +5315,7 @@
     ],
     "calculations": [
       [
-        "Luas gabungan kotak A dan B masing-masing 8 dan 7 dengan irisan 5",
+        "Berapa luas gabungan jika luas A dan B masing-masing 8 dan 7 serta luas irisannya 5?",
         10,
         "8 + 7 − 5"
       ],
@@ -5465,9 +5465,9 @@
         "Gate input, forget, output; kandidat sel bukan gate sigmoid keempat."
       ],
       [
-        "Weighted sum value dengan bobot softmax dapat berada di luar convex hull value.",
+        "Rata-rata berbobot vektor nilai dari satu kepala perhatian dapat berada di luar selubung konveks vektor tersebut jika bobotnya langsung dari softmax.",
         false,
-        "Bobot nonnegatif berjumlah satu membentuk kombinasi konveks."
+        "Selama ada posisi yang diizinkan, bobot softmax tidak negatif dan berjumlah satu. Contohnya, kombinasi skalar 2 dan 6 tetap di antara 2 dan 6 sebelum dropout atau proyeksi keluaran."
       ]
     ],
     "cases": [
@@ -5585,7 +5585,7 @@
         "6 ÷ √4"
       ],
       [
-        "Bobot tiap kunci jika dua skor sama tanpa masker",
+        "Bobot softmax tiap kunci jika hanya ada dua skor yang sama dan keduanya diizinkan",
         0.5,
         "1 ÷ 2"
       ]
@@ -5635,7 +5635,7 @@
     ],
     "questions": [
       [
-        "Q cross-attention berasal dari decoder, K/V dari encoder.",
+        "Pada perhatian silang dekoder Transformer asli, kueri berasal dari dekoder, sedangkan kunci dan nilai berasal dari enkoder.",
         true,
         "Decoder menggunakan representasi target untuk memilih informasi encoder."
       ],
@@ -5769,10 +5769,10 @@
         [
           "token tidak dikenal",
           "awal kalimat",
-          "token itu melanjutkan kata sebelumnya"
+          "token itu melanjutkan bagian sebelumnya dalam kata yang sama"
         ],
         2,
-        "Contohnya makanan dipecah menjadi makan dan ##an."
+        "Pada kosakata demo, “makanan” dipecah menjadi “makan” dan “##an”. Tanda ## menunjukkan bahwa “an” masih bagian dari kata “makanan”."
       ],
       [
         "Dalam demo WordPiece, kata yang tidak dapat dipecah sepenuhnya menjadi subkata akan diganti dengan…",
@@ -5821,7 +5821,7 @@
     ],
     "cases": [
       [
-        "Apa akibat mengalikan satu vektor tak nol dengan dua pada kosinus?",
+        "Dua vektor tak nol dibandingkan dengan kemiripan kosinus. Apa yang terjadi pada nilainya jika satu vektor dikalikan dua?",
         [
           "Tetap",
           "Menjadi dua kali"
@@ -6040,13 +6040,13 @@
         "B menandai awal entitas, I kelanjutannya, dan O token di luar entitas."
       ],
       [
-        "Entitas acuan adalah \"Joko Widodo\", tetapi model hanya menandai \"Joko\". Pada evaluasi tingkat entitas, prediksi itu dihitung…",
+        "Entitas acuan adalah \"Joko Widodo\", tetapi model hanya menandai \"Joko\". Pada pencocokan entitas secara ketat, prediksi itu dihitung…",
         [
-          "salah, karena rentangnya tidak sama persis",
           "benar separuh",
-          "benar, karena tipenya cocok"
+          "benar, karena tipenya cocok",
+          "salah, karena rentangnya tidak sama persis"
         ],
-        0,
+        2,
         "Entitas dihitung benar hanya bila tipe dan seluruh rentangnya cocok."
       ]
     ]
@@ -6107,7 +6107,7 @@
     ],
     "calculations": [
       [
-        "Panjang subsekuens bersama terpanjang dari A B C D dan A C D",
+        "Berapa panjang subsekuens bersama terpanjang (LCS) dari A B C D dan A C D?",
         3,
         "A C D muncul berurutan meski tidak berdampingan"
       ],
@@ -6121,12 +6121,12 @@
       [
         "BLEU terutama mengukur…",
         [
-          "presisi n-gram kandidat terhadap acuan",
+          "presisi n-gram yang dibatasi oleh frekuensi pada acuan",
           "recall n-gram acuan",
           "kebenaran fakta"
         ],
         0,
-        "BLEU menghitung proporsi n-gram kandidat yang muncul di acuan, dengan penalti untuk kandidat yang terlalu pendek."
+        "Setiap n-gram kandidat hanya dihitung cocok hingga frekuensi maksimumnya dalam satu acuan. Jika “rapat” muncul tiga kali di kandidat dan sekali di satu-satunya acuan, hanya satu kemunculan yang cocok. BLEU menggabungkan presisi termodifikasi lewat rata-rata geometrik dan menerapkan penalti jika kandidat terlalu pendek."
       ],
       [
         "Peringkasan ekstraktif menyusun ringkasan dengan…",
@@ -6159,8 +6159,8 @@
     ],
     "references": [
       "https://huggingface.co/docs/transformers/tasks/question_answering",
-      "https://arxiv.org/abs/2005.11401",
-      "https://aclanthology.org/D16-1264/"
+      "https://aclanthology.org/D16-1264/",
+      "https://arxiv.org/abs/2005.11401"
     ],
     "questions": [
       [

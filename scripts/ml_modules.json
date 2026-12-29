@@ -36,7 +36,7 @@
           "Hanya median naik",
           "Hanya rata-rata naik"
         ],
-        "Penambahan konstanta menggeser urutan dan rata-rata dengan selisih yang sama."
+        "Urutan pengamatan tetap. Nilai tengah dan rata-rata masing-masing bertambah dua karena semua pengamatan bertambah dua."
       ],
       [
         "Median empat nilai terurut menggunakan apa?",
@@ -108,7 +108,7 @@
         "Kedua penyebut bisa berbeda meskipun irisannya sama."
       ],
       [
-        "Irisan dua kejadian dapat nol.",
+        "Peluang irisan dua kejadian dapat bernilai nol.",
         true,
         "Dua kejadian yang saling lepas tidak muncul bersama."
       ]
@@ -124,9 +124,9 @@
         "Kurangi 20 pengunjung baru dari total 100."
       ],
       [
-        "Bagian mana yang menjadi pembilang peluang A jika B?",
+        "Saat menaksir P(A | B) sebagai proporsi dari sampel dengan anggota B, apa pembilangnya?",
         [
-          "Jumlah kejadian bersama",
+          "Jumlah pengamatan yang memenuhi A dan B",
           "Jumlah semua A",
           "Seluruh populasi"
         ],
@@ -498,7 +498,7 @@
           "Memakai statistik uji membuat transformasi berubah dan dapat membocorkan informasi."
         ],
         [
-          "Nilai baru melewati maksimum latih. Apa hasil min–maks tanpa pemotongan?",
+          "Rentang latih positif dipetakan ke [0, 1]. Jika nilai baru lebih besar dari maksimum latih, apa hasil min–maks tanpa pemotongan?",
           [
             "Lebih besar dari satu",
             "Tetap tepat satu"
@@ -795,7 +795,7 @@
     ],
     "choices": [
       [
-        "Jika precision dan recall sama positif, berapa F1?",
+        "Jika precision dan recall bernilai sama dan lebih besar dari nol, berapa F1?",
         [
           "Sama dengan keduanya",
           "Dua kali lipat",
@@ -880,7 +880,7 @@
     ],
     "choices": [
       [
-        "Dalam satu putaran lima lipatan, berapa kali tiap contoh menjadi validasi?",
+        "Dalam satu siklus lengkap validasi silang lima lipatan biasa, berapa kali tiap contoh masuk bagian validasi?",
         [
           "Satu",
           "Empat",
@@ -1425,7 +1425,7 @@
       ],
       "cases": [
         [
-          "Titik yang tepat memenuhi margin positif?",
+          "Untuk kelas +1 dan skor x − 3, pada nilai x mana skor tepat mencapai margin 1?",
           [
             "x = 4",
             "x = 3"
@@ -1680,12 +1680,12 @@
       ],
       "cases": [
         [
-          "Contoh yang bobot relatifnya naik?",
+          "Pada AdaBoost biner dengan 0 < e < 0,5, contoh berbobot positif mana yang bobotnya naik setelah normalisasi?",
           [
             "Salah klasifikasi",
             "Benar klasifikasi"
           ],
-          "Faktor untuk kesalahan lebih besar."
+          "Total bobot contoh salah berubah dari e menjadi 0,5. Misalnya jika e = 0,2, tiap contoh salah menerima 0,5 ÷ 0,2 = 2,5 kali bobot lamanya setelah normalisasi."
         ],
         [
           "Galat pembelajar biner tepat 50%. Berapa bobot suara menurut rumus?",
@@ -1723,7 +1723,7 @@
         "Sasaran koreksi bergantung pada hasil tahap sebelumnya."
       ],
       [
-        "Gradien negatif memberi arah perbaikan lokal.",
+        "Untuk fungsi mulus dengan gradien tak nol, arah kebalikan gradien memberi penurunan lokal.",
         true,
         "Langkah yang cukup kecil menurunkan fungsi mulus pada gradien tak nol."
       ]
@@ -1739,7 +1739,7 @@
         "Pengali koreksi nol."
       ],
       [
-        "Jika target telah tercapai, berapa residual?",
+        "Jika prediksi tepat sama dengan target 12, berapa residualnya?",
         [
           "0",
           "1",
@@ -1810,7 +1810,7 @@
       [
         "Rasio varians komponen selalu negatif.",
         false,
-        "Varians dan total positif menghasilkan rasio nonnegatif."
+        "Varians tiap komponen tidak negatif. Jika total varians positif, setiap rasionya berada di antara 0 dan 1, termasuk kedua batasnya."
       ]
     ],
     "choices": [
@@ -2190,12 +2190,12 @@
       ],
       "cases": [
         [
-          "Untuk titik 3, komponen yang lebih mungkin?",
+          "Dua Gaussian memiliki bobot sama dan simpangan baku 2. Untuk pengamatan 3, komponen mana yang lebih mungkin?",
           [
             "Pusat 3",
             "Pusat 7"
           ],
-          "Kepadatan terbesar untuk komponen pertama terjadi di pusat 3."
+          "Di titik 3, kepadatan komponen berpusat 3 lebih tinggi. Karena kedua bobot sama, peluang keanggotaannya juga lebih tinggi."
         ],
         [
           "Dua kepadatan sama, tetapi bobot pertama lebih tinggi. Siapa lebih mungkin?",
@@ -2589,7 +2589,7 @@
         "Prediksinya negatif padahal label aktual positif."
       ],
       [
-        "Jika semua biaya kesalahan sama, apa yang diminimalkan pada sampel tetap?",
+        "Jika setiap kesalahan berbiaya sama dan positif serta prediksi benar gratis, apa yang perlu diminimalkan pada sampel tetap?",
         [
           "Jumlah kesalahan",
           "Jumlah fitur",
@@ -2615,12 +2615,12 @@
       ],
       "cases": [
         [
-          "Saat negatif palsu sangat mahal, kebijakan yang diuntungkan?",
+          "A menghasilkan 4 positif palsu dan 5 negatif palsu. B menghasilkan 16 positif palsu dan 1 negatif palsu. Jika biaya per positif palsu 1 dan per negatif palsu 5, kebijakan mana lebih murah?",
           [
-            "B dengan satu kasus terlewat",
-            "A dengan lima kasus terlewat"
+            "B dengan biaya 21",
+            "A dengan biaya 29"
           ],
-          "Kebijakan B mengurangi kesalahan yang mahal."
+          "Biaya A = 4 + 5 × 5 = 29. Biaya B = 16 + 1 × 5 = 21. Penghematan empat kasus terlewat melebihi tambahan biaya alarm palsu."
         ],
         [
           "Memperbanyak alarm menaikkan beban pemeriksa. Apa yang perlu dibatasi?",
@@ -2708,12 +2708,12 @@
           "Bobot model tidak dilatih ulang saat mengukur ketergantungan."
         ],
         [
-          "Dua fitur duplikat sama-sama mendapat importance rendah. Mengapa?",
+          "Dua fitur duplikat sama-sama mendapat skor kepentingan permutasi rendah. Apa salah satu kemungkinan penyebabnya?",
           [
-            "Satu bisa menggantikan yang lain",
+            "Model memanfaatkan informasi yang juga tersedia di fitur lain",
             "Keduanya pasti tidak relevan"
           ],
-          "Pengacakan satu kolom menyisakan informasi pada kolom lain."
+          "Mengacak satu kolom menyisakan informasi pada kolom lain. Dampaknya bergantung pada cara model yang sudah dilatih memakai kedua fitur."
         ]
       ],
       "experiment": "Akurasi awal 85%. Ubah akurasi setelah kolom diacak dan hitung penurunan skor. Nilai negatif berarti hasil pengacakan kali ini lebih tinggi."

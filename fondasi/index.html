@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fondasi AI dan Data Science — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/fondasi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Fondasi AI dan Data Science — Naturalis Lingua">
+  <meta property="og:description" content="Jelajahi aljabar linear, kalkulus, probabilitas, statistika, teori informasi dan pemrograman dengan contoh interaktif dalam bahasa Indonesia.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/fondasi/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fondasi AI dan Data Science — Naturalis Lingua">
+  <meta name="twitter:description" content="Jelajahi aljabar linear, kalkulus, probabilitas, statistika, teori informasi dan pemrograman dengan contoh interaktif dalam bahasa Indonesia.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
+  <!-- seo:end -->
+<meta name="description" content="Jelajahi aljabar linear, kalkulus, probabilitas, statistika, teori informasi dan pemrograman dengan contoh interaktif dalam bahasa Indonesia.">
+<link rel="stylesheet" href="/assets/css/main.css"><link rel="stylesheet" href="/assets/css/learning.css"><link rel="stylesheet" href="/assets/css/catalog.css">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script><script src="/assets/js/learning.js" defer></script>
+
+<script src="/assets/js/experiments.js" defer></script><script src="/assets/js/catalog-data.js" defer></script><script src="/assets/js/catalog.js" defer></script><script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/fondasi.css">
+</head><body><nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+<main id="main-content" tabindex="-1" class="track-layout basics">
+<header class="track-header">
+  <h1>Fondasi AI dan Data Science</h1>
+  <p>Mulai dari vektor atau pilih konsep yang ingin Anda ulang. Setiap unit mengajak Anda memprediksi hasil, mengubah satu nilai, lalu memeriksa alasannya.</p>
+</header>
+<noscript>Aktifkan JavaScript untuk mencoba eksperimen. Anda juga dapat membaca <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a> secara gratis.</noscript>
+<div id="lesson-path" hidden>
+  <div class="basics-picker">
+    <div><label for="area">Kelompok</label><select id="area"></select></div>
+    <div><label for="unit">Unit belajar</label><select id="unit"></select></div>
+  </div>
+  <article aria-labelledby="subject">
+    <p id="position"></p>
+    <h2 id="subject" tabindex="-1"></h2>
+    <p id="concept"></p>
+    <section class="basics-demo" aria-labelledby="prompt">
+      <h3 id="prompt"></h3>
+      <div class="basics-grid">
+        <div>
+          <div class="basics-line"><label for="parameter"></label> <strong id="current"></strong></div>
+          <input id="parameter" type="range">
+          <div class="basics-line"><span id="lower"></span><span id="upper"></span></div>
+          <button type="button" id="restore">Atur ulang</button>
+        </div>
+        <div>
+          <p id="measure"></p>
+          <output for="parameter" id="answer"></output>
+          <code id="expression"></code>
+        </div>
+      </div>
+      <figure>
+        <div id="plot" role="img"></div>
+        <figcaption id="scale"></figcaption>
+      </figure>
+      <details id="reason"><summary>Periksa penalaran Anda</summary><p></p></details>
+    </section>
+    <p class="basics-next">Terapkan pada <a id="application"></a></p>
+    <p>Bacaan terbuka · <a id="reading" lang="en"></a></p>
+  </article>
+  <nav aria-label="Urutan unit fondasi" class="basics-line">
+    <a id="back"></a><a id="forward"></a>
+  </nav>
+</div>
+</main>
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/fondasi.js" defer></script><script src="/assets/js/theme.js"></script></body></html>

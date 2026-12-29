@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "test": "node tests/learning.cjs && node tests/browser.cjs",
+    "test": "node tests/learning.cjs && node tests/fondasi.cjs && node tests/playback.cjs && node tests/browser.cjs",
     "test:learning": "node tests/learning.cjs"
   },
   "devDependencies": {

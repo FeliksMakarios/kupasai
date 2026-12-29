@@ -47,9 +47,18 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
    if(active)assert.equal(await page.locator('.tab-btn.active').getAttribute('data-tab'),active,file);
    if(await reflection.count())assert.equal(await reflection.inputValue(),'Catatan uji tema',file);
   }
+  current='Fondasi';
+  await page.goto(base+'fondasi/#gradien');
+  assert.equal(await page.locator('#unit').inputValue(),'gradien');
+  const startValue=await page.locator('#parameter').inputValue();
+  await page.locator('#parameter').press('End');
+  await page.locator('#restore').click();
+  assert.equal(await page.locator('#parameter').inputValue(),startValue);
+  await page.locator('#forward').click();
+  await page.waitForFunction(()=>document.querySelector('#unit').value==='rantai');
   current='glossary and citations';
   await page.goto(base+'glosarium/');
-  assert.equal(await page.locator('#terms article:visible').count(),5);
+  assert.equal(await page.locator('#terms article:visible').count(),Math.min(10,require('../scripts/glossary.json').filter(x=>x.term.startsWith('A')).length));
   await page.setViewportSize({width:1280,height:800});
   const brand=page.locator('.navbar-brand');
   const colors=()=>brand.evaluate(el=>[getComputedStyle(el).color,getComputedStyle(el.querySelector('span')).color]);
@@ -62,7 +71,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   assert.equal(await page.locator('#terms article:visible').count(),10);
   assert.equal(await page.locator('#terms').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),2);
   await page.locator('#term-pages button').last().click();
-  assert.equal(await page.locator('#term-pages [aria-current]').innerText(),'5');
+  assert.equal(await page.locator('#term-pages [aria-current]').innerText(),String(Math.ceil(require('../scripts/glossary.json').length/10)));
   await page.locator('#term-search').fill('precision');
   assert.equal(await page.locator('#terms article:visible').count(),1);
   await page.locator('#terms article:visible a').click();
@@ -102,7 +111,24 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   assert.equal(await page.locator('#bleu-metrics strong').last().innerText(),'0.000');
   await page.locator('#bleu-candidate').fill('constructor constructor');await page.locator('#bleu-reference').fill('constructor constructor');
   assert(!/NaN|Infinity/.test(await page.locator('#bleu-metrics').innerText()));
-  await page.goto(base+'nlp/rnn/');await page.locator('#step-next').click();await page.locator('#step-next').click();
+  current='RNN playback';
+  await page.goto(base+'nlp/rnn/');
+  const playback=page.locator('#tab-forward .viz-play');
+  const firstStep=await page.locator('#step-indicator').innerText();
+  await playback.click();
+  await page.waitForFunction(first=>document.querySelector('#step-indicator').innerText!==first,firstStep);
+  await playback.click();
+  assert.equal(await playback.innerText(),'Putar');
+  await page.locator('#tab-forward .viz-reset').click();
+  assert.equal(await page.locator('#step-indicator').innerText(),firstStep);
+  if(await page.evaluate(()=>document.fullscreenEnabled)){
+    const expand=page.locator('#tab-forward .viz-expand');
+    await expand.click();
+    await page.waitForFunction(()=>!!document.fullscreenElement);
+    await expand.click();
+    await page.waitForFunction(()=>!document.fullscreenElement);
+  }
+  await page.locator('#step-next').click();await page.locator('#step-next').click();
   const step=await page.locator('#step-indicator').innerText();
   current='rnn theme';await toggleTheme();
   assert.equal(await page.locator('#step-indicator').innerText(),step);
@@ -207,7 +233,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   current='navbar mobile';await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
   assert((await page.evaluate(()=>document.querySelector('.navbar').getBoundingClientRect().height))<=64);
   assert(await page.locator('.page-meta-mobile').isVisible());
-  for(const topic of ['','glosarium/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
+  for(const topic of ['','glosarium/','fondasi/#gradien','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
    current='accessibility '+topic;await page.goto(base+topic);
    const name=topic.replace(/[^a-z0-9-]/gi,'-')||'home';
    for(const theme of ['light','dark']){
