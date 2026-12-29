@@ -58,7 +58,9 @@
       g.append('line').attr('x1', p1[0]).attr('y1', p1[1]).attr('x2', p2[0]).attr('y2', p2[1])
         .attr('stroke', C.accent).attr('stroke-width', 1 + tau * 5).attr('opacity', 0.6);
       var mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
-      g.append('rect').attr('x', mx - 20).attr('y', my - 10).attr('width', 40).attr('height', 16).attr('fill', P.page).attr('opacity', 0.85);
+      if (label === '13') my -= 56;
+      if (label === '24') mx += 72;
+      g.append('rect').attr('x', mx - 20).attr('y', my - 10).attr('width', 40).attr('height', 16).attr('fill', P.page);
       g.append('text').attr('class', 'edge-label').attr('x', mx).attr('y', my + 2).attr('text-anchor', 'middle').style('font-size', '10px').text(tau.toFixed(3));
     });
     Object.keys(pos).forEach(function (n) {

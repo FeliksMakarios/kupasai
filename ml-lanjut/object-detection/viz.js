@@ -165,7 +165,7 @@
   function renderYoloGrid() {
     var svg = d3.select('#yolo-grid');
     var size = 360, grid = D.yolo.gridSize, cell = size / grid;
-    svg.attr('viewBox', '0 0 ' + size + ' ' + size);
+    svg.attr('viewBox', '0 -26 ' + size + ' ' + (size + 26));
     svg.selectAll('*').remove();
     svg.append('rect').attr('x', 0).attr('y', 0).attr('width', size).attr('height', size).attr('fill', C.bg2);
     for (var i = 0; i <= grid; i++) {
@@ -181,7 +181,7 @@
     svg.append('rect').attr('x', c * cell).attr('y', r * cell).attr('width', cell).attr('height', cell)
       .attr('fill', C.warn).attr('fill-opacity', 0.2).attr('stroke', C.warn).attr('stroke-width', 2);
     svg.append('circle').attr('cx', cellCx).attr('cy', cellCy).attr('r', 4).attr('fill', C.accent);
-    svg.append('text').attr('x', cellCx).attr('y', cellCy - boxH / 2 - 8).attr('text-anchor', 'middle')
+    svg.append('text').attr('x', size / 2).attr('y', -9).attr('text-anchor', 'middle')
       .attr('fill', C.accent).style('font-size', '10px').style('font-weight', 700).text('bx,by,bh,bw (relatif sel)');
 
     document.getElementById('yolo-output-size').textContent =

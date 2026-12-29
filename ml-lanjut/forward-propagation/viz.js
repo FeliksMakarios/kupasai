@@ -46,6 +46,7 @@
     }
 
     // edges (drawn first, under nodes)
+    var lines = svg.append('g');
     var edgeG = svg.append('g').attr('class', 'edges');
     for (var li = 0; li < nLayers - 1; li++) {
       var W = scenario.weights[li]; // W[outIdx][inIdx]
@@ -56,7 +57,7 @@
           var w = W[o][inIdx];
           var x1 = layerXs[li], y1 = nodeY(li, inIdx);
           var x2 = layerXs[li + 1], y2 = nodeY(li + 1, o);
-          edgeG.append('line')
+          lines.append('line')
             .attr('class', 'net-edge')
             .attr('x1', x1).attr('y1', y1)
             .attr('x2', x2).attr('y2', y2)
@@ -64,10 +65,10 @@
             .attr('stroke-opacity', 0.35 + Math.min(Math.abs(w), 1) * 0.4)
             .attr('stroke-width', 1 + Math.min(Math.abs(w), 1.5) * 2.5);
           // weight label at midpoint
-          var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+          var mx = x1 + (x2 - x1) * 0.27, my = y1 + (y2 - y1) * 0.27;
           edgeG.append('rect')
             .attr('x', mx - 14).attr('y', my - 7).attr('width', 28).attr('height', 12)
-            .attr('fill', C.node_bg).attr('opacity', 0.85);
+            .attr('fill', C.node_bg);
           edgeG.append('text')
             .attr('class', 'net-edge-label')
             .attr('x', mx).attr('y', my + 3)

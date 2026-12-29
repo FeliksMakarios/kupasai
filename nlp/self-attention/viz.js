@@ -180,12 +180,12 @@
       g.append('text')
         .attr('x', legendX - 2).attr('y', legendY - 5)
         .attr('font-size', '9px').attr('fill', COLORS.text_muted)
-        .attr('text-anchor', 'end').attr('transform', 'rotate(-90 ' + (legendX - 2) + ' ' + (legendY - 5) + ')')
+        .attr('text-anchor', 'middle').attr('x', legendX + 6)
         .text('tinggi');
       g.append('text')
         .attr('x', legendX - 2).attr('y', legendY + legendW + 12)
         .attr('font-size', '9px').attr('fill', COLORS.text_muted)
-        .attr('text-anchor', 'end').attr('transform', 'rotate(-90 ' + (legendX - 2) + ' ' + (legendY + legendW + 12) + ')')
+        .attr('text-anchor', 'middle').attr('x', legendX + 6)
         .text('rendah');
 
       g.append('text')

@@ -226,7 +226,9 @@ code {
   text-decoration: none;
 }
 
-.navbar-brand:hover {
+.navbar-brand:is(:hover,:focus-visible) .brand-accent { color:var(--navbar-text) }
+.navbar-brand:is(:hover,:focus-visible) {
+  color: var(--navbar-accent);
   text-decoration: none;
 }
 
@@ -646,4 +648,12 @@ code {
 .coming-soon-icon {
   font-size: 3rem;
   margin-bottom: 1.5rem;
+}
+
+/* Keep grid lines behind glyphs in both themes. */
+:is(#rep-plot, #scatter-plot, #analogy-plot, #sim-plot) text {
+  paint-order: stroke fill;
+  stroke: var(--bg-primary);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }

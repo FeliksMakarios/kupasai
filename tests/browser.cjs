@@ -49,6 +49,20 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   }
   current='glossary and citations';
   await page.goto(base+'glosarium/');
+  assert.equal(await page.locator('#terms article:visible').count(),5);
+  await page.setViewportSize({width:1280,height:800});
+  const brand=page.locator('.navbar-brand');
+  const colors=()=>brand.evaluate(el=>[getComputedStyle(el).color,getComputedStyle(el.querySelector('span')).color]);
+  await page.mouse.move(900,350);
+  const original=await colors();
+  await brand.hover();
+  await page.waitForFunction(expected=>getComputedStyle(document.querySelector('.navbar-brand')).color===expected,original[1]);
+  assert.deepEqual(await colors(),original.reverse());
+  await page.locator('#initials button[value=""]').click();
+  assert.equal(await page.locator('#terms article:visible').count(),10);
+  assert.equal(await page.locator('#terms').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),2);
+  await page.locator('#term-pages button').last().click();
+  assert.equal(await page.locator('#term-pages [aria-current]').innerText(),'5');
   await page.locator('#term-search').fill('precision');
   assert.equal(await page.locator('#terms article:visible').count(),1);
   await page.locator('#terms article:visible a').click();
@@ -126,7 +140,20 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await page.getByRole('link',{name:'Kembali ke Materi Belajar'}).click();assert(!page.url().includes('/laboratorium/'));assert.equal(await page.locator('#reflection').count(),0);
   // Phone-width diagrams keep their text readable and scroll inside their own box.
   await page.setViewportSize({width:390,height:844});current='pemodelan-pencarian mobile';
-  await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');await page.locator('[data-tab="peta"]').click();
+  await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
+  const routes=await page.locator('#robot-graph').evaluate(svg=>{
+    const nodes=Array.from(svg.querySelectorAll('.graph-node'), n=>n.transform.baseVal.getItem(0).matrix);
+    const edges=Array.from(svg.querySelectorAll('.graph-edge'));
+    return edges.length && edges.some(e=>e.hasAttribute('marker-end')) && edges.every(edge=>{
+      for(let k=0;k<=edge.getTotalLength();k++){
+        const p=edge.getPointAtLength(k);
+        if(nodes.some(n=>Math.hypot(p.x-n.e,p.y-n.f)<32))return false;
+      }
+      return true;
+    });
+  });
+  assert(routes,'Garis dan panah harus berhenti di luar simpul robot');
+  await page.locator('[data-tab="peta"]').click();
   const smallest=await page.evaluate(()=>{const svg=document.querySelector('.tab-content.active svg');const k=svg.getBoundingClientRect().width/svg.viewBox.baseVal.width;return Math.min(...[...svg.querySelectorAll('text')].filter(t=>t.textContent.trim()).map(t=>parseFloat(getComputedStyle(t).fontSize)*k));});
   assert(smallest>=7.5,`Diagram text too small on phones: ${smallest}px`);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));

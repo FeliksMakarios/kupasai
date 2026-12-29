@@ -76,7 +76,7 @@ def shell(title,description,content,head_extra='',body_extra='',rel=''):
 glossary = ROOT / 'glosarium'
 glossary.mkdir(exist_ok=True)
 (glossary / 'index.html').write_text(shell(
-    'Glosarium AI dan Data Science',
+    'Glosarium',
     'Cari istilah AI dan Data Science dalam bahasa Indonesia dan Inggris, baca definisinya, lalu jelajahi materi terkait.',
     render_glossary(titles), body_extra='<script src="/assets/js/glossary.js" defer></script>',
     rel='glosarium'))
@@ -154,6 +154,9 @@ for p in list(ROOT.glob('**/index.html'))+[ROOT/'404.html']:
     s=p.read_text()
     if '/trek-belajar/' not in s.split('</nav>')[0]:s=s.replace('<ul class="navbar-links">','<ul class="navbar-links">\n    <li><a href="/trek-belajar/">Trek Belajar</a></li>')
     if p.parent.name=='trek-belajar' and 'href="/trek-belajar/" class="active"' not in s:s=s.replace('<a href="/trek-belajar/">','<a href="/trek-belajar/" class="active">',1)
+    if '/glosarium/' not in s.split('</nav>')[0]:
+        current = ' aria-current="page"' if p.parent == glossary else ''
+        s = s.replace('Trek Belajar</a></li>', f'Trek Belajar</a></li>\n    <li><a href="/glosarium/"{current}>Glosarium</a></li>', 1)
     if p.name=='index.html':s=ensure_footer(s,p.parent.relative_to(ROOT).as_posix())
     if 'catalog.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/assets/css/catalog.css">\n</head>')
     p.write_text(s)

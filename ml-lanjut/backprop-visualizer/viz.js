@@ -39,6 +39,7 @@
     var outY = [yFor(1, 0)];
 
     // edges input -> hidden
+    var lines = svg.append('g');
     var edgeG = svg.append('g');
     for (var hi = 0; hi < 4; hi++) {
       for (var ii = 0; ii < 3; ii++) {
@@ -54,15 +55,15 @@
     }
 
     function drawEdge(g, x1, y1, x2, y2, w, highlight) {
-      g.append('line')
+      lines.append('line')
         .attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2)
         .attr('class', 'net-edge')
         .attr('stroke', w >= 0 ? C.accent : C.danger)
         .attr('stroke-opacity', highlight ? 1 : (0.25 + Math.min(Math.abs(w), 1.5) * 0.3))
         .attr('stroke-width', (highlight ? 1.5 : 0.5) + Math.min(Math.abs(w), 1.5) * 2);
-      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      var mx = x1 + (x2 - x1) * 0.27, my = y1 + (y2 - y1) * 0.27;
       g.append('rect').attr('x', mx - 15).attr('y', my - 7).attr('width', 30).attr('height', 12)
-        .attr('fill', C.node_bg).attr('opacity', 0.85);
+        .attr('fill', C.node_bg);
       g.append('text').attr('class', 'net-edge-label').attr('x', mx).attr('y', my + 3)
         .attr('text-anchor', 'middle').attr('fill', highlight ? (w >= 0 ? C.success : C.danger) : (w >= 0 ? C.accent : C.danger))
         .style('font-weight', highlight ? 700 : 400)
