@@ -167,3 +167,42 @@ main > .concept-intro {width:min(88ch,90%); margin:1.5rem auto}
 .glossary a,.concept-intro .citation { color:var(--accent); text-decoration:underline }
 #glossary-search { margin-top:1.4rem }
 #term-search { display:block; width:100%; padding:.75rem; font:inherit; margin:.45rem 0; color:inherit; background:var(--bg-primary); border:1px solid var(--text-secondary); border-radius:6px }
+
+@media (max-width: 960px) {
+  .navbar { gap: .8rem; padding-inline: 1rem }
+  .navbar-links { gap: .85rem }
+  .navbar-meta { display:none }
+  .page-meta-mobile { display:block }
+}
+@media (max-width: 600px) {
+  .navbar { gap:.45rem; padding-inline:.55rem }
+  .navbar-links { gap:.55rem }
+}
+@media (max-width: 380px) {
+  .navbar { flex-wrap:wrap }
+  .navbar-links { order:1; width:100%; justify-content:space-around }
+  .navbar-brand .brand-accent { display:inline }
+}
+.glossary { max-width:1120px; padding-top:1.25rem }
+.glossary .track-header { margin-bottom:1rem; max-width:none }
+#glossary-search { margin-top:1rem }
+#initials, #term-pages:not([hidden]) { display:flex; flex-wrap:wrap; gap:.25rem; align-items:center }
+#initials { margin:.9rem 0 .65rem }
+#term-pages { justify-content:flex-end; margin-top:1rem }
+.glossary button {
+  min-width:2rem; min-height:2.15rem; padding:.25rem .4rem; cursor:pointer;
+  font:inherit; font-weight:600; font-size:.9rem; color:var(--accent);
+  border:1px solid var(--border); border-radius:.35rem; background:transparent;
+}
+.glossary button:disabled { opacity:.42; cursor:default; border-color:transparent }
+.glossary button:enabled:hover { border-color:currentColor; text-decoration:underline }
+.glossary button:is([aria-pressed=true],[aria-current=page]) { background:var(--navbar-bg); color:var(--navbar-text) }
+#term-count { scroll-margin-top:7rem; font-size:.9rem }
+#terms { display:grid; gap:0 2rem }
+#terms article { padding:.9rem 0; font-size:.94rem; line-height:1.5 }
+#terms h2 { font-size:1.08rem; line-height:1.35 }
+#terms p { margin:.25rem 0 .4rem }
+#terms [lang=en] { font-size:.89rem }
+@media (min-width: 700px) {
+  #terms { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}

@@ -135,6 +135,38 @@
   // TAB 1: SCATTER PLOT (PCA projection)
   // ============================================================
 
+  // Plan labels in plot coordinates even when a tab is initially hidden.
+  function placeLabels(group, selector, points, x, y, width, height, fontSize) {
+    var occupied = points.map(function (d) { return [x(d.x)-10, y(d.y)-10, x(d.x)+10, y(d.y)+10]; });
+    var canvas = document.createElement('canvas');
+    var ctx = window.CanvasRenderingContext2D && canvas.getContext('2d');
+    if (ctx) ctx.font = '700 ' + fontSize + 'px sans-serif';
+    group.selectAll(selector).each(function (d) {
+      var px = x(d.x), py = y(d.y);
+      var w = Math.ceil(ctx ? ctx.measureText(this.textContent).width : this.textContent.length * fontSize * .7) + 6;
+      var h = fontSize + 5;
+      for (var row = 0; row < 24; row++) {
+        var cy = py + (row % 2 ? -1 : 1) * Math.ceil(row / 2) * h;
+        if (cy < h/2 || cy > height - h/2) continue;
+        for (var left of [px + 12, px - w - 12, px - w/2]) {
+          if (left < 0 || left + w > width) continue;
+          if (occupied.some(function (b) {
+            return left < b[2] && left+w > b[0] && cy-h/2 < b[3] && cy+h/2 > b[1];
+          })) continue;
+          occupied.push([left, cy-h/2, left+w, cy+h/2]);
+          var local = selector === '.dot-label';
+          var parent = d3.select(this.parentNode);
+          if (row > 2) parent.insert('line', 'text')
+            .attr('x1', local ? 0 : px).attr('y1', local ? 0 : py)
+            .attr('x2', Math.max(left, Math.min(px,left+w)) - (local ? px : 0))
+            .attr('y2', cy - (local ? py : 0)).attr('stroke', UI.axis).attr('pointer-events','none');
+          d3.select(this).attr('x', left+3 - (local ? px : 0)).attr('y', cy+fontSize*.34 - (local ? py : 0));
+          return;
+        }
+      }
+    });
+  }
+
   function initScatter() {
     var svg = d3.select('#scatter-plot');
     var W = 700, H = 500;
@@ -263,6 +295,8 @@
       .attr('x', 9)
       .attr('y', 4)
       .text(function (d) { return d.word; });
+
+    placeLabels(g, '.dot-label', WORDS, x, y, innerW, innerH, 11);
 
     // Legend
     var legendEl = document.getElementById('scatter-legend');
@@ -445,7 +479,7 @@
           .attr('stroke-width', 2);
 
         g.append('text')
-          .attr('x', x(d.x) + 12)
+          .datum(d).attr('class','analogy-label').attr('x', x(d.x) + 12)
           .attr('y', y(d.y) + 4)
           .attr('fill', colors[role])
           .attr('font-size', '13px')
@@ -463,6 +497,8 @@
         .attr('x1', 0).attr('x2', innerW)
         .attr('y1', y(0)).attr('y2', y(0))
         .attr('stroke', UI.axis);
+      placeLabels(g, '.analogy-label', keyData, x, y, innerW, innerH, 13);
+      g.selectAll('.analogy-label').raise();
     }
 
     [selectA, selectB, selectC].forEach(function (sel) {

@@ -117,7 +117,7 @@
           .attr('text-anchor', 'middle').attr('font-size', '10px')
           .attr('fill', KupasPalette.textOn(inputColor)).attr('opacity', opacity)
           .attr('font-weight', '600').text('x' + subscript(t + 1));
-        g.append('text').attr('x', x).attr('y', inputY + 38)
+        g.append('text').attr('x', x).attr('y', inputY - 26)
           .attr('text-anchor', 'middle').attr('font-size', '12px')
           .attr('fill', COLORS.text_primary).attr('opacity', opacity)
           .attr('font-weight', isActive ? '700' : '400')
@@ -568,7 +568,7 @@
         : 'Jarak: ' + dist.toFixed(2);
 
       g.append('text')
-        .attr('x', 10).attr('y', 15)
+        .attr('x', 10).attr('y', -6)
         .attr('font-size', '10px').attr('fill', COLORS.output_neg).attr('opacity', 0.7)
         .text(distLabel);
     }

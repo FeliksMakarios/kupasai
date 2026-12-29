@@ -45,15 +45,28 @@
       var p1 = pos[robotKey(e.from)], p2 = pos[robotKey(e.to)];
       if (!p1 || !p2) return;
       var isPath = pathEdgeSet[robotKey(e.from) + '>' + robotKey(e.to)];
-      g.append('line')
+      // Leave the centre of each node clear, including states skipped by suction.
+      var route;
+      if (p1.y === p2.y) {
+        // Collapse reciprocal moves to one segment, keeping the solution direction.
+        if (pathEdgeSet[robotKey(e.to) + '>' + robotKey(e.from)] || (!isPath && p1.x > p2.x)) return;
+        var dx = Math.sign(p2.x - p1.x) * 33;
+        route = 'M' + (p1.x + dx) + ',' + p1.y + 'H' + (p2.x - dx);
+      } else {
+        // Different lanes keep the two left-hand routes separate.
+        var side = e.from[0] ? 1 : -1;
+        var x = p1.x + side * 33;
+        var lane = p1.x + side * (e.from[2] ? 72 : 110);
+        route = 'M' + x + ',' + p1.y + 'H' + lane + 'V' + p2.y + 'H' + x;
+      }
+      g.append('path').attr('d', route).attr('fill', 'none').attr('stroke-linejoin', 'round')
         .attr('class', 'graph-edge' + (isPath ? ' highlight' : ''))
-        .attr('x1', p1.x).attr('y1', p1.y).attr('x2', p2.x).attr('y2', p2.y)
         .attr('marker-end', isPath ? 'url(#arrow-robot)' : null)
         .attr('opacity', isPath ? 1 : 0.25);
     });
     var defs = svg.append('defs');
-    defs.append('marker').attr('id', 'arrow-robot').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
-      .attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto-start-reverse')
+    defs.append('marker').attr('id', 'arrow-robot').attr('viewBox', '0 0 10 10').attr('refX', 10).attr('refY', 5)
+      .attr('markerWidth', 4).attr('markerHeight', 4).attr('orient', 'auto-start-reverse')
       .append('path').attr('d', 'M0,0 L10,5 L0,10 Z').attr('fill', C.accent);
 
     // nodes
@@ -186,7 +199,10 @@
       node.append('circle').attr('r', 10)
         .attr('fill', onPath ? C.accent + '33' : (visited ? C.text_muted + '22' : C.node_fill))
         .attr('stroke', onPath ? C.accent : C.axis);
-      node.append('text').attr('dy', 24).style('font-size', '10px').style('font-weight', onPath ? 700 : 400)
+      var offsets = {Arad:[-25,3], Timisoara:[-12,24], Sibiu:[-24,-15], Rimnicu:[-32,2],
+        Fagaras:[0,-16], Pitesti:[31,-4], Lugoj:[-27,4], Mehadia:[-34,3], Drobeta:[0,24]};
+      var offset = offsets[name] || [0,24];
+      node.append('text').attr('dx', offset[0]).attr('dy', offset[1]).style('font-size', '10px').style('font-weight', onPath ? 700 : 400)
         .style('paint-order', 'stroke').style('stroke', C.node_fill).style('stroke-width', '3px')
         .text(name);
     });
@@ -321,8 +337,13 @@
 
     g.selectAll('.tree-link').data(root.links()).enter().append('line')
       .attr('class', 'graph-edge')
-      .attr('x1', function (d) { return d.source.x; }).attr('y1', function (d) { return d.source.y; })
-      .attr('x2', function (d) { return d.target.x; }).attr('y2', function (d) { return d.target.y; })
+      .each(function (d) {
+        var dx = d.target.x - d.source.x, dy = d.target.y - d.source.y;
+        var scale = 16 / Math.hypot(dx, dy);
+        var end = (d.target.children ? 16 : 15) / Math.hypot(dx, dy);
+        d3.select(this).attr('x1', d.source.x + dx * scale).attr('y1', d.source.y + dy * scale)
+          .attr('x2', d.target.x - dx * end).attr('y2', d.target.y - dy * end);
+      })
       .attr('opacity', function (d) { return isVisited(d.target) ? 1 : 0.15; })
       .attr('stroke-dasharray', function (d) { return isVisited(d.target) ? null : '3 3'; });
 

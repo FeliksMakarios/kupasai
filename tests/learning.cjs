@@ -136,7 +136,18 @@ for(const [slug,index,expected] of [['ner',2,'0.40000'],['summarization',1,'0.80
 {
  const {dom,d,w,errors}=load('glosarium');
  const input=d.querySelector('#term-search');
- for(const [value,n] of [['precision',1],['Gradien',null],['tidak-ada-istilah-ini',0],['',require('../scripts/glossary.json').length]]){
+ const visible=()=>[...d.querySelectorAll('#terms article:not([hidden]) h2')];
+ assert.equal(d.querySelectorAll('#initials button').length,27);
+ assert(visible().every(el=>el.textContent.startsWith('A')));
+ d.querySelector('#initials [value="B"]').click();
+ assert.equal(visible().length,3);
+ d.querySelector('#initials [value=""]').click();
+ assert.equal(visible().length,10);
+ assert.equal(d.querySelector('#term-pages').textContent,'123…5');
+ d.querySelector('[aria-label="Halaman 5"]').click();
+ assert.equal(visible().at(-1),d.querySelector('#terms article:last-child h2'));
+ d.querySelector('#initials [value="A"]').click();
+ for(const [value,n] of [['precision',1],['Gradien',null],['tidak-ada-istilah-ini',0],['',5]]){
   input.value=value;
   input.dispatchEvent(new w.Event('input'));
   const matches=d.querySelectorAll('#terms article:not([hidden])').length;

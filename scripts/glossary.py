@@ -16,9 +16,11 @@ def render(titles):
             f'<p>{escape(entry["definition"])}</p>'
             f'<a href="/{slug}/">{escape(titles[slug])} →</a></article>')
     return f"""<main id="main-content" tabindex="-1" class="track-layout glossary">
-<header class="track-header"><h1>Glosarium AI dan Data Science</h1>
-<p>Temukan padanan istilah Indonesia dan Inggris. Buka materi terkait untuk mencoba contoh dan menelusuri referensinya.</p></header>
+<header class="track-header"><h1>Glosarium</h1>
+<p>Pilih huruf awal istilah Indonesia atau cari dalam bahasa Indonesia dan Inggris.</p></header>
 <div id="glossary-search" hidden><label for="term-search">Cari istilah atau definisi</label>
 <input type="search" id="term-search" placeholder="Contoh: presisi, recall, gradien">
-<p role="status" id="term-count"></p></div>
-<div id="terms">{''.join(rows)}</div></main>"""
+<div id="initials" role="group" aria-label="Huruf awal istilah Indonesia"></div>
+<p tabindex="-1" role="status" id="term-count"></p></div>
+<div id="terms">{''.join(rows)}</div>
+<nav id="term-pages" aria-label="Halaman glosarium" hidden></nav></main>"""

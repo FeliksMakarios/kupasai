@@ -35,8 +35,13 @@
 
     g.selectAll('.link').data(root.links()).enter().append('line')
       .attr('class', 'graph-edge')
-      .attr('x1', function (d) { return d.source.x; }).attr('y1', function (d) { return d.source.y; })
-      .attr('x2', function (d) { return d.target.x; }).attr('y2', function (d) { return d.target.y; })
+      .each(function (d) {
+        var dx = d.target.x - d.source.x, dy = d.target.y - d.source.y;
+        var scale = 20 / Math.hypot(dx, dy);
+        var end = (d.target.children ? 20 : 16) / Math.hypot(dx, dy);
+        d3.select(this).attr('x1', d.source.x + dx * scale).attr('y1', d.source.y + dy * scale)
+          .attr('x2', d.target.x - dx * end).attr('y2', d.target.y - dy * end);
+      })
       .attr('opacity', function (d) { return d.target.data.label === 'terpilih' || d.target.data.isLeaf === false || d.target.data.isLeaf ? 1 : 0.3; })
       .attr('stroke', function (d) {
         var anc = d.target;
@@ -46,7 +51,7 @@
     var nodes = g.selectAll('.node').data(root.descendants()).enter().append('g')
       .attr('transform', function (d) { return 'translate(' + d.x + ',' + d.y + ')'; });
     nodes.each(function (d) {
-      var node = d3.select(this);
+      var node = d3.select(this).attr('text-anchor', 'middle');
       var isLeaf = d.data.isLeaf;
       node.append('circle').attr('r', isLeaf ? 16 : 20)
         .attr('fill', isLeaf ? C.accent + '22' : C.node_fill)
@@ -79,6 +84,10 @@
       D.peta.adjacency[a].forEach(function (b) {
         if (a < b) {
           var p1 = PETA_POS[a], p2 = PETA_POS[b];
+          var dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+          var scale = 28 / Math.hypot(dx, dy);
+          p1 = [p1[0] + dx * scale, p1[1] + dy * scale];
+          p2 = [p2[0] - dx * scale, p2[1] - dy * scale];
           g.append('line').attr('class', 'graph-edge').attr('x1', p1[0]).attr('y1', p1[1]).attr('x2', p2[0]).attr('y2', p2[1]);
         }
       });
@@ -86,7 +95,7 @@
     Object.keys(PETA_POS).forEach(function (name) {
       var p = PETA_POS[name];
       var warnaIdx = D.peta.warna[name];
-      var node = g.append('g').attr('transform', 'translate(' + p[0] + ',' + p[1] + ')');
+      var node = g.append('g').attr('text-anchor','middle').attr('transform', 'translate(' + p[0] + ',' + p[1] + ')');
       node.append('circle').attr('r', 28).attr('fill', WARNA_HEX[warnaIdx] + '33').attr('stroke', WARNA_HEX[warnaIdx]).attr('stroke-width', 2.5);
       node.append('text').attr('dy', -2).style('font-size', '12px').style('font-weight', 700).attr('fill', C.text_primary).text(name);
       node.append('text').attr('dy', 12).style('font-size', '8px').attr('fill', C.text_muted).text(D.peta.namaWarna[warnaIdx]);
@@ -200,7 +209,10 @@
     var g = svg.append('g');
     D.silsilah.parentPairs.forEach(function (f) {
       var p1 = pos[f[0]], p2 = pos[f[1]];
-      g.append('line').attr('class', 'graph-edge').attr('x1', p1[0]).attr('y1', p1[1]).attr('x2', p2[0]).attr('y2', p2[1]).attr('marker-end', 'url(#arrow-fam)');
+      var mid = (p1[1] + p2[1]) / 2;
+      g.append('path').attr('class', 'graph-edge').attr('fill', 'none')
+        .attr('d', 'M' + p1[0] + ',' + (p1[1] + 32) + ' C' + p1[0] + ',' + mid + ' ' + p2[0] + ',' + mid + ' ' + p2[0] + ',' + (p2[1] - 10))
+        .attr('marker-end', 'url(#arrow-fam)');
     });
     pasangan.forEach(function (pr) {
       var p1 = pos[pr[0]], p2 = pos[pr[1]];
