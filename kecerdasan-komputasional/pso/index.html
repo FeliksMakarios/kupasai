@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Particle Swarm Optimization (PSO) — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/kecerdasan-komputasional/pso/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Particle Swarm Optimization (PSO) — Naturalis Lingua">
+  <meta property="og:description" content="PSO memperbarui kecepatan partikel dengan menggabungkan inersia, tarikan ke posisi terbaik pribadi dan tarikan ke posisi terbaik kawanan.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/kecerdasan-komputasional/pso/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-pso.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Particle Swarm Optimization (PSO) — Naturalis Lingua">
+  <meta name="twitter:description" content="PSO memperbarui kecepatan partikel dengan menggabungkan inersia, tarikan ke posisi terbaik pribadi dan tarikan ke posisi terbaik kawanan.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-pso.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Particle Swarm Optimization (PSO) — Naturalis Lingua", "description": "PSO memperbarui kecepatan partikel dengan menggabungkan inersia, tarikan ke posisi terbaik pribadi dan tarikan ke posisi terbaik kawanan.", "url": "https://naturalis-lingua.github.io/kecerdasan-komputasional/pso/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://pyswarms.readthedocs.io/en/latest/api/pyswarms.single.html", "https://mealpy.readthedocs.io/en/latest/pages/models/mealpy.swarm_based.html"], "teaches": "Menguraikan kontribusi inersia dan kedua tarikan pada pembaruan PSO."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="PSO memperbarui kecepatan partikel dengan menggabungkan inersia, tarikan ke posisi terbaik pribadi dan tarikan ke posisi terbaik kawanan.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="kecerdasan-komputasional/pso"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/kecerdasan-komputasional/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Particle Swarm Optimization (PSO)</h1>
+    <p class="page-subtitle">Dalam satu dimensi gunakan kecepatan lama 2, inersia 0,5, posisi pribadi 4 dan global 8. Setelah faktor acak ditetapkan, v baru = 1 + 0,5(4 − x) + 0,25(8 − x).</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Menguraikan kontribusi inersia dan kedua tarikan pada pembaruan PSO.<br><strong>Bekal awal</strong> · <a href="/kecerdasan-komputasional/kecerdasan-kawanan-fuzzy/">Kecerdasan Kawanan dan Sistem Fuzzy</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Particle Swarm Optimization (PSO)</h2><p>PSO memperbarui kecepatan partikel dengan menggabungkan inersia, tarikan ke posisi terbaik pribadi dan tarikan ke posisi terbaik kawanan. Setiap tarikan memiliki arah. Kecepatan baru kemudian ditambahkan ke posisi sekarang. <a class="citation" href="#ref-1" aria-label="Referensi 1, PySwarms · Single-objective optimization">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, MEALPY · Swarm-based algorithms">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Di x = 8, apakah partikel pasti diam?</p><details><summary>Lihat pembahasan</summary><p>Tarikan global nol, tetapi kecepatan baru adalah 1 − 2 = −1. Partikel bergerak ke 7.</p></details></div><details class="foundation"><summary>Bekal matematika · Hasil kali titik</summary><p>Vektor menyimpan deretan angka dalam urutan tertentu. Kalikan komponen yang berpasangan, lalu jumlahkan hasilnya. Untuk (2, −1) dan (3, 4), hasilnya 2 × 3 − 1 × 4 = 2. Kontribusi negatif dapat mengurangi total walaupun komponen lain besar.</p><p><strong>Kaitan dengan topik ini</strong> — Selisih posisi bernilai nol.</p><a href="/fondasi/#produk-titik">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/linear_algebra.html">Bacaan tentang hasil kali titik</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="pso"><h2>Coba dan bandingkan</h2><label for="lab-variable">Posisi awal x</label><output for="lab-variable" id="lab-current">6</output><input type="range" id="lab-variable" min="0" max="12" value="6" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Ini satu langkah tanpa pembatas kecepatan. Faktor acak dibekukan agar pengaruh posisi terlihat jelas.</p></div>
+</div>
+</div><script src="/assets/js/kk-series.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kecerdasan-komputasional/pso/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-29">29 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://pyswarms.readthedocs.io/en/latest/api/pyswarms.single.html" target="_blank" rel="noopener">PySwarms · Single-objective optimization</a><small>GlobalBestPSO · persamaan kecepatan dan posisi</small><small>Cara kerja Particle Swarm Optimization (PSO)</small></li><li id="ref-2"><a href="https://mealpy.readthedocs.io/en/latest/pages/models/mealpy.swarm_based.html" target="_blank" rel="noopener">MEALPY · Swarm-based algorithms</a><small>Cari kelas OriginalABC untuk algoritma koloni lebah</small><small>Cara kerja Particle Swarm Optimization (PSO)</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

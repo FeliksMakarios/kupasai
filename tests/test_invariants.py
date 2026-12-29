@@ -134,8 +134,10 @@ class AuditRegressions(unittest.TestCase):
             self.assertAlmostEqual(tp/(tp+fn),d['metrics_'+model]['recall'],places=4)
     def test_catalogue_complete(self):
         catalogue=json.loads((ROOT/'assets/lessons.json').read_text())
-        self.assertEqual(len(catalogue),73)
-        self.assertEqual(len({d['slug'] for d in catalogue}),73)
+        fields=json.loads((ROOT/'scripts/fields.json').read_text())
+        self.assertEqual([d['slug'] for d in catalogue],sum(fields.values(),[]))
+        self.assertEqual(len({d['slug'] for d in catalogue}),len(catalogue))
+        self.assertGreaterEqual(len(fields['kecerdasan-komputasional']),25)
         for item in catalogue:
             self.assertTrue((ROOT/item['slug']/'index.html').exists())
             self.assertEqual(len(item['questions']),2)

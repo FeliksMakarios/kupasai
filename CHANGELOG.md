@@ -1,3 +1,9 @@
+## Fase 13A dan 8D
+
+- Satukan validasi modul, pembangunan halaman dan pengujian kesesuaian materi dengan laboratorium.
+- Tambahkan 21 materi Kecerdasan Komputasional dengan 168 soal, simulasi, panduan praktik dan bacaan lanjutan.
+- Periksa seluruh posisi penggeser modul baru dengan hitungan pembanding.
+
 ## 2026-11-14 · Palet tiga warna
 
 - Ganti skema warna dengan pola 60-30-10: warna utama `#f5f7fa` untuk latar, warna kedua biru `#1f4e8c` untuk bilah navigasi, judul, kartu, dan label, serta aksen kunyit `#f2b705` untuk tombol utama, penanda menu aktif, dan sorotan. Mode gelap memakai pasangan `#0c1420`, `#16273f`, dan `#f5c431`.

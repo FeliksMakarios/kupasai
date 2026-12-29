@@ -1,22 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://naturalis-lingua.github.io/deep-learning/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/fondasi/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/fondasi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/glosarium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/a-star/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/a-star/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/abc/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/abc/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/aco/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/aco/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/algoritma-genetika/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/algoritma-genetika/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/alpha-beta/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/alpha-beta/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/bfs/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/bfs/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/defuzzifikasi/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/defuzzifikasi/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/dfs/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/dfs/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/greedy-search/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/greedy-search/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/hill-climbing/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/hill-climbing/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/himpunan-kabur/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/himpunan-kabur/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/jaringan-syaraf-tiruan/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/jaringan-syaraf-tiruan/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/kecerdasan-kawanan-fuzzy/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/kecerdasan-kawanan-fuzzy/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/konsistensi-busur/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/konsistensi-busur/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/mamdani/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/mamdani/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/minimax/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/minimax/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/mutasi-bit/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/mutasi-bit/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pembaruan-bayes/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pembaruan-bayes/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pemodelan-pencarian/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pemodelan-pencarian/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/penalaran-ketidakpastian/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/penalaran-ketidakpastian/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pewarnaan-graf/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pewarnaan-graf/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pindah-silang/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pindah-silang/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pso/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pso/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/seleksi-roulette/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/seleksi-roulette/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/simulated-annealing/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/simulated-annealing/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/teknik-pemecahan/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/teknik-pemecahan/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/ucs/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/ucs/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml/bias-varians/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/bias-varians/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/churn-prediction/</loc><lastmod>2026-12-29</lastmod></url>

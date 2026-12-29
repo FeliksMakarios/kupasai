@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 import re
+from modules import model_script
 from new_lessons import NEW, MODULES
 from topic_descriptions import DESCRIPTIONS
 from site_parts import footer, summary
@@ -17,7 +18,7 @@ for slug,d in NEW.items():
  h=re.sub(r'<span class="navbar-meta">.*?</span>','<span class="navbar-meta">Materi pengayaan</span>',h)
  h=h.replace('</head>','<link rel="stylesheet" href="/assets/css/laboratory.css">\n</head>')
  h=h.replace('</title>',f'</title>\n  <meta name="description" content="{escape(summary(DESCRIPTIONS[slug]))}">',1)
- extra='<script src="/assets/js/ml-series.js"></script>' if slug in MODULES else ''
+ extra=model_script(slug)
  course=slug.split('/')[0]
  h+=f'''<main id="main-content" tabindex="-1"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
 <div class="lab-topic">

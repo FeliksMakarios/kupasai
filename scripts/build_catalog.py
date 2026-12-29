@@ -7,6 +7,7 @@ from introductions import introduce
 from glossary import render as render_glossary
 from academic import PLAN, citations, objectives, reading_list, references, validate
 from foundations import PRACTICE
+from modules import model_script
 from new_lessons import NEW, MODULES
 from quizzes import CHECKS, CHOICES
 from topic_descriptions import DESCRIPTIONS
@@ -106,8 +107,7 @@ for d in items:
         n=NEW[slug]
         head_extra+='<link rel="stylesheet" href="/assets/css/laboratory.css">'
         experiment=f'<section class="learning-aid laboratory" data-lab="{n["kind"]}"><h2>Eksperimen Perhitungan</h2><p>{escape(n["intro"])}</p>{n["controls"]}<button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>{escape(n["note"])}</p></section>'
-        if slug in MODULES:
-            body_extra+='<script src="/assets/js/ml-series.js"></script>'
+        body_extra+=model_script(slug)
         body_extra+='<script src="/assets/js/laboratory.js"></script>'
     tabs=''.join(f'<button class="tab-btn{" active" if ix==0 else ""}" role="tab" id="tabbtn-{key}" aria-controls="tab-{key}" aria-selected="{"true" if ix==0 else "false"}" tabindex="{0 if ix==0 else -1}" data-tab="{key}">{label}</button>' for ix,(key,label) in enumerate([('eksperimen','Eksperimen Perhitungan'),('uji','Uji Pemahaman')]))
     panels=''.join(f'<div class="tab-content{" active" if ix==0 else ""}" id="tab-{key}" role="tabpanel" aria-labelledby="tabbtn-{key}" tabindex="0">{content}</div>' for ix,(key,content) in enumerate([('eksperimen',experiment+guide),('uji',quiz)]))

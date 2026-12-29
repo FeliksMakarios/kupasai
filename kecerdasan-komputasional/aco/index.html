@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ant Colony Optimization (ACO) — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/kecerdasan-komputasional/aco/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Ant Colony Optimization (ACO) — Naturalis Lingua">
+  <meta property="og:description" content="Dalam Ant System, semut memilih langkah dari kandidat yang tersedia.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/kecerdasan-komputasional/aco/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-aco.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ant Colony Optimization (ACO) — Naturalis Lingua">
+  <meta name="twitter:description" content="Dalam Ant System, semut memilih langkah dari kandidat yang tersedia.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-aco.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Ant Colony Optimization (ACO) — Naturalis Lingua", "description": "Dalam Ant System, semut memilih langkah dari kandidat yang tersedia.", "url": "https://naturalis-lingua.github.io/kecerdasan-komputasional/aco/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://www.scholarpedia.org/article/Ant_colony_optimization", "https://arxiv.org/abs/2501.10810"], "teaches": "Menghitung kompromi antara jarak dan kekuatan feromon."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Dalam Ant System, semut memilih langkah dari kandidat yang tersedia.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="kecerdasan-komputasional/aco"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/kecerdasan-komputasional/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Ant Colony Optimization (ACO)</h1>
+    <p class="page-subtitle">Jalur A berjarak 4 dengan feromon x. Jalur B berjarak 2 dengan feromon 2. Bandingkan peluang kedua jalur ketika x dinaikkan.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Menghitung kompromi antara jarak dan kekuatan feromon.<br><strong>Bekal awal</strong> · <a href="/kecerdasan-komputasional/kecerdasan-kawanan-fuzzy/">Kecerdasan Kawanan dan Sistem Fuzzy</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Ant Colony Optimization (ACO)</h2><p>Dalam Ant System, semut memilih langkah dari kandidat yang tersedia. Dengan kedua eksponen bernilai satu dan visibilitas berupa kebalikan jarak, daya tarik jalur adalah feromon dibagi jarak. Normalisasi daya tarik menghasilkan peluang. <a class="citation" href="#ref-1" aria-label="Referensi 1, Scholarpedia · Ant colony optimization">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, arXiv · Convergence and Running Time of Time-dependent Ant Colony Algorithms">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Kapan dua jalur sama menarik?</p><details><summary>Lihat pembahasan</summary><p>Saat x = 4. Kedua rasio sama dengan satu sehingga peluang masing-masing 50%.</p></details></div><details class="foundation"><summary>Bekal matematika · Peluang bersyarat</summary><p>P(A | B) menyatakan peluang A ketika B diketahui terjadi. Jika 8 dari 20 pesan adalah spam dan 6 dari 8 spam memuat kata hadiah, frekuensi hadiah di antara spam adalah 6 ÷ 8. Untuk menaksir peluang spam di antara pesan berisi hadiah, kita perlu tahu jumlah semua pesan berisi hadiah.</p><p><strong>Kaitan dengan topik ini</strong> — Keduanya dibagi dengan jumlah yang sama.</p><a href="/fondasi/#bersyarat">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/prob.html">Bacaan tentang peluang bersyarat</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="aco"><h2>Coba dan bandingkan</h2><label for="lab-variable">Feromon jalur A</label><output for="lab-variable" id="lab-current">4</output><input type="range" id="lab-variable" min="1" max="12" value="4" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Simulasi hanya menunjukkan keputusan lokal. Penguapan, penambahan feromon dan panjang tur lengkap belum dimodelkan.</p></div>
+</div>
+</div><script src="/assets/js/kk-series.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kecerdasan-komputasional/aco/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-29">29 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://www.scholarpedia.org/article/Ant_colony_optimization" target="_blank" rel="noopener">Scholarpedia · Ant colony optimization</a><small>Informasi heuristik, feromon dan pemilihan komponen solusi</small><small>Cara kerja Ant Colony Optimization (ACO)</small></li><li id="ref-2"><a href="https://arxiv.org/abs/2501.10810" target="_blank" rel="noopener">arXiv · Convergence and Running Time of Time-dependent Ant Colony Algorithms</a><small>Asumsi analisis konvergensi ketika tingkat penguapan berubah</small><small>Cara kerja Ant Colony Optimization (ACO)</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

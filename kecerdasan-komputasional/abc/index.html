@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artificial Bee Colony (ABC) — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/kecerdasan-komputasional/abc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Artificial Bee Colony (ABC) — Naturalis Lingua">
+  <meta property="og:description" content="Lebah pekerja mengusulkan sumber baru dengan membandingkan posisi sekarang dan sumber lain. Untuk satu koordinat, kandidat v = x + φ(x − y).">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/kecerdasan-komputasional/abc/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-abc.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Artificial Bee Colony (ABC) — Naturalis Lingua">
+  <meta name="twitter:description" content="Lebah pekerja mengusulkan sumber baru dengan membandingkan posisi sekarang dan sumber lain. Untuk satu koordinat, kandidat v = x + φ(x − y).">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-abc.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Artificial Bee Colony (ABC) — Naturalis Lingua", "description": "Lebah pekerja mengusulkan sumber baru dengan membandingkan posisi sekarang dan sumber lain. Untuk satu koordinat, kandidat v = x + φ(x − y).", "url": "https://naturalis-lingua.github.io/kecerdasan-komputasional/abc/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://www.scholarpedia.org/article/Artificial_bee_colony_algorithm", "https://mealpy.readthedocs.io/en/latest/pages/models/mealpy.swarm_based.html"], "teaches": "Memisahkan pembangkitan kandidat dari keputusan seleksi."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Lebah pekerja mengusulkan sumber baru dengan membandingkan posisi sekarang dan sumber lain. Untuk satu koordinat, kandidat v = x + φ(x − y).">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="kecerdasan-komputasional/abc"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/kecerdasan-komputasional/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Artificial Bee Colony (ABC)</h1>
+    <p class="page-subtitle">Gunakan x = 6 dan y = 2 dengan galat (v − 3)². Angka −5 pada penggeser berarti φ = −0,5. Bandingkan posisi usulan dan galat setelah seleksi.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Memisahkan pembangkitan kandidat dari keputusan seleksi.<br><strong>Bekal awal</strong> · <a href="/kecerdasan-komputasional/kecerdasan-kawanan-fuzzy/">Kecerdasan Kawanan dan Sistem Fuzzy</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Artificial Bee Colony (ABC)</h2><p>Lebah pekerja mengusulkan sumber baru dengan membandingkan posisi sekarang dan sumber lain. Untuk satu koordinat, kandidat v = x + φ(x − y). Pada minimisasi, kandidat dengan galat lebih kecil menggantikan posisi lama. <a class="citation" href="#ref-1" aria-label="Referensi 1, Scholarpedia · Artificial bee colony algorithm">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, MEALPY · Swarm-based algorithms">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Apakah φ = 0,5 memperbaiki posisi?</p><details><summary>Lihat pembahasan</summary><p>Kandidat 8 memiliki galat 25. Posisi lama memiliki galat 9 sehingga dipertahankan.</p></details></div><details class="foundation"><summary>Bekal matematika · Fungsi dan masukan</summary><p>Fungsi menghubungkan setiap masukan dengan satu keluaran. Untuk f(x) = 2x − 1, masukan 3 menghasilkan 5. Jika hasilnya diteruskan ke fungsi lain, gunakan 5 sebagai masukan berikutnya. Perhatikan tahap mana yang mengubah skala nilai.</p><p><strong>Kaitan dengan topik ini</strong> — Seleksi di contoh hanya menerima galat lebih kecil.</p><a href="/fondasi/#fungsi">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/numerical.html">Bacaan tentang fungsi dan masukan</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="abc"><h2>Coba dan bandingkan</h2><label for="lab-variable">Koefisien φ dalam persepuluh</label><output for="lab-variable" id="lab-current">-5</output><input type="range" id="lab-variable" min="-10" max="10" value="-5" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Fase pengamat dan pengintai tidak dijalankan. Nilai φ dipilih langsung dan posisi lama dipertahankan ketika galat seri.</p></div>
+</div>
+</div><script src="/assets/js/kk-series.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kecerdasan-komputasional/abc/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-29">29 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://www.scholarpedia.org/article/Artificial_bee_colony_algorithm" target="_blank" rel="noopener">Scholarpedia · Artificial bee colony algorithm</a><small>Pencarian di sekitar sumber makanan dan seleksi kandidat</small><small>Cara kerja Artificial Bee Colony (ABC)</small></li><li id="ref-2"><a href="https://mealpy.readthedocs.io/en/latest/pages/models/mealpy.swarm_based.html" target="_blank" rel="noopener">MEALPY · Swarm-based algorithms</a><small>Cari kelas OriginalABC untuk algoritma koloni lebah</small><small>Cara kerja Artificial Bee Colony (ABC)</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

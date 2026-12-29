@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorium: Simulated Annealing — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/kecerdasan-komputasional/simulated-annealing/laboratorium/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Laboratorium: Simulated Annealing — Naturalis Lingua">
+  <meta property="og:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Simulated Annealing.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/kecerdasan-komputasional/simulated-annealing/laboratorium/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laboratorium: Simulated Annealing — Naturalis Lingua">
+  <meta name="twitter:description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Simulated Annealing.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
+  <!-- seo:end --><meta name="description" content="Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk Simulated Annealing.">
+<link rel="stylesheet" href="/assets/css/main.css"><link rel="stylesheet" href="/assets/css/learning.css"><link rel="stylesheet" href="/assets/css/catalog.css">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script><script src="/assets/js/learning.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+<script src="/assets/js/experiments.js" defer></script><script src="/assets/js/catalog-data.js" defer></script><script src="/assets/js/catalog.js" defer></script><script src="/assets/js/offline.js" defer></script>
+</head><body><nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+<main id="main-content" tabindex="-1" data-topic="kecerdasan-komputasional/simulated-annealing" data-space="laboratorium"><div class="companion-layout">
+<header class="companion-header"><a class="back-link" href="/kecerdasan-komputasional/simulated-annealing/">← Kembali ke Materi Belajar</a><p class="eyebrow">Laboratorium Pendamping</p><h1>Simulated Annealing</h1><p class="topic-meta">Menengah · Estimasi seluruh topik 30 menit</p></header>
+<noscript><p class="noscript-note">Aktifkan JavaScript untuk eksperimen dan kuis. Panduan belajar tetap dapat dibaca di bawah.</p></noscript>
+<div class="companion-tabs" role="tablist" aria-label="Bagian laboratorium"><button class="tab-btn active" role="tab" id="tabbtn-eksperimen" aria-controls="tab-eksperimen" aria-selected="true" tabindex="0" data-tab="eksperimen">Eksperimen Perhitungan</button><button class="tab-btn" role="tab" id="tabbtn-uji" aria-controls="tab-uji" aria-selected="false" tabindex="-1" data-tab="uji">Uji Pemahaman</button></div><div class="tab-content active" id="tab-eksperimen" role="tabpanel" aria-labelledby="tabbtn-eksperimen" tabindex="0"><section class="learning-aid laboratory" data-lab="simulated-annealing"><h2>Eksperimen Perhitungan</h2><p>Biaya naik dari 6 ke 10. Ubah suhu dan bandingkan peluang penerimaan dengan undian tetap 0,4. Terima saat undian lebih kecil dari peluang.</p><label for="lab-variable">Suhu T</label><output for="lab-variable" id="lab-current">4</output><input type="range" id="lab-variable" min="1" max="12" value="4" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><div id="lab-result" aria-live="polite"></div><p>Contoh menunjukkan satu keputusan. Proses lengkap membutuhkan usulan tetangga, bilangan acak baru, dan jadwal pendinginan.</p></section><!-- learning-aid:start -->
+<section id="panduan" class="learning-aid" aria-label="Panduan belajar mandiri">
+<h2>Panduan Belajar Mandiri</h2>
+<p><strong>Prasyarat:</strong> Hill Climbing dan Puncak Lokal. <strong>Estimasi seluruh topik:</strong> sekitar 30 menit.</p>
+<details><summary>Asal data dan batas contoh</summary><p>Contoh sintetis dengan satu nilai yang diubah. Parameter lain dipertahankan agar perbandingan dapat diulang.</p><p>Contoh menunjukkan satu keputusan. Proses lengkap membutuhkan usulan tetangga, bilangan acak baru, dan jadwal pendinginan.</p></details>
+<details class="foundation"><summary>Bekal matematika · Peluang bersyarat</summary><p>P(A | B) menyatakan peluang A ketika B diketahui terjadi. Jika 8 dari 20 pesan adalah spam dan 6 dari 8 spam memuat kata hadiah, frekuensi hadiah di antara spam adalah 6 ÷ 8. Untuk menaksir peluang spam di antara pesan berisi hadiah, kita perlu tahu jumlah semua pesan berisi hadiah.</p><p><strong>Kaitan dengan topik ini</strong> — Eksponen negatif mendekati nol dan peluang mendekati satu.</p><a href="/fondasi/#bersyarat">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/prob.html">Bacaan tentang peluang bersyarat</a></details>
+<p><strong>Coba di laboratorium ini</strong> — Biaya naik dari 6 ke 10. Ubah suhu dan bandingkan peluang penerimaan dengan undian tetap 0,4. Terima saat undian lebih kecil dari peluang.</p>
+<h3>Pendalaman bersama <a href="/kecerdasan-komputasional/simulated-annealing/">Materi Belajar</a></h3>
+<ol><li><strong>Prediksi sebelum mencoba:</strong> Apakah langkah diterima pada T = 4?</li>
+<li><strong>Eksplorasi:</strong> Bandingkan hasil ketika kontrol “Suhu T” bernilai 1, 4, dan 12.</li>
+<li><strong>Perhitungan:</strong> Hitung ulang hasil untuk nilai 4 menggunakan aturan dalam pengantar. Cocokkan dengan baris pilihan pada tabel.</li>
+<li><strong>Refleksi dan transfer:</strong> Apakah satu langkah yang diterima membuktikan optimum global?</li></ol>
+<label for="reflection">Catatan belajar Anda</label><textarea id="reflection" rows="3" placeholder="Prediksi, hasil pengamatan, dan penjelasan Anda" aria-describedby="reflection-status"></textarea>
+<p class="reflection-status" id="reflection-status">Catatan tersimpan otomatis di peramban ini saja.</p>
+<section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-29">29 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html" target="_blank" rel="noopener">UC Berkeley CS 188 · Local Search</a><small>Hill climbing dan aturan penerimaan simulated annealing</small><small>Cara kerja Simulated Annealing</small></li><li id="ref-2"><a href="https://artint.info/3e/html/ArtInt3e.html" target="_blank" rel="noopener">Poole &amp; Mackworth · Artificial Intelligence: Foundations of Computational Agents, edisi 3</a><small>Bab 3 · strategi pencarian</small><small>Cara kerja Simulated Annealing</small></li></ol></section>
+<p><a href="https://github.com/naturalis-lingua/naturalis-lingua.github.io/tree/main/kecerdasan-komputasional/simulated-annealing" target="_blank" rel="noopener">Kode dan data pendamping</a></p>
+<p class="source-note"></p>
+<details class="note-backup"><summary>Cadangkan catatan dan progres</summary><p>Sudah punya cadangan dari situs lama? Pilih Impor cadangan JSON. Catatan lokal yang berbeda tetap disimpan.</p><div class="learning-actions"><button id="export-notes" type="button">Ekspor catatan dan progres</button><label for="import-notes">Impor cadangan JSON</label><input id="import-notes" type="file" accept="application/json"></div><p id="backup-status" role="status"></p></details></section><!-- learning-aid:end --></div><div class="tab-content" id="tab-uji" role="tabpanel" aria-labelledby="tabbtn-uji" tabindex="0"><section class="learning-aid topic-tools"><h2>Uji Pemahaman</h2><p>Delapan latihan mencakup dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawab semuanya dengan benar untuk menyelesaikan topik. Anda dapat mencoba lagi setelah membaca pembahasan.</p><div id="concept-checks"></div><p id="quiz-status" role="status"></p></section></div>
+<div class="companion-utilities"><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p></div><nav class="lesson-sequence" aria-label="Urutan belajar"><a href="/kecerdasan-komputasional/hill-climbing/laboratorium/">← Sebelumnya: Hill Climbing dan Puncak Lokal</a> <a href="/kecerdasan-komputasional/minimax/laboratorium/">Berikutnya: Minimaks pada Pohon Permainan →</a></nav>
+</div></main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/tabs.js"></script><script src="/assets/js/kk-series.js"></script><script src="/assets/js/laboratory.js"></script><script src="/assets/js/theme.js"></script></body></html>

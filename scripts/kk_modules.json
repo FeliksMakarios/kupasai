@@ -1,0 +1,1850 @@
+{
+  "kecerdasan-komputasional/bfs": {
+    "title": "Pencarian Melebar (BFS)",
+    "prereq": "Pemodelan ruang keadaan",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      1,
+      15,
+      6
+    ],
+    "label": "Nomor tujuan",
+    "concept": "BFS mengunjungi simpul menurut kedalaman. Antrean FIFO mengeluarkan simpul yang masuk paling awal sehingga semua simpul satu tingkat diproses sebelum tingkat berikutnya. Puncak antrean adalah jumlah terbesar simpul yang menunggu secara bersamaan, termasuk akar saat awal.",
+    "task": "Pada pohon biner 1 sampai 15, anak simpul i bernomor 2i dan 2i + 1 jika ada. Telusuri anak kiri dahulu. Ubah tujuan dan hentikan saat tujuan dikeluarkan dari struktur aktif, sebelum menambah anaknya.",
+    "note": "Pohon ini tidak memiliki siklus. Pada graf umum, tandai simpul saat masuk antrean untuk mencegah duplikasi. Jalur terdangkal belum tentu termurah jika bobot berbeda.",
+    "example": [
+      "Kapan simpul 3 dikunjungi?",
+      "Setelah 1 dan 2. Ketika 2 menambahkan 4 dan 5, simpul 3 tetap di depan antrean."
+    ],
+    "checks": [
+      [
+        "BFS dengan biaya satu per sisi menghasilkan jalur termurah.",
+        true,
+        "Kedalaman sama dengan jumlah sisi dan total biaya."
+      ],
+      [
+        "Puncak antrean selalu sama dengan jumlah kunjungan.",
+        false,
+        "Menuju 6 perlu enam kunjungan, tetapi pada contoh lain seperti tujuan 15 hanya delapan simpul menunggu sekaligus."
+      ]
+    ],
+    "choices": [
+      [
+        "Antrean [2,3] mengeluarkan 2 dan menambah 4,5. Urutannya?",
+        [
+          "3,4,5",
+          "4,5,3",
+          "5,4,3"
+        ],
+        "Elemen baru masuk di belakang 3."
+      ],
+      [
+        "Apa yang diutamakan BFS?",
+        [
+          "Kedalaman kecil",
+          "Bobot minimum",
+          "Heuristik kecil"
+        ],
+        "Prioritas muncul dari pemrosesan per tingkat."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Kedalaman sama dengan jumlah sisi dan total biaya.",
+      "calculations": [
+        [
+          "Berapa simpul di kedalaman 3 pada pohon biner sempurna dengan akar di kedalaman 0?",
+          8,
+          "Setiap tingkat menggandakan jumlah simpul, jadi 2³."
+        ],
+        [
+          "Berapa simpul dikunjungi sampai tujuan 5 pada simulasi?",
+          5,
+          "Urutannya 1, 2, 3, 4, 5."
+        ]
+      ],
+      "cases": [
+        [
+          "Semua jalan satu menit. Ingin tiba secepatnya?",
+          [
+            "BFS memadai",
+            "Harus memakai DFS"
+          ],
+          "Jumlah sisi langsung menentukan waktu."
+        ],
+        [
+          "Jalan tol jauh lebih cepat per sisi. Apakah BFS menjamin waktu minimum?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Satu sisi lambat dapat lebih mahal dari dua sisi cepat."
+        ]
+      ],
+      "experiment": "Pada pohon biner 1 sampai 15, anak simpul i bernomor 2i dan 2i + 1 jika ada. Telusuri anak kiri dahulu. Ubah tujuan dan hentikan saat tujuan dikeluarkan dari struktur aktif, sebelum menambah anaknya."
+    }
+  },
+  "kecerdasan-komputasional/dfs": {
+    "title": "Pencarian Mendalam (DFS)",
+    "prereq": "Pencarian Melebar (BFS)",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      1,
+      15,
+      6
+    ],
+    "label": "Nomor tujuan",
+    "concept": "DFS menelusuri satu cabang sebelum kembali ke percabangan sebelumnya. Tumpukan LIFO mengambil elemen yang terakhir dimasukkan. Masukkan anak kanan lalu kiri agar anak kiri berada paling atas. Ukur banyaknya simpul yang menunggu dan yang sudah dikunjungi.",
+    "task": "Pada pohon biner 1 sampai 15, anak simpul i bernomor 2i dan 2i + 1 jika ada. Telusuri anak kiri dahulu. Ubah tujuan dan hentikan saat tujuan dikeluarkan dari struktur aktif, sebelum menambah anaknya.",
+    "note": "Memori yang dihitung hanya isi tumpukan. Ruang untuk mencatat simpul yang pernah dilihat pada graf tidak ikut dihitung.",
+    "example": [
+      "Mengapa tujuan 3 ditemukan terlambat?",
+      "Semua tujuh simpul di bawah cabang 2 diproses setelah akar sebelum 3 keluar dari tumpukan."
+    ],
+    "checks": [
+      [
+        "DFS selalu menemukan lintasan terpendek.",
+        false,
+        "Cabang pertama bisa membawa ke tujuan melalui rute yang panjang."
+      ],
+      [
+        "Menukar urutan anak dapat mengubah urutan kunjungan.",
+        true,
+        "Pilihan anak pertama menentukan cabang yang dijelajahi lebih dahulu."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang dikeluarkan tumpukan setelah 3 lalu 2 dimasukkan?",
+        [
+          "2",
+          "3",
+          "Keduanya serentak"
+        ],
+        "Elemen terakhir keluar lebih dulu."
+      ],
+      [
+        "Apa langkah setelah memproses daun 8 dalam contoh jika tujuan belum ditemukan?",
+        [
+          "Kunjungi 9",
+          "Kunjungi 3",
+          "Mulai ulang"
+        ],
+        "Saudara 9 berada di atas tumpukan."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Pilihan anak pertama menentukan cabang yang dijelajahi lebih dahulu.",
+      "calculations": [
+        [
+          "Berapa kunjungan hingga 8?",
+          4,
+          "Urutannya 1, 2, 4, 8."
+        ],
+        [
+          "Berapa kunjungan hingga 3?",
+          9,
+          "Satu akar ditambah tujuh simpul cabang kiri dan simpul 3."
+        ]
+      ],
+      "cases": [
+        [
+          "Graf memuat siklus. Cara mencegah kunjungan berulang saat mencari keterjangkauan?",
+          [
+            "Catat simpul yang pernah dikunjungi",
+            "Urutkan nomor saja"
+          ],
+          "Pengurutan tidak menghapus siklus."
+        ],
+        [
+          "Tujuan 3 dan anak kiri diutamakan. Mana lebih cepat di contoh ini?",
+          [
+            "BFS",
+            "DFS"
+          ],
+          "BFS mencapai 3 sebelum memasuki tingkat cucu."
+        ]
+      ],
+      "experiment": "Pada pohon biner 1 sampai 15, anak simpul i bernomor 2i dan 2i + 1 jika ada. Telusuri anak kiri dahulu. Ubah tujuan dan hentikan saat tujuan dikeluarkan dari struktur aktif, sebelum menambah anaknya."
+    }
+  },
+  "kecerdasan-komputasional/ucs": {
+    "title": "Pencarian Biaya Seragam (UCS)",
+    "prereq": "Pencarian Melebar (BFS)",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      1,
+      10,
+      7
+    ],
+    "label": "Biaya x dari A ke G",
+    "concept": "UCS mengurutkan kandidat berdasarkan biaya g yang sudah ditempuh. Setelah mengambil kandidat termurah, algoritma menambahkan rute lanjutannya. Pada graf hingga ini semua biaya positif, sehingga solusi pertama yang dikeluarkan memiliki biaya minimum.",
+    "task": "Dari S ke A biayanya 1 dan ke B biayanya 3. Dari A ke G biayanya x, dari B ke G biayanya 2. Ubah x dan amati rute saat G keluar. Jika seri, entri terdahulu dipilih.",
+    "note": "Kandidat menuju G lewat dua rute disimpan terpisah. Bobot negatif dapat merusak alasan berhenti saat tujuan dikeluarkan.",
+    "example": [
+      "Jika x = 7, mengapa G pertama yang masuk belum final?",
+      "Rute melalui A berbiaya 8. B yang masih menunggu berbiaya 3 dan menghasilkan rute total 5."
+    ],
+    "checks": [
+      [
+        "Menemukan tujuan ketika membuat anak sudah cukup untuk menghentikan UCS.",
+        false,
+        "Masih mungkin ada rute lebih murah di antrean."
+      ],
+      [
+        "Prioritas UCS memakai biaya kumulatif.",
+        true,
+        "Semua biaya sisi dari awal sampai kandidat dijumlahkan."
+      ]
+    ],
+    "choices": [
+      [
+        "Dua kandidat berbiaya 4 dan 6. Yang mana diambil?",
+        [
+          "4",
+          "6",
+          "Yang lebih dalam"
+        ],
+        "Antrean mengutamakan g terkecil."
+      ],
+      [
+        "Jika x = 9, rute terbaik melalui mana?",
+        [
+          "B",
+          "A",
+          "Keduanya seri"
+        ],
+        "Biaya melalui B adalah 5, melalui A adalah 10."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Semua biaya sisi dari awal sampai kandidat dijumlahkan.",
+      "calculations": [
+        [
+          "Berapa biaya lewat A jika x = 3?",
+          4,
+          "Jumlahkan 1 dan 3."
+        ],
+        [
+          "Berapa x saat dua rute seri?",
+          4,
+          "Dari 1 + x = 3 + 2 diperoleh x = 4."
+        ]
+      ],
+      "cases": [
+        [
+          "Ada sisi negatif. Apakah jaminan standar UCS bisa langsung dipakai?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Perpanjangan jalur dapat menurunkan total biaya."
+        ],
+        [
+          "Semua sisi berbiaya 2. Apa hubungan biaya dan kedalaman?",
+          [
+            "Biaya dua kali kedalaman",
+            "Biaya selalu 2"
+          ],
+          "Setiap sisi menambah dua."
+        ]
+      ],
+      "experiment": "Dari S ke A biayanya 1 dan ke B biayanya 3. Dari A ke G biayanya x, dari B ke G biayanya 2. Ubah x dan amati rute saat G keluar. Jika seri, entri terdahulu dipilih."
+    }
+  },
+  "kecerdasan-komputasional/greedy-search": {
+    "title": "Greedy Best-First Search",
+    "prereq": "Pencarian Biaya Seragam (UCS)",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      1,
+      10,
+      7
+    ],
+    "label": "Biaya x dari A ke G",
+    "concept": "Pencarian greedy mengutamakan taksiran biaya tersisa h. Biaya perjalanan yang sudah dibayar tidak masuk ke prioritas. Kandidat yang terlihat dekat dapat menghasilkan rute mahal walaupun heuristik tidak melebihi sisa biaya sebenarnya.",
+    "task": "Dari S ke A biayanya 1 dan ke B biayanya 3. Dari A ke G biayanya x, dari B ke G biayanya 2. Ubah x dan amati rute saat G keluar. Jika seri, entri terdahulu dipilih. Gunakan h(A) = 1, h(B) = 2 dan h(G) = 0.",
+    "note": "Heuristik pada contoh sengaja tetap saat biaya jalan berubah. Nilai h bukan biaya total.",
+    "example": [
+      "Apakah menaikkan x membuat B dipilih lebih dahulu?",
+      "Tidak. h(A) tetap 1, lebih kecil dari 2. G dari A langsung mendapat prioritas nol."
+    ],
+    "checks": [
+      [
+        "Prioritas greedy sama dengan g + h.",
+        false,
+        "Greedy hanya membandingkan h."
+      ],
+      [
+        "Greedy dapat memilih rute yang mahal meskipun h tidak berlebihan.",
+        true,
+        "Ia mengabaikan biaya yang sudah terkumpul saat membandingkan kandidat."
+      ]
+    ],
+    "choices": [
+      [
+        "Setelah A diproses, siapa yang dipilih?",
+        [
+          "G",
+          "B",
+          "S"
+        ],
+        "h(G) nol dan h(B) dua."
+      ],
+      [
+        "Apa yang dihitung h?",
+        [
+          "Taksiran sisa biaya",
+          "Jumlah kunjungan",
+          "Biaya yang sudah ditempuh"
+        ],
+        "Heuristik menaksir perjalanan menuju tujuan."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Ia mengabaikan biaya yang sudah terkumpul saat membandingkan kandidat.",
+      "calculations": [
+        [
+          "Berapa biaya greedy saat x = 6?",
+          7,
+          "Greedy melalui A sehingga totalnya 1 + 6."
+        ],
+        [
+          "Berapa kelebihan biaya terhadap optimum jika x = 9?",
+          5,
+          "Rute greedy 10 dan optimum 5."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika x = 2, apakah rute greedy optimal di contoh?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Rute A berbiaya 3 sedangkan rute B berbiaya 5."
+        ],
+        [
+          "Jika x = 8, apakah greedy masih optimal?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Rute A berbiaya 9 dan rute B hanya 5."
+        ]
+      ],
+      "experiment": "Dari S ke A biayanya 1 dan ke B biayanya 3. Dari A ke G biayanya x, dari B ke G biayanya 2. Ubah x dan amati rute saat G keluar. Jika seri, entri terdahulu dipilih. Gunakan h(A) = 1, h(B) = 2 dan h(G) = 0."
+    }
+  },
+  "kecerdasan-komputasional/a-star": {
+    "title": "A* dan Heuristik Konsisten",
+    "prereq": "Greedy Best-First Search",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      1,
+      10,
+      7
+    ],
+    "label": "Biaya x dari A ke G",
+    "concept": "A* memprioritaskan f = g + h. Nilai g adalah biaya yang sudah dibayar dan h menaksir sisanya. Heuristik konsisten memenuhi h(n) ≤ biaya(n,m) + h(m) untuk setiap sisi, dengan h tujuan nol. Pada contoh ini gunakan h(S) = 0.",
+    "task": "Dari S ke A biayanya 1 dan ke B biayanya 3. Dari A ke G biayanya x, dari B ke G biayanya 2. Ubah x dan amati rute saat G keluar. Jika seri, entri terdahulu dipilih. Gunakan h(A) = 1, h(B) = 2 dan h(G) = 0.",
+    "note": "Jaminan optimalitas bergantung pada asumsi biaya dan heuristik serta penanganan kunjungan ulang. Contoh ini memakai pohon jalur hingga.",
+    "example": [
+      "Ketika x = 6, mengapa B dikembangkan sebelum G dari A?",
+      "B memiliki f = 3 + 2 = 5. Untuk G dari A nilainya 7, sehingga B masih menjanjikan."
+    ],
+    "checks": [
+      [
+        "Saat h nol pada seluruh simpul, A* memprioritaskan g seperti UCS.",
+        true,
+        "Penjumlahan dengan nol tidak mengubah urutan biaya."
+      ],
+      [
+        "Heuristik konsisten boleh melanggar ketaksamaan pada satu sisi.",
+        false,
+        "Ketaksamaan harus berlaku pada setiap sisi."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa prioritas A?",
+        [
+          "2",
+          "1",
+          "3"
+        ],
+        "g(A) dan h(A) masing-masing satu."
+      ],
+      [
+        "Apa sifat heuristik admissible?",
+        [
+          "Tidak melebihi biaya tersisa optimal",
+          "Selalu sama dengan g",
+          "Harus positif di tujuan"
+        ],
+        "Taksiran merupakan batas bawah biaya optimal yang tersisa."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Penjumlahan dengan nol tidak mengubah urutan biaya.",
+      "calculations": [
+        [
+          "Berapa f(B)?",
+          5,
+          "3 + 2."
+        ],
+        [
+          "Berapa biaya solusi A* pada x = 8?",
+          5,
+          "Minimum dari 1 + 8 dan 3 + 2."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika x = 1, apakah h(A) konsisten pada sisi A ke G?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Satu tidak melebihi satu ditambah nol."
+        ],
+        [
+          "Dua rute memiliki biaya minimum yang sama. Apakah solusinya harus unik?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Aturan pemecah seri dapat menentukan rute yang keluar dahulu."
+        ]
+      ],
+      "experiment": "Dari S ke A biayanya 1 dan ke B biayanya 3. Dari A ke G biayanya x, dari B ke G biayanya 2. Ubah x dan amati rute saat G keluar. Jika seri, entri terdahulu dipilih. Gunakan h(A) = 1, h(B) = 2 dan h(G) = 0."
+    }
+  },
+  "kecerdasan-komputasional/hill-climbing": {
+    "title": "Hill Climbing dan Puncak Lokal",
+    "prereq": "Pencarian Mendalam (DFS)",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      7,
+      1
+    ],
+    "label": "Indeks awal",
+    "concept": "Hill climbing bergerak ke tetangga dengan skor tertinggi selama ada kenaikan. Algoritma hanya mengamati lingkungan saat ini. Akibatnya, titik yang lebih tinggi dari semua tetangganya dapat menghentikan pencarian meski ada puncak lain yang lebih tinggi.",
+    "task": "Skor indeks 0 hingga 7 berturut-turut adalah 1, 4, 6, 3, 5, 8, 9, 7. Pilih titik awal. Tetangga hanya satu posisi ke kiri atau kanan.",
+    "note": "Versi ini tidak bergerak mendatar dan tidak memulai ulang. Indeks di ujung hanya memiliki satu tetangga.",
+    "example": [
+      "Dari indeks 3, algoritma naik ke mana?",
+      "Tetangga kiri bernilai 6 dan kanan 5. Kiri dipilih, kemudian pencarian berhenti di 2."
+    ],
+    "checks": [
+      [
+        "Skor yang dipilih naik setiap kali algoritma ini bergerak.",
+        true,
+        "Langkah dengan skor sama atau lebih rendah ditolak."
+      ],
+      [
+        "Puncak lokal pasti merupakan puncak global.",
+        false,
+        "Skor 6 di indeks 2 kalah dari 9 di indeks 6."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa pembanding saat memilih langkah?",
+        [
+          "Skor tetangga",
+          "Nomor simpul terbesar",
+          "Seluruh riwayat"
+        ],
+        "Tetangga terbaik harus mengalahkan skor saat ini."
+      ],
+      [
+        "Di mana letak puncak global contoh?",
+        [
+          "6",
+          "2",
+          "7"
+        ],
+        "Indeks 6 memiliki skor 9, terbesar pada deret."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Langkah dengan skor sama atau lebih rendah ditolak.",
+      "calculations": [
+        [
+          "Berapa langkah dari indeks 4 hingga berhenti?",
+          2,
+          "4 menuju 5 lalu 6."
+        ],
+        [
+          "Berapa selisih skor dua puncak?",
+          3,
+          "9 dikurangi 6."
+        ]
+      ],
+      "cases": [
+        [
+          "Mulai dari indeks 0. Apakah pencarian mencapai skor 9?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Lintasan berhenti saat mencapai 6 di indeks 2."
+        ],
+        [
+          "Adakah cara mencoba cekungan lain?",
+          [
+            "Mulai ulang di lokasi berbeda",
+            "Ulangi dari lokasi sama dengan aturan identik"
+          ],
+          "Lintasan deterministik dari lokasi sama akan berulang."
+        ]
+      ],
+      "experiment": "Skor indeks 0 hingga 7 berturut-turut adalah 1, 4, 6, 3, 5, 8, 9, 7. Pilih titik awal. Tetangga hanya satu posisi ke kiri atau kanan."
+    }
+  },
+  "kecerdasan-komputasional/simulated-annealing": {
+    "title": "Simulated Annealing",
+    "prereq": "Hill Climbing dan Puncak Lokal",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      1,
+      12,
+      4
+    ],
+    "label": "Suhu T",
+    "concept": "Simulated annealing memberi kesempatan untuk melewati solusi sementara yang lebih buruk. Pada minimisasi, kenaikan biaya Δ yang positif diterima dengan peluang exp(−Δ/T) untuk suhu T positif. Turunnya suhu mengurangi peluang tersebut.",
+    "task": "Biaya naik dari 6 ke 10. Ubah suhu dan bandingkan peluang penerimaan dengan undian tetap 0,4. Terima saat undian lebih kecil dari peluang.",
+    "note": "Contoh menunjukkan satu keputusan. Proses lengkap membutuhkan usulan tetangga, bilangan acak baru, dan jadwal pendinginan.",
+    "example": [
+      "Apakah langkah diterima pada T = 4?",
+      "exp(−1) sekitar 0,368. Undian 0,4 lebih besar sehingga langkah ditolak."
+    ],
+    "checks": [
+      [
+        "Suhu yang lebih tinggi menaikkan peluang menerima kenaikan biaya yang sama.",
+        true,
+        "Eksponen negatif mendekati nol dan peluang mendekati satu."
+      ],
+      [
+        "Penurunan biaya harus ditolak ketika suhu rendah.",
+        false,
+        "Dalam aturan ini, perbaikan selalu diterima."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa Δ ketika biaya naik dari 6 ke 10?",
+        [
+          "4",
+          "−4",
+          "10"
+        ],
+        "Biaya baru dikurangi lama."
+      ],
+      [
+        "Peluang 0,7 dan undian 0,8. Apa keputusan?",
+        [
+          "Tolak",
+          "Terima",
+          "Naikkan biaya"
+        ],
+        "Undian melebihi peluang."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Eksponen negatif mendekati nol dan peluang mendekati satu.",
+      "calculations": [
+        [
+          "Berapa peluang dalam persen ketika Δ nol pada suhu positif?",
+          100,
+          "exp(0) = 1."
+        ],
+        [
+          "Untuk Δ = 4 dan T = 2, berapa eksponen sebelum mengambil exp?",
+          -2,
+          "Negatif empat dibagi dua."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika suhu hampir nol, apakah kenaikan biaya tetap mudah diterima?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Peluang mendekati nol untuk kenaikan positif tetap."
+        ],
+        [
+          "Apakah satu langkah yang diterima membuktikan optimum global?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Keputusan lokal belum memeriksa seluruh solusi."
+        ]
+      ],
+      "experiment": "Biaya naik dari 6 ke 10. Ubah suhu dan bandingkan peluang penerimaan dengan undian tetap 0,4. Terima saat undian lebih kecil dari peluang."
+    }
+  },
+  "kecerdasan-komputasional/minimax": {
+    "title": "Minimaks pada Pohon Permainan",
+    "prereq": "Pemodelan ruang keadaan",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html",
+    "citations": [
+      "https://courses.grainger.illinois.edu/cs440/fa2020/lectures/games4.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      3
+    ],
+    "label": "Daun kanan pertama x",
+    "concept": "Minimaks mengevaluasi keputusan ketika dua pemain memiliki kepentingan berlawanan. Nilai daun menyatakan keuntungan MAX. MIN mengambil nilai terkecil di cabangnya, lalu MAX mengambil yang lebih besar dari kedua hasil tersebut.",
+    "task": "MAX memilih cabang kiri atau kanan. Di bawahnya, MIN kiri memilih antara 4 dan 7, sedangkan MIN kanan antara x dan 8. Baca daun dari kiri ke kanan. Saat seri MAX memilih kiri.",
+    "note": "Model ini deterministik, berinformasi sempurna, dan menganggap lawan bermain optimal. Semua daun dibaca.",
+    "example": [
+      "Jika x = 9, mengapa MAX hanya menjamin 8?",
+      "MIN kanan memilih 8 daripada 9. Nilai itu tetap lebih tinggi dari hasil kiri yaitu 4."
+    ],
+    "checks": [
+      [
+        "MIN memilih nilai terkecil dari sudut pandang MAX.",
+        true,
+        "Lawan meminimalkan hasil yang diterima MAX."
+      ],
+      [
+        "Nilai terbesar di seluruh daun selalu menjadi hasil permainan.",
+        false,
+        "MIN dapat menghindari daun yang paling menguntungkan MAX."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa nilai cabang kiri?",
+        [
+          "4",
+          "7",
+          "11"
+        ],
+        "MIN mengambil nilai terkecil."
+      ],
+      [
+        "Apa operasi pada akar?",
+        [
+          "Maksimum",
+          "Rata-rata",
+          "Minimum"
+        ],
+        "Akar adalah giliran MAX."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Lawan meminimalkan hasil yang diterima MAX.",
+      "calculations": [
+        [
+          "Nilai akar untuk x = 6?",
+          6,
+          "Maksimum dari 4 dan minimum dari 6 dan 8."
+        ],
+        [
+          "Nilai akar untuk x = 10?",
+          8,
+          "MIN kanan mengambil 8 dan MAX memilih kanan."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika x = 4, apakah kedua cabang bernilai sama?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Keduanya menghasilkan 4."
+        ],
+        [
+          "Jika x = 0, apakah MAX sebaiknya memilih kanan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kanan menghasilkan 0, kiri menjamin 4."
+        ]
+      ],
+      "experiment": "MAX memilih cabang kiri atau kanan. Di bawahnya, MIN kiri memilih antara 4 dan 7, sedangkan MIN kanan antara x dan 8. Baca daun dari kiri ke kanan. Saat seri MAX memilih kiri."
+    }
+  },
+  "kecerdasan-komputasional/alpha-beta": {
+    "title": "Pemangkasan Alfa–Beta",
+    "prereq": "Minimaks pada Pohon Permainan",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html",
+    "citations": [
+      "https://courses.grainger.illinois.edu/cs440/fa2020/lectures/games4.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      3
+    ],
+    "label": "Daun kanan pertama x",
+    "concept": "Pemangkasan alfa–beta mengabaikan cabang yang tidak dapat memperbaiki keputusan minimaks. Setelah cabang kiri memberi 4, MAX sudah memiliki batas bawah α = 4. Jika batas atas β pada MIN kanan turun hingga β ≤ α, sisa cabang itu dapat dilewati.",
+    "task": "MAX memilih cabang kiri atau kanan. Di bawahnya, MIN kiri memilih antara 4 dan 7, sedangkan MIN kanan antara x dan 8. Baca daun dari kiri ke kanan. Saat seri MAX memilih kiri.",
+    "note": "Grafik menghitung daun yang diperlukan oleh algoritma. Pemangkasan ketika nilainya sama mempertahankan nilai akar, tetapi tidak mencatat semua kemungkinan seri.",
+    "example": [
+      "Apakah daun 8 diperlukan ketika x = 2?",
+      "Tidak. MIN kanan sudah dapat membatasi hasil paling tinggi 2, sedangkan MAX bisa menjamin 4."
+    ],
+    "checks": [
+      [
+        "Mengubah urutan pembacaan daun dapat mengubah banyaknya pemangkasan.",
+        true,
+        "Batas yang kuat lebih awal dapat menyingkirkan lebih banyak cabang."
+      ],
+      [
+        "Cabang yang dipangkas harus bernilai nol.",
+        false,
+        "Kita hanya mengetahui batas yang cukup untuk mengambil keputusan."
+      ]
+    ],
+    "choices": [
+      [
+        "Batas bawah untuk MAX setelah kiri selesai?",
+        [
+          "4",
+          "7",
+          "8"
+        ],
+        "Minimum dari 4 dan 7 adalah 4."
+      ],
+      [
+        "Kapan aturan contoh berhenti di kanan?",
+        [
+          "x ≤ 4",
+          "x > 4",
+          "Hanya x = 8"
+        ],
+        "Nilai kanan tidak dapat melampaui minimum sementara x."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Batas yang kuat lebih awal dapat menyingkirkan lebih banyak cabang.",
+      "calculations": [
+        [
+          "Jumlah daun dibaca saat x = 4?",
+          3,
+          "Dua daun kiri dan satu kanan."
+        ],
+        [
+          "Jumlah daun yang dilewati saat x = 6?",
+          0,
+          "Semua empat daun diperlukan."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika x = 7, bolehkah langsung memangkas daun terakhir berdasarkan batas saat ini?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Batas atas 7 masih melebihi 4."
+        ],
+        [
+          "Apakah alfa–beta mengubah nilai minimaks akar untuk x = 1?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kiri tetap lebih baik."
+        ]
+      ],
+      "experiment": "MAX memilih cabang kiri atau kanan. Di bawahnya, MIN kiri memilih antara 4 dan 7, sedangkan MIN kanan antara x dan 8. Baca daun dari kiri ke kanan. Saat seri MAX memilih kiri."
+    }
+  },
+  "kecerdasan-komputasional/pewarnaan-graf": {
+    "title": "Masalah Kendala dan Pewarnaan Graf",
+    "prereq": "Teknik pemecahan masalah",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/solving.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      1,
+      6,
+      3
+    ],
+    "label": "Jumlah warna k",
+    "concept": "Masalah pemenuhan kendala terdiri dari variabel, domain, dan syarat yang harus dipenuhi. Dalam pewarnaan graf, setiap simpul memilih satu warna dan dua tetangga harus berbeda. Untuk segitiga, setiap pasangan simpul bertetangga.",
+    "task": "Berikan k pilihan warna pada A, B, dan C. Bandingkan jumlah penugasan sebelum dan sesudah tiga kendala diterapkan. Warna dan simpul memiliki identitas tersendiri.",
+    "note": "Simulasi melakukan enumerasi lengkap pada tiga simpul. Graf besar membutuhkan strategi yang lebih hemat.",
+    "example": [
+      "Berapa solusi jika tersedia tiga warna?",
+      "A punya tiga pilihan, B dua pilihan dan C satu pilihan. Ada enam penugasan."
+    ],
+    "checks": [
+      [
+        "Segitiga bisa diwarnai dengan dua warna tanpa konflik.",
+        false,
+        "Simpul ketiga bertetangga dengan dua simpul yang sudah berlainan warna."
+      ],
+      [
+        "Mengganti nama dua warna bisa menghasilkan penugasan lain.",
+        true,
+        "Simulasi membedakan identitas warna."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa variabel dalam contoh?",
+        [
+          "Warna tiap simpul",
+          "Banyak sisi saja",
+          "Nama algoritma"
+        ],
+        "Setiap simpul membutuhkan sebuah nilai warna."
+      ],
+      [
+        "Apa syarat pada sisi AB?",
+        [
+          "A berbeda dari B",
+          "A sama dengan B",
+          "A harus merah"
+        ],
+        "Tetangga tidak boleh sewarna."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Simulasi membedakan identitas warna.",
+      "calculations": [
+        [
+          "Berapa penugasan sebelum kendala jika k = 3?",
+          27,
+          "3 × 3 × 3."
+        ],
+        [
+          "Berapa solusi sah jika k = 4?",
+          24,
+          "4 × 3 × 2."
+        ]
+      ],
+      "cases": [
+        [
+          "Sisi AC dihapus. Apakah A dan C bisa sewarna?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Keduanya kini hanya perlu berbeda dari B."
+        ],
+        [
+          "Apakah menambah warna yang boleh dipakai menghapus solusi lama?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Pilihan lama tetap tersedia."
+        ]
+      ],
+      "experiment": "Berikan k pilihan warna pada A, B, dan C. Bandingkan jumlah penugasan sebelum dan sesudah tiga kendala diterapkan. Warna dan simpul memiliki identitas tersendiri."
+    }
+  },
+  "kecerdasan-komputasional/konsistensi-busur": {
+    "title": "Konsistensi Busur pada CSP",
+    "prereq": "Masalah Kendala dan Pewarnaan Graf",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html",
+    "citations": [
+      "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/solving.html"
+    ],
+    "bounds": [
+      1,
+      5,
+      3
+    ],
+    "label": "Nilai maksimum Y",
+    "concept": "Konsistensi busur memeriksa apakah setiap nilai variabel memiliki setidaknya satu pasangan yang memenuhi kendala pada domain tetangga. Revisi X terhadap Y membuang nilai X tanpa dukungan. Pada jaringan kendala, perubahan domain dapat memicu revisi berikutnya.",
+    "task": "X memuat 1 sampai 5 dan Y memuat 1 sampai n. Pertahankan x hanya jika ada y yang memenuhi x < y. Ubah n dan perhatikan domain X setelah satu revisi.",
+    "note": "Revisi satu arah tidak otomatis memeriksa Y terhadap X. Konsistensi lokal juga tidak menjamin solusi global.",
+    "example": [
+      "Jika Y = {1,2,3}, apakah x = 3 bertahan?",
+      "Tidak ada y lebih besar dari 3. Nilai X yang bertahan hanya 1 dan 2."
+    ],
+    "checks": [
+      [
+        "Satu nilai pendukung sudah cukup untuk mempertahankan x pada satu busur.",
+        true,
+        "Revisi hanya mensyaratkan keberadaan pasangan sah."
+      ],
+      [
+        "Revisi X terhadap Y pasti menghapus nilai dari Y.",
+        false,
+        "Hanya domain X yang dipangkas dalam arah ini."
+      ]
+    ],
+    "choices": [
+      [
+        "Untuk x = 2, mana dukungan yang sah?",
+        [
+          "3",
+          "2",
+          "1"
+        ],
+        "Tiga lebih besar dari dua."
+      ],
+      [
+        "Apa arti domain kosong setelah revisi yang benar?",
+        [
+          "Tidak ada solusi dengan domain saat ini",
+          "Semua nilai sah",
+          "Kendala hilang"
+        ],
+        "Tidak ada nilai untuk variabel wajib."
+      ]
+    ],
+    "practice": {
+      "foundation": "graf",
+      "insight": "Revisi hanya mensyaratkan keberadaan pasangan sah.",
+      "calculations": [
+        [
+          "Berapa anggota X tersisa jika n = 4?",
+          3,
+          "Hanya 1, 2, 3."
+        ],
+        [
+          "Berapa anggota X terhapus jika n = 2?",
+          4,
+          "Hanya 1 yang memiliki pasangan."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika Y menyusut, mungkinkah X perlu diperiksa lagi?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Pasangan yang dibutuhkan dapat hilang."
+        ],
+        [
+          "Jika n = 5, apakah x = 5 bertahan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Tidak ada nilai Y yang lebih besar."
+        ]
+      ],
+      "experiment": "X memuat 1 sampai 5 dan Y memuat 1 sampai n. Pertahankan x hanya jika ada y yang memenuhi x < y. Ubah n dan perhatikan domain X setelah satu revisi."
+    }
+  },
+  "kecerdasan-komputasional/pembaruan-bayes": {
+    "title": "Pembaruan Keyakinan dengan Aturan Bayes",
+    "prereq": "Penalaran dengan ketidakpastian",
+    "source": "https://www.deeplearningbook.org/contents/prob.html",
+    "citations": [
+      "https://www.openintro.org/book/os/"
+    ],
+    "bounds": [
+      1,
+      99,
+      10
+    ],
+    "label": "Persentase spam awal",
+    "concept": "Aturan Bayes memperbarui peluang hipotesis setelah bukti diamati. Peluang pesan ditandai jika spam berbeda dari peluang pesan spam jika ditandai. Untuk yang kedua, hitung bagian spam di antara semua pesan yang mendapat tanda.",
+    "task": "Pada 1.000 pesan, detektor menandai 90% spam dan 10% pesan biasa. Geser persentase spam awal dan bandingkan hitungan positif benar dengan positif palsu.",
+    "note": "Laju deteksi dianggap tetap. Angka adalah hitungan berdasarkan proporsi yang ditentukan, bukan hasil pengujian perangkat nyata.",
+    "example": [
+      "Jika 10% pesan spam, berapa bagian spam di antara yang ditandai?",
+      "Ada 90 spam dan 90 pesan biasa yang ditandai. Jadi separuh pesan bertanda adalah spam."
+    ],
+    "checks": [
+      [
+        "Sensitivitas 90% menjamin 90% pesan bertanda adalah spam.",
+        false,
+        "Hasil juga dipengaruhi prevalensi dan tingkat positif palsu."
+      ],
+      [
+        "Positif palsu masuk penyebut peluang spam di antara pesan bertanda.",
+        true,
+        "Penyebut mencakup semua tanda, benar maupun salah."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa bukti yang diamati?",
+        [
+          "Pesan ditandai",
+          "Status sebenarnya diketahui",
+          "Jumlah kotak masuk kosong"
+        ],
+        "Kita memperbarui peluang setelah mendapat tanda."
+      ],
+      [
+        "Apa pembilang peluang empiris spam jika bertanda?",
+        [
+          "Positif benar",
+          "Negatif benar",
+          "Semua spam"
+        ],
+        "Pembilang adalah irisan spam dengan tanda."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Penyebut mencakup semua tanda, benar maupun salah.",
+      "calculations": [
+        [
+          "Pada prevalensi 20%, berapa spam yang ditandai?",
+          180,
+          "90% dari 200."
+        ],
+        [
+          "Pada prevalensi 20%, berapa pesan biasa yang ditandai?",
+          80,
+          "10% dari 800."
+        ]
+      ],
+      "cases": [
+        [
+          "Prevalensi meningkat dengan laju deteksi tetap. Apakah posterior contoh naik?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Positif benar naik dan positif palsu turun."
+        ],
+        [
+          "Jika pesan biasa tidak pernah ditandai dan ada tanda, mungkinkah tanda itu palsu?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Laju positif palsu nol dalam skenario tersebut."
+        ]
+      ],
+      "experiment": "Pada 1.000 pesan, detektor menandai 90% spam dan 10% pesan biasa. Geser persentase spam awal dan bandingkan hitungan positif benar dengan positif palsu."
+    }
+  },
+  "kecerdasan-komputasional/seleksi-roulette": {
+    "title": "Seleksi Proporsional (Roulette Wheel)",
+    "prereq": "Algoritma genetika",
+    "source": "https://deap.readthedocs.io/en/master/api/tools.html",
+    "citations": [
+      "https://deap.readthedocs.io/en/master/tutorials/basic/part2.html"
+    ],
+    "bounds": [
+      1,
+      12,
+      6
+    ],
+    "label": "Bobot A",
+    "concept": "Seleksi proporsional memberi setiap kandidat bagian roda sesuai bobotnya. Peluang terpilih adalah bobot individu dibagi total bobot. Peningkatan satu bobot mengubah penyebut semua peluang sehingga kandidat lain ikut terpengaruh.",
+    "task": "Bobot kebugaran A, B, C adalah x, 4, 2. Ubah x dan periksa kapan peluang A melampaui separuh. Setiap pengambilan dilakukan dengan pengembalian.",
+    "note": "Bobot di sini positif dan semakin tinggi semakin baik. Biaya minimisasi perlu dipetakan ke bobot yang sesuai terlebih dahulu.",
+    "example": [
+      "Berapa peluang B jika x = 2?",
+      "Total bobot delapan dan B mendapat empat bagian, jadi peluangnya setengah."
+    ],
+    "checks": [
+      [
+        "Bobot dua kali lebih besar memberi peluang dua kali lebih besar pada roda sama.",
+        true,
+        "Penyebutnya sama untuk semua individu."
+      ],
+      [
+        "Kandidat dengan bobot tertinggi selalu terpilih.",
+        false,
+        "Kandidat lain tetap punya peluang positif."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa penyebut peluang A?",
+        [
+          "x + 6",
+          "x + 4",
+          "6"
+        ],
+        "Jumlahkan ketiga bobot."
+      ],
+      [
+        "Jika x naik, apa yang terjadi pada peluang C?",
+        [
+          "Turun",
+          "Tetap",
+          "Naik"
+        ],
+        "Pembilang tetap dan penyebut naik."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Penyebutnya sama untuk semua individu.",
+      "calculations": [
+        [
+          "Berapa persen peluang A jika x = 6?",
+          50,
+          "6 dibagi 12 lalu dikali 100."
+        ],
+        [
+          "Berapa persen peluang C jika x = 4?",
+          20,
+          "2 dari 10."
+        ]
+      ],
+      "cases": [
+        [
+          "Semua bobot dikali dua. Apakah peluang berubah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Faktor skala saling meniadakan dalam rasio."
+        ],
+        [
+          "Semua bobot nol. Apakah normalisasi standar terdefinisi?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Penyebut nol memerlukan aturan alternatif."
+        ]
+      ],
+      "experiment": "Bobot kebugaran A, B, C adalah x, 4, 2. Ubah x dan periksa kapan peluang A melampaui separuh. Setiap pengambilan dilakukan dengan pengembalian."
+    }
+  },
+  "kecerdasan-komputasional/pindah-silang": {
+    "title": "Pindah Silang Satu Titik",
+    "prereq": "Seleksi Proporsional (Roulette Wheel)",
+    "source": "https://deap.readthedocs.io/en/master/api/tools.html",
+    "citations": [
+      "https://deap.readthedocs.io/en/master/tutorials/basic/part2.html"
+    ],
+    "bounds": [
+      1,
+      7,
+      4
+    ],
+    "label": "Panjang awalan k",
+    "concept": "Pindah silang satu titik menggabungkan dua kromosom dengan panjang sama. Setiap anak mempertahankan bagian awal satu induk dan mengambil bagian akhir induk lain. Posisi potong menentukan gen mana yang tetap bersama.",
+    "task": "Gunakan induk A = 11110000 dan B = 00001111. Potong setelah k bit dan tukar bagian kanan. Hitung bit satu pada setiap anak.",
+    "note": "Contoh menggunakan kromosom biner bebas kendala. Pada representasi permutasi, pertukaran ini bisa menghasilkan duplikasi.",
+    "example": [
+      "Bagaimana hasil untuk k = 4?",
+      "Awalan 1111 bertemu akhiran 1111. Anak pertama seluruhnya satu dan anak kedua seluruhnya nol."
+    ],
+    "checks": [
+      [
+        "Kedua anak bersama mempertahankan total bit satu dari kedua induk.",
+        true,
+        "Setiap bagian induk muncul tepat sekali di antara kedua anak."
+      ],
+      [
+        "Pindah silang selalu menghasilkan anak lebih baik.",
+        false,
+        "Nilai kebugaran bergantung pada kombinasi gen dan fungsi tujuan."
+      ]
+    ],
+    "choices": [
+      [
+        "Pada k = 2, apa awalan anak pertama?",
+        [
+          "11",
+          "00",
+          "10"
+        ],
+        "Dua bit pertama berasal dari A."
+      ],
+      [
+        "Bagian apa yang ditukar?",
+        [
+          "Akhiran",
+          "Panjang kromosom",
+          "Nama gen saja"
+        ],
+        "Kedua bagian sesudah titik potong berpindah induk."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Setiap bagian induk muncul tepat sekali di antara kedua anak.",
+      "calculations": [
+        [
+          "Berapa titik potong internal pada delapan bit?",
+          7,
+          "Ada tujuh celah antarbit."
+        ],
+        [
+          "Berapa bit satu pada anak pertama jika k = 3?",
+          7,
+          "Awalan tiga satu dan akhiran 01111."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika kedua induk identik, apakah operasi ini menciptakan perbedaan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Bagian yang ditukar identik."
+        ],
+        [
+          "Jika harus memuat tiap kota tepat sekali, apakah metode ini selalu valid?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kota dapat hilang atau berulang setelah pertukaran."
+        ]
+      ],
+      "experiment": "Gunakan induk A = 11110000 dan B = 00001111. Potong setelah k bit dan tukar bagian kanan. Hitung bit satu pada setiap anak."
+    }
+  },
+  "kecerdasan-komputasional/mutasi-bit": {
+    "title": "Mutasi Bit Independen",
+    "prereq": "Pindah Silang Satu Titik",
+    "source": "https://deap.readthedocs.io/en/master/api/tools.html",
+    "citations": [
+      "https://deap.readthedocs.io/en/master/tutorials/basic/part2.html"
+    ],
+    "bounds": [
+      0,
+      100,
+      10
+    ],
+    "label": "Peluang mutasi tiap bit (%)",
+    "concept": "Mutasi bit membalik nol menjadi satu atau sebaliknya. Jika tiap bit dibalik secara independen dengan peluang p, banyak perubahan pada delapan bit berdistribusi binomial. Nilai harapannya 8p dan peluang tidak ada perubahan adalah (1 − p)⁸.",
+    "task": "Geser persentase mutasi per bit dan bandingkan jumlah perubahan rata-rata dengan peluang seluruh kromosom tetap.",
+    "note": "Kromosom diasumsikan sudah masuk tahap mutasi. Sebagian implementasi juga mengundi apakah tahap ini dijalankan.",
+    "example": [
+      "Apakah p = 0,25 selalu membalik dua bit?",
+      "Dua adalah nilai harapan. Dalam satu percobaan jumlah perubahan dapat berkisar dari nol sampai delapan."
+    ],
+    "checks": [
+      [
+        "Mutasi independen dapat mengubah lebih dari satu bit.",
+        true,
+        "Setiap posisi mendapat undian sendiri."
+      ],
+      [
+        "Peluang satu bit tetap sama dengan peluang semua bit tetap untuk semua p.",
+        false,
+        "Peluang gabungan memakai pangkat delapan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa arti p = 1?",
+        [
+          "Semua bit dibalik",
+          "Satu bit dibalik",
+          "Tidak ada perubahan"
+        ],
+        "Setiap posisi berubah dengan kepastian."
+      ],
+      [
+        "Apa komplemen peristiwa tanpa perubahan?",
+        [
+          "Minimal satu perubahan",
+          "Tepat satu perubahan",
+          "Semua bit berubah"
+        ],
+        "Semua hasil dengan satu atau lebih perubahan termasuk komplemen."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Setiap posisi mendapat undian sendiri.",
+      "calculations": [
+        [
+          "Nilai harapan perubahan untuk p = 0,5 pada delapan bit?",
+          4,
+          "8 × 0,5."
+        ],
+        [
+          "Peluang tidak berubah jika p = 0?",
+          1,
+          "Setiap bit tetap dengan peluang satu."
+        ]
+      ],
+      "cases": [
+        [
+          "Rata-rata perubahan 0,8. Mungkinkah satu percobaan membalik nol bit?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Rata-rata tidak mewajibkan setiap hasil positif."
+        ],
+        [
+          "Induk seluruhnya nol. Apakah mutasi bisa menghasilkan satu?",
+          [
+            "Ya, jika p positif",
+            "Tidak pernah"
+          ],
+          "Pembalikan bit menghasilkan nilai lawan."
+        ]
+      ],
+      "experiment": "Geser persentase mutasi per bit dan bandingkan jumlah perubahan rata-rata dengan peluang seluruh kromosom tetap."
+    }
+  },
+  "kecerdasan-komputasional/pso": {
+    "title": "Particle Swarm Optimization (PSO)",
+    "prereq": "Kecerdasan kawanan dan logika fuzzy",
+    "source": "https://pyswarms.readthedocs.io/en/latest/api/pyswarms.single.html",
+    "citations": [
+      "https://mealpy.readthedocs.io/en/latest/pages/models/mealpy.swarm_based.html"
+    ],
+    "bounds": [
+      0,
+      12,
+      6
+    ],
+    "label": "Posisi awal x",
+    "concept": "PSO memperbarui kecepatan partikel dengan menggabungkan inersia, tarikan ke posisi terbaik pribadi dan tarikan ke posisi terbaik kawanan. Setiap tarikan memiliki arah. Kecepatan baru kemudian ditambahkan ke posisi sekarang.",
+    "task": "Dalam satu dimensi gunakan kecepatan lama 2, inersia 0,5, posisi pribadi 4 dan global 8. Setelah faktor acak ditetapkan, v baru = 1 + 0,5(4 − x) + 0,25(8 − x).",
+    "note": "Ini satu langkah tanpa pembatas kecepatan. Faktor acak dibekukan agar pengaruh posisi terlihat jelas.",
+    "example": [
+      "Di x = 8, apakah partikel pasti diam?",
+      "Tarikan global nol, tetapi kecepatan baru adalah 1 − 2 = −1. Partikel bergerak ke 7."
+    ],
+    "checks": [
+      [
+        "Tarikan pribadi nol ketika x sama dengan posisi terbaik pribadi.",
+        true,
+        "Selisih posisi bernilai nol."
+      ],
+      [
+        "Dua tarikan selalu searah.",
+        false,
+        "Di antara 4 dan 8, partikel ditarik ke dua arah berlawanan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa pengaruh inersia?",
+        [
+          "Membawa sebagian kecepatan lama",
+          "Menghapus posisi terbaik",
+          "Mengganti fungsi tujuan"
+        ],
+        "Koefisien inersia mengalikan kecepatan sebelumnya."
+      ],
+      [
+        "Di x = 6, ke arah mana tarikan global?",
+        [
+          "Positif",
+          "Negatif",
+          "Nol"
+        ],
+        "8 dikurangi 6 positif."
+      ]
+    ],
+    "practice": {
+      "foundation": "vektor",
+      "insight": "Selisih posisi bernilai nol.",
+      "calculations": [
+        [
+          "Kecepatan baru saat x = 4?",
+          2,
+          "1 + 0 + 1."
+        ],
+        [
+          "Posisi baru saat x = 4?",
+          6,
+          "4 ditambah 2."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika x = 4, apakah tarikan global masih aktif?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Selisihnya empat dan pengalinya positif."
+        ],
+        [
+          "Jika v baru negatif, apakah posisi bertambah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Posisi baru sama dengan posisi lama ditambah kecepatan bertanda."
+        ]
+      ],
+      "experiment": "Dalam satu dimensi gunakan kecepatan lama 2, inersia 0,5, posisi pribadi 4 dan global 8. Setelah faktor acak ditetapkan, v baru = 1 + 0,5(4 − x) + 0,25(8 − x)."
+    }
+  },
+  "kecerdasan-komputasional/aco": {
+    "title": "Ant Colony Optimization (ACO)",
+    "prereq": "Kecerdasan kawanan dan logika fuzzy",
+    "source": "https://www.scholarpedia.org/article/Ant_colony_optimization",
+    "citations": [
+      "https://arxiv.org/abs/2501.10810"
+    ],
+    "bounds": [
+      1,
+      12,
+      4
+    ],
+    "label": "Feromon jalur A",
+    "concept": "Dalam Ant System, semut memilih langkah dari kandidat yang tersedia. Dengan kedua eksponen bernilai satu dan visibilitas berupa kebalikan jarak, daya tarik jalur adalah feromon dibagi jarak. Normalisasi daya tarik menghasilkan peluang.",
+    "task": "Jalur A berjarak 4 dengan feromon x. Jalur B berjarak 2 dengan feromon 2. Bandingkan peluang kedua jalur ketika x dinaikkan.",
+    "note": "Simulasi hanya menunjukkan keputusan lokal. Penguapan, penambahan feromon dan panjang tur lengkap belum dimodelkan.",
+    "example": [
+      "Kapan dua jalur sama menarik?",
+      "Saat x = 4. Kedua rasio sama dengan satu sehingga peluang masing-masing 50%."
+    ],
+    "checks": [
+      [
+        "Jalur terpanjang selalu mustahil dipilih.",
+        false,
+        "Bobot positif memberi peluang positif."
+      ],
+      [
+        "Jika daya tarik dua jalur sama, peluangnya juga sama.",
+        true,
+        "Keduanya dibagi dengan jumlah yang sama."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa visibilitas jalur sepanjang 4?",
+        [
+          "1/4",
+          "4",
+          "0"
+        ],
+        "Contoh memakai kebalikan jarak."
+      ],
+      [
+        "Berapa daya tarik B?",
+        [
+          "1",
+          "2",
+          "4"
+        ],
+        "Feromon dua dibagi jarak dua."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Keduanya dibagi dengan jumlah yang sama.",
+      "calculations": [
+        [
+          "Jika x = 12, berapa persen peluang A?",
+          75,
+          "3 dibagi 4 dikali 100."
+        ],
+        [
+          "Jika x = 1, berapa persen peluang B?",
+          80,
+          "1 dibagi 1,25 dikali 100."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika x = 8, apakah A lebih mungkin dipilih?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Daya tarik A dua kali B."
+        ],
+        [
+          "Kedua feromon dikali tiga. Apakah rasio peluang berubah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Semua daya tarik dikalikan faktor yang sama."
+        ]
+      ],
+      "experiment": "Jalur A berjarak 4 dengan feromon x. Jalur B berjarak 2 dengan feromon 2. Bandingkan peluang kedua jalur ketika x dinaikkan."
+    }
+  },
+  "kecerdasan-komputasional/abc": {
+    "title": "Artificial Bee Colony (ABC)",
+    "prereq": "Kecerdasan kawanan dan logika fuzzy",
+    "source": "https://www.scholarpedia.org/article/Artificial_bee_colony_algorithm",
+    "citations": [
+      "https://mealpy.readthedocs.io/en/latest/pages/models/mealpy.swarm_based.html"
+    ],
+    "bounds": [
+      -10,
+      10,
+      -5
+    ],
+    "label": "Koefisien φ dalam persepuluh",
+    "concept": "Lebah pekerja mengusulkan sumber baru dengan membandingkan posisi sekarang dan sumber lain. Untuk satu koordinat, kandidat v = x + φ(x − y). Pada minimisasi, kandidat dengan galat lebih kecil menggantikan posisi lama.",
+    "task": "Gunakan x = 6 dan y = 2 dengan galat (v − 3)². Angka −5 pada penggeser berarti φ = −0,5. Bandingkan posisi usulan dan galat setelah seleksi.",
+    "note": "Fase pengamat dan pengintai tidak dijalankan. Nilai φ dipilih langsung dan posisi lama dipertahankan ketika galat seri.",
+    "example": [
+      "Apakah φ = 0,5 memperbaiki posisi?",
+      "Kandidat 8 memiliki galat 25. Posisi lama memiliki galat 9 sehingga dipertahankan."
+    ],
+    "checks": [
+      [
+        "Usulan lebih buruk dapat ditolak.",
+        true,
+        "Seleksi di contoh hanya menerima galat lebih kecil."
+      ],
+      [
+        "Nilai φ nol memindahkan posisi ke y.",
+        false,
+        "Faktor nol menghilangkan perpindahan."
+      ]
+    ],
+    "choices": [
+      [
+        "Di mana minimum fungsi galat?",
+        [
+          "3",
+          "6",
+          "2"
+        ],
+        "Kuadrat nol hanya ketika v sama dengan 3."
+      ],
+      [
+        "Untuk x lebih besar dari y, apa akibat φ negatif?",
+        [
+          "Kandidat lebih kecil dari x",
+          "Kandidat selalu sama dengan x",
+          "Kandidat selalu lebih besar"
+        ],
+        "Perubahan bertanda negatif."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Seleksi di contoh hanya menerima galat lebih kecil.",
+      "calculations": [
+        [
+          "Kandidat saat φ = −1?",
+          2,
+          "6 − 4."
+        ],
+        [
+          "Galat setelah seleksi saat φ = −0,5?",
+          1,
+          "Kandidat 4 memberi kuadrat selisih 1."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika x sama dengan y, apakah rumus menghasilkan perpindahan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Selisih dua posisi nol."
+        ],
+        [
+          "Apakah kandidat 4 diterima dari posisi 6?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Galat turun dari 9 ke 1."
+        ]
+      ],
+      "experiment": "Gunakan x = 6 dan y = 2 dengan galat (v − 3)². Angka −5 pada penggeser berarti φ = −0,5. Bandingkan posisi usulan dan galat setelah seleksi."
+    }
+  },
+  "kecerdasan-komputasional/himpunan-kabur": {
+    "title": "Fungsi Keanggotaan Fuzzy",
+    "prereq": "Kecerdasan kawanan dan logika fuzzy",
+    "source": "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html",
+    "citations": [
+      "https://scikit-fuzzy.readthedocs.io/en/latest/auto_examples/plot_tipping_problem_newapi.html"
+    ],
+    "bounds": [
+      10,
+      40,
+      22
+    ],
+    "label": "Suhu (°C)",
+    "concept": "Fungsi keanggotaan memetakan nilai masukan ke derajat kecocokan dengan suatu istilah. Segitiga hangat naik dari nol pada 15 °C ke satu pada 25 °C lalu turun ke nol pada 35 °C. Di luar rentang itu nilainya nol.",
+    "task": "Ubah suhu T. Bandingkan μ = maks(0, 1 − |T − 25| / 10) dengan komplemen standar 1 − μ.",
+    "note": "Batas hangat merupakan pilihan ilustratif. Derajat keanggotaan mengukur kecocokan, bukan peluang suhu sebenarnya.",
+    "example": [
+      "Apakah suhu 20 dan 30 memiliki nilai berbeda?",
+      "Keduanya berjarak lima dari puncak 25, sehingga sama-sama memiliki derajat 0,5."
+    ],
+    "checks": [
+      [
+        "Komplemen standar μ adalah 1 − μ.",
+        true,
+        "Definisi ini membuat jumlah keduanya satu."
+      ],
+      [
+        "Derajat hangat 0,7 berarti peluang 70% termometer benar.",
+        false,
+        "Derajat tersebut menyatakan kecocokan dengan label yang dipilih."
+      ]
+    ],
+    "choices": [
+      [
+        "Di mana nilai maksimum fungsi?",
+        [
+          "25 °C",
+          "15 °C",
+          "35 °C"
+        ],
+        "Puncak segitiga berada di tengah."
+      ],
+      [
+        "Berapa derajat pada suhu 40 °C?",
+        [
+          "0",
+          "1",
+          "−0,5"
+        ],
+        "Fungsi dibatasi dari bawah oleh nol."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Definisi ini membuat jumlah keduanya satu.",
+      "calculations": [
+        [
+          "Derajat hangat pada 23 °C?",
+          0.8,
+          "Satu dikurangi dua per sepuluh."
+        ],
+        [
+          "Komplemen hangat pada 32 °C?",
+          0.7,
+          "Derajat hangat 0,3 sehingga komplemennya 0,7."
+        ]
+      ],
+      "cases": [
+        [
+          "Apakah dua label fuzzy boleh sama-sama positif?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Daerah dukungan label dapat tumpang tindih."
+        ],
+        [
+          "Apakah semua aplikasi wajib memakai puncak 25?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Parameter dipilih berdasarkan konteks."
+        ]
+      ],
+      "experiment": "Ubah suhu T. Bandingkan μ = maks(0, 1 − |T − 25| / 10) dengan komplemen standar 1 − μ."
+    }
+  },
+  "kecerdasan-komputasional/mamdani": {
+    "title": "Inferensi Fuzzy Mamdani",
+    "prereq": "Fungsi Keanggotaan Fuzzy",
+    "source": "https://scikit-fuzzy.readthedocs.io/en/latest/auto_examples/plot_tipping_problem_newapi.html",
+    "citations": [
+      "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      4
+    ],
+    "label": "Derajat panas dalam persepuluh",
+    "concept": "Aturan Mamdani menghubungkan kondisi fuzzy dengan himpunan keluaran. Untuk aturan jika panas DAN lembap maka kipas cepat, gunakan minimum kedua derajat sebagai kekuatan aturan. Implikasi minimum memotong fungsi keanggotaan cepat pada tinggi tersebut.",
+    "task": "Derajat lembap tetap 0,6. Ubah derajat panas dengan penggeser 0 hingga 10 yang mewakili 0 hingga 1. Amati titik keluaran dengan derajat awal 0,8.",
+    "note": "Satu aturan dan satu titik keluaran belum menghasilkan perintah kipas. Sistem lengkap menggabungkan seluruh keluaran aturan sebelum defuzzifikasi.",
+    "example": [
+      "Mengapa hasil tidak berubah ketika panas naik dari 0,7 ke 0,9?",
+      "Derajat lembap 0,6 membatasi minimum. Kedua kondisi menghasilkan potongan 0,6."
+    ],
+    "checks": [
+      [
+        "Dengan operator minimum, kondisi terlemah membatasi kekuatan aturan.",
+        true,
+        "Hasil tidak melampaui salah satu dari kedua masukan."
+      ],
+      [
+        "Kekuatan aturan sama dengan kecepatan fisik kipas.",
+        false,
+        "Kekuatan masih berupa derajat tanpa satuan."
+      ]
+    ],
+    "choices": [
+      [
+        "Jika panas 0,4 dan lembap 0,6, berapa kekuatan aturan?",
+        [
+          "0,4",
+          "0,6",
+          "1"
+        ],
+        "Ambil masukan terkecil."
+      ],
+      [
+        "Operasi apa yang dipakai untuk implikasi contoh?",
+        [
+          "Minimum",
+          "Penjumlahan",
+          "Pembagian"
+        ],
+        "Derajat keluaran dibatasi pada kekuatan aturan."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Hasil tidak melampaui salah satu dari kedua masukan.",
+      "calculations": [
+        [
+          "Kekuatan saat panas 0,9 dan lembap 0,6?",
+          0.6,
+          "Minimum kedua nilai adalah 0,6."
+        ],
+        [
+          "Hasil pemotongan derajat 0,8 oleh kekuatan 0,3?",
+          0.3,
+          "Minimum dari 0,8 dan 0,3."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika salah satu masukan nol, apakah aturan aktif dengan kekuatan positif?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Minimum menjadi nol."
+        ],
+        [
+          "Titik keluaran awal 0,2 dan kekuatan 0,6. Apakah nilainya naik?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Pemotongan minimum mempertahankan nilai 0,2."
+        ]
+      ],
+      "experiment": "Derajat lembap tetap 0,6. Ubah derajat panas dengan penggeser 0 hingga 10 yang mewakili 0 hingga 1. Amati titik keluaran dengan derajat awal 0,8."
+    }
+  },
+  "kecerdasan-komputasional/defuzzifikasi": {
+    "title": "Defuzzifikasi dengan Titik Pusat",
+    "prereq": "Inferensi Fuzzy Mamdani",
+    "source": "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html",
+    "citations": [
+      "https://scikit-fuzzy.readthedocs.io/en/latest/auto_examples/plot_tipping_problem_newapi.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      2
+    ],
+    "label": "Bobot pada 80 dalam persepuluh",
+    "concept": "Defuzzifikasi mengubah hasil fuzzy menjadi angka yang bisa digunakan untuk mengambil keputusan. Untuk semesta diskret, pusat massa adalah jumlah hasil kali nilai dan bobot dibagi jumlah bobot. Nilai dengan bobot besar menarik pusat ke arahnya.",
+    "task": "Gunakan tiga keluaran kipas 20, 50, dan 80 dengan bobot 0,2, 0,4, dan x/10. Amati perpindahan titik pusat saat bobot keluaran tinggi berubah.",
+    "note": "Tiga titik dianggap massa diskret. Centroid fungsi kontinu memakai integral dan bisa berbeda dari rata-rata tiga sampel.",
+    "example": [
+      "Di mana pusat saat x = 2?",
+      "Bobot kedua ujung sama dan titik tengah simetris. Jumlah momen 40 dibagi total bobot 0,8 memberi 50."
+    ],
+    "checks": [
+      [
+        "Pusat dengan bobot nonnegatif dan jumlah positif berada dalam rentang keluaran.",
+        true,
+        "Rata-rata berbobot merupakan kombinasi konveks dari nilai yang ada."
+      ],
+      [
+        "Semua bobot nol menghasilkan pusat nol secara otomatis.",
+        false,
+        "Pembagian dengan nol tidak terdefinisi dan memerlukan aturan cadangan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa penyebut rumus pusat diskret?",
+        [
+          "Jumlah bobot",
+          "Jumlah posisi",
+          "Nilai maksimum"
+        ],
+        "Pembagian menormalkan total massa."
+      ],
+      [
+        "Ke arah mana pusat bergerak ketika bobot 80 meningkat?",
+        [
+          "Menuju 80",
+          "Menuju 20",
+          "Selalu tetap"
+        ],
+        "Posisi tertinggi mendapat bobot relatif lebih besar."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Rata-rata berbobot merupakan kombinasi konveks dari nilai yang ada.",
+      "calculations": [
+        [
+          "Pusat saat bobot 80 nol dalam contoh?",
+          40,
+          "(20 × 0,2 + 50 × 0,4) dibagi 0,6."
+        ],
+        [
+          "Pusat dua titik 20 dan 80 dengan bobot sama positif?",
+          50,
+          "Rata-rata aritmetika dua titik."
+        ]
+      ],
+      "cases": [
+        [
+          "Seluruh bobot dibagi dua. Apakah titik pusat berubah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Pembilang dan penyebut turun dengan faktor sama."
+        ],
+        [
+          "Apakah hasil harus tepat salah satu dari tiga nilai awal?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Rata-rata bisa terletak di antaranya."
+        ]
+      ],
+      "experiment": "Gunakan tiga keluaran kipas 20, 50, dan 80 dengan bobot 0,2, 0,4, dan x/10. Amati perpindahan titik pusat saat bobot keluaran tinggi berubah."
+    }
+  }
+}

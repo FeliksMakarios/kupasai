@@ -110,5 +110,13 @@
   "https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html": "TorchMetrics · Retrieval Recall",
   "https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html": "Torchvision · Non-maximum suppression",
   "https://huggingface.co/docs/course/en/chapter6/6": "Hugging Face · WordPiece tokenization",
-  "https://www.deeplearningbook.org/contents/numerical.html": "Goodfellow, Bengio & Courville · Deep Learning, bab 4, Numerical Computation"
+  "https://www.deeplearningbook.org/contents/numerical.html": "Goodfellow, Bengio & Courville · Deep Learning, bab 4, Numerical Computation",
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html": "UC Berkeley CS 188 · Uninformed Search",
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html": "UC Berkeley CS 188 · Local Search",
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html": "UC Berkeley CS 188 · Filtering",
+  "https://courses.grainger.illinois.edu/cs440/fa2020/lectures/games4.html": "University of Illinois CS 440 · Alpha-beta pruning",
+  "https://pyswarms.readthedocs.io/en/latest/api/pyswarms.single.html": "PySwarms · Single-objective optimization",
+  "https://www.scholarpedia.org/article/Ant_colony_optimization": "Scholarpedia · Ant colony optimization",
+  "https://www.scholarpedia.org/article/Artificial_bee_colony_algorithm": "Scholarpedia · Artificial bee colony algorithm",
+  "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html": "scikit-fuzzy · API reference"
 }

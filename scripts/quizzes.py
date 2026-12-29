@@ -85,7 +85,7 @@ CHOICES = {
 'evaluasi-generatif':[('ROUGE-L didasarkan pada…',['subsekuens bersama terpanjang (LCS)','jumlah kata kandidat','kesamaan embedding'],'LCS memperhitungkan urutan kata tanpa menuntut kata-katanya berdampingan.'),('Parafrasa yang setia pada sumber dapat memperoleh ROUGE rendah karena…',['metriknya membandingkan kata, bukan makna','parafrasa selalu salah fakta','ROUGE hanya menghitung angka'],'Sinonim dan perubahan urutan kata mengurangi kecocokan leksikal walaupun maknanya sama.')],
 }
 
-from ml_modules import MODULES
+from modules import MODULES
 for slug, module in MODULES.items():
     key = slug.split('/')[-1]
     CHECKS[key] = module['checks']

@@ -1,3 +1,4 @@
+require('./kk-series.cjs');
 require('./ml-series.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {JSDOM}=require('jsdom');
@@ -122,7 +123,7 @@ for(const topic of catalogue){
  dom.window.close();
 }
 for(const {slug:topicSlug}of catalogue)for(const slug of [topicSlug,topicSlug+'/laboratorium']){const {dom,d,w,errors}=load(slug);for(const e of d.querySelectorAll('input[type=range],input[type=number]')){for(const value of [e.min,e.max]){e.value=value;e.dispatchEvent(new w.Event('input',{bubbles:true}));}}for(const select of d.querySelectorAll('select')){for(let i=0;i<select.options.length;i++){select.selectedIndex=i;select.dispatchEvent(new w.Event('change',{bubbles:true}));}}assert.deepEqual(errors,[],slug);assert.equal(d.querySelectorAll('#concept-checks fieldset').length,slug.endsWith('/laboratorium')?8:0,slug);if(!slug.endsWith('/laboratorium'))assert.equal(d.querySelector('#reflection'),null,slug);dom.window.close();}
-console.log('73 visualizations and 73 companion labs: control boundaries, IoU DOM presets, NER literal tokens, quizzes, and lab numerical invariants passed.');
+console.log('All visualizations and companion labs: control boundaries, IoU DOM presets, NER literal tokens, quizzes, and lab numerical invariants passed.');
 
 // Lab links share state independently of visualization tabs.
 {
@@ -201,7 +202,7 @@ for(const suffix of ['', '/laboratorium']){
 }
 
 // Every displayed ML chart and lab must report the same selected result.
-for (const [slug,{bounds:[lo,hi,start]}] of Object.entries(require('../scripts/ml_modules.json'))) {
+for (const [slug,{bounds:[lo,hi,start]}] of Object.entries({...require('../scripts/ml_modules.json'), ...require('../scripts/kk_modules.json')})) {
  const page=load(slug),lab=load(slug+'/laboratorium');
  for (const x of [lo,start,hi]) {
   for (const {d,w} of [page,lab]) {
@@ -220,4 +221,4 @@ for (const [slug,{bounds:[lo,hi,start]}] of Object.entries(require('../scripts/m
  page.dom.window.close();
  lab.dom.window.close();
 }
-console.log('Glossary, calibration, retrieval, GD boundary and 34 chart/table pairs passed.');
+console.log('Glossary, calibration, retrieval, GD boundary and all series chart/table pairs passed.');

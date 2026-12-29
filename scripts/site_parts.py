@@ -11,6 +11,6 @@ def summary(text,limit=160):
     """Leading sentences of a description that fit a meta description."""
     out=''
     for sentence in text.replace('? ','?|').replace('. ','.|').split('|'):
-        if out and len(out)+1+len(sentence)>limit:break
+        if len(out)>=50 and len(out)+1+len(sentence)>limit:break
         out=(out+' '+sentence).strip()
     return out if len(out)<=limit else out[:limit-1].rsplit(' ',1)[0]+'…'
