@@ -809,5 +809,159 @@
       "kecerdasan-komputasional/mamdani"
     ],
     "further": []
+  },
+  "nlp/normalisasi": {
+    "outcome": "Memilih aturan normalisasi yang tetap mempertahankan negasi dan nama tempat.",
+    "requires": [
+      "nlp/tokenisasi-indonesia"
+    ],
+    "further": []
+  },
+  "nlp/jarak-edit": {
+    "outcome": "Menghitung biaya edit minimum dan membaca baris terakhir tabel jarak.",
+    "requires": [
+      "nlp/normalisasi"
+    ],
+    "further": []
+  },
+  "nlp/bpe": {
+    "outcome": "Menelusuri efek urutan penggabungan terhadap segmentasi satu kata.",
+    "requires": [
+      "nlp/tokenisasi-indonesia"
+    ],
+    "further": []
+  },
+  "nlp/bag-of-words": {
+    "outcome": "Membentuk vektor frekuensi dengan urutan kosakata yang konsisten.",
+    "requires": [
+      "nlp/normalisasi"
+    ],
+    "further": []
+  },
+  "nlp/tf-idf": {
+    "outcome": "Membedakan frekuensi kata dari frekuensi dokumen dan menghitung bobot TF-IDF.",
+    "requires": [
+      "nlp/bag-of-words"
+    ],
+    "further": []
+  },
+  "nlp/bigram": {
+    "outcome": "Mengestimasi peluang kata berdasarkan konteks sebelumnya.",
+    "requires": [
+      "nlp/bag-of-words"
+    ],
+    "further": []
+  },
+  "nlp/laplace": {
+    "outcome": "Menentukan peluang pasangan yang belum teramati setelah penghalusan.",
+    "requires": [
+      "nlp/bigram"
+    ],
+    "further": []
+  },
+  "nlp/perpleksitas": {
+    "outcome": "Menghubungkan rata-rata log peluang negatif dengan perpleksitas.",
+    "requires": [
+      "nlp/bigram"
+    ],
+    "further": []
+  },
+  "nlp/kosinus-teks": {
+    "outcome": "Membedakan pengaruh arah dan panjang vektor pada kemiripan.",
+    "requires": [
+      "nlp/word-embeddings"
+    ],
+    "further": []
+  },
+  "nlp/sentimen-indonesia": {
+    "outcome": "Menjelaskan pengaruh batas klausa pada skor sentimen bahasa Indonesia.",
+    "requires": [
+      "nlp/text-classification"
+    ],
+    "further": []
+  },
+  "nlp/kelas-kata": {
+    "outcome": "Mengukur keterbatasan tebakan kelas mayoritas pada kata ambigu.",
+    "requires": [
+      "nlp/tokenisasi-indonesia"
+    ],
+    "further": []
+  },
+  "nlp/dependensi": {
+    "outcome": "Menentukan kepala, relasi dan kedalaman token pada satu pohon.",
+    "requires": [
+      "nlp/kelas-kata"
+    ],
+    "further": []
+  },
+  "nlp/masking": {
+    "outcome": "Membedakan keberhasilan memilih token dari besarnya kerugian prediksi.",
+    "requires": [
+      "nlp/word-embeddings"
+    ],
+    "further": []
+  },
+  "nlp/masker-kausal": {
+    "outcome": "Membedakan akses konteks saat pelatihan autoregresif dari bobot perhatian aktual.",
+    "requires": [
+      "nlp/transformer"
+    ],
+    "further": []
+  },
+  "nlp/temperatur": {
+    "outcome": "Menghitung perubahan peluang akibat skala temperatur.",
+    "requires": [
+      "nlp/masker-kausal"
+    ],
+    "further": []
+  },
+  "nlp/top-k": {
+    "outcome": "Menghitung normalisasi ulang setelah pembatasan jumlah kandidat.",
+    "requires": [
+      "nlp/temperatur"
+    ],
+    "further": []
+  },
+  "nlp/top-p": {
+    "outcome": "Menentukan ukuran himpunan kandidat dari ambang kumulatif.",
+    "requires": [
+      "nlp/top-k"
+    ],
+    "further": []
+  },
+  "nlp/beam-search": {
+    "outcome": "Menemukan situasi ketika pencarian rakus melewatkan urutan terbaik.",
+    "requires": [
+      "nlp/masker-kausal"
+    ],
+    "further": []
+  },
+  "nlp/bleu-unigram": {
+    "outcome": "Menjelaskan mengapa pengulangan berlebih tidak menambah kredit kecocokan.",
+    "requires": [
+      "nlp/summarization"
+    ],
+    "further": []
+  },
+  "nlp/potongan-rag": {
+    "outcome": "Membandingkan cakupan frasa dan biaya pemrosesan token berulang.",
+    "requires": [
+      "nlp/question-answering"
+    ],
+    "further": []
+  },
+  "nlp/mrr": {
+    "outcome": "Menghitung MRR pada tiga kueri termasuk pencarian tanpa temuan.",
+    "requires": [
+      "nlp/potongan-rag"
+    ],
+    "further": []
+  },
+  "nlp/evaluasi-indonlu": {
+    "outcome": "Mengidentifikasi kinerja kelas minoritas yang tersembunyi di balik akurasi agregat.",
+    "requires": [
+      "nlp/sentimen-indonesia"
+    ],
+    "further": []
   }
 }

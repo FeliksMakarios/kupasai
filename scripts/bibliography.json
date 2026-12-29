@@ -118,5 +118,14 @@
   "https://pyswarms.readthedocs.io/en/latest/api/pyswarms.single.html": "PySwarms · Single-objective optimization",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5500974/": "Sun dkk. · epiACO - a method for identifying epistasis based on ant Colony optimization algorithm",
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7582589/": "Chen dan Huang · MS Location Estimation Based on the Artificial Bee Colony Algorithm",
-  "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html": "scikit-fuzzy · API reference"
+  "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html": "scikit-fuzzy · API reference",
+  "https://aclanthology.org/2020.aacl-main.85/": "Wilie dkk. · IndoNLU",
+  "https://universaldependencies.org/treebanks/id_gsd/index.html": "Universal Dependencies · Indonesian GSD",
+  "https://www.nltk.org/api/nltk.metrics.distance.html": "NLTK · Distance metrics",
+  "https://www.nltk.org/api/nltk.lm.html": "NLTK · Language modeling",
+  "https://huggingface.co/docs/transformers/perplexity": "Hugging Face · Perplexity of fixed-length models",
+  "https://aclanthology.org/N19-1423/": "Devlin dkk. · BERT",
+  "https://arxiv.org/abs/1904.09751": "Holtzman dkk. · The Curious Case of Neural Text Degeneration",
+  "https://huggingface.co/docs/transformers/generation_strategies": "Hugging Face · Generation strategies",
+  "https://lightning.ai/docs/torchmetrics/stable/retrieval/mrr.html": "TorchMetrics · Retrieval MRR"
 }

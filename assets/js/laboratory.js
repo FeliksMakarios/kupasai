@@ -171,7 +171,7 @@
         for(const v of new Set([min,max]))add('text',{x:69,y:y(v)+4,'text-anchor':'end'},number(v));
         const pos=horizontal(x-lo);
         add('line',{x1:pos,x2:pos,y1:top,y2:top+60,stroke:'currentColor','stroke-dasharray':'3 3'});
-        if(!window.KKSeries && !['encoding','dbscan','knn','seleksi-fitur'].includes(kind)){
+        if(!window.NLPSeries && !window.KKSeries && !['encoding','dbscan','knn','seleksi-fitur'].includes(kind)){
           add('polyline',{points:values.map((v,i)=>horizontal(i)+','+y(v)).join(' '),stroke:'var(--viz-data)',fill:'none','stroke-width':2});
         }
         values.forEach((v,i)=>{
@@ -190,6 +190,19 @@
     if(kind==='seleksi-fitur'&&!selected.Lolos)paragraph('Tidak ada fitur yang lolos. Turunkan ambang sebelum melatih model.');
   }
   function render(){result.replaceChildren();
+    if(window.NLPSeries?.[kind]){
+      const model=window.NLPSeries[kind],current=model(+el('variable').value);
+      exploreSeries(x=>model(x).metrics);
+      const steps=document.createElement('div');
+      steps.className='nlp-steps';
+      for(const [label,items] of current.rows)steps.appendChild(chipRow(label,items.map(t=>[String(t),''])));
+      if(figure){
+        root.querySelector('.nlp-steps')?.remove();
+        figure.before(steps);
+      }else result.prepend(steps);
+      paragraph(current.detail);
+      return;
+    }
     if(window.KKSeries?.[kind]){
       const control=el('variable');
       const model=window.KKSeries[kind];

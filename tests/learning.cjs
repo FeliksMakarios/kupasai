@@ -1,3 +1,4 @@
+require('./nlp-series.cjs');
 require('./kk-series.cjs');
 require('./ml-series.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
@@ -202,7 +203,7 @@ for(const suffix of ['', '/laboratorium']){
 }
 
 // Every displayed ML chart and lab must report the same selected result.
-for (const [slug,{bounds:[lo,hi,start]}] of Object.entries({...require('../scripts/ml_modules.json'), ...require('../scripts/kk_modules.json')})) {
+for (const [slug,{bounds:[lo,hi,start]}] of Object.entries({...require('../scripts/ml_modules.json'), ...require('../scripts/kk_modules.json'), ...require('../scripts/nlp_modules.json')})) {
  const page=load(slug),lab=load(slug+'/laboratorium');
  for (const x of [lo,start,hi]) {
   for (const {d,w} of [page,lab]) {

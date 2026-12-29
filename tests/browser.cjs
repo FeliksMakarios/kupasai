@@ -77,6 +77,12 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await page.locator('#terms article:visible a').click();
   await page.locator('a.citation').first().click();
   assert(await page.locator('.reading-list li:target').isVisible());
+  current='NLP series';
+  await page.goto(base+'nlp/top-p/');
+  await page.locator('#lab-variable').fill('14');
+  assert.equal(await page.locator('.nlp-steps .chip-row:last-child .chip').count(),2);
+  await page.locator('#lab-variable').fill('15');
+  assert.equal(await page.locator('.nlp-steps .chip-row:last-child .chip').count(),3);
   current='ML series';
   await page.goto(base+'ml/statistika/');
   await page.locator('#lab-variable').fill('20');
@@ -158,7 +164,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
    await toggleTheme();assert(await page.locator('input[value="'+role+'"]').isChecked());
   }
   await page.locator('input[value="mahasiswa"]').check();await page.locator('#track-course').selectOption('nlp');
-  assert.equal(await page.locator('#track-topics .topic-entry').count(),8);
+  assert.equal(await page.locator('#track-topics .topic-entry').count(),require('../scripts/fields.json').nlp.length);
   await page.reload();assert.equal(await page.locator('#track-course').inputValue(),'nlp');
   await page.locator('#topic-search').fill('tidak-ada-topik-ini');assert.equal(await page.locator('#topic-results .topic-entry').count(),0);
   await page.locator('#topic-search').fill('attention');assert((await page.locator('#topic-results .topic-entry').count())>0);
@@ -214,7 +220,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   assert((await page.locator('#iou-canvas').boundingBox()).width>=450);await page.setViewportSize({width:390,height:844});
   // Home: search hands over to the learning tracks, topic counts are shown, and the resume card follows progress.
   current='home discovery';await page.goto(base);assert.equal(await page.locator('.course-count').count(),5);
-  assert((await page.locator('.course-count[data-course="nlp"]').innerText()).startsWith('8'));
+  assert((await page.locator('.course-count[data-course="nlp"]').innerText()).startsWith(require('../scripts/fields.json').nlp.length+' '));
   assert(await page.locator('#home-continue').isVisible());assert((await page.locator('#home-continue').innerText()).includes('topik selesai'));
   await page.locator('#home-search').fill('attention');await page.locator('.home-search button').click();await page.waitForURL(/trek-belajar\/\?cari=attention/);
   assert.equal(await page.locator('#topic-search').inputValue(),'attention');assert((await page.locator('#topic-results .topic-entry').count())>0);
@@ -233,7 +239,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   current='navbar mobile';await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
   assert((await page.evaluate(()=>document.querySelector('.navbar').getBoundingClientRect().height))<=64);
   assert(await page.locator('.page-meta-mobile').isVisible());
-  for(const topic of ['','glosarium/', 'fondasi/#gradien','kecerdasan-komputasional/bfs/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
+  for(const topic of ['','glosarium/', 'fondasi/#gradien','kecerdasan-komputasional/bfs/','nlp/masker-kausal/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
    current='accessibility '+topic;await page.goto(base+topic);
    const name=topic.replace(/[^a-z0-9-]/gi,'-')||'home';
    for(const theme of ['light','dark']){
