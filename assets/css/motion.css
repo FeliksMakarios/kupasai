@@ -1,0 +1,40 @@
+main .viz-main.motion[hidden]{display:none}
+main .viz-main.motion{
+  scroll-margin-top:6rem;display:block;width:min(920px,calc(100% - 2rem));margin:2rem auto;
+  padding:clamp(.85rem,3vw,2rem);border:1px solid var(--border);
+  border-top:4px solid var(--accent-line);border-radius:.85rem;
+  background:var(--bg-raised);color:var(--text-primary);overflow-wrap:anywhere
+}
+main .motion h2{margin:0 0 .6rem;font-size:1.35rem}
+main .motion p{font-size:.94rem;line-height:1.65;margin:.4rem 0;color:var(--text-secondary)}
+.motion-options,.motion-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.8rem 0}
+.motion-options label{flex:1 1 220px;min-width:0;font-size:.9rem}
+.motion-options input[type=text],.motion-options button,.motion-grid button{
+  font:inherit;color:var(--text-primary);background:var(--bg-primary);
+  border:1px solid var(--border);border-radius:.45rem;padding:.6rem;cursor:pointer
+}
+.motion-options input[type=text]{display:block;width:100%;cursor:text;margin-top:.3rem}
+.motion-options button:hover,.motion-grid button:hover{border-color:var(--accent)}
+.motion-stage{font-size:.9rem;min-width:0;font-variant-numeric:tabular-nums}
+.motion-stage .motion-line span{padding:.25rem .45rem;background:var(--bg-secondary);border-radius:.35rem;font-family:var(--font-mono);max-width:100%}
+.motion-stage .motion-line span.is-current,.motion-grid button[aria-pressed=true]{background:var(--accent-fill);color:var(--on-accent);font-weight:700}
+.motion-line strong{min-width:7rem}
+.motion-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(3rem,3fr) minmax(5.4rem,1fr);align-items:center;gap:.6rem;padding:.45rem .25rem}
+.motion-bar strong{text-align:right;font-size:.82rem}
+.motion-bar.is-current{outline:2px solid var(--accent-line);border-radius:.35rem}
+.motion-bar>div{position:relative;background:var(--bg-tertiary);border-radius:.5rem;height:.65rem}
+.motion-bar i{display:block;background:var(--viz-data);height:100%;border-radius:inherit}
+.motion-track::before{content:"";position:absolute;left:66.6667%;height:1.6rem;top:-.45rem;border-left:2px dashed var(--text-primary)}
+.motion-track i{position:absolute;top:50%;transform:translate(-50%,-50%);width:.9rem;height:.9rem;border-radius:50%;box-shadow:0 0 0 2px var(--bg-raised)}
+.motion-scroll{overflow-x:auto;max-width:100%;padding:.35rem}
+.motion-grid{display:grid;grid-template-columns:7rem repeat(var(--columns),minmax(4.6rem,1fr));gap:.28rem;text-align:center;align-items:stretch}
+.motion-grid>*{padding:.42rem .12rem;align-content:center;min-width:0;overflow-wrap:anywhere}
+.motion-grid span{background:color-mix(in srgb,var(--accent-fill) var(--intensity,0%),var(--bg-primary));color:var(--text-primary);border-radius:.25rem}
+.motion-grid span.is-row{outline:2px solid var(--accent-line)}
+main .motion .motion-note{padding:.8rem 1rem;background:var(--bg-secondary);color:var(--text-primary);margin-top:1rem;border-radius:.45rem}
+@media(max-width:480px){.motion-bar{grid-template-columns:1fr 1fr}.motion-bar>div{grid-area:2/1/3/3}.motion-bar strong{grid-area:1/2}.motion-line strong{width:100%}}
+@media(prefers-reduced-motion:no-preference){
+  .motion-track i{transition:left .55s ease-out}
+  .motion-bar>div:not(.motion-track) i{animation:motion-grow .32s ease-out;transform-origin:left}
+  @keyframes motion-grow{from{transform:scaleX(0)}}
+}
