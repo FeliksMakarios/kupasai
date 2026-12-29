@@ -57,4 +57,3 @@ def experiment(slug, module):
                 controls=f'<label for="lab-variable">{escape(module["label"])}</label>'
                          f'<output for="lab-variable" id="lab-current">{start}</output>'
                          f'<input type="range" id="lab-variable" min="{lo}" max="{hi}" value="{start}" step="1">')
-

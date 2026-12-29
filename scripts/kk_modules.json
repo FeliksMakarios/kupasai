@@ -1410,7 +1410,7 @@
   "kecerdasan-komputasional/aco": {
     "title": "Ant Colony Optimization (ACO)",
     "prereq": "Kecerdasan kawanan dan logika fuzzy",
-    "source": "https://www.scholarpedia.org/article/Ant_colony_optimization",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5500974/",
     "citations": [
       "https://arxiv.org/abs/2501.10810"
     ],
@@ -1498,7 +1498,7 @@
   "kecerdasan-komputasional/abc": {
     "title": "Artificial Bee Colony (ABC)",
     "prereq": "Kecerdasan kawanan dan logika fuzzy",
-    "source": "https://www.scholarpedia.org/article/Artificial_bee_colony_algorithm",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7582589/",
     "citations": [
       "https://mealpy.readthedocs.io/en/latest/pages/models/mealpy.swarm_based.html"
     ],

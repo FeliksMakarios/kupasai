@@ -176,7 +176,7 @@
   "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html": "Revisi domain dan konsistensi busur",
   "https://courses.grainger.illinois.edu/cs440/fa2020/lectures/games4.html": "Pemangkasan cabang dalam pencarian permainan",
   "https://pyswarms.readthedocs.io/en/latest/api/pyswarms.single.html": "GlobalBestPSO · persamaan kecepatan dan posisi",
-  "https://www.scholarpedia.org/article/Ant_colony_optimization": "Informasi heuristik, feromon dan pemilihan komponen solusi",
-  "https://www.scholarpedia.org/article/Artificial_bee_colony_algorithm": "Pencarian di sekitar sumber makanan dan seleksi kandidat",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5500974/": "General ant colony optimization (ACO), persamaan 1 tentang peluang perpindahan",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7582589/": "Artificial Bee Colony Algorithm, fase lebah pekerja dan seleksi kandidat",
   "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html": "trimf, fuzzy_and, defuzz dan centroid"
 }

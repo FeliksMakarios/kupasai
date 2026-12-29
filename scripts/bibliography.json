@@ -116,7 +116,7 @@
   "https://inst.eecs.berkeley.edu/~cs188/textbook/csp/filtering.html": "UC Berkeley CS 188 · Filtering",
   "https://courses.grainger.illinois.edu/cs440/fa2020/lectures/games4.html": "University of Illinois CS 440 · Alpha-beta pruning",
   "https://pyswarms.readthedocs.io/en/latest/api/pyswarms.single.html": "PySwarms · Single-objective optimization",
-  "https://www.scholarpedia.org/article/Ant_colony_optimization": "Scholarpedia · Ant colony optimization",
-  "https://www.scholarpedia.org/article/Artificial_bee_colony_algorithm": "Scholarpedia · Artificial bee colony algorithm",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5500974/": "Sun dkk. · epiACO - a method for identifying epistasis based on ant Colony optimization algorithm",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7582589/": "Chen dan Huang · MS Location Estimation Based on the Artificial Bee Colony Algorithm",
   "https://scikit-fuzzy.readthedocs.io/en/latest/api/skfuzzy.html": "scikit-fuzzy · API reference"
 }
