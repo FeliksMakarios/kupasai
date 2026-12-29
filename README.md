@@ -67,7 +67,7 @@ python scripts/build_seo.py
 
 `python scripts/regenerate.py` juga menjalankan generator data dan memerlukan akses ke dataset sumber. Pelatihan churn memakai grid search 5-fold dan dapat memakan waktu lebih lama. Snapshot embedding pendamping dibuat dengan `python scripts/generate_embedding_companion.py`: PPMI/SVD atas 30 kalimat sintetis yang disertakan, bukan benchmark embedding umum. Evaluasi huruf tambahan menolak pola piksel yang sama dengan train/test sebelumnya; hasilnya tetap terbatas pada korupsi empat template yang sama.
 
-`npm run test:learning` menjalankan pemeriksaan DOM dan numerik JavaScript tanpa browser. `npm test` menambahkan Playwright untuk seluruh 155 halaman, termasuk tab visualisasi dan laboratorium, lebar 320/390/768/1280, pemulihan tema, dan penyimpanan offline. Sejumlah halaman representatif diperiksa pada tema terang dan gelap dengan axe-core WCAG 2 A/AA dan 2.1 AA; ini bukan sertifikasi aksesibilitas menyeluruh. GitHub Actions menyimpan tangkapan layar dan hasil axe selama tujuh hari.
+`npm run test:learning` menjalankan pemeriksaan DOM dan numerik JavaScript tanpa browser. `npm test` menambahkan Playwright untuk seluruh 156 halaman, termasuk tab visualisasi dan laboratorium, lebar 320/390/768/1280, pemulihan tema, dan penyimpanan offline. Sejumlah halaman representatif diperiksa pada tema terang dan gelap dengan axe-core WCAG 2 A/AA dan 2.1 AA; ini bukan sertifikasi aksesibilitas menyeluruh. GitHub Actions menyimpan tangkapan layar dan hasil axe selama tujuh hari.
 
 Lihat [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY.md](THIRD_PARTY.md), dan [AUDIT_IMPLEMENTATION.md](AUDIT_IMPLEMENTATION.md) untuk perubahan, atribusi, dan batas cakupan.
 
@@ -77,7 +77,7 @@ Setiap topik memiliki dua alamat: `/<direktori-asal>/<topik>/` untuk visualisasi
 
 Trek Belajar menawarkan satu bidang, AI dari nol dan penerapan AI. Urutan lintas bidang ada di assets/js/catalog.js.
 
-Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `python scripts/build_new_lessons.py`, `python scripts/build_lessons.py`, `python scripts/build_catalog.py`, dan `python scripts/build_seo.py`. Terdapat 155 halaman index: 73 visualisasi, 73 laboratorium, lima bidang, beranda, tentang dengan formulir kontak, trek belajar, dan glosarium.
+Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `python scripts/build_new_lessons.py`, `python scripts/build_lessons.py`, `python scripts/build_catalog.py`, dan `python scripts/build_seo.py`. Terdapat 156 halaman index: 73 visualisasi, 73 laboratorium, lima bidang, beranda, tentang dengan formulir kontak, trek belajar, fondasi, dan glosarium.
 
 ## Standar akademik dan alur penambahan materi
 
@@ -94,3 +94,11 @@ Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan berurutan `p
 3. Sebutkan satuan, dimensi, konvensi tanda, dan kondisi ketika rumus tidak terdefinisi. Periksa hitungan independen, batas kontrol, serta kecocokan angka di grafik dan laboratorium.
 4. Siapkan dua soal benar/salah, dua pilihan ganda, dua kasus, dan dua hitungan. Setiap soal harus menyertakan data yang diperlukan dan alasan jawaban. Periksa setiap pengecoh agar hanya satu jawaban benar.
 5. Jalankan tes Python dan JavaScript, periksa tema, tampilan ponsel dan navigasi papan ketik. Pada tinjauan substansi, catat bagian sumber pendukung dan asumsi yang belum terverifikasi.
+
+## Jalur pendukung dan kontrol visualisasi
+
+Jalur [Fondasi](https://naturalis-lingua.github.io/fondasi/) memuat 28 unit dalam enam kelompok. Gunakan ID stabil seperti `/fondasi/#gradien` pada tautan materi. Rumus dan contoh Python dijalankan sebagai simulasi lokal di JavaScript. Uji seluruh posisi penggeser dengan `node tests/fondasi.cjs`.
+
+Tambahkan petunjuk bacaan saat mendaftarkan URL di `scripts/bibliography.json`. Entri di `scripts/reading_guides.json` berupa teks atau objek yang memetakan nama topik ke bagian bacaan. Perbarui tanggal pemeriksaan di `scripts/academic.py` hanya setelah pemeriksaan berikutnya selesai.
+
+Kontrol layar penuh mengikuti dukungan peramban. Pemutaran diberikan pada panel yang memiliki urutan langkah atau satu parameter yang dapat ditelusuri. Simulasi jam dan layar penuh ada di `node tests/playback.cjs`. Uji peramban menjalankan kontrol asli pada RNN.

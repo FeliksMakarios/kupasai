@@ -1,0 +1,40 @@
+.basics { max-width: 960px; overflow-wrap:anywhere }
+.basics .track-header { margin-bottom:1.2rem }
+.basics-picker, .basics-grid { display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 3fr); gap:1rem 2rem }
+.basics label, .basics h3 { color:var(--heading); font-weight:600 }
+.basics select, .basics button {
+  background:var(--bg-raised); color:var(--text-primary); font:inherit; padding:.5rem;
+  border:1px solid var(--text-secondary); border-radius:.35rem; cursor:pointer; min-height:44px;
+}
+.basics select { width:100%; margin-top:.3rem }
+.basics button { color:var(--accent); margin-top:.5rem; border-color:currentColor; padding:.4rem .85rem; font-size:.9rem }
+.basics button:hover { background:var(--bg-secondary) }
+.basics #position { margin:1.6rem 0 .25rem; color:var(--text-secondary); font-size:.93rem }
+.basics h2 { font-size:1.45rem; line-height:1.3; scroll-margin-top:8rem; margin-bottom:.5rem }
+.basics-demo {
+  margin:1.25rem 0; border:1px solid var(--border); border-radius:12px;
+  background:var(--bg-raised); padding:clamp(.9rem, 2.2vw, 1.6rem);
+}
+.basics h3 { font-size:1.12rem; margin-bottom:1rem; line-height:1.45 }
+.basics-line { display:flex; justify-content:space-between; align-items:baseline; gap:.7rem }
+.basics input[type=range] { display:block; margin:0; width:100%; min-height:32px; accent-color:var(--accent) }
+.basics input + .basics-line, .basics figcaption { color:var(--text-secondary); font-size:.85rem }
+.basics output { display:block; color:var(--heading); font-weight:700; font-size:1.6rem; font-variant-numeric:tabular-nums }
+.basics code { color:var(--text-primary); white-space:pre-wrap; font-size:.92rem; font-family:var(--font-mono) }
+.basics figure { margin:1.2rem 0 1rem }
+.basics #plot { display:flex; gap:2px; height:105px; margin-bottom:.55rem; background:var(--bg-primary) }
+.basics #plot span { flex:1; position:relative }
+.basics #plot .selected { background:var(--accent-tint); outline:1px solid var(--accent-line) }
+.basics #plot i { position:absolute; width:100%; background:var(--viz-data) }
+.basics #plot .selected i { background:var(--viz-accent-text) }
+.basics #plot b { position:absolute; height:1px; width:calc(100% + 2px); background:var(--text-secondary) }
+.basics summary { cursor:pointer; color:var(--accent); font-weight:600 }
+.basics details p { margin-top:.4rem }
+.basics nav { border-top:1px solid var(--border); padding-top:1rem; margin-top:1.5rem }
+.basics nav a { flex:1; padding-block:.4rem }
+.basics #forward { margin-left:auto; text-align:right }
+.basics a { text-decoration:underline; text-underline-offset:.18em }
+@media(max-width:650px) {
+  .basics-picker, .basics-grid { grid-template-columns:minmax(0,1fr) }
+  .basics nav { flex-direction:column; align-items:stretch }
+}

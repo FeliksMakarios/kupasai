@@ -96,3 +96,41 @@ main p a:not([class]),main li a:not([class]) {text-decoration:underline;text-und
 }
 
 #extra-experiment label{display:block;margin:.6rem 0 .2rem}#extra-experiment input,#extra-experiment select{padding:.4rem;color:var(--text-primary);background:var(--bg-primary);border:1px solid var(--text-muted);border-radius:4px}
+
+/* Shared controls remain outside the SVG and reflow independently on narrow panels. */
+.viz-main .viz-tools:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:.5rem; margin:.75rem 0; font-size:.85rem; color:var(--text-secondary);
+}
+.viz-main .viz-tools.viz-view { justify-content:flex-end; margin:0 0 .6rem }
+.viz-main .viz-tools button, .viz-main .viz-tools select {
+  width:auto; min-width:0; min-height:36px; margin:0; padding:.4rem .68rem;
+  font:inherit; font-weight:600; color:var(--accent); background:var(--bg-raised);
+  border:1px solid var(--border); border-radius:6px; cursor:pointer;
+}
+.viz-main .viz-tools button:enabled:hover,.viz-main .viz-tools select:hover {
+  border-color:var(--accent); background:var(--bg-secondary);
+}
+.viz-main .viz-tools button.viz-play {
+  background:var(--accent-fill); border-color:var(--accent-line); color:var(--on-accent);
+}
+.viz-main .viz-tools button.viz-play:hover {background:var(--accent-fill-hover)}
+.viz-main .viz-tools button:disabled { color:var(--text-muted); background:var(--bg-secondary); cursor:not-allowed }
+.viz-main .viz-tools button.viz-expand { font-size:.82rem }
+.viz-main .step-controls { flex-wrap:wrap }
+.viz-main :is(.step-trace-item,tr).viz-current {
+  outline:2px solid var(--accent-line); outline-offset:-2px; background:var(--accent-tint);
+}
+#robot-graph .viz-current circle, #kendi-grid rect.viz-current {
+  fill:var(--accent-tint); stroke:var(--accent-line); stroke-width:4px;
+}
+main .viz-main:fullscreen {
+  overflow:auto; box-sizing:border-box; width:100%; height:100%; max-width:none;
+  padding:1rem max(1rem, (100vw - 1150px) / 2); border:none; border-radius:0;
+  background:var(--bg-primary); color:var(--text-primary);
+}
+.viz-main:fullscreen .viz-view {
+  position:sticky; top:0; z-index:2; background:var(--bg-primary); padding:.25rem 0;
+}
+.viz-main:fullscreen :focus-visible { scroll-margin-top:4rem }
+@media print { .viz-main .viz-tools:not([hidden]) { display:none } }

@@ -88,7 +88,23 @@ for(const topic of catalogue){
  const {dom,d,w,errors}=load(topic.slug+'/laboratorium','?tab=uji');
  const key='kupasai-progress:'+topic.slug;
  const values=[...topic.questions.map(q=>q[1]),...topic.choices.concat(topic.cases).map(q=>q[2])];
- values.forEach((v,i)=>d.querySelector('input[name="concept-'+i+'"][value="'+v+'"]').click());
+ // Try every distractor first. Neither a wrong answer nor its explanation
+ // should be silently accepted or mark a module as complete.
+ const explanations=[...topic.questions,...topic.choices,...topic.cases].map(q=>q.at(-1));
+ values.forEach((v,i)=>{
+  const buttons=[...d.querySelectorAll('input[name="concept-'+i+'"]')];
+  const feedback=buttons[0].closest('fieldset').querySelector('.quiz-feedback');
+  const wrong=buttons.filter(button=>button.value!==String(v));
+  assert(wrong.length>0,topic.slug);
+  for(const button of wrong){
+   button.click();
+   assert.equal(feedback.textContent,'Belum tepat. '+explanations[i],topic.slug);
+   assert(d.getElementById('quiz-status').textContent.includes(i+'/8'),topic.slug);
+   assert.equal(w.localStorage.getItem(key),null,topic.slug);
+  }
+  buttons.find(button=>button.value===String(v)).click();
+  assert.equal(feedback.textContent,'Benar. '+explanations[i],topic.slug);
+ });
  const forms=d.querySelectorAll('#concept-checks form');
  assert.equal(forms.length,2);
  forms.forEach((form,i)=>{
@@ -140,14 +156,17 @@ for(const [slug,index,expected] of [['ner',2,'0.40000'],['summarization',1,'0.80
  assert.equal(d.querySelectorAll('#initials button').length,27);
  assert(visible().every(el=>el.textContent.startsWith('A')));
  d.querySelector('#initials [value="B"]').click();
- assert.equal(visible().length,3);
+ const terms=require('../scripts/glossary.json');
+ assert(terms.length>=150);
+ assert.equal(visible().length,Math.min(10,terms.filter(x=>x.term.startsWith('B')).length));
  d.querySelector('#initials [value=""]').click();
  assert.equal(visible().length,10);
- assert.equal(d.querySelector('#term-pages').textContent,'123…5');
- d.querySelector('[aria-label="Halaman 5"]').click();
+ const lastPage=Math.ceil(require('../scripts/glossary.json').length/10);
+ assert.equal(d.querySelector('#term-pages').textContent,'123…'+lastPage);
+ d.querySelector('#term-pages button:last-child').click();
  assert.equal(visible().at(-1),d.querySelector('#terms article:last-child h2'));
  d.querySelector('#initials [value="A"]').click();
- for(const [value,n] of [['precision',1],['Gradien',null],['tidak-ada-istilah-ini',0],['',5]]){
+ for(const [value,n] of [['precision',1],['Gradien',null],['tidak-ada-istilah-ini',0],['',Math.min(10,terms.filter(x=>x.term.startsWith('A')).length)]]){
   input.value=value;
   input.dispatchEvent(new w.Event('input'));
   const matches=d.querySelectorAll('#terms article:not([hidden])').length;

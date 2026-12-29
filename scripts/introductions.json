@@ -39,7 +39,8 @@
     "single": [
       "Menilai model pada data baru",
       "Model dapat terlihat sangat akurat ketika informasi dari data uji ikut memengaruhi pelatihan. Kebocoran ini bahkan bisa terjadi saat menghitung rata-rata untuk mengisi nilai kosong sebelum membagi data. Pelajari aturan pengolahan dari data latih, pilih ambang pada validasi, lalu gunakan data uji untuk penilaian akhir. Pada kelas langka, periksa juga berapa kasus positif yang terlewat.",
-      "https://scikit-learn.org/stable/common_pitfalls.html"
+      "https://scikit-learn.org/stable/common_pitfalls.html",
+      "https://scikit-learn.org/stable/modules/model_evaluation.html"
     ]
   },
   "ml/decision-tree": {
@@ -123,7 +124,8 @@
     "peta": [
       "Memilih simpul untuk diperluas",
       "BFS mendahulukan simpul yang paling dangkal, sedangkan DFS mengikuti satu cabang sejauh mungkin sebelum kembali. Greedy memilih simpul dengan perkiraan jarak tersisa paling kecil. Perkiraan itu dapat menyesatkan karena biaya yang sudah ditempuh tidak ikut dihitung. Bandingkan urutan kunjungan dan panjang rute akhir.",
-      "https://artint.info/3e/html/ArtInt3e.html"
+      "https://artint.info/3e/html/ArtInt3e.html",
+      "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html"
     ],
     "hillclimb": [
       "Mencari perbaikan lokal",
@@ -177,7 +179,7 @@
     "dempster": [
       "Menyisakan ruang untuk ketidaktahuan",
       "Teori Dempster–Shafer memungkinkan bukti mendukung sekumpulan kemungkinan tanpa memilih salah satunya. Belief menghitung dukungan yang pasti berada dalam suatu klaim, sedangkan plausibility juga memasukkan dukungan yang masih sesuai dengannya. Jarak keduanya mencerminkan ketidakpastian yang tersisa. Perhatikan konflik saat menggabungkan sumber karena konflik total membuat normalisasi Dempster tak terdefinisi.",
-      "https://www.glennshafer.com/assets/downloads/articles/article48.pdf"
+      "https://www.mdpi.com/1099-4300/21/2/211"
     ],
     "vsm": [
       "Mengukur kesamaan dokumen",
@@ -397,7 +399,8 @@
     "iou": [
       "Mengukur kesesuaian dua kotak",
       "Intersection over Union membandingkan luas irisan dua kotak dengan luas gabungannya. Bagian yang bertumpuk dihitung sekali dalam gabungan sehingga kotak identik mendapat nilai satu. Kotak terpisah mendapat nol meski pusatnya berdekatan. Ubah ukuran satu kotak sambil menjaga pusatnya tetap untuk melihat pengaruh luas terhadap skor.",
-      "https://arxiv.org/abs/1612.08242"
+      "https://arxiv.org/abs/1612.08242",
+      "https://arxiv.org/abs/1506.02640"
     ],
     "nms": [
       "Menghapus deteksi berulang",
@@ -432,12 +435,14 @@
     "gates": [
       "Mengatur informasi yang disimpan",
       "LSTM menggunakan keadaan sel serta gerbang untuk mengatur apa yang dilupakan, ditambahkan, dan ditampilkan. GRU menggabungkan proses penyimpanan dan pembaruan melalui keadaan tersembunyi dengan gerbang reset dan pembaruan. Nilai gerbang di antara nol dan satu memungkinkan perubahan bertahap. Ikuti satu komponen memori ketika masukan baru datang.",
-      "https://www.deeplearningbook.org/contents/rnn.html"
+      "https://www.deeplearningbook.org/contents/rnn.html",
+      "https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html"
     ],
     "attention": [
       "Mengambil konteks saat diperlukan",
       "Pada model penerjemahan berbasis attention, decoder dapat melihat kembali seluruh keadaan encoder pada tiap langkah. Skor kecocokan dengan keadaan decoder diubah menjadi bobot yang berjumlah satu. Rata-rata berbobot keadaan sumber menghasilkan vektor konteks. Bandingkan distribusi bobot saat kata tujuan berubah.",
-      "https://www.deeplearningbook.org/contents/rnn.html"
+      "https://www.deeplearningbook.org/contents/rnn.html",
+      "https://arxiv.org/abs/1409.0473"
     ]
   },
   "nlp/self-attention": {
@@ -486,7 +491,8 @@
     "scatter": [
       "Menempatkan kata dalam ruang vektor",
       "Embedding mewakili satu kata dengan sekumpulan angka yang dapat dibandingkan secara geometris. Kata yang muncul dalam konteks serupa dapat memperoleh posisi yang dekat setelah pelatihan. Gambar dua dimensi memudahkan penjelajahan tetapi dapat mengubah jarak dari ruang asal. Periksa nilai kemiripan sebelum menyimpulkan dua kata berdekatan.",
-      "https://arxiv.org/abs/1301.3781"
+      "https://arxiv.org/abs/1301.3781",
+      "https://web.stanford.edu/~jurafsky/slp3/"
     ],
     "analogy": [
       "Menyelidiki hubungan lewat selisih",
@@ -525,7 +531,8 @@
     "eval": [
       "Menilai entitas secara utuh",
       "Evaluasi entitas yang ketat menganggap prediksi benar jika awal, akhir, dan jenis entitas semuanya cocok. Satu kesalahan batas dapat menghilangkan satu entitas acuan sekaligus menambah satu prediksi salah. Akurasi token masih bisa tinggi bila banyak token berada di luar entitas. Bandingkan hasil ketika rangkaian tag yang tidak sah dibaca dengan aturan berbeda.",
-      "https://github.com/chakki-works/seqeval"
+      "https://github.com/chakki-works/seqeval",
+      "https://aclanthology.org/W03-0419/"
     ]
   },
   "nlp/summarization": {
@@ -545,7 +552,8 @@
     "span": [
       "Menemukan rentang jawaban",
       "Pada tanya jawab ekstraktif, sistem memilih potongan teks dari konteks yang diberikan. Model dapat memberi skor untuk awal dan akhir jawaban pada setiap token. Kedua posisi harus membentuk rentang sah dengan urutan benar dan panjang yang diizinkan. Periksa apakah rentang berskor tinggi benar-benar menjawab pertanyaan.",
-      "https://huggingface.co/docs/transformers/tasks/question_answering"
+      "https://huggingface.co/docs/transformers/tasks/question_answering",
+      "https://aclanthology.org/D16-1264/"
     ],
     "rag": [
       "Menemukan bukti dalam teks panjang",
@@ -565,7 +573,8 @@
     "single": [
       "Menilai kesetiaan terhadap sumber",
       "Evaluasi teks generatif perlu membedakan kemiripan kata dari ketepatan informasi. Sebuah kalimat dapat mempertahankan hampir semua kata acuan sambil mengubah satu angka penting. ROUGE-L mengukur kecocokan urutan token, sedangkan pemeriksaan fakta menuntut pembandingan klaim dengan bukti. Amati contoh dengan kedua penilaian tersebut dan cari penyebab perbedaannya.",
-      "https://aclanthology.org/2020.acl-main.173/"
+      "https://aclanthology.org/2020.acl-main.173/",
+      "https://aclanthology.org/W04-1013/"
     ]
   }
 }
