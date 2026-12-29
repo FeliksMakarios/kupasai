@@ -19,7 +19,7 @@
     document.addEventListener(type, function (event) {
       if (replaying || (!event.isTrusted && !event.kupasKeyboard && !event.kupasPlayback)) return;
       var el = event.target.closest('button,input,select,textarea,[role="button"]');
-      if (!el || el.id === 'theme-toggle' || (el.closest('.viz-tools') && el.id !== 'lab-reset')) return;
+      if (!el || el.id === 'theme-toggle' || (el.closest('.viz-tools,.motion') && el.id !== 'lab-reset')) return;
       var entry = {type:type, selector:selector(el)};
       if (!entry.selector) return;
       if (type !== 'click') { entry.value=el.value; entry.checked=el.checked; }
@@ -210,10 +210,11 @@
       function sync(value) {
         index = value;
         prev.disabled = index <= 0;
-        next.disabled = index >= count - 1;
+        next.disabled = index >= (typeof count === 'function' ? count() : count) - 1;
       }
       function jump(value) {
-        sync(Math.max(0, Math.min(value, count - 1)));
+        const length = typeof count === 'function' ? count() : count;
+        sync(Math.max(0, Math.min(value, length - 1)));
         draw(index);
       }
       prev.addEventListener('click', () => { pausePlayback(); jump(index - 1); });
@@ -322,6 +323,11 @@
         });
         view.append(status, expand);
       } else view.hidden = true;
+      if (panel.dataset.motion && window.NaturalisMotion) {
+        const controls = tools('Langkah simulasi');
+        window.NaturalisMotion.mount(panel, controls, discreteSteps, pausePlayback);
+        return;
+      }
       const steps = panel.querySelector('.step-controls');
       const ranges = panel.querySelectorAll('input[type=range]');
       if (steps) nativeSteps(steps);

@@ -253,7 +253,11 @@
       table(['Chunk','Overlap','Skor rerank','Bukti (korpus fiktif)'],ranked.map(d=>[d.id,d.score,d.rerank,d.text]));
       paragraph('Satu kalimat menjadi satu chunk pada korpus ini. Reranking opsional menambah 2 jika kata maksud pertanyaan cocok dengan daftar aturan per chunk. Ini heuristik transparan, bukan reranker neural; tidak menjamin relevansi.');
       const answer=ranked.find(d=>d.score>0&&d.answers.some(t=>q.has(t)));
-      if(figure)drawRetrieval(docs,scored,ranked,answer);
+      if(figure){
+        drawRetrieval(docs,scored,ranked,answer);
+        root.retrievalTrace={query:[...q],scored,ranked,answer};
+        root.dispatchEvent(new Event('retrieval'));
+      }
       paragraph(answer?'Jawaban ekstraktif ['+answer.id+']: '+answer.text:'Bukti cukup tidak ditemukan oleh aturan demo; saya tidak dapat menjawab dari korpus ini.');
       const original=tokens(el('query').defaultValue).join(' ');
       if(query.join(' ')===original){

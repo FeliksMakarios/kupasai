@@ -5,35 +5,40 @@
   const fmt = n => n.toLocaleString('id-ID',{maximumFractionDigits:4});
   // Visit a complete binary tree in left-first order, stopping on removal.
   function walk(goal, depthFirst) {
-    const frontier = [1], order = [];
+    const frontier = [1], order = [], frames = [];
     let peak = 1;
     while (frontier.length) {
       const n = depthFirst ? frontier.pop() : frontier.shift();
       order.push(n);
+      frames.push({node:n, pending:depthFirst?frontier.slice().reverse():frontier.slice()});
       if (n === goal) break;
       if (n < 8) frontier.push(...(depthFirst ? [2*n+1,2*n] : [2*n,2*n+1]));
+      frames[frames.length-1].pending=depthFirst?frontier.slice().reverse():frontier.slice();
       peak = Math.max(peak, frontier.length);
     }
     return result({'Dikunjungi':order.length,'Puncak frontier':peak},
-      'Urutan kunjungan sampai tujuan '+goal+' · '+order.join(' → '),{order,goal});
+      'Urutan kunjungan sampai tujuan '+goal+' · '+order.join(' → '),{order,goal,frames});
   }
   // Directed acyclic graph. Equal priorities keep insertion order.
   function search(x, mode) {
     const edges = {S:[['A',1],['B',3]], A:[['G',x]], B:[['G',2]], G:[]};
     const h = {A:1,B:2,G:0};
-    const open = [{id:'S',cost:0,score:0,path:'S'}], seen = [];
+    const open = [{id:'S',cost:0,score:0,path:'S'}], seen = [],frames=[];
     while (open.length) {
       open.sort((a,b)=>a.score-b.score);
       const current=open.shift();
       seen.push(current.id);
+      const frame={node:current.id, pending:open.map(v=>v.id+' ('+v.score+')'),path:current.path};
+      frames.push(frame);
       if(current.id==='G') return result({'Biaya solusi':current.cost,'Dikeluarkan':seen.length},
         'Urutan simpul saat keluar · '+seen.join(' → ')+'. Rute '+current.path+' dengan biaya '+current.cost+
-        '. Dua alternatif berbiaya '+(1+x)+' dan 5.',{edges,path:current.path});
+        '. Dua alternatif berbiaya '+(1+x)+' dan 5.',{edges,path:current.path,frames});
       for(const [id,w] of edges[current.id]) {
         const cost=current.cost+w;
         const score=mode==='ucs'?cost:mode==='greedy'?h[id]:cost+h[id];
         open.push({id,cost,score,path:current.path+' → '+id});
       }
+      frame.pending=open.slice().sort((a,b)=>a.score-b.score).map(v=>v.id+' ('+v.score+')');
     }
   }
   function minimax(x, prune) {

@@ -1,3 +1,10 @@
+## Fase 9B
+
+- Tambahkan simulasi bertahap di 16 materi dengan tombol mundur, maju, putar, jeda, reset, pilihan kecepatan dan layar penuh.
+- Bandingkan bobot perhatian untuk teks sendiri, telusuri pemilihan token, dan periksa pemeringkatan bukti RAG berdasarkan kontrol materi.
+- Ikuti antrean dan tumpukan pencarian, pergerakan partikel, pembaruan feromon dan perubahan populasi biner.
+- Pertahankan langkah ketika tema berganti. Simulasi teks memakai angka ilustratif di peramban.
+
 ## Fase 8E
 
 - Perluas jalur NLP menjadi 30 topik dari tokenisasi sampai evaluasi generatif.

@@ -78,7 +78,7 @@ async function test(slug) {
       page.tick();
       assert.notEqual(read(),before,slug);
       if (page.timer()) play.click();
-      assert.equal(play.textContent,'Putar');
+      assert.equal(play.textContent,'Putar',slug);
       assert(!page.timer());
       const reset = row.querySelector('.viz-reset,#lab-reset');
       reset.click();
@@ -86,7 +86,7 @@ async function test(slug) {
       play.click();
       for (let i=0; i<101 && page.timer(); i++) page.tick();
       assert(!page.timer(),slug);
-      assert.equal(play.textContent,'Putar');
+      assert.equal(play.textContent,'Putar',slug);
       const prev = row.querySelector('.viz-prev') || panel.querySelector('[id$="-prev"]');
       const last = read();
       prev.click();
@@ -114,6 +114,6 @@ async function test(slug) {
 (async () => {
   for (const slug of Object.values(require('../scripts/fields.json')).flat()) await test(slug);
   await test('ml/knn/laboratorium');
-  assert(panelsChecked >= 131 && playersChecked >= 53);
+  assert(panelsChecked >= 190 && playersChecked >= 113);
   console.log(panelsChecked + ' panels and ' + playersChecked + ' players passed fullscreen and playback checks.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

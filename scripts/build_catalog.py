@@ -82,6 +82,14 @@ glossary.mkdir(exist_ok=True)
     render_glossary(titles), body_extra='<script src="/assets/js/glossary.js" defer></script>',
     rel='glosarium'))
 
+walkthroughs = {
+    'nlp/transformer': 'attention', 'nlp/self-attention': 'attention',
+    'nlp/masker-kausal': 'causal', 'nlp/rag-berbukti': 'rag',
+    **{'nlp/'+key: 'decode' for key in ('temperatur','top-k','top-p','beam-search')},
+    **{'kecerdasan-komputasional/'+key: key for key in
+       ('pso','aco','algoritma-genetika','bfs','dfs','ucs','greedy-search','a-star')}
+}
+
 for d in items:
     slug=d['slug'];p=ROOT/slug/'index.html';s=p.read_text()
     for block in ['learning-aid','catalog','lesson-links']:s=strip_block(s,block)
@@ -93,6 +101,13 @@ for d in items:
     if count != 1:
         raise ValueError(f'{slug}: diperlukan satu blok tujuan belajar')
     links=f'''<!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/{slug}/laboratorium/">Ke Laboratorium Pendamping →</a>{utilities()}{reading_list(slug)}</section><!-- lesson-links:end -->'''
+    if slug in walkthroughs:
+        s=strip_block(strip_block(s,'walkthrough'),'motion-assets')
+        assets = ('<!-- motion-assets:start --><link rel="stylesheet" href="/assets/css/motion.css">'
+                  '<script src="/assets/js/motion.js" defer></script><!-- motion-assets:end -->')
+        s=s.replace('</head>',assets+'</head>')
+        links=(f'<!-- walkthrough:start --><section class="viz-main motion" data-motion="{walkthroughs[slug]}" '
+               'aria-label="Simulasi bertahap" hidden></section><!-- walkthrough:end -->'+links)
     s=s.replace('</main>',links+'\n</main>');p.write_text(introduce(s,slug,citations(slug)))
     siblings=[x for x in items if x['field']==d['field']];i=siblings.index(d)
     sequence=' '.join(f'<a href="/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))
