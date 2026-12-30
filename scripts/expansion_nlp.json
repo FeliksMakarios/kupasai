@@ -1,0 +1,1938 @@
+{
+  "nlp/keragaman-leksikal": {
+    "title": "Keragaman Leksikal dan Panjang Teks",
+    "prereq": "Tokenisasi Bahasa Indonesia",
+    "source": "https://www.nltk.org/book/ch01.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      8,
+      5
+    ],
+    "label": "Token dalam sampel",
+    "concept": "Rasio jenis terhadap token (TTR) membagi jumlah bentuk unik dengan jumlah kemunculan. Pada transkrip percakapan, pengulangan menyusutkan rasio meskipun penutur tetap memakai kosakata yang sama. Tetapkan aturan kapitalisasi sebelum menghitung bentuk unik.",
+    "task": "Baca awalan “Ibu beli nasi ibu beli teh dan nasi” setelah semua huruf dijadikan kecil. Bandingkan banyak bentuk unik dengan TTR dalam persen.",
+    "note": "Sampel pendek cenderung memberi rasio tinggi. Panjang teks dan cara memisahkan kata harus sebanding.",
+    "example": [
+      "Apa yang berubah pada token keempat?",
+      "Ibu sudah muncul, jadi jumlah jenis tetap tiga. Rasio turun dari 3/3 menjadi 3/4 atau 75%."
+    ],
+    "checks": [
+      [
+        "Bentuk yang sama bisa muncul berkali-kali.",
+        true,
+        "Setiap pengulangan menambah token tanpa menambah jenis."
+      ],
+      [
+        "TTR bisa melebihi satu pada teks panjang.",
+        false,
+        "Jumlah jenis tidak pernah melebihi jumlah token."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa penyebut TTR?",
+        [
+          "Jumlah token",
+          "Jumlah jenis",
+          "Jumlah karakter"
+        ],
+        "Token menghitung seluruh kemunculan."
+      ],
+      [
+        "Kapan TTR bernilai satu pada teks berisi kata?",
+        [
+          "Semua bentuk unik",
+          "Satu bentuk selalu berulang",
+          "Semua huruf kecil"
+        ],
+        "Jumlah jenis harus sama dengan jumlah token."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Setiap pengulangan menambah token tanpa menambah jenis.",
+      "calculations": [
+        [
+          "Jumlah jenis pada lima token pertama?",
+          3.0,
+          "Ada ibu, beli dan nasi."
+        ],
+        [
+          "TTR seluruh contoh dalam persen?",
+          62.5,
+          "Lima bentuk berbeda dari delapan kemunculan."
+        ]
+      ],
+      "cases": [
+        [
+          "Satu artikel jauh lebih panjang. Apa yang dibandingkan dahulu?",
+          [
+            "Sampel sama panjang",
+            "Judul saja"
+          ],
+          "Panjang memengaruhi peluang pengulangan."
+        ],
+        [
+          "Ibu dan ibu setelah normalisasi dihitung sebagai berapa jenis?",
+          [
+            "Satu",
+            "Dua"
+          ],
+          "Keduanya menjadi ibu."
+        ]
+      ],
+      "experiment": "Baca awalan “Ibu beli nasi ibu beli teh dan nasi” setelah semua huruf dijadikan kecil. Bandingkan banyak bentuk unik dengan TTR dalam persen."
+    }
+  },
+  "nlp/jendela-ngram": {
+    "title": "Fitur N-gram dan Urutan Kata",
+    "prereq": "Bag of Words dan Kosakata",
+    "source": "https://scikit-learn.org/stable/modules/feature_extraction.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      6,
+      2
+    ],
+    "label": "Panjang jendela n",
+    "concept": "N-gram adalah rangkaian n token berturutan. Jendela yang digeser satu token per langkah menjaga informasi lokal seperti “tidak baik” dalam ulasan. Semakin panjang jendelanya, semakin sedikit posisi yang tersedia untuk kalimat yang sama.",
+    "task": "Geser jendela pada “tidak baik tetapi tidak terlalu buruk”. Hitung seluruh kemunculan dan jumlah n-gram unik tanpa penanda batas.",
+    "note": "Pola jarang membuat ruang fitur renggang. Jendela tidak otomatis menangkap seluruh lingkup negasi.",
+    "example": [
+      "Berapa banyak trigram?",
+      "Awal jendela dapat berada di posisi 1 sampai 4. Posisi 5 tidak menyisakan tiga token, jadi 6 − 3 + 1 = 4."
+    ],
+    "checks": [
+      [
+        "Unigram merekam posisi kemunculan dalam vektor hitungan.",
+        false,
+        "Vektor hitungan mengabaikan urutan."
+      ],
+      [
+        "Jendela berurutan dapat bertumpang tindih.",
+        true,
+        "Bigram pertama dan kedua berbagi satu token."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa bigram kedua?",
+        [
+          "baik tetapi",
+          "tidak baik",
+          "tetapi tidak"
+        ],
+        "Mulai dari token kedua."
+      ],
+      [
+        "Berapa langkah pergeseran setiap kali?",
+        [
+          "Satu token",
+          "Dua token",
+          "Selalu n token"
+        ],
+        "Jendela dimulai di setiap posisi yang cukup panjang."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Bigram pertama dan kedua berbagi satu token.",
+      "calculations": [
+        [
+          "Jumlah bigram pada enam token?",
+          5.0,
+          "Posisi pertama hingga kelima memenuhi syarat."
+        ],
+        [
+          "Jumlah unigram unik pada contoh?",
+          5.0,
+          "Tidak muncul dua kali, sehingga satu kemunculan tidak menambah jenis."
+        ]
+      ],
+      "cases": [
+        [
+          "Ulasan “tidak baik” perlu dipertahankan sebagai satu fitur. Pilih apa?",
+          [
+            "Bigram",
+            "Unigram saja"
+          ],
+          "Bigram menyimpan kedua kata berdampingan."
+        ],
+        [
+          "Kalimat hanya dua token. Adakah trigram lengkap tanpa penanda?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Panjang kalimat kurang dari tiga."
+        ]
+      ],
+      "experiment": "Geser jendela pada “tidak baik tetapi tidak terlalu buruk”. Hitung seluruh kemunculan dan jumlah n-gram unik tanpa penanda batas."
+    }
+  },
+  "nlp/wordpiece": {
+    "title": "WordPiece dan Pencocokan Terpanjang",
+    "prereq": "Segmentasi Subkata dengan BPE",
+    "source": "https://huggingface.co/docs/course/en/chapter6/6",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      4,
+      2
+    ],
+    "label": "Tambahan entri kosakata",
+    "concept": "Saat inferensi, WordPiece memilih awalan terpanjang yang tersedia lalu mencari lanjutan dari sisa kata. Tanda ## membedakan token lanjutan dari awal kata. Jika sisa gagal dicocokkan, seluruh kata dapat diganti dengan [UNK].",
+    "task": "Pecah bermain dari kosakata ber, ##ma dan ##in. Tambahkan berturut-turut ##main, berma, bermai dan bermain. Amati ketika pilihan rakus membuat sisa n tidak cocok.",
+    "note": "Kosakata ini sengaja kecil untuk menunjukkan kegagalan. Pemisahan kata awal dan pelatihan kosakata tidak disimulasikan.",
+    "example": [
+      "Apa yang terjadi setelah tiga tambahan?",
+      "Awalan terpanjang adalah bermai. Karena ##n tidak ada, keluaran akhir satu [UNK] meski ber dan ##main dapat menutupi kata."
+    ],
+    "checks": [
+      [
+        "Pilihan terpanjang dapat gagal pada sisa kata.",
+        true,
+        "Prosedur rakus ini tidak kembali mencoba alternatif lebih pendek."
+      ],
+      [
+        "Tanda ## selalu menjadi bagian ejaan asli.",
+        false,
+        "Tanda itu metadata posisi token lanjutan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa token pertama dari kosakata dasar?",
+        [
+          "ber",
+          "##ma",
+          "main"
+        ],
+        "Hanya ber cocok sebagai awal."
+      ],
+      [
+        "Apa arti [UNK]?",
+        [
+          "Kata gagal diuraikan",
+          "Teks kosong",
+          "Akar kata ditemukan"
+        ],
+        "Tidak ada segmentasi lengkap dengan aturan ini."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Prosedur rakus ini tidak kembali mencoba alternatif lebih pendek.",
+      "calculations": [
+        [
+          "Jumlah token hasil dengan kosakata dasar?",
+          3.0,
+          "Ber diikuti ##ma dan ##in."
+        ],
+        [
+          "Jumlah huruf yang tersisa setelah berma?",
+          2.0,
+          "Dua huruf terakhir adalah in."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika menambahkan ##n saat bermai terpilih, apa yang terjadi?",
+          [
+            "Sisa cocok",
+            "Tetap gagal"
+          ],
+          "Entri itu menutup huruf terakhir."
+        ],
+        [
+          "Apakah pecahan WordPiece selalu imbuhan bahasa Indonesia?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kosakata tidak menjamin batas morfem."
+        ]
+      ],
+      "experiment": "Pecah bermain dari kosakata ber, ##ma dan ##in. Tambahkan berturut-turut ##main, berma, bermai dan bermain. Amati ketika pilihan rakus membuat sisa n tidak cocok."
+    }
+  },
+  "nlp/interpolasi-ngram": {
+    "title": "Interpolasi Model Bahasa",
+    "prereq": "Model Bahasa Bigram",
+    "source": "https://www.nltk.org/api/nltk.lm.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      10,
+      7
+    ],
+    "label": "Bobot bigram dalam persepuluh",
+    "concept": "Interpolasi linear memadukan prediksi dari beberapa panjang konteks. Dalam pelengkapan pesan, bigram memanfaatkan kata terakhir sedangkan unigram menyediakan kecenderungan umum. Bobot yang tidak negatif dan berjumlah satu menjaga normalisasi jika kedua model memakai kosakata yang sama.",
+    "task": "Peluang hujan sesudah akan sebesar 0,6 dan peluang unigram hujan sebesar 0,1. Hitung λ × 0,6 + (1 − λ) × 0,1 sambil mengubah λ.",
+    "note": "Dua angka tersebut sintetis. Bobot yang baik perlu diuji pada data validasi, bukan ditentukan dari satu contoh.",
+    "example": [
+      "Bagaimana jika λ bernilai 0,4?",
+      "Kontribusi bigram 0,4 × 0,6 = 0,24. Tambahkan 0,6 × 0,1 = 0,06 sehingga totalnya 0,30."
+    ],
+    "checks": [
+      [
+        "Bobot bigram satu masih memakai unigram.",
+        false,
+        "Sisa bobot menjadi nol."
+      ],
+      [
+        "Campuran terletak di antara kedua peluang.",
+        true,
+        "Rata-rata berbobot dengan bobot tak negatif tidak keluar dari rentang masukan."
+      ]
+    ],
+    "choices": [
+      [
+        "Kapan hanya unigram digunakan?",
+        [
+          "λ nol",
+          "λ satu",
+          "λ setengah"
+        ],
+        "Pengali bigram menjadi nol."
+      ],
+      [
+        "Jika kedua peluang sama, apa akibat menggeser λ?",
+        [
+          "Hasil tetap",
+          "Hasil selalu nol",
+          "Hasil berlipat dua"
+        ],
+        "Jumlah pengali sama dengan satu."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Rata-rata berbobot dengan bobot tak negatif tidak keluar dari rentang masukan.",
+      "calculations": [
+        [
+          "Peluang campuran untuk λ setengah?",
+          0.35,
+          "Rata-rata dua peluang."
+        ],
+        [
+          "Peluang campuran untuk λ sebesar 0,8?",
+          0.5,
+          "Jumlahkan 0,48 dan 0,02."
+        ]
+      ],
+      "cases": [
+        [
+          "Konteks baru sangat jarang. Apa alternatif yang masuk akal?",
+          [
+            "Uji bobot unigram lebih besar",
+            "Hapus seluruh unigram"
+          ],
+          "Hitungan orde rendah mengandalkan lebih banyak contoh."
+        ],
+        [
+          "Data untuk memilih λ sebaiknya apa?",
+          [
+            "Validasi",
+            "Tes akhir"
+          ],
+          "Pisahkan pemilihan parameter dari penilaian akhir."
+        ]
+      ],
+      "experiment": "Peluang hujan sesudah akan sebesar 0,6 dan peluang unigram hujan sebesar 0,1. Hitung λ × 0,6 + (1 − λ) × 0,1 sambil mengubah λ."
+    }
+  },
+  "nlp/emisi-hmm": {
+    "title": "Emisi dan Label Tersembunyi pada HMM",
+    "prereq": "Kelas Kata dan Ambiguitas Bisa",
+    "source": "https://www.nltk.org/api/nltk.tag.hmm.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      10,
+      4
+    ],
+    "label": "Prior nomina dalam persepuluh",
+    "concept": "Pada Hidden Markov Model, label kelas kata tersembunyi menghasilkan token teramati melalui peluang emisi. Untuk posisi pertama, peluang bersama label dan kata adalah prior label dikali peluang kata jika label itu diketahui. Normalisasi kedua skor memberi posterior label setelah kata diketahui.",
+    "task": "Untuk kata bisa, gunakan dua label dengan peluang emisi 0,3 dari nomina dan 0,1 dari modal. Ubah prior nomina p dengan prior modal 1 − p.",
+    "note": "Dua label dan emisi ini sintetis. Pada posisi berikutnya model juga perlu memperhitungkan transisi.",
+    "example": [
+      "Bagaimana jika kedua prior sama?",
+      "Skor nomina 0,5 × 0,3 = 0,15 dan modal 0,5 × 0,1 = 0,05. Posterior nomina 0,15 / 0,20 = 0,75."
+    ],
+    "checks": [
+      [
+        "Emisi dikondisikan pada label.",
+        true,
+        "Arah emisi dari keadaan tersembunyi menuju token teramati."
+      ],
+      [
+        "Emisi tertinggi selalu menentukan posterior tertinggi.",
+        false,
+        "Prior yang kecil dapat menurunkan skor bersama."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang diamati pada contoh?",
+        [
+          "Kata bisa",
+          "Label pasti",
+          "Bobot optimal"
+        ],
+        "Token tersedia sebelum label ditaksir."
+      ],
+      [
+        "Apa penyebut posterior?",
+        [
+          "Jumlah dua skor bersama",
+          "Prior nomina",
+          "Selisih emisi"
+        ],
+        "Kedua label mencakup kemungkinan model."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Arah emisi dari keadaan tersembunyi menuju token teramati.",
+      "calculations": [
+        [
+          "Skor bersama nomina bila prior 0,2?",
+          0.06,
+          "Prior dikali emisi."
+        ],
+        [
+          "Posterior nomina jika kedua prior 0,5?",
+          0.75,
+          "Bagi dengan total skor 0,20."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika prior nomina nol, bisakah emisinya menghasilkan skor positif?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Perkalian dengan nol menghasilkan nol."
+        ],
+        [
+          "Untuk prediksi posisi kedua, faktor tambahan apa yang diperlukan?",
+          [
+            "Transisi label",
+            "Panjang alfabet"
+          ],
+          "Keadaan berikut bergantung pada keadaan sebelumnya."
+        ]
+      ],
+      "experiment": "Untuk kata bisa, gunakan dua label dengan peluang emisi 0,3 dari nomina dan 0,1 dari modal. Ubah prior nomina p dengan prior modal 1 − p."
+    }
+  },
+  "nlp/viterbi": {
+    "title": "Dekode Viterbi untuk Kelas Kata",
+    "prereq": "Emisi dan Label Tersembunyi pada HMM",
+    "source": "https://www.nltk.org/api/nltk.tag.hmm.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      10,
+      6
+    ],
+    "label": "Transisi N ke V dalam persepuluh",
+    "concept": "Viterbi mencari jalur label dengan peluang bersama terbesar. Untuk tiap label tujuan, kalikan skor jalur sebelumnya dengan peluang transisi, ambil maksimum lalu kalikan emisi. Simpan pendahulu terpilih agar jalur terbaik dapat ditelusuri kembali.",
+    "task": "Pada frasa “anak bermain”, skor awal N dan V adalah 0,3 dan 0,1. Variasikan N ke V dengan sisa untuk N. Dari V, peluang ke N adalah 0,8 dan ke V adalah 0,2. Emisi bermain dari N sebesar 0,1 dan dari V sebesar 0,6.",
+    "note": "N berarti nomina dan V verba. Saat seri, urutan N didahulukan. Skor jalur belum dinormalisasi.",
+    "example": [
+      "Berapa skor N ke V jika transisinya 0,5?",
+      "Kalikan 0,3 × 0,5 × 0,6 sehingga hasilnya 0,09. Bandingkan dengan V ke V yang mendapat 0,012."
+    ],
+    "checks": [
+      [
+        "Viterbi menjumlahkan seluruh jalur untuk tiap label.",
+        false,
+        "Viterbi memilih maksimum, sedangkan algoritma maju menjumlahkan."
+      ],
+      [
+        "Jalur terbaik dapat berasal dari pendahulu yang berbeda untuk tiap tujuan.",
+        true,
+        "Setiap kolom tujuan memakai peluang transisi tersendiri."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa kegunaan penunjuk balik?",
+        [
+          "Memulihkan jalur",
+          "Mengganti emisi",
+          "Menghapus label"
+        ],
+        "Penunjuk merekam pendahulu terpilih."
+      ],
+      [
+        "Berapa banyak jalur dua posisi dengan dua label jika semua transisi diizinkan?",
+        [
+          "Empat",
+          "Dua",
+          "Delapan"
+        ],
+        "Setiap posisi punya dua pilihan."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Setiap kolom tujuan memakai peluang transisi tersendiri.",
+      "calculations": [
+        [
+          "Skor V ke V pada contoh?",
+          0.012,
+          "Kalikan skor awal, transisi dan emisi."
+        ],
+        [
+          "Peluang N ke N jika N ke V sebesar 0,7?",
+          0.3,
+          "Sisa massa baris transisi."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika N ke V nol, jalur mana masih dapat berakhir di V?",
+          [
+            "V ke V",
+            "N ke V"
+          ],
+          "Transisi V ke V positif."
+        ],
+        [
+          "Perlu peluang total observasi. Operasi apa menggantikan maksimum?",
+          [
+            "Penjumlahan",
+            "Pengurangan"
+          ],
+          "Jalur alternatif dijumlahkan."
+        ]
+      ],
+      "experiment": "Pada frasa “anak bermain”, skor awal N dan V adalah 0,3 dan 0,1. Variasikan N ke V dengan sisa untuk N. Dari V, peluang ke N adalah 0,8 dan ke V adalah 0,2. Emisi bermain dari N sebesar 0,1 dan dari V sebesar 0,6."
+    }
+  },
+  "nlp/penalti-bleu": {
+    "title": "Penalti Kependekan pada BLEU",
+    "prereq": "Presisi Termodifikasi pada BLEU",
+    "source": "https://aclanthology.org/P02-1040/",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      12,
+      6
+    ],
+    "label": "Panjang kandidat",
+    "concept": "Presisi tinggi bisa dicapai terjemahan pendek yang menghilangkan sebagian pesan. BLEU memakai faktor penalti untuk kandidat lebih pendek daripada acuan efektif. Untuk panjang positif c dan acuan r, faktor ini adalah minimum dari 1 dan exp(1 − r/c).",
+    "task": "Gunakan panjang acuan delapan token dan rata-rata geometrik presisi tetap 0,75. Ubah panjang kandidat dan kalikan faktor penalti dengan 0,75.",
+    "note": "Presisi tetap hanya untuk mengisolasi efek panjang. Pada evaluasi sebenarnya hitungan n-gram ikut berubah dan panjang dijumlahkan pada korpus.",
+    "example": [
+      "Apa hasil saat panjang empat?",
+      "Eksponen 1 − 8/4 = −1. Penalti sekitar 0,368 dan hasil kali sekitar 0,276."
+    ],
+    "checks": [
+      [
+        "Penalti tidak memberi bonus di atas satu.",
+        true,
+        "Faktor dibatasi paling tinggi satu."
+      ],
+      [
+        "Kandidat dua kali lebih panjang mendapat faktor dua.",
+        false,
+        "Faktor sudah jenuh ketika panjang acuan tercapai."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang diubah di eksperimen?",
+        [
+          "Panjang kandidat",
+          "Jumlah penerjemah",
+          "Urutan kosakata"
+        ],
+        "Panjang acuan tetap delapan."
+      ],
+      [
+        "Nilai exp(0) berapa?",
+        [
+          "Satu",
+          "Nol",
+          "Tak hingga"
+        ],
+        "Terjadi saat kedua panjang sama."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Faktor dibatasi paling tinggi satu.",
+      "calculations": [
+        [
+          "Faktor jika panjang acuan dan kandidat sama?",
+          1.0,
+          "Eksponen nol."
+        ],
+        [
+          "Skor simulasi saat panjang kandidat sepuluh?",
+          0.75,
+          "Penalti sudah satu."
+        ]
+      ],
+      "cases": [
+        [
+          "Kandidat menghapus sebagian isi tetapi semua token tersisa cocok. Apa yang menekan skornya?",
+          [
+            "Penalti kependekan",
+            "Jumlah huruf"
+          ],
+          "Kandidat bisa memiliki presisi tinggi sekalipun terlalu pendek."
+        ],
+        [
+          "Apakah skor penuh dijamin ketika panjang sama?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kecocokan n-gram tetap menentukan."
+        ]
+      ],
+      "experiment": "Gunakan panjang acuan delapan token dan rata-rata geometrik presisi tetap 0,75. Ubah panjang kandidat dan kalikan faktor penalti dengan 0,75."
+    }
+  },
+  "nlp/rouge-l": {
+    "title": "ROUGE-L dan Subsekuens Bersama",
+    "prereq": "Text Summarization",
+    "source": "https://aclanthology.org/W04-1013/",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      6,
+      4
+    ],
+    "label": "Jumlah token kandidat",
+    "concept": "ROUGE-L mengukur tumpang tindih berurutan antara ringkasan dan acuan. Subsekuens bersama terpanjang atau LCS mengizinkan sela selama urutan dipertahankan. Dengan bobot seimbang, F1 adalah dua kali panjang LCS dibagi jumlah panjang kedua teks.",
+    "task": "Acuan “banjir menutup jalan utama” dibandingkan dengan awalan “banjir besar menutup jalan desa utama”. Amati perubahan LCS dan F1 saat satu kata ditambahkan.",
+    "note": "Pencocokan token persis ini memakai satu pasangan kalimat. Kesamaan urutan tidak menjamin kebenaran isi.",
+    "example": [
+      "Mengapa empat token awal memberi 0,75?",
+      "Banjir, menutup dan jalan muncul berurutan meski diselingi besar. Dua kali tiga dibagi delapan menghasilkan 0,75."
+    ],
+    "checks": [
+      [
+        "Menambah kata selalu menaikkan F1.",
+        false,
+        "Jika LCS tetap, penyebut bertambah."
+      ],
+      [
+        "Kata sisipan dapat dilewati oleh LCS.",
+        true,
+        "Urutan relatif cukup untuk membentuk subsekuens."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa batas panjang LCS?",
+        [
+          "Panjang teks lebih pendek",
+          "Jumlah dua panjang",
+          "Panjang teks lebih panjang"
+        ],
+        "Setiap kata cocok memakai satu posisi pada kedua teks."
+      ],
+      [
+        "Apa yang terjadi saat token besar ditambahkan?",
+        [
+          "LCS tetap satu",
+          "LCS menjadi dua",
+          "LCS menjadi nol"
+        ],
+        "Besar tidak muncul pada acuan."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Urutan relatif cukup untuk membentuk subsekuens.",
+      "calculations": [
+        [
+          "Panjang LCS untuk kandidat lengkap?",
+          4.0,
+          "Seluruh kata acuan tetap berurutan."
+        ],
+        [
+          "F1 untuk kandidat lengkap?",
+          0.8,
+          "Delapan dibagi sepuluh."
+        ]
+      ],
+      "cases": [
+        [
+          "Bisakah kata utama cocok setelah sela desa?",
+          [
+            "Bisa",
+            "Tidak"
+          ],
+          "Posisinya masih setelah jalan."
+        ],
+        [
+          "Apakah ROUGE-L sendiri cukup untuk memeriksa klaim faktual?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kecocokan kata tidak menguji dukungan bukti."
+        ]
+      ],
+      "experiment": "Acuan “banjir menutup jalan utama” dibandingkan dengan awalan “banjir besar menutup jalan desa utama”. Amati perubahan LCS dan F1 saat satu kata ditambahkan."
+    }
+  },
+  "nlp/wer": {
+    "title": "Word Error Rate untuk Transkripsi",
+    "prereq": "Jarak Edit Levenshtein",
+    "source": "https://lightning.ai/docs/torchmetrics/stable/text/word_error_rate.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      0,
+      8,
+      2
+    ],
+    "label": "Sisipan tambahan",
+    "concept": "Word Error Rate atau WER menilai transkripsi suara dengan menghitung edit minimum pada tingkat kata. Jumlah substitusi, penghapusan dan sisipan dibagi panjang transkrip acuan. Sisipan yang banyak dapat membuat WER lebih dari seratus persen.",
+    "task": "Acuan memuat lima kata. Hasil penyelarasan minimum memiliki satu substitusi dan satu penghapusan. Variasikan jumlah sisipan dan bandingkan panjang hipotesis dengan WER.",
+    "note": "Hitungan sudah diberikan dari hasil penyelarasan. Ejaan dan pemisahan kata perlu disepakati sebelum mengukur.",
+    "example": [
+      "Apa hasil pada dua sisipan?",
+      "Satu substitusi ditambah satu penghapusan dan dua sisipan memberi empat edit. Empat dibagi lima menghasilkan 80%."
+    ],
+    "checks": [
+      [
+        "Substitusi mengubah isi tanpa mengubah panjang.",
+        true,
+        "Satu kata diganti dengan satu kata."
+      ],
+      [
+        "WER memakai jumlah kata hipotesis sebagai penyebut.",
+        false,
+        "Panjang acuan menjadi dasar perbandingan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa satuan edit?",
+        [
+          "Kata",
+          "Huruf",
+          "Detik"
+        ],
+        "Penghitungan dilakukan setelah tokenisasi kata."
+      ],
+      [
+        "Transkripsi sempurna memberi WER berapa?",
+        [
+          "Nol",
+          "Satu",
+          "Seratus"
+        ],
+        "Tidak diperlukan operasi edit."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Satu kata diganti dengan satu kata.",
+      "calculations": [
+        [
+          "WER dalam persen untuk empat sisipan?",
+          120.0,
+          "Enam edit dibagi lima."
+        ],
+        [
+          "Panjang hipotesis jika sisipan tiga?",
+          7.0,
+          "Hapus satu lalu tambahkan tiga."
+        ]
+      ],
+      "cases": [
+        [
+          "Transkripsi menambah kata pengisi. Operasi apa yang dihitung?",
+          [
+            "Sisipan",
+            "Penghapusan"
+          ],
+          "Hipotesis memiliki kata tambahan."
+        ],
+        [
+          "Jika acuan kosong, bolehkah membagi langsung?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Penyebut nol perlu kebijakan khusus."
+        ]
+      ],
+      "experiment": "Acuan memuat lima kata. Hasil penyelarasan minimum memiliki satu substitusi dan satu penghapusan. Variasikan jumlah sisipan dan bandingkan panjang hipotesis dengan WER."
+    }
+  },
+  "nlp/recall-k": {
+    "title": "Cakupan Bukti pada Recall@k",
+    "prereq": "RAG dengan Bukti dan Abstensi",
+    "source": "https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      1,
+      8,
+      4
+    ],
+    "label": "Batas hasil k",
+    "concept": "Recall@k menilai berapa bagian bukti relevan yang hadir pada k hasil teratas. Precision@k menilai bagian hasil terambil yang relevan. Dua ukuran ini membantu menentukan anggaran dokumen untuk penjawab pertanyaan.",
+    "task": "Pada delapan dokumen unik, bukti berada di posisi 1, 3 dan 7. Geser batas hasil dan bandingkan recall dengan presisi.",
+    "note": "Relevansi bersifat biner dan semua bukti diketahui. Bukti yang ditemukan masih bisa diabaikan generator.",
+    "example": [
+      "Apa hasil saat k empat?",
+      "Dua dokumen relevan memberi recall 2/3 serta presisi 2/4."
+    ],
+    "checks": [
+      [
+        "Presisi selalu naik ketika k bertambah.",
+        false,
+        "Tambahan hasil tidak relevan memperbesar penyebut saja."
+      ],
+      [
+        "Recall tidak turun ketika batas diperbesar pada peringkat tetap.",
+        true,
+        "Bukti sebelumnya tetap tercakup."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa penyebut recall?",
+        [
+          "Semua bukti relevan",
+          "k",
+          "Panjang pertanyaan"
+        ],
+        "Koleksi memuat tiga bukti."
+      ],
+      [
+        "Berapa batas terkecil untuk recall penuh?",
+        [
+          "Tujuh",
+          "Tiga",
+          "Delapan"
+        ],
+        "Bukti terakhir ada di posisi tujuh."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Bukti sebelumnya tetap tercakup.",
+      "calculations": [
+        [
+          "Jumlah bukti di enam hasil pertama?",
+          2.0,
+          "Hanya posisi satu dan tiga."
+        ],
+        [
+          "Presisi untuk delapan hasil?",
+          0.375,
+          "Tiga dari delapan relevan."
+        ]
+      ],
+      "cases": [
+        [
+          "Bila k naik dari empat ke lima, apa akibatnya?",
+          [
+            "Presisi turun",
+            "Recall turun"
+          ],
+          "Hasil kelima tidak relevan."
+        ],
+        [
+          "Bisakah recall penuh disertai jawaban salah?",
+          [
+            "Bisa",
+            "Tidak"
+          ],
+          "Kualitas pengambilan dan penyusunan jawaban berbeda."
+        ]
+      ],
+      "experiment": "Pada delapan dokumen unik, bukti berada di posisi 1, 3 dan 7. Geser batas hasil dan bandingkan recall dengan presisi."
+    }
+  },
+  "nlp/average-precision": {
+    "title": "Average Precision untuk Peringkat Dokumen",
+    "prereq": "Cakupan Bukti pada Recall@k",
+    "source": "https://lightning.ai/docs/torchmetrics/stable/retrieval/map.html",
+    "citations": [
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ],
+    "bounds": [
+      3,
+      8,
+      5
+    ],
+    "label": "Peringkat bukti kedua",
+    "concept": "Average Precision atau AP merata-ratakan presisi tepat di posisi setiap temuan relevan. Bukti yang datang terlambat mendapat kontribusi kecil bila banyak hasil tidak relevan mendahuluinya. MAP merata-ratakan AP dari beberapa kueri.",
+    "task": "Dua bukti relevan ada di posisi dua dan r. Ubah r dari tiga sampai delapan dan hitung rata-rata 1/2 dan 2/r.",
+    "note": "Contoh ini memeriksa seluruh koleksi dengan dua bukti dan satu kueri. Tidak ada skor seri.",
+    "example": [
+      "Apa AP bila r empat?",
+      "Presisi pertama 1/2 dan kedua 2/4. Rerata keduanya 0,5."
+    ],
+    "checks": [
+      [
+        "Memindahkan temuan kedua dapat mengubah AP.",
+        true,
+        "Setiap hasil relevan memberi kontribusi."
+      ],
+      [
+        "Reciprocal rank ikut turun saat hanya temuan kedua bergeser.",
+        false,
+        "Ukuran ini hanya melihat temuan pertama."
+      ]
+    ],
+    "choices": [
+      [
+        "Di posisi mana presisi dicatat?",
+        [
+          "Hasil relevan",
+          "Hasil terakhir saja",
+          "Semua posisi kosong"
+        ],
+        "AP memakai peringkat temuan relevan."
+      ],
+      [
+        "Apa yang dirata-ratakan untuk MAP?",
+        [
+          "AP per kueri",
+          "Panjang dokumen",
+          "Urutan alfabet"
+        ],
+        "Agregasi dilakukan antarkueri."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Setiap hasil relevan memberi kontribusi.",
+      "calculations": [
+        [
+          "AP jika r delapan?",
+          0.375,
+          "Rata-rata setengah dan seperempat."
+        ],
+        [
+          "MAP dari AP 0,4 dan 0,8?",
+          0.6,
+          "Jumlah 1,2 dibagi dua."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika bukti kedua maju dari delapan ke empat, bagaimana AP?",
+          [
+            "Naik",
+            "Turun"
+          ],
+          "Kontribusi keduanya naik dari 2/8 menjadi 2/4."
+        ],
+        [
+          "Apakah recall akhir berubah jika semua bukti masih ditemukan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kedua bukti tetap muncul."
+        ]
+      ],
+      "experiment": "Dua bukti relevan ada di posisi dua dan r. Ubah r dari tiga sampai delapan dan hitung rata-rata 1/2 dan 2/r."
+    }
+  },
+  "kecerdasan-komputasional/expectimax": {
+    "title": "Expectimax dan Keputusan Berisiko",
+    "prereq": "Minimaks pada Pohon Permainan",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/games/expectimax.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      6
+    ],
+    "label": "Peluang sukses dalam persepuluh",
+    "concept": "Expectimax mengganti keputusan lawan pada simpul acak dengan rata-rata berbobot peluang. Simpul keputusan memilih nilai harapan terbesar. Dalam pengiriman barang, jalan pintas dapat hemat waktu atau justru menambah keterlambatan.",
+    "task": "Rute biasa memberi utilitas empat. Jalan pintas memberi sepuluh bila berhasil dan minus dua jika gagal. Variasikan peluang sukses dan pilih rute biasa bila seri.",
+    "note": "Skor mewakili utilitas yang diasumsikan sesuai dengan preferensi pengambil keputusan.",
+    "example": [
+      "Jika sukses 75%, berapa nilai jalan pintas?",
+      "Nilai sukses berbobot 7,5 dan kerugian berbobot 0,5. Selisihnya tujuh sehingga jalan pintas unggul."
+    ],
+    "checks": [
+      [
+        "Expectimax selalu memilih hadiah tertinggi yang mungkin.",
+        false,
+        "Risiko hasil buruk ikut masuk perhitungan."
+      ],
+      [
+        "Simpul peluang memperhitungkan seluruh hasil yang mungkin.",
+        true,
+        "Bobot setiap hasil adalah peluangnya."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa peran simpul MAX?",
+        [
+          "Memilih nilai terbesar",
+          "Mengacak semua rute",
+          "Memilih hasil terburuk"
+        ],
+        "Agen mengendalikan pilihannya."
+      ],
+      [
+        "Apa peluang gagal?",
+        [
+          "Satu dikurangi peluang sukses",
+          "Selalu setengah",
+          "Selalu satu"
+        ],
+        "Hanya dua hasil mungkin."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Bobot setiap hasil adalah peluangnya.",
+      "calculations": [
+        [
+          "Utilitas jalan pintas saat peluang sukses setengah?",
+          4.0,
+          "Kalikan sepuluh dan minus dua masing-masing dengan setengah lalu jumlahkan."
+        ],
+        [
+          "Selisih utilitas jalan pintas terhadap rute biasa saat sukses pasti?",
+          6.0,
+          "Kurangi empat dari sepuluh."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika peluang sukses nol, pilih apa?",
+          [
+            "Rute biasa",
+            "Jalan pintas"
+          ],
+          "Empat lebih besar daripada minus dua."
+        ],
+        [
+          "Jika lawan sengaja meminimalkan hasil kita, pendekatan apa lebih sesuai?",
+          [
+            "Minimax",
+            "Asumsi acak seragam"
+          ],
+          "Perilaku strategis perlu diperhitungkan."
+        ]
+      ],
+      "experiment": "Rute biasa memberi utilitas empat. Jalan pintas memberi sepuluh bila berhasil dan minus dua jika gagal. Variasikan peluang sukses dan pilih rute biasa bila seri."
+    }
+  },
+  "kecerdasan-komputasional/faktorisasi-bayes": {
+    "title": "Faktorisasi Jaringan Bayes",
+    "prereq": "Pembaruan Keyakinan dengan Aturan Bayes",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/representation.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      4
+    ],
+    "label": "Peluang hujan dalam persepuluh",
+    "concept": "Jaringan Bayes merepresentasikan peluang bersama lewat graf berarah tanpa siklus. Setiap variabel menyumbang peluang bersyarat pada orang tuanya. Jika hujan adalah satu-satunya orang tua bagi jalan basah dan lalu lintas lambat, keduanya independen setelah kondisi hujan diketahui.",
+    "task": "Saat hujan, peluang jalan basah 0,9 dan lalu lintas lambat 0,6. Variasikan peluang hujan lalu hitung peluang hujan sekaligus basah, kemudian ketiganya.",
+    "note": "Independensi bersyarat adalah asumsi model, bukan kesimpulan dari pengamatan kota tertentu.",
+    "example": [
+      "Jika hujan pasti, seberapa mungkin ketiga kejadian muncul?",
+      "Peluang hujan satu dikalikan 0,9 dan 0,6 menghasilkan 0,54."
+    ],
+    "checks": [
+      [
+        "Simpul akar menggunakan peluang marginal.",
+        true,
+        "Simpul tanpa orang tua tidak memerlukan syarat tambahan."
+      ],
+      [
+        "Independensi bersyarat selalu berarti independensi marginal.",
+        false,
+        "Penyebab bersama bisa menimbulkan keterkaitan marginal."
+      ]
+    ],
+    "choices": [
+      [
+        "Faktor mana untuk akar?",
+        [
+          "Peluang hujan",
+          "Peluang basah saat hujan",
+          "Kecepatan kendaraan"
+        ],
+        "Hujan tidak memiliki orang tua."
+      ],
+      [
+        "Operasi untuk menggabungkan faktor?",
+        [
+          "Perkalian",
+          "Maksimum",
+          "Rata-rata"
+        ],
+        "Gunakan aturan rantai dan asumsi graf."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Simpul tanpa orang tua tidak memerlukan syarat tambahan.",
+      "calculations": [
+        [
+          "Peluang ketiga peristiwa jika peluang hujan setengah?",
+          0.27,
+          "Kalikan 0,5 dengan 0,9 lalu dengan 0,6."
+        ],
+        [
+          "Peluang hujan dan basah saat peluang hujan 0,2?",
+          0.18,
+          "Kalikan kedua faktor."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika basah memengaruhi laju langsung, apakah struktur perlu ditinjau?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Asumsi independensi mungkin gagal."
+        ],
+        [
+          "Bisakah peluang gabungan melebihi peluang hujan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Gabungan ini mensyaratkan hujan."
+        ]
+      ],
+      "experiment": "Saat hujan, peluang jalan basah 0,9 dan lalu lintas lambat 0,6. Variasikan peluang hujan lalu hitung peluang hujan sekaligus basah, kemudian ketiganya."
+    }
+  },
+  "kecerdasan-komputasional/marginalisasi": {
+    "title": "Marginalisasi Variabel Tersembunyi",
+    "prereq": "Faktorisasi Jaringan Bayes",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/elimination.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      3
+    ],
+    "label": "Peluang hujan dalam persepuluh",
+    "concept": "Marginalisasi menghilangkan variabel yang tidak ditanyakan dengan menjumlahkan peluang bersama atas seluruh nilainya. Untuk menaksir jalan basah tanpa mengetahui cuaca, kita gabungkan cabang hujan dan tidak hujan. Kedua cabang saling lepas dan mencakup semua keadaan.",
+    "task": "Jalan basah dengan peluang 0,9 saat hujan dan 0,2 saat tidak hujan. Variasikan peluang hujan p dan jumlahkan 0,9p dengan 0,2(1 − p).",
+    "note": "Kedua peluang bersyarat tetap sepanjang simulasi. Tidak ada pembaruan berdasarkan sensor baru.",
+    "example": [
+      "Bila kedua cabang sama mungkin, berapa peluang basah?",
+      "Ambil setengah dari 0,9 dan setengah dari 0,2. Penjumlahan 0,45 dan 0,10 menghasilkan 0,55."
+    ],
+    "checks": [
+      [
+        "Cukup menjumlahkan 0,9 dan 0,2 secara langsung.",
+        false,
+        "Peluang bersyarat perlu diberi bobot cabang."
+      ],
+      [
+        "Peluang marginal dapat dihitung tanpa mengamati cuaca.",
+        true,
+        "Kedua kemungkinan cuaca ditimbang sesuai peluang."
+      ]
+    ],
+    "choices": [
+      [
+        "Variabel yang dieliminasi?",
+        [
+          "Cuaca",
+          "Kebasahan",
+          "Jam pengamatan"
+        ],
+        "Pertanyaan akhir hanya menyangkut jalan."
+      ],
+      [
+        "Apa operasi setelah kedua peluang bersama diperoleh?",
+        [
+          "Jumlah",
+          "Perkalian",
+          "Pembagian"
+        ],
+        "Peristiwa kedua cabang saling lepas."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Kedua kemungkinan cuaca ditimbang sesuai peluang.",
+      "calculations": [
+        [
+          "Peluang basah saat peluang hujan 0,4?",
+          0.48,
+          "Kontribusi hujan 0,36 dan tanpa hujan 0,12 dijumlahkan."
+        ],
+        [
+          "Kontribusi tanpa hujan jika peluang hujan 0,7?",
+          0.06,
+          "Kalikan peluang tanpa hujan 0,3 dengan 0,2."
+        ]
+      ],
+      "cases": [
+        [
+          "Saat tidak pernah hujan, apakah jalan tetap mungkin basah?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Peluang bersyaratnya 0,2."
+        ],
+        [
+          "Bila cuaca sudah diketahui hujan, pakai apa?",
+          [
+            "Peluang bersyarat",
+            "Campuran semua cuaca"
+          ],
+          "Keadaan pembeda sudah diketahui."
+        ]
+      ],
+      "experiment": "Jalan basah dengan peluang 0,9 saat hujan dan 0,2 saat tidak hujan. Variasikan peluang hujan p dan jumlahkan 0,9p dengan 0,2(1 − p)."
+    }
+  },
+  "kecerdasan-komputasional/rantai-markov": {
+    "title": "Prediksi dengan Rantai Markov",
+    "prereq": "Marginalisasi Variabel Tersembunyi",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/markov.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      8,
+      2
+    ],
+    "label": "Hari mendatang",
+    "concept": "Rantai Markov orde satu memakai keadaan kini untuk menentukan distribusi keadaan berikutnya. Dalam model cuaca dua keadaan, peluang hujan besok bergantung pada cuaca hari ini. Mengulang perkalian transisi memperluas cakrawala prediksi.",
+    "task": "Hari nol pasti hujan. Peluang hujan besok 0,7 jika kini hujan dan 0,2 jika cerah. Ulangi p baru = 0,7p + 0,2(1 − p) setiap hari.",
+    "note": "Transisi homogen ini mengabaikan musim. Angka tersebut murni ilustratif.",
+    "example": [
+      "Bagaimana menghitung hari ketiga?",
+      "Dari peluang hujan hari kedua 0,55, peroleh 0,7 × 0,55 + 0,2 × 0,45 = 0,475."
+    ],
+    "checks": [
+      [
+        "Peluang hujan dan cerah selalu berjumlah satu.",
+        true,
+        "Transisi mencakup kedua hasil secara lengkap."
+      ],
+      [
+        "Ramalan dua hari cukup dengan menguadratkan 0,7.",
+        false,
+        "Cabang cerah lalu hujan juga mungkin."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa makna orde satu?",
+        [
+          "Transisi bergantung pada keadaan kini",
+          "Hanya satu hari bisa dihitung",
+          "Hanya satu keadaan"
+        ],
+        "Riwayat lebih lama diringkas oleh keadaan kini."
+      ],
+      [
+        "Apa distribusi awal?",
+        [
+          "Hujan pasti",
+          "Cerah pasti",
+          "Seimbang"
+        ],
+        "Hari nol ditetapkan hujan."
+      ]
+    ],
+    "practice": {
+      "foundation": "matriks",
+      "insight": "Transisi mencakup kedua hasil secara lengkap.",
+      "calculations": [
+        [
+          "Peluang hujan hari kedua?",
+          0.55,
+          "Jumlahkan 0,49 dari jalur hujan dan 0,06 dari jalur cerah."
+        ],
+        [
+          "Peluang cerah hari pertama?",
+          0.3,
+          "Komplemen peluang hujan."
+        ]
+      ],
+      "cases": [
+        [
+          "Bila hari pertama diamati cerah, berapa peluang hujan berikutnya?",
+          [
+            "0,2",
+            "0,7"
+          ],
+          "Gunakan baris transisi cerah."
+        ],
+        [
+          "Bila musim berubah, apa yang perlu ditinjau?",
+          [
+            "Peluang transisi",
+            "Nama hari saja"
+          ],
+          "Asumsi homogen mungkin berubah."
+        ]
+      ],
+      "experiment": "Hari nol pasti hujan. Peluang hujan besok 0,7 jika kini hujan dan 0,2 jika cerah. Ulangi p baru = 0,7p + 0,2(1 − p) setiap hari."
+    }
+  },
+  "kecerdasan-komputasional/filter-hmm": {
+    "title": "Penyaringan Keadaan dengan Sensor",
+    "prereq": "Prediksi dengan Rantai Markov",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/hmm.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      5
+    ],
+    "label": "Prior hujan kemarin dalam persepuluh",
+    "concept": "Dalam HMM, keadaan sebenarnya tersembunyi dan sensor memberi petunjuk yang tidak sempurna. Langkah prediksi memakai transisi keadaan, lalu langkah koreksi memakai kecocokan pengamatan. Kedua skor perlu dinormalisasi menjadi distribusi.",
+    "task": "Dari peluang hujan kemarin p, hitung prior kini q = 0,7p + 0,2(1 − p). Sensor positif dengan peluang 0,8 saat hujan dan 0,2 saat cerah. Bagi 0,8q dengan jumlah kedua skor sensor positif.",
+    "note": "Sensor dianggap hanya bergantung pada keadaan hari ini. Satu pengamatan tidak menentukan keadaan dengan pasti.",
+    "example": [
+      "Jika kemarin pasti cerah, apa akibat sensor positif?",
+      "Prediksi hari ini 0,2. Skor hujan dan cerah sama-sama 0,16 sehingga posterior hujan 0,5."
+    ],
+    "checks": [
+      [
+        "Peluang positif saat hujan selalu sama dengan posterior hujan.",
+        false,
+        "Arah syarat berbeda dan posterior memperhitungkan prior."
+      ],
+      [
+        "Sensor positif menaikkan keyakinan hujan pada rentang contoh.",
+        true,
+        "Positif lebih mungkin saat hujan dibanding saat cerah."
+      ]
+    ],
+    "choices": [
+      [
+        "Langkah pertama untuk bergerak ke hari baru?",
+        [
+          "Prediksi transisi",
+          "Buang prior",
+          "Ambil maksimum"
+        ],
+        "Keadaan hari ini belum diketahui."
+      ],
+      [
+        "Apa penyebut koreksi?",
+        [
+          "Total skor positif",
+          "Peluang cerah saja",
+          "Selisih skor"
+        ],
+        "Kedua keadaan dapat memunculkan positif."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Positif lebih mungkin saat hujan dibanding saat cerah.",
+      "calculations": [
+        [
+          "Prior hari ini jika prior kemarin 0,6?",
+          0.5,
+          "Gabungkan kontribusi 0,42 dan 0,08."
+        ],
+        [
+          "Posterior saat prior hari ini 0,5 dan sensor positif?",
+          0.8,
+          "Bagi skor hujan 0,4 dengan total 0,5."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika sensor sama informatifnya dengan tebakan acak independen, apa hasil koreksi?",
+          [
+            "Prior kini tetap",
+            "Hujan pasti"
+          ],
+          "Likelihood kedua keadaan sama."
+        ],
+        [
+          "Bila sensor hilang, tahap mana masih berjalan?",
+          [
+            "Prediksi",
+            "Koreksi sensor positif"
+          ],
+          "Transisi dapat dihitung tanpa pengamatan."
+        ]
+      ],
+      "experiment": "Dari peluang hujan kemarin p, hitung prior kini q = 0,7p + 0,2(1 − p). Sensor positif dengan peluang 0,8 saat hujan dan 0,2 saat cerah. Bagi 0,8q dengan jumlah kedua skor sensor positif."
+    }
+  },
+  "kecerdasan-komputasional/diskonto": {
+    "title": "Imbalan Terdiskonto pada MDP",
+    "prereq": "Expectimax dan Keputusan Berisiko",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/markov-decision-processes.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      8
+    ],
+    "label": "Faktor diskonto dalam persepuluh",
+    "concept": "Dalam proses keputusan Markov, agen dapat menerima manfaat beberapa langkah setelah bertindak. Faktor diskonto γ memberi bobot γ pangkat t pada imbalan ke-t, dimulai dari nol. Semakin kecil γ, semakin kuat pengaruh imbalan awal.",
+    "task": "Robot dapat berhenti dengan imbalan tiga atau mengambil paket dengan deret −1, 0, 8. Bandingkan tiga dengan −1 + 8γ².",
+    "note": "Episode berakhir dalam tiga langkah sehingga γ sama dengan satu masih menghasilkan jumlah hingga.",
+    "example": [
+      "Berapa nilai paket pada γ sebesar 0,8?",
+      "Hitung 0,8² = 0,64 lalu kalikan delapan. Setelah biaya satu, nilainya 4,12 sehingga paket lebih menarik."
+    ],
+    "checks": [
+      [
+        "Imbalan pertama berbobot satu.",
+        true,
+        "Pangkat pertama adalah nol dan imbalan awal masuk utuh."
+      ],
+      [
+        "Imbalan ketiga selalu dikalikan γ saja.",
+        false,
+        "Dua langkah penundaan memakai γ kuadrat."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa arti γ nol?",
+        [
+          "Hanya imbalan segera",
+          "Semua sama berat",
+          "Abaikan awal"
+        ],
+        "Kontribusi masa depan lenyap."
+      ],
+      [
+        "Apa biaya awal mengambil paket?",
+        [
+          "Satu unit",
+          "Tiga unit",
+          "Delapan unit"
+        ],
+        "Imbalan awal minus satu."
+      ]
+    ],
+    "practice": {
+      "foundation": "urutan",
+      "insight": "Pangkat pertama adalah nol dan imbalan awal masuk utuh.",
+      "calculations": [
+        [
+          "Nilai mengambil paket saat γ setengah?",
+          1.0,
+          "Kuadrat setengah adalah seperempat, kalikan delapan lalu kurangi satu."
+        ],
+        [
+          "Keunggulan mengambil paket ketika γ satu?",
+          4.0,
+          "Bandingkan tujuh dengan tiga."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika γ satu, mana lebih baik?",
+          [
+            "Ambil paket",
+            "Berhenti"
+          ],
+          "Jumlah tujuh melebihi tiga."
+        ],
+        [
+          "Jika γ nol, mana lebih baik?",
+          [
+            "Berhenti",
+            "Ambil paket"
+          ],
+          "Tiga melebihi minus satu."
+        ]
+      ],
+      "experiment": "Robot dapat berhenti dengan imbalan tiga atau mengambil paket dengan deret −1, 0, 8. Bandingkan tiga dengan −1 + 8γ²."
+    }
+  },
+  "kecerdasan-komputasional/iterasi-nilai": {
+    "title": "Iterasi Nilai dan Pembaruan Bellman",
+    "prereq": "Imbalan Terdiskonto pada MDP",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      8,
+      3
+    ],
+    "label": "Putaran Bellman",
+    "concept": "Iterasi nilai memperbaiki taksiran dengan memilih nilai aksi terbaik berdasarkan taksiran putaran sebelumnya. Dalam satu keadaan, petugas dapat menutup loket atau terus melayani. Penutupan mengakhiri episode, sedangkan pelayanan mengembalikan sistem ke keadaan yang sama.",
+    "task": "Mulai dengan V₀ nol. Setiap langkah ambil maksimum dari menutup dengan nilai dua dan melayani dengan nilai satu ditambah 0,75 kali V sebelumnya.",
+    "note": "Simulasi deterministik hanya memiliki satu keadaan nonterminal. Nilai optimal empat merupakan titik tetap.",
+    "example": [
+      "Bagaimana memperoleh taksiran ketiga?",
+      "Taksiran kedua 2,5 memberi nilai melayani 1 + 0,75 × 2,5 = 2,875. Nilai itu mengalahkan opsi menutup."
+    ],
+    "checks": [
+      [
+        "Nilai menutup terus memperoleh imbalan masa depan.",
+        false,
+        "Penutupan langsung terminal."
+      ],
+      [
+        "Nilai aksi melayani bergantung pada taksiran sebelumnya.",
+        true,
+        "Aksi itu kembali ke keadaan yang sama."
+      ]
+    ],
+    "choices": [
+      [
+        "Operator pemilihan aksi?",
+        [
+          "Maksimum",
+          "Minimum",
+          "Rata-rata"
+        ],
+        "Tujuannya memaksimalkan imbalan."
+      ],
+      [
+        "Apa nilai awal?",
+        [
+          "Nol",
+          "Satu",
+          "Empat"
+        ],
+        "Inisialisasi belum menghitung imbalan."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Aksi itu kembali ke keadaan yang sama.",
+      "calculations": [
+        [
+          "Nilai setelah dua putaran?",
+          2.5,
+          "Taksiran pertama dua, sehingga melayani bernilai satu ditambah 1,5."
+        ],
+        [
+          "Selisih nilai optimal dan putaran pertama?",
+          2.0,
+          "Kurangi dua dari empat."
+        ]
+      ],
+      "cases": [
+        [
+          "Pada putaran pertama, aksi terbaik?",
+          [
+            "Tutup",
+            "Layani"
+          ],
+          "Dua lebih besar daripada satu."
+        ],
+        [
+          "Jika V empat, apakah berubah lagi?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Satu ditambah tiga sama dengan empat."
+        ]
+      ],
+      "experiment": "Mulai dengan V₀ nol. Setiap langkah ambil maksimum dari menutup dengan nilai dua dan melayani dengan nilai satu ditambah 0,75 kali V sebelumnya."
+    }
+  },
+  "kecerdasan-komputasional/perbaikan-kebijakan": {
+    "title": "Evaluasi dan Perbaikan Kebijakan",
+    "prereq": "Iterasi Nilai dan Pembaruan Bellman",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/policies-iteration.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      9,
+      6
+    ],
+    "label": "Diskonto dalam persepuluh",
+    "concept": "Kebijakan menentukan tindakan pada setiap keadaan. Evaluasi kebijakan menghitung keuntungan jika kebijakan itu diikuti terus. Perbaikan kebijakan membandingkan aksi alternatif saat ini dengan asumsi kebijakan lama digunakan sesudahnya.",
+    "task": "Mesin terus beroperasi menghasilkan satu setiap langkah sehingga nilainya 1/(1 − γ). Berhenti memberi tiga lalu terminal. Pilih aksi dengan nilai lebih tinggi.",
+    "note": "Rentang γ di bawah satu menjaga deret tak hingga konvergen. Tidak ada kerusakan acak.",
+    "example": [
+      "Bagaimana jika γ sebesar 0,6?",
+      "Nilai bekerja 1 / (1 − 0,6) = 2,5. Berhenti memberi tiga sehingga kebijakan perlu diperbaiki."
+    ],
+    "checks": [
+      [
+        "Beroperasi hari ini berarti kembali ke keadaan semula.",
+        true,
+        "Mesin kembali menghasilkan kesempatan imbalan."
+      ],
+      [
+        "Imbalan berhenti harus dibagi satu minus γ.",
+        false,
+        "Berhenti hanya membayar sekali."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa persamaan kebijakan terus bekerja?",
+        [
+          "V = 1 + γV",
+          "V = γ saja",
+          "V = 3 + V"
+        ],
+        "Jumlahkan imbalan dan kelanjutan terdiskonto."
+      ],
+      [
+        "Mengapa γ satu dikecualikan?",
+        [
+          "Jumlah imbalan tidak terbatas",
+          "Mesin berhenti otomatis",
+          "Nilai menjadi nol"
+        ],
+        "Deret satu tidak konvergen."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Mesin kembali menghasilkan kesempatan imbalan.",
+      "calculations": [
+        [
+          "Nilai bekerja saat γ setengah?",
+          2.0,
+          "Bagi satu dengan satu dikurangi setengah."
+        ],
+        [
+          "Keunggulan bekerja atas berhenti saat γ sebesar 0,8?",
+          2.0,
+          "Selisih lima dengan tiga."
+        ]
+      ],
+      "cases": [
+        [
+          "Ketika γ nol, apakah kebijakan beroperasi perlu diubah?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Berhenti memberi tiga dibanding satu."
+        ],
+        [
+          "Jika γ sebesar 0,8, mana lebih baik?",
+          [
+            "Beroperasi",
+            "Berhenti"
+          ],
+          "Nilai lima melebihi tiga."
+        ]
+      ],
+      "experiment": "Mesin terus beroperasi menghasilkan satu setiap langkah sehingga nilainya 1/(1 − γ). Berhenti memberi tiga lalu terminal. Pilih aksi dengan nilai lebih tinggi."
+    }
+  },
+  "kecerdasan-komputasional/model-transisi": {
+    "title": "Belajar Model Transisi dari Pengalaman",
+    "prereq": "Imbalan Terdiskonto pada MDP",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mbl.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      7
+    ],
+    "label": "Keberhasilan dari sepuluh percobaan",
+    "concept": "Pemelajaran berbasis model menggunakan pengalaman untuk menaksir bagaimana tindakan mengubah keadaan. Frekuensi relatif hasil dipakai sebagai estimasi peluang transisi. Model ini dapat digunakan untuk menghitung imbalan harapan.",
+    "task": "Robot mencoba menyeberang sepuluh kali dari posisi sama. Sukses memberi lima dan gagal memberi minus tiga, keduanya terminal. Ubah hitungan sukses dan beri bobot pada kedua imbalan.",
+    "note": "Sepuluh percobaan belum menjamin akurasi. Peluang ekstrem dari hitungan kecil tidak membuktikan kepastian.",
+    "example": [
+      "Jika hanya satu percobaan berhasil, berapa nilai harapannya?",
+      "Imbalan sukses 0,1 × 5 dikurangi biaya 0,9 × 3 menghasilkan −2,2."
+    ],
+    "checks": [
+      [
+        "Tidak ada kegagalan teramati membuktikan tindakan aman.",
+        false,
+        "Sampel terbatas dapat melewatkan kejadian langka."
+      ],
+      [
+        "Kedua frekuensi relatif berjumlah satu.",
+        true,
+        "Semua percobaan masuk sukses atau gagal."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa penyebut estimasi?",
+        [
+          "Jumlah percobaan aksi di keadaan itu",
+          "Imbalan maksimum",
+          "Jumlah sensor"
+        ],
+        "Perbandingan harus memakai konteks yang sama."
+      ],
+      [
+        "Apa yang berubah saat satu gagal menjadi sukses?",
+        [
+          "Estimasi naik 0,1",
+          "Turun 0,1",
+          "Tetap"
+        ],
+        "Satu dari sepuluh percobaan berganti hasil."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Semua percobaan masuk sukses atau gagal.",
+      "calculations": [
+        [
+          "Imbalan harapan jika enam sukses?",
+          1.8,
+          "Imbalan sukses berbobot tiga dikurangi kerugian 1,2."
+        ],
+        [
+          "Estimasi peluang gagal jika delapan sukses?",
+          0.2,
+          "Dua kegagalan dari sepuluh."
+        ]
+      ],
+      "cases": [
+        [
+          "Bolehkah mencampur begitu saja data medan licin dan kering?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Transisi bisa berbeda menurut keadaan."
+        ],
+        [
+          "Apa manfaat memperoleh lebih banyak percobaan sebanding?",
+          [
+            "Mengurangi ketidakpastian sampel",
+            "Menjamin sukses"
+          ],
+          "Data tambahan membantu estimasi."
+        ]
+      ],
+      "experiment": "Robot mencoba menyeberang sepuluh kali dari posisi sama. Sukses memberi lima dan gagal memberi minus tiga, keduanya terminal. Ubah hitungan sukses dan beri bobot pada kedua imbalan."
+    }
+  },
+  "kecerdasan-komputasional/q-learning": {
+    "title": "Q-Learning dan Galat Temporal",
+    "prereq": "Iterasi Nilai dan Pembaruan Bellman",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      5
+    ],
+    "label": "Laju belajar dalam persepuluh",
+    "concept": "Q-learning menaksir nilai pasangan keadaan dan aksi dari transisi sampel. Targetnya adalah imbalan segera ditambah nilai aksi terbaik di keadaan berikut yang sudah didiskonto. Galat temporal adalah selisih target dan taksiran lama.",
+    "task": "Agen gudang memiliki Q lama dua, menerima satu, lalu melihat nilai aksi tiga dan lima. Dengan γ sebesar 0,8, hitung target dan tambahkan α kali galat ke Q lama.",
+    "note": "Keadaan berikut belum terminal. Satu pembaruan tidak menjamin konvergensi.",
+    "example": [
+      "Jika α sebesar 0,2, berapa bagian galat yang masuk?",
+      "Galat tiga dikalikan 0,2 memberi 0,6. Nilai baru menjadi 2,6."
+    ],
+    "checks": [
+      [
+        "Laju belajar nol mempertahankan Q lama.",
+        true,
+        "Tidak ada bagian galat yang ditambahkan."
+      ],
+      [
+        "Target memakai rata-rata kedua aksi berikut.",
+        false,
+        "Q-learning mengambil maksimum."
+      ]
+    ],
+    "choices": [
+      [
+        "Nilai aksi berikut mana yang dipakai?",
+        [
+          "Lima",
+          "Tiga",
+          "Empat"
+        ],
+        "Pilih yang terbesar."
+      ],
+      [
+        "Apa arti α satu?",
+        [
+          "Ganti dengan target",
+          "Buang sampel",
+          "Gandakan Q"
+        ],
+        "Seluruh selisih dikoreksi."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Tidak ada bagian galat yang ditambahkan.",
+      "calculations": [
+        [
+          "Q baru jika α setengah?",
+          3.5,
+          "Target lima memberi galat tiga, lalu setengah galat ditambahkan pada dua."
+        ],
+        [
+          "Galat temporal pada contoh?",
+          3.0,
+          "Target lima dikurangi nilai lama dua."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika keadaan berikut terminal, apa target?",
+          [
+            "Imbalan segera",
+            "Lima"
+          ],
+          "Tidak ada kelanjutan."
+        ],
+        [
+          "Jika target lebih kecil daripada Q lama dan α positif, ke mana Q bergerak?",
+          [
+            "Turun",
+            "Naik"
+          ],
+          "Galat bertanda negatif."
+        ]
+      ],
+      "experiment": "Agen gudang memiliki Q lama dua, menerima satu, lalu melihat nilai aksi tiga dan lima. Dengan γ sebesar 0,8, hitung target dan tambahkan α kali galat ke Q lama."
+    }
+  },
+  "kecerdasan-komputasional/epsilon-greedy": {
+    "title": "Eksplorasi dengan Epsilon-Greedy",
+    "prereq": "Q-Learning dan Galat Temporal",
+    "source": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/eae.html",
+    "citations": [
+      "https://artint.info/3e/html/ArtInt3e.html"
+    ],
+    "bounds": [
+      0,
+      10,
+      2
+    ],
+    "label": "Epsilon dalam persepuluh",
+    "concept": "Kebijakan epsilon-greedy menyeimbangkan pemanfaatan nilai saat ini dan pencarian pengalaman baru. Dengan peluang ε, agen memilih acak seragam dari semua aksi. Selain itu ia memilih aksi dengan taksiran tertinggi.",
+    "task": "Robot memiliki empat arah dengan satu arah unggul. Hitung peluang arah unggul sebagai 1 − ε + ε/4 serta peluang satu arah lain sebagai ε/4.",
+    "note": "Konvensi ini mengikutsertakan arah unggul dalam undian. Tidak ada pembaruan nilai selama eksperimen.",
+    "example": [
+      "Berapa peluang memilih aksi nonunggul saat ε sebesar 0,8?",
+      "Tiga dari empat arah tidak unggul. Peluang gabungannya 0,8 × 3/4 = 0,6."
+    ],
+    "checks": [
+      [
+        "Peluang memilih arah terbaik selalu satu dikurangi ε.",
+        false,
+        "Jalur eksplorasi juga dapat memilih arah itu."
+      ],
+      [
+        "Undian acak bisa memilih arah terbaik.",
+        true,
+        "Semua empat arah diikutsertakan."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa peluang satu arah saat eksplorasi seragam?",
+        [
+          "Seperempat",
+          "Setengah",
+          "Satu"
+        ],
+        "Ada empat pilihan setara."
+      ],
+      [
+        "Apa akibat ε nol?",
+        [
+          "Selalu pilih arah unggul",
+          "Selalu acak",
+          "Hindari arah unggul"
+        ],
+        "Cabang eksplorasi hilang."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Semua empat arah diikutsertakan.",
+      "calculations": [
+        [
+          "Peluang arah unggul saat ε sebesar 0,4?",
+          0.7,
+          "Tambahkan 0,6 dari eksploitasi dan 0,1 dari eksplorasi."
+        ],
+        [
+          "Peluang satu arah nonunggul saat ε sebesar 0,2?",
+          0.05,
+          "Bagi peluang eksplorasi dengan empat."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika ε satu, apakah arah unggul lebih sering dipilih dalam distribusi?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Keempat arah mendapat peluang sama."
+        ],
+        [
+          "Jika aksi terbaik belum diketahui, apa alasan mencoba arah lain?",
+          [
+            "Mengumpulkan pengalaman",
+            "Menjamin hasil maksimum"
+          ],
+          "Eksplorasi memberi data untuk memperbaiki taksiran."
+        ]
+      ],
+      "experiment": "Robot memiliki empat arah dengan satu arah unggul. Hitung peluang arah unggul sebagai 1 − ε + ε/4 serta peluang satu arah lain sebagai ε/4."
+    }
+  }
+}

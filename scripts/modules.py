@@ -5,7 +5,8 @@ import json
 import re
 
 ROOT = Path(__file__).parent
-SERIES = {'ml_modules': 'ml-series', 'kk_modules': 'kk-series', 'nlp_modules': 'nlp-series'}
+SERIES = {'ml_modules': 'ml-series', 'kk_modules': 'kk-series', 'nlp_modules': 'nlp-series',
+          'expansion_ml': 'extra-ml', 'expansion_nlp': 'extra-nlp'}
 
 
 def validate_module(slug, item):

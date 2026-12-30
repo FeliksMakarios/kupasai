@@ -1,5 +1,11 @@
 # Audit kurikulum Naturalis Lingua
 
+## Paket A dan B · 30 Desember 2026
+
+Katalog memuat 160 materi, 160 laboratorium, 1.280 soal dan 201 istilah. Pemeriksaan otomatis mencocokkan dua kunci numerik per topik, urutan prasyarat serta konsistensi rujukan. Sebanyak 553 posisi kontrol pada 44 modul baru dibandingkan dengan perhitungan acuan. Untuk Playground, pengujian membandingkan gradien dengan selisih hingga, menguji isolasi data validasi, pembaruan parameter SGD dan Adam, serta kelanjutan sesi setelah dipulihkan.
+
+Dari 171 URL unik, 163 merespons pemeriksaan pertama dengan HTTP 200. Lima bab Dive into Deep Learning memakai salinan di repositori resmi buku setelah server utama menolak pemeriksaan otomatis. Tiga URL lama untuk metode bukti Dempster dan optimasi koloni semut serta lebah mengalami pembatasan akses atau kendala resolusi nama. Pembaca mungkin perlu menyelesaikan verifikasi di situs penerbit. Status akses bukan jaminan kesahihan ilmiah. Audit ini belum mencakup telaah pakar independen atas seluruh materi.
+
 ## Cakupan awal
 
 Katalog memuat 73 topik dalam lima bidang, 107 hubungan bekal belajar, dan 165 penempatan rujukan dari 108 URL unik. Beberapa URL mengarah ke bagian berbeda dari dokumen yang sama. Peta terarah di [kurikulum](scripts/curriculum.json) dapat ditelusuri melalui Bekal awal pada tiap materi. Sebagai contoh, evaluasi model mendahului precision dan recall, yang kemudian dipakai pada biaya kesalahan dan penilaian entitas.

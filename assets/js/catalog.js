@@ -141,7 +141,7 @@ quiz.forEach((item,i)=>{
     feedback.textContent='Masukkan angka dengan koma atau titik sebagai pemisah desimal.';
     return;
    }
-   record(Number(raw)===item.correct,'Jawaban '+String(item.correct).replace('.',',')+'. '+item.explanation+'.');
+   record(Math.abs(Number(raw)-item.correct)<=Number.EPSILON*Math.max(1,Math.abs(item.correct))*4,'Jawaban '+String(item.correct).replace('.',',')+'. '+item.explanation+'.');
   });
   form.append(input,element('button','','Periksa jawaban'));
   field.append(form);
@@ -159,6 +159,45 @@ function readState(){return controlList().map(e=>({id:e.id,value:e.value,checked
 const defaults=readState();
 function apply(entries){const allowed=new Map(controlList().map(e=>[e.id,e]));for(const v of entries){const e=allowed.get(v.id);if(!e||typeof v.value!=='string'||v.value.length>500)continue;if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v.value))continue;if(['number','range'].includes(e.type)&&(!Number.isFinite(Number(v.value))||(e.min!==''&&Number(v.value)<Number(e.min))||(e.max!==''&&Number(v.value)>Number(e.max))))continue;e.value=e.maxLength>0?v.value.slice(0,e.maxLength):v.value;if(e.type==='checkbox')e.checked=v.checked===true;e.dispatchEvent(new Event(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',{bubbles:true}));}}
 try{const raw=new URLSearchParams(location.search).get('state');if(raw&&raw.length<12000){const data=JSON.parse(raw);if(Array.isArray(data)&&data.length<100)apply(data);}}catch(_){document.getElementById('learning-status').textContent='Parameter tautan tidak valid; kontrol awal dipakai.';}
+// Separate local slots for a topic and its laboratory. Never store quiz responses.
+const slot='naturalis-lingua.controls.v1:'+location.pathname.replace(/index\.html$/,'');
+const share=document.getElementById('share-controls');
+const info=document.getElementById('learning-status');
+function localButton(title,fn){
+ const btn=element('button','',title);btn.type='button';btn.onclick=fn;
+ share.before(btn);
+}
+function modulesForSave(){
+ const snapshot=window.KupasState?.capture()||{};
+ delete snapshot.playground; // training sessions have their own save/restore controls
+ return snapshot;
+}
+if(controlList().length||panel.querySelector('.explore,.motion,.step-controls,[data-theme-aware]')){
+ localButton('Simpan konfigurasi',()=>{
+   const data={controls:readState(),modules:modulesForSave()};
+   info.textContent=put(slot,JSON.stringify(data))?'Konfigurasi dan masukan eksperimen disimpan di peramban ini. Sesi Playground disimpan terpisah.':'Penyimpanan lokal tidak tersedia atau penuh.';
+ });
+ localButton('Pulihkan konfigurasi',()=>{
+   const saved=get(slot);
+   if(!saved){info.textContent='Belum ada konfigurasi tersimpan di peramban ini.';return;}
+   const previous={controls:readState(),modules:modulesForSave()};
+   try{
+     const data=JSON.parse(saved);
+     if(!Array.isArray(data.controls)||!data.modules||typeof data.modules!=='object')throw Error();
+     delete data.modules.playground;
+     apply(data.controls);
+     window.KupasState?.restore(data.modules);
+     info.textContent='Konfigurasi eksperimen dipulihkan.';
+   }catch{
+     apply(previous.controls);window.KupasState?.restore(previous.modules);
+     info.textContent='Konfigurasi tidak cocok dengan versi materi ini.';
+   }
+ });
+ localButton('Hapus konfigurasi',()=>{
+   try{localStorage.removeItem(slot);info.textContent='Konfigurasi tersimpan dihapus. Eksperimen aktif tetap tersedia.';}
+   catch{info.textContent='Penyimpanan tidak tersedia.';}
+ });
+}
 document.getElementById('share-controls').addEventListener('click',async()=>{const url=new URL(location.href);url.searchParams.set('state',JSON.stringify(readState()));try{await navigator.clipboard.writeText(url.href);document.getElementById('learning-status').textContent='Tautan tab dan kontrol tersalin. Catatan pribadi tidak disertakan.';}catch(_){const a=document.createElement('a');a.href=url.href;a.textContent='Buka tautan eksperimen, lalu salin alamatnya';document.getElementById('learning-status').replaceChildren(a);}});
 document.getElementById('reset-controls').addEventListener('click',()=>{apply(defaults);const url=new URL(location.href);url.searchParams.delete('state');history.replaceState(null,'',url);document.getElementById('learning-status').textContent='Kontrol dikembalikan ke nilai awal. Catatan dan progres tetap tersimpan.';});
 })();

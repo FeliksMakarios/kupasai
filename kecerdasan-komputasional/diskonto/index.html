@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imbalan Terdiskonto pada MDP — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/kecerdasan-komputasional/diskonto/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Imbalan Terdiskonto pada MDP — Naturalis Lingua">
+  <meta property="og:description" content="Dalam proses keputusan Markov, agen dapat menerima manfaat beberapa langkah setelah bertindak.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/kecerdasan-komputasional/diskonto/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-diskonto.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Imbalan Terdiskonto pada MDP — Naturalis Lingua">
+  <meta name="twitter:description" content="Dalam proses keputusan Markov, agen dapat menerima manfaat beberapa langkah setelah bertindak.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-kecerdasan-komputasional-diskonto.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Imbalan Terdiskonto pada MDP — Naturalis Lingua", "description": "Dalam proses keputusan Markov, agen dapat menerima manfaat beberapa langkah setelah bertindak.", "url": "https://naturalis-lingua.github.io/kecerdasan-komputasional/diskonto/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/markov-decision-processes.html", "https://artint.info/3e/html/ArtInt3e.html"], "teaches": "Membandingkan keuntungan segera dengan upaya yang dibayar kemudian."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Dalam proses keputusan Markov, agen dapat menerima manfaat beberapa langkah setelah bertindak.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="kecerdasan-komputasional/diskonto"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/kecerdasan-komputasional/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Imbalan Terdiskonto pada MDP</h1>
+    <p class="page-subtitle">Robot dapat berhenti dengan imbalan tiga atau mengambil paket dengan deret −1, 0, 8. Bandingkan tiga dengan −1 + 8γ².</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Membandingkan keuntungan segera dengan upaya yang dibayar kemudian.<br><strong>Bekal awal</strong> · <a href="/kecerdasan-komputasional/expectimax/">Expectimax dan Keputusan Berisiko</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Imbalan Terdiskonto pada MDP</h2><p>Dalam proses keputusan Markov, agen dapat menerima manfaat beberapa langkah setelah bertindak. Faktor diskonto γ memberi bobot γ pangkat t pada imbalan ke-t, dimulai dari nol. Semakin kecil γ, semakin kuat pengaruh imbalan awal. <a class="citation" href="#ref-1" aria-label="Referensi 1, UC Berkeley CS 188 · Markov Decision Processes">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, Poole &amp; Mackworth · Artificial Intelligence: Foundations of Computational Agents, edisi 3">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Berapa nilai paket pada γ sebesar 0,8?</p><details><summary>Lihat pembahasan</summary><p>Hitung 0,8² = 0,64 lalu kalikan delapan. Setelah biaya satu, nilainya 4,12 sehingga paket lebih menarik.</p></details></div><details class="foundation"><summary>Bekal matematika · Kecocokan token</summary><p>Bandingkan “A B C” dengan “A C B”. Ketiga token cocok jika urutan diabaikan, tetapi subsekuens bersama terpanjang hanya memuat dua token, misalnya A C. Subsekuens boleh melewati posisi selama urutannya tetap. Periksa aturan pencocokan sebelum menafsirkan skor.</p><p><strong>Kaitan dengan topik ini</strong> — Pangkat pertama adalah nol dan imbalan awal masuk utuh.</p><a href="/fondasi/#vektor">Coba latihan fondasi</a> · <a href="https://aclanthology.org/W04-1013/">Bacaan tentang kecocokan token</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="diskonto"><h2>Coba dan bandingkan</h2><label for="lab-variable">Faktor diskonto dalam persepuluh</label><output for="lab-variable" id="lab-current">8</output><input type="range" id="lab-variable" min="0" max="10" value="8" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Episode berakhir dalam tiga langkah sehingga γ sama dengan satu masih menghasilkan jumlah hingga.</p></div>
+</div>
+</div><script src="/assets/js/extra-nlp.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/kecerdasan-komputasional/diskonto/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-30">30 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/markov-decision-processes.html" target="_blank" rel="noopener">UC Berkeley CS 188 · Markov Decision Processes</a><small>Discounting dan deret imbalan</small><small>Cara kerja Imbalan Terdiskonto pada MDP</small></li><li id="ref-2"><a href="https://artint.info/3e/html/ArtInt3e.html" target="_blank" rel="noopener">Poole &amp; Mackworth · Artificial Intelligence: Foundations of Computational Agents, edisi 3</a><small>Bab 12 · Imbalan Terdiskonto pada MDP</small><small>Cara kerja Imbalan Terdiskonto pada MDP</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

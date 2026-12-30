@@ -66,6 +66,6 @@ def reading_list(slug):
                     f'{escape(BOOKS[url])}</a><small>{escape(reading_hint(slug, url))}</small><small>{escape(scope)}</small></li>')
     return ('<section id="referensi" class="reading-list" aria-labelledby="judul-referensi">'
             '<h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2>'
-            '<p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-29">29 Desember 2026</time> '
+            '<p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-30">30 Desember 2026</time> '
             '· <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p>'
             '<ol>' + ''.join(rows) + '</ol></section>')

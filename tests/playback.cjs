@@ -114,6 +114,6 @@ async function test(slug) {
 (async () => {
   for (const slug of Object.values(require('../scripts/fields.json')).flat()) await test(slug);
   await test('ml/knn/laboratorium');
-  assert(panelsChecked >= 190 && playersChecked >= 113);
+  assert(panelsChecked >= 256 && playersChecked >= 157);
   console.log(panelsChecked + ' panels and ' + playersChecked + ' players passed fullscreen and playback checks.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

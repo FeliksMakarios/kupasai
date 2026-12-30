@@ -1,3 +1,9 @@
+## Paket A dan B
+
+- Latih dua jaringan saraf dari kondisi yang sama, amati batas keputusan, bandingkan kurva latih dan validasi, lalu telusuri propagasi maju dan balik.
+- Simpan dan pulihkan konfigurasi eksperimen per halaman dan sesi Playground di peramban.
+- Tambahkan 44 modul, 44 laboratorium, 352 soal dan 44 entri glosarium. Perbaiki pembulatan kunci Beam Search dan tautkan kode sumber seri dari panduan.
+
 ## Fase 9C
 
 - Tambahkan eksplorasi langsung pada 15 materi. Pengguna dapat menggambar titik, menyeretnya atau memindahkannya lewat papan ketik.

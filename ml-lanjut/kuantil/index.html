@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regresi Kuantil dan Pinball Loss — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/ml-lanjut/kuantil/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Regresi Kuantil dan Pinball Loss — Naturalis Lingua">
+  <meta property="og:description" content="Regresi kuantil menaksir kuantil bersyarat pada fitur.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/ml-lanjut/kuantil/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-lanjut-kuantil.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Regresi Kuantil dan Pinball Loss — Naturalis Lingua">
+  <meta name="twitter:description" content="Regresi kuantil menaksir kuantil bersyarat pada fitur.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-lanjut-kuantil.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Regresi Kuantil dan Pinball Loss — Naturalis Lingua", "description": "Regresi kuantil menaksir kuantil bersyarat pada fitur.", "url": "https://naturalis-lingua.github.io/ml-lanjut/kuantil/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_pinball_loss.html", "https://scikit-learn.org/stable/modules/linear_model.html"], "teaches": "Memilih penalti yang sesuai untuk prediksi durasi yang terlalu rendah atau terlalu tinggi."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Regresi kuantil menaksir kuantil bersyarat pada fitur.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="ml-lanjut/kuantil"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/ml-lanjut/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Regresi Kuantil dan Pinball Loss</h1>
+    <p class="page-subtitle">Pesanan tiba dalam enam hari. Bandingkan kerugian prediksi durasi untuk median dan kuantil 0,9 ketika prediksi lebih cepat atau lebih lambat dari kenyataan.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Memilih penalti yang sesuai untuk prediksi durasi yang terlalu rendah atau terlalu tinggi.<br><strong>Bekal awal</strong> · <a href="/ml/galat-regresi/">MAE, MSE dan RMSE</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Regresi Kuantil dan Pinball Loss</h2><p>Regresi kuantil menaksir kuantil bersyarat pada fitur. Untuk residual aktual dikurangi prediksi yang positif, pinball loss mengalikan residual dengan tingkat kuantil q. Untuk residual negatif gunakan (1 − q) kali besar residual. <a class="citation" href="#ref-1" aria-label="Referensi 1, scikit-learn · mean_pinball_loss">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, scikit-learn · Linear models">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Bagaimana jika prediksi hanya empat hari?</p><details><summary>Lihat pembahasan</summary><p>Residual dua hari memberi kerugian kuantil 0,9 sebesar 1,8. Median memberi 1.</p></details></div><details class="foundation"><summary>Bekal matematika · Fungsi dan masukan</summary><p>Fungsi menghubungkan setiap masukan dengan satu keluaran. Untuk f(x) = 2x − 1, masukan 3 menghasilkan 5. Jika hasilnya diteruskan ke fungsi lain, gunakan 5 sebagai masukan berikutnya. Perhatikan tahap mana yang mengubah skala nilai.</p><p><strong>Kaitan dengan topik ini</strong> — Koefisien residual positif adalah q yang mendekati satu.</p><a href="/fondasi/#fungsi">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/numerical.html">Bacaan tentang fungsi dan masukan</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="kuantil"><h2>Coba dan bandingkan</h2><label for="lab-variable">Prediksi durasi (hari)</label><output for="lab-variable" id="lab-current">8</output><input type="range" id="lab-variable" min="0" max="10" value="8" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Contoh satu pesanan menjelaskan asimetri kerugian. Cakupan prediksi perlu diukur pada banyak pesanan baru.</p></div>
+</div>
+</div><script src="/assets/js/extra-ml.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/ml-lanjut/kuantil/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-30">30 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_pinball_loss.html" target="_blank" rel="noopener">scikit-learn · mean_pinball_loss</a><small>Parameter alpha dan kerugian kuantil</small><small>Cara kerja Regresi Kuantil dan Pinball Loss</small></li><li id="ref-2"><a href="https://scikit-learn.org/stable/modules/linear_model.html" target="_blank" rel="noopener">scikit-learn · Linear models</a><small>Quantile Regression</small><small>Cara kerja Regresi Kuantil dan Pinball Loss</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

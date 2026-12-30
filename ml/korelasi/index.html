@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korelasi Pearson — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/ml/korelasi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Korelasi Pearson — Naturalis Lingua">
+  <meta property="og:description" content="Koefisien Pearson merangkum arah dan kekuatan hubungan linear dua variabel. Kurangi setiap pengamatan dengan rata-rata kolomnya.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/ml/korelasi/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-korelasi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Korelasi Pearson — Naturalis Lingua">
+  <meta name="twitter:description" content="Koefisien Pearson merangkum arah dan kekuatan hubungan linear dua variabel. Kurangi setiap pengamatan dengan rata-rata kolomnya.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-korelasi.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Korelasi Pearson — Naturalis Lingua", "description": "Koefisien Pearson merangkum arah dan kekuatan hubungan linear dua variabel. Kurangi setiap pengamatan dengan rata-rata kolomnya.", "url": "https://naturalis-lingua.github.io/ml/korelasi/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT25M", "isAccessibleForFree": true, "citation": ["https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html", "https://www.openintro.org/book/os/"], "teaches": "Menghitung korelasi terpusat dan membedakan hubungan linear dari sebab akibat."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Koefisien Pearson merangkum arah dan kekuatan hubungan linear dua variabel. Kurangi setiap pengamatan dengan rata-rata kolomnya.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Dasar · 25 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="ml/korelasi"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/ml/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Korelasi Pearson</h1>
+    <p class="page-subtitle">Jam promosi tiga hari adalah 1, 2 dan 3. Perubahan penjualan harian dalam puluhan unit adalah 0, 1 dan x. Ubah x dan telusuri kapan arah hubungan berbalik.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Menghitung korelasi terpusat dan membedakan hubungan linear dari sebab akibat.<br><strong>Bekal awal</strong> · <a href="/ml/statistika/">Statistika Deskriptif dan Pencilan</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Korelasi Pearson</h2><p>Koefisien Pearson merangkum arah dan kekuatan hubungan linear dua variabel. Kurangi setiap pengamatan dengan rata-rata kolomnya. Bagi hasil kali titik kedua vektor terpusat dengan perkalian panjangnya agar skala pengukuran tidak mendominasi. <a class="citation" href="#ref-1" aria-label="Referensi 1, SciPy · pearsonr">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, Diez, Çetinkaya-Rundel &amp; Barr · OpenIntro Statistics">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Bagaimana jika x sama dengan 2?</p><details><summary>Lihat pembahasan</summary><p>Setelah pemusatan kedua vektor menjadi (−1, 0, 1). Hasil kali titik 2 dibagi hasil kali panjang 2 memberi korelasi 1.</p></details></div><details class="foundation"><summary>Bekal matematika · Hasil kali titik</summary><p>Vektor menyimpan deretan angka dalam urutan tertentu. Kalikan komponen yang berpasangan, lalu jumlahkan hasilnya. Untuk (2, −1) dan (3, 4), hasilnya 2 × 3 − 1 × 4 = 2. Kontribusi negatif dapat mengurangi total walaupun komponen lain besar.</p><p><strong>Kaitan dengan topik ini</strong> — Selisih tiap nilai dari rata-ratanya tetap.</p><a href="/fondasi/#produk-titik">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/linear_algebra.html">Bacaan tentang hasil kali titik</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="korelasi"><h2>Coba dan bandingkan</h2><label for="lab-variable">Perubahan penjualan hari ketiga</label><output for="lab-variable" id="lab-current">3</output><input type="range" id="lab-variable" min="-4" max="4" value="3" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Tiga hari hanya cukup untuk ilustrasi. Korelasi dapat berubah karena pencilan atau faktor lain seperti akhir pekan.</p></div>
+</div>
+</div><script src="/assets/js/extra-ml.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/ml/korelasi/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-30">30 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html" target="_blank" rel="noopener">SciPy · pearsonr</a><small>Rumus koefisien korelasi sampel dan kasus nilai konstan</small><small>Cara kerja Korelasi Pearson</small></li><li id="ref-2"><a href="https://www.openintro.org/book/os/" target="_blank" rel="noopener">Diez, Çetinkaya-Rundel &amp; Barr · OpenIntro Statistics</a><small>Bab 8 · hubungan linear dan korelasi</small><small>Cara kerja Korelasi Pearson</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

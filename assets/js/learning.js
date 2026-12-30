@@ -19,7 +19,7 @@
     document.addEventListener(type, function (event) {
       if (replaying || (!event.isTrusted && !event.kupasKeyboard && !event.kupasPlayback)) return;
       var el = event.target.closest('button,input,select,textarea,[role="button"]');
-      if (!el || el.id === 'theme-toggle' || (el.closest('.viz-tools,.motion,.explore') && el.id !== 'lab-reset')) return;
+      if (!el || el.id === 'theme-toggle' || (el.closest('.viz-tools,.motion,.explore,.nn-playground') && el.id !== 'lab-reset')) return;
       var entry = {type:type, selector:selector(el)};
       if (!entry.selector) return;
       if (type !== 'click') { entry.value=el.value; entry.checked=el.checked; }
@@ -63,7 +63,7 @@
       else{wrap.removeAttribute('tabindex');wrap.removeAttribute('role');wrap.removeAttribute('aria-label');}
     }
     function prepareSvg(svg){
-      if(!svg.isConnected||svg.closest('.explore,.theme-toggle,button,[aria-hidden="true"]'))return;
+      if(!svg.isConnected||svg.closest('.nn-playground,.explore,.theme-toggle,button,[aria-hidden="true"]'))return;
       var interactive=svg.querySelector('[tabindex],[role="button"],a');
       svg.setAttribute('role',interactive?'group':'img');
       if(!svg.getAttribute('aria-label')||svg.hasAttribute('data-auto-label')){svg.setAttribute('aria-label',describe(svg));svg.setAttribute('data-auto-label','');}
@@ -243,6 +243,20 @@
         trigger(input, 'input');
       }, current(), reset, count <= 12 ? 1500 : 650);
       input.addEventListener('input', () => controls.sync(current()));
+      // Keep key metrics beside the parameter during playback.
+      if (panel.querySelector('#lab-variable')) {
+        const progress=document.createElement('output');
+        progress.className='series-readout';
+        progress.setAttribute('aria-live','off');
+        const update=()=>{
+          const labels=panel.querySelectorAll('#lab-result th');
+          const values=panel.querySelectorAll('#lab-result tbody tr:first-child td');
+          progress.textContent=Array.from(values,(cell,i)=>(labels[i]?.textContent||'')+' '+cell.textContent.replace(' (pilihan)','')).join(' · ');
+        };
+        input.addEventListener('input',update);
+        reset?.addEventListener('click',update);
+        row.after(progress);update();
+      }
       if (reset) {
         row.append(reset);
         reset.addEventListener('click', () => { pausePlayback(); controls.sync(current()); });
@@ -323,6 +337,10 @@
         });
         view.append(status, expand);
       } else view.hidden = true;
+      if (panel.classList.contains('nn-playground') && window.mountPlayground) {
+        window.mountPlayground(panel);
+        return;
+      }
       if (panel.dataset.explore && window.NaturalisExplore) {
         window.NaturalisExplore(panel);
         return;
@@ -354,6 +372,7 @@
     var pending=new Set(),queued=false;
     function flush(){queued=false;pending.forEach(prepareSvg);pending.clear();scheduleScrollRegions();}
     new MutationObserver(function(records){records.forEach(function(r){
+      if(r.target.closest?.('.nn-playground,.explore'))return;
       r.addedNodes.forEach(function(n){if(n.nodeType===1)accessible(n.parentElement || n);});
       var svg=r.target.closest && (r.target.localName==='svg'?r.target:r.target.closest('svg'));
       if(r.type==='childList') r.addedNodes.forEach(function(n){if(n.nodeType===1&&n.querySelectorAll)n.querySelectorAll('svg').forEach(function(x){pending.add(x);});if(n.localName==='svg')pending.add(n);});
