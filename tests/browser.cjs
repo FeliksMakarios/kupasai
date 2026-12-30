@@ -352,6 +352,25 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   assert(await page.locator('#assessment form').isVisible());
   current='home discovery';await page.goto(base);assert.equal(await page.locator('.course-count').count(),5);
   assert((await page.locator('.course-count[data-course="nlp"]').innerText()).startsWith(require('../scripts/fields.json').nlp.length+' '));
+  const rail=page.locator('#course-list');
+  const waitCard=async index=>page.waitForFunction(i=>{
+    const box=document.querySelector('#course-list');
+    return Math.abs(box.children[i].getBoundingClientRect().left-box.getBoundingClientRect().left)<2;
+  },index);
+  for(const [width,visible] of [[390,1],[1280,2]]){
+    await page.setViewportSize({width,height:844});
+    await rail.evaluate(el=>el.scrollLeft=0);await waitCard(0);
+    const cards=await rail.locator('a').evaluateAll(links=>links.map(link=>link.getBoundingClientRect().top));
+    assert.equal(new Set(cards).size,1);
+    await page.locator('.course-arrow.next').click();await waitCard(1);
+    await page.locator('.course-arrow.prev').click();await waitCard(0);
+    await rail.locator('a').first().focus();await page.keyboard.press('End');
+    await waitCard(cards.length-visible);
+    await page.locator('.course-arrow.next[aria-disabled="true"]').waitFor({timeout:3000});
+    assert(await rail.locator('a').last().evaluate(el=>document.activeElement===el));
+    await page.keyboard.press('Home');await waitCard(0);
+  }
+  await page.setViewportSize({width:390,height:844});
   assert(await page.locator('#home-continue').isVisible());assert((await page.locator('#home-continue').innerText()).includes('topik selesai'));
   await page.locator('#home-search').fill('attention');await page.locator('.home-search button').click();await page.waitForURL(/trek-belajar\/\?cari=attention/);
   assert.equal(await page.locator('#topic-search').inputValue(),'attention');assert((await page.locator('#topic-results .topic-entry').count())>0);

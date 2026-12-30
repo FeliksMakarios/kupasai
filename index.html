@@ -105,7 +105,11 @@
     <input id="home-search" name="cari" type="search" maxlength="100" placeholder="Cari topik, misalnya attention" autocomplete="off">
     <button type="submit">Cari</button>
   </form>
-  <div class="course-grid">
+  <section class="course-slider" aria-labelledby="courses">
+    <button type="button" class="course-arrow prev" aria-label="Bidang sebelumnya" aria-controls="course-list" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="course-grid" id="course-list">
 <a href="/ml/" class="course-card-link-wrapper" style="text-decoration:none;color:inherit;display:block">
       <div class="course-card">
         <img src="/assets/img/thumbnail-ml.svg" alt="" class="course-card-thumbnail">
@@ -177,7 +181,12 @@
       </div>
     </a>
 
-  </div>
+    </div>
+    <button type="button" class="course-arrow next" aria-label="Bidang berikutnya" aria-controls="course-list" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <p class="course-position" role="status" aria-atomic="true"></p>
+  </section>
 
   <section>
     <h2 class="section-title">Jelajahi Fitur Lainnya</h2>
