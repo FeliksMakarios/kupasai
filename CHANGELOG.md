@@ -1,3 +1,11 @@
+## Paket C dan D
+
+- Satukan progres lima bidang, pencarian catatan, penanda, dan peta prasyarat untuk 160 topik di halaman Progres. Sediakan ringkasan CSV dan cetak tanpa isi catatan.
+- Tambahkan mode kelas khusus halaman Progres dengan diskusi kasus dan latihan tanpa penyimpanan hasil pribadi.
+- Tambahkan tes diagnostik, evaluasi lintas bidang, rekomendasi materi, serta jadwal uji ulang berdasarkan tanggal setempat. Status selesai tetap berasal dari kuis laboratorium.
+- Sertakan penanda, hasil asesmen, dan jadwal pengulangan dalam cadangan JSON dan halaman Progres dalam penyimpanan luring.
+- Tambahkan pemeriksaan progres, privasi kelas, asesmen, serta laporan potensi benturan label dan panah SVG. Dokumentasikan [alur kontribusi dan rilis](CONTRIBUTING.md).
+
 ## Paket A dan B
 
 - Latih dua jaringan saraf dari kondisi yang sama, amati batas keputusan, bandingkan kurva latih dan validasi, lalu telusuri propagasi maju dan balik.

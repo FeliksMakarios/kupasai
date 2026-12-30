@@ -201,7 +201,8 @@
     });
     function drawNetwork(svg,caption){
       const {values,edges,output}=M.network(s);
-      const cx=l=>26+284*l/(values.length-1),cy=(l,i)=>118+(i-(values[l].length-1)/2)*45;
+      // Reserve the top strip for the layer names even with all five neurons.
+      const cx=l=>26+284*l/(values.length-1),cy=(l,i)=>126+(i-(values[l].length-1)/2)*42;
       const selected=edges.find(e=>e.id===s.edge);
       for(const e of edges.filter(e=>e.i>=0).sort((a,b)=>Number(a===selected)-Number(b===selected))){
         segment(svg,cx(e.l-1),cy(e.l-1,e.i),cx(e.l),cy(e.l,e.j),e===selected?gold:'var(--border)',e===selected?4:1.5);

@@ -104,7 +104,7 @@
       var node = g.append('g').attr('transform', 'translate(' + p.x + ',' + p.y + ')');
       node.append('rect')
         .attr('class', 'node-box' + (name === justSetNode ? ' highlight' : ''))
-        .attr('x', -32).attr('y', -22).attr('width', 64).attr('height', 44).attr('rx', 8);
+        .attr('x', -56).attr('y', -22).attr('width', 112).attr('height', 44).attr('rx', 8);
       node.append('text').attr('class', 'node-label').attr('text-anchor', 'middle').attr('y', -3).text(name);
       var gradText = grads[name] ? '∇=[' + grads[name].join(',') + ']' : '∇=-';
       node.append('text')

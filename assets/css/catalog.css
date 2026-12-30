@@ -206,3 +206,20 @@ main > .concept-intro {width:min(88ch,90%); margin:1.5rem auto}
 @media (min-width: 700px) {
   #terms { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
+
+#bookmark-topic[aria-pressed=true] {background:var(--navbar-bg);color:var(--navbar-text)}
+#bookmark-topic[aria-pressed=true]::before {content:"✓ "}
+@media (max-width: 1080px) {
+ .navbar-meta {display:none}
+ .page-meta-mobile {display:block}
+}
+@media (min-width:381px) and (max-width:700px) {
+ .navbar {gap:.32rem;padding-inline:.4rem}
+ .navbar-links {gap:.5rem}
+ .navbar-links a {font-size:.75rem;white-space:nowrap}
+ .navbar-brand {font-size:.94rem;line-height:1.05}
+ .navbar-brand .brand-accent {display:block}
+ .navbar-spacer {display:none}
+ .theme-toggle {margin-left:auto}
+}
+@media print {main.dashboard > .learning-actions,main.dashboard > #learning-status {display:none}}

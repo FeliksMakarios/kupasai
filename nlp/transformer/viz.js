@@ -62,7 +62,7 @@
     // The final encoder representation supplies K and V to decoder cross-attention.
     arrow([[145,end+24],[335,end+24],[335,238],[415,238]],C.cross_color);
     svg.append('text').attr('x',365).attr('y',228).attr('fill',C.cross_color).attr('font-size',11).text('K, V');
-    svg.append('text').attr('x',515).attr('y',213).attr('fill',C.text_muted).attr('font-size',10).text('Q ↓');
+    svg.append('text').attr('x',529).attr('y',213).attr('fill',C.text_muted).attr('font-size',10).text('Q ↓');
   }
 
   // ============================================================

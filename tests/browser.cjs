@@ -5,6 +5,7 @@ const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.
 const root=path.resolve(__dirname,'..');
 const AxeBuilder=require('@axe-core/playwright').default;
 const reports=path.join(root,'test-results');fs.mkdirSync(reports,{recursive:true});const accessibility=[];
+const visual=require('./visual-audit.cjs').create(reports);
 function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||e.name==='node_modules'?[]:e.isDirectory()?pages(path.join(p,e.name)):e.name==='index.html'?[path.relative(root,path.join(p,e.name))]:[])}
 (async()=>{
  const server=http.createServer((req,res)=>{
@@ -37,7 +38,8 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
    for(const width of [1280,768,390,320]){
     await page.setViewportSize({width,height:844});
     const tabs=await page.locator('.tab-btn').all();
-    for(const tab of tabs){await tab.click({force:true});assert.equal(await tab.getAttribute('aria-selected'),'true',file);checks++;if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)) errors.push(`Overflow: ${file} / ${await tab.getAttribute('data-tab')} / ${width}`);}
+    if(!tabs.length)await visual.scan(page,file,width);
+    for(const tab of tabs){await tab.click({force:true});assert.equal(await tab.getAttribute('aria-selected'),'true',file);checks++;await visual.scan(page,file,width);if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)) errors.push(`Overflow: ${file} / ${await tab.getAttribute('data-tab')} / ${width}`);}
     if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)) errors.push(`Horizontal page overflow: ${file} at ${width}`);
    }
    const reflection=page.locator('#reflection');if(await reflection.count()){await page.locator('[data-tab="eksperimen"]').click();await reflection.fill('Catatan uji tema');}
@@ -47,6 +49,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
    if(active)assert.equal(await page.locator('.tab-btn.active').getAttribute('data-tab'),active,file);
    if(await reflection.count())assert.equal(await reflection.inputValue(),'Catatan uji tema',file);
   }
+  visual.check();
   current='Fondasi';
   await page.goto(base+'fondasi/#gradien');
   assert.equal(await page.locator('#unit').inputValue(),'gradien');
@@ -136,6 +139,16 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await panel.getByLabel('Lapisan tersembunyi').selectOption('3');
   await panel.getByLabel('Neuron per lapisan').selectOption('5');
   assert.equal(await panel.locator('svg rect').count(),18);
+  for (const width of [320,1280]) {
+    await page.setViewportSize({width,height:844});
+    const gap = await plot.evaluate(svg=>{
+      const headings = [...svg.querySelectorAll('text')].filter(node=>/^(X|Y|H[1-3])$/.test(node.textContent));
+      const boxes = [...svg.querySelectorAll('rect')];
+      return Math.min(...boxes.map(node=>node.getBoundingClientRect().top)) -
+        Math.max(...headings.map(node=>node.getBoundingClientRect().bottom));
+    });
+    assert(Number.isFinite(gap) && gap>=4,'Judul lapisan terlalu dekat dengan neuron pada lebar '+width);
+  }
   await panel.getByLabel('Koneksi').selectOption('4/-1/0');
   const beforeWeight=await readFit();
   await panel.getByLabel('Bobot atau bias').fill('-3');
@@ -198,6 +211,9 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
    await form.locator('button').click();
   }
   assert((await page.locator('#quiz-status').innerText()).includes('selesai'));
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nl-review:ml/evaluasi-model')).stage),0);
+  await page.locator('#bookmark-topic').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nl-bookmark:ml/evaluasi-model')),'1');
   await page.goto(base+'nlp/rag-berbukti/');await page.locator('#lab-evidence').uncheck();assert((await page.locator('#lab-result').innerText()).includes('tidak dapat menjawab'));
   // Empty and object-key strings must be finite, never a perfect empty BLEU score.
   await page.goto(base+'nlp/summarization/');
@@ -260,6 +276,19 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await page.locator('#topic-search').fill('attention');assert((await page.locator('#topic-results .topic-entry').count())>0);
   await page.goto(base+'nlp/');await page.getByRole('link',{name:'Laboratorium Pendamping',exact:true}).first().click();assert(page.url().includes('/laboratorium/'));
   await page.getByRole('link',{name:'Kembali ke Materi Belajar'}).click();assert(!page.url().includes('/laboratorium/'));assert.equal(await page.locator('#reflection').count(),0);
+  // The gradient grows from a dash into a vector as backpropagation progresses.
+  current='Autograd gradients';await page.goto(base+'nlp/autograd/');
+  for(let step=1;step<=6;step++){
+    await page.locator('#step-next').click();
+    if(step<2)continue;
+    const fit=await page.locator('#graph-plot .node-grad').evaluateAll(nodes=>
+      nodes.some(n=>n.textContent.includes('[')) && nodes.every(n=>{
+        const box=n.parentElement.querySelector('.node-box').getBoundingClientRect();
+        const label=n.getBoundingClientRect();
+        return label.left>=box.left+2 && label.right<=box.right-2;
+      }));
+    assert(fit,'Vektor gradien keluar dari kotak pada langkah '+step);
+  }
   // Phone-width diagrams keep their text readable and scroll inside their own box.
   await page.setViewportSize({width:390,height:844});current='pemodelan-pencarian mobile';
   await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
@@ -329,7 +358,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   current='navbar mobile';await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
   assert((await page.evaluate(()=>document.querySelector('.navbar').getBoundingClientRect().height))<=64);
   assert(await page.locator('.page-meta-mobile').isVisible());
-  for(const topic of ['','glosarium/', 'fondasi/#gradien','kecerdasan-komputasional/bfs/','ml/linear-regression/','ml-lanjut/forward-propagation/','nlp/masker-kausal/','ml-lanjut/optimizer/','nlp/viterbi/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
+  for(const topic of ['','progres/','progres/?mode=kelas','glosarium/', 'fondasi/#gradien','kecerdasan-komputasional/bfs/','ml/linear-regression/','ml-lanjut/forward-propagation/','nlp/masker-kausal/','ml-lanjut/optimizer/','nlp/viterbi/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
    current='accessibility '+topic;await page.goto(base+topic);
    const name=topic.replace(/[^a-z0-9-]/gi,'-')||'home';
    for(const theme of ['light','dark']){
@@ -352,6 +381,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await page.locator('#theme-toggle').click();assert(await page.locator('#lab-result').isVisible());
   await page.goto(base+'ml/evaluasi-model/');assert(await page.locator('#lab-figure').isVisible());await page.goto(base+'ml/');assert((await page.locator('.topic-entry').count())===require('../scripts/fields.json').ml.length);
   await page.goto(base);assert(await page.locator('.course-grid').isVisible());
+  await page.goto(base+'progres/');assert(await page.locator('#start-diagnostic').isVisible());
   const unsaved=await page.goto(base+'nlp/ner/');assert.equal(unsaved.status(),503);assert((await page.locator('h1').innerText()).includes('belum disimpan'));
   errors.splice(0,errors.length,...errors.filter(e=>!(e.startsWith('offline persistence:')&&e.includes('503'))));await context.setOffline(false);
   current='expected-404';const missing=await page.goto(base+'halaman-yang-tidak-ada/');assert.equal(missing.status(),404);
@@ -361,5 +391,5 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   if(process.env.REVIEW_SCREENSHOT){await page.goto(base+'nlp/transformer/');await page.setViewportSize({width:1280,height:1000});await page.screenshot({animations:'disabled',path:process.env.REVIEW_SCREENSHOT});}
   console.log(`Visited ${pages(root).length} pages, ${checks} tab transitions, desktop/mobile and theme restoration.`);
   if(errors.length)console.error(errors.join('\n'));assert.deepEqual(errors,[]);
- } catch(error) {console.error('Failed page:',current);if(errors.length)console.error(errors.join('\n'));await page.screenshot({animations:'disabled',path:path.join(reports,'failure.png'),fullPage:true}).catch(()=>{});throw error;} finally {await browser.close();server.close();}
+ } catch(error) {visual.save();console.error('Failed page:',current);if(errors.length)console.error(errors.join('\n'));await page.screenshot({animations:'disabled',path:path.join(reports,'failure.png'),fullPage:true}).catch(()=>{});throw error;} finally {await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
