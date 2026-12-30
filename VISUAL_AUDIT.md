@@ -20,3 +20,5 @@ Tinjau indikasi pada topik, tab, dan lebar layar yang tercatat. Label miring, ga
 - **Robot penyedot debu** memeriksa jalur setiap sisi agar berhenti di luar simpul.
 
 Audit geometri mencakup keadaan awal tiap tab materi dan interaksi khusus yang diuji. Grafik kanvas, bentuk kepala panah, garis tanpa penanda panah, seluruh kombinasi masukan pengguna, dan setiap bingkai animasi masih memerlukan peninjauan tersendiri. Topik yang memakai tabel atau elemen HTML dapat tercatat tanpa label SVG.
+
+Legenda rata-rata Algoritma Genetika dan label simpul bawah Backpropagation juga diuji terhadap batas bingkai pada kedua lebar layar.

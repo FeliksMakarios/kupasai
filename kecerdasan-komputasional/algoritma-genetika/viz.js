@@ -108,7 +108,7 @@
     g.append('path').datum(D.ga.jejakRata).attr('fill', 'none').attr('stroke', C.success).attr('stroke-width', 2.5).attr('stroke-dasharray', '5 3').attr('d', line);
     svg.append('text').attr('x', W / 2).attr('y', H - 2).attr('text-anchor', 'middle').attr('fill', C.text_muted).style('font-size', '10px').text('Generasi (langkah ×4)');
     svg.append('text').attr('transform', 'rotate(-90)').attr('x', -H / 2).attr('y', 14).attr('text-anchor', 'middle').attr('fill', C.text_muted).style('font-size', '10px').text('Fitness');
-    var legend = svg.append('g').attr('transform', 'translate(' + (W - 190) + ',12)');
+    var legend = svg.append('g').attr('transform', 'translate(' + (W - 230) + ',12)');
     legend.append('line').attr('x1', 0).attr('x2', 20).attr('stroke', C.accent).attr('stroke-width', 2.5);
     legend.append('text').attr('x', 26).attr('y', 4).style('font-size', '10px').attr('fill', C.text_primary).text('Fitness terbaik');
     legend.append('line').attr('x1', 130).attr('x2', 150).attr('stroke', C.success).attr('stroke-width', 2.5).attr('stroke-dasharray', '5 3');

@@ -92,6 +92,10 @@ function create(reports) {
         const full = rows.find(row=>row.slug==='nlp/transformer' && row.tab==='full');
         assert(full && full.arrows>0 && !full.findings.some(f=>f.diagram==='full-plot' && f.type==='arrow' && f.name==='Q ↓'),
           'Periksa posisi Q dan panah pada Transformer');
+        for (const row of rows) {
+          const clipped = row.findings.filter(f=>f.type==='outside' && ['ga-chart','bp-net-plot'].includes(f.diagram));
+          assert.deepEqual(clipped,[], 'Label terpotong pada '+row.slug+' di lebar '+width);
+        }
         const hits = rows.flatMap(r=>r.findings.map(f=>[r.slug,r.tab,f.diagram,f.type,f.name,f.other]));
         console.log('[SVG]',width,visited.size,'topik',rows.length,'tampilan',sum('diagrams'),'diagram',sum('labels'),'label',sum('arrows'),'panah',hits.length,'indikasi');
         if (hits.length) console.log('[SVG] Sampel',JSON.stringify(hits.slice(0,12)));
