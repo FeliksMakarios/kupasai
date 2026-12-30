@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silhouette dan Pemisahan Kelompok — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/ml/silhouette/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Silhouette dan Pemisahan Kelompok — Naturalis Lingua">
+  <meta property="og:description" content="Silhouette membandingkan kedekatan suatu titik dengan kelompoknya dan dengan kelompok alternatif terdekat.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/ml/silhouette/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-silhouette.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Silhouette dan Pemisahan Kelompok — Naturalis Lingua">
+  <meta name="twitter:description" content="Silhouette membandingkan kedekatan suatu titik dengan kelompoknya dan dengan kelompok alternatif terdekat.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-ml-silhouette.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Silhouette dan Pemisahan Kelompok — Naturalis Lingua", "description": "Silhouette membandingkan kedekatan suatu titik dengan kelompoknya dan dengan kelompok alternatif terdekat.", "url": "https://naturalis-lingua.github.io/ml/silhouette/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT25M", "isAccessibleForFree": true, "citation": ["https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html", "https://scikit-learn.org/stable/modules/clustering.html"], "teaches": "Membedakan kedekatan internal dan pemisahan eksternal pada hasil clustering."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Silhouette membandingkan kedekatan suatu titik dengan kelompoknya dan dengan kelompok alternatif terdekat.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Dasar · 25 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="ml/silhouette"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/ml/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Silhouette dan Pemisahan Kelompok</h1>
+    <p class="page-subtitle">Seorang pelanggan memiliki a sebesar tiga pada ruang fitur pembelian. Ubah b dan periksa arah serta besar skor untuk pelanggan tersebut.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Membedakan kedekatan internal dan pemisahan eksternal pada hasil clustering.<br><strong>Bekal awal</strong> · <a href="/ml/clustering/">Clustering</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Silhouette dan Pemisahan Kelompok</h2><p>Silhouette membandingkan kedekatan suatu titik dengan kelompoknya dan dengan kelompok alternatif terdekat. Misalkan a adalah jarak rata-rata ke anggota lain dalam kelompok yang sama dan b adalah rata-rata terkecil ke kelompok lain. Skor titik sama dengan (b − a) dibagi nilai terbesar antara a dan b. <a class="citation" href="#ref-1" aria-label="Referensi 1, scikit-learn · silhouette_score">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, scikit-learn · Clustering">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Jika b sebesar enam, berapa skor?</p><details><summary>Lihat pembahasan</summary><p>Selisihnya 6 − 3 = 3. Pembagi enam menghasilkan 0,5 yang menunjukkan pelanggan lebih dekat ke kelompok sendiri secara rata-rata.</p></details></div><details class="foundation"><summary>Bekal matematika · Jarak dan arah</summary><p>Untuk jarak Euclidean, kuadratkan selisih per koordinat, jumlahkan, lalu ambil akarnya. Jarak (0, 0) ke (3, 4) adalah √(9 + 16) = 5. Dua vektor (3, 4) dan (6, 8) juga berjarak 5, tetapi arahnya sama sehingga kemiripan kosinusnya 1.</p><p><strong>Kaitan dengan topik ini</strong> — Jarak rata-rata ke kelompok lain bisa lebih kecil daripada jarak internal.</p><a href="/fondasi/#vektor">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/linear_algebra.html">Bacaan tentang jarak dan arah</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="silhouette"><h2>Coba dan bandingkan</h2><label for="lab-variable">Jarak rata-rata ke kelompok terdekat</label><output for="lab-variable" id="lab-current">5</output><input type="range" id="lab-variable" min="1" max="9" value="5" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Ini skor satu titik dalam kelompok berisi lebih dari satu anggota. Evaluasi keseluruhan memerlukan rata-rata atas semua titik dan dipengaruhi pilihan jarak.</p></div>
+</div>
+</div><script src="/assets/js/extra-ml.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/ml/silhouette/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-30">30 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html" target="_blank" rel="noopener">scikit-learn · silhouette_score</a><small>Koefisien tiap titik dan rerata sampel</small><small>Cara kerja Silhouette dan Pemisahan Kelompok</small></li><li id="ref-2"><a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noopener">scikit-learn · Clustering</a><small>Evaluasi kelompok menggunakan silhouette</small><small>Cara kerja Silhouette dan Pemisahan Kelompok</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

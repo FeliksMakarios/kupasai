@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Error Rate untuk Transkripsi — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/nlp/wer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Word Error Rate untuk Transkripsi — Naturalis Lingua">
+  <meta property="og:description" content="Word Error Rate atau WER menilai transkripsi suara dengan menghitung edit minimum pada tingkat kata.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/nlp/wer/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-nlp-wer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word Error Rate untuk Transkripsi — Naturalis Lingua">
+  <meta name="twitter:description" content="Word Error Rate atau WER menilai transkripsi suara dengan menghitung edit minimum pada tingkat kata.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-nlp-wer.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Word Error Rate untuk Transkripsi — Naturalis Lingua", "description": "Word Error Rate atau WER menilai transkripsi suara dengan menghitung edit minimum pada tingkat kata.", "url": "https://naturalis-lingua.github.io/nlp/wer/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://lightning.ai/docs/torchmetrics/stable/text/word_error_rate.html", "https://web.stanford.edu/~jurafsky/slp3/"], "teaches": "Menghitung WER dan menjelaskan mengapa nilainya tidak dibatasi satu."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Word Error Rate atau WER menilai transkripsi suara dengan menghitung edit minimum pada tingkat kata.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="nlp/wer"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/nlp/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Word Error Rate untuk Transkripsi</h1>
+    <p class="page-subtitle">Acuan memuat lima kata. Hasil penyelarasan minimum memiliki satu substitusi dan satu penghapusan. Variasikan jumlah sisipan dan bandingkan panjang hipotesis dengan WER.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Menghitung WER dan menjelaskan mengapa nilainya tidak dibatasi satu.<br><strong>Bekal awal</strong> · <a href="/nlp/jarak-edit/">Jarak Edit Levenshtein</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Word Error Rate untuk Transkripsi</h2><p>Word Error Rate atau WER menilai transkripsi suara dengan menghitung edit minimum pada tingkat kata. Jumlah substitusi, penghapusan dan sisipan dibagi panjang transkrip acuan. Sisipan yang banyak dapat membuat WER lebih dari seratus persen. <a class="citation" href="#ref-1" aria-label="Referensi 1, TorchMetrics · Word Error Rate">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, Jurafsky &amp; Martin · Speech and Language Processing, draf edisi 3">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Apa hasil pada dua sisipan?</p><details><summary>Lihat pembahasan</summary><p>Satu substitusi ditambah satu penghapusan dan dua sisipan memberi empat edit. Empat dibagi lima menghasilkan 80%.</p></details></div><details class="foundation"><summary>Bekal matematika · Jarak dan arah</summary><p>Untuk jarak Euclidean, kuadratkan selisih per koordinat, jumlahkan, lalu ambil akarnya. Jarak (0, 0) ke (3, 4) adalah √(9 + 16) = 5. Dua vektor (3, 4) dan (6, 8) juga berjarak 5, tetapi arahnya sama sehingga kemiripan kosinusnya 1.</p><p><strong>Kaitan dengan topik ini</strong> — Satu kata diganti dengan satu kata.</p><a href="/fondasi/#vektor">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/linear_algebra.html">Bacaan tentang jarak dan arah</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="wer"><h2>Coba dan bandingkan</h2><label for="lab-variable">Sisipan tambahan</label><output for="lab-variable" id="lab-current">2</output><input type="range" id="lab-variable" min="0" max="8" value="2" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Hitungan sudah diberikan dari hasil penyelarasan. Ejaan dan pemisahan kata perlu disepakati sebelum mengukur.</p></div>
+</div>
+</div><script src="/assets/js/extra-nlp.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/nlp/wer/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-30">30 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://lightning.ai/docs/torchmetrics/stable/text/word_error_rate.html" target="_blank" rel="noopener">TorchMetrics · Word Error Rate</a><small>Definisi substitusi, penghapusan dan penyisipan</small><small>Cara kerja Word Error Rate untuk Transkripsi</small></li><li id="ref-2"><a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener">Jurafsky &amp; Martin · Speech and Language Processing, draf edisi 3</a><small>Bab 16 · Word Error Rate untuk Transkripsi</small><small>Cara kerja Word Error Rate untuk Transkripsi</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

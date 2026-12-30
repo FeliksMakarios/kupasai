@@ -147,6 +147,7 @@
       for(const [id,pos] of Object.entries(coords))node(...pos,id,trace.path.includes(id),id==='G');
     }
   }
+  const detailed=window.NLPSeries||window.ExtraML||window.ExtraNLP;
   function exploreSeries(model,trace){
     const control=el('variable'),x=Number(control.value),lo=Number(control.min),hi=Number(control.max);
     const points=Array.from({length:hi-lo+1},(_,i)=>model(lo+i));
@@ -171,11 +172,11 @@
         for(const v of new Set([min,max]))add('text',{x:69,y:y(v)+4,'text-anchor':'end'},number(v));
         const pos=horizontal(x-lo);
         add('line',{x1:pos,x2:pos,y1:top,y2:top+60,stroke:'currentColor','stroke-dasharray':'3 3'});
-        if(!window.NLPSeries && !window.KKSeries && !['encoding','dbscan','knn','seleksi-fitur'].includes(kind)){
+        if(!detailed && !window.KKSeries && !['encoding','dbscan','knn','seleksi-fitur'].includes(kind)){
           add('polyline',{points:values.map((v,i)=>horizontal(i)+','+y(v)).join(' '),stroke:'var(--viz-data)',fill:'none','stroke-width':2});
         }
         values.forEach((v,i)=>{
-          if(window.KKSeries || values.length<=25||i===x-lo)add('circle',{cx:horizontal(i),cy:y(v),r:i===x-lo?5:2.6,fill:i===x-lo?'var(--text-primary)':'var(--viz-data)'});
+          if(detailed || window.KKSeries || values.length<=25||i===x-lo)add('circle',{cx:horizontal(i),cy:y(v),r:i===x-lo?5:2.6,fill:i===x-lo?'var(--text-primary)':'var(--viz-data)'});
         });
         for(const n of [lo,hi])add('text',{x:horizontal(n-lo),y:top+79,'text-anchor':'middle'},number(n));
       });
@@ -190,11 +191,12 @@
     if(kind==='seleksi-fitur'&&!selected.Lolos)paragraph('Tidak ada fitur yang lolos. Turunkan ambang sebelum melatih model.');
   }
   function render(){result.replaceChildren();
-    if(window.NLPSeries?.[kind]){
-      const model=window.NLPSeries[kind],current=model(+el('variable').value);
+    if(detailed?.[kind]){
+      const model=detailed[kind],current=model(+el('variable').value);
       exploreSeries(x=>model(x).metrics);
       const steps=document.createElement('div');
       steps.className='nlp-steps';
+      steps.setAttribute('aria-label','Langkah perhitungan');
       for(const [label,items] of current.rows)steps.appendChild(chipRow(label,items.map(t=>[String(t),''])));
       if(figure){
         root.querySelector('.nlp-steps')?.remove();

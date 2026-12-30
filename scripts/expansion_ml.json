@@ -1,0 +1,1938 @@
+{
+  "ml/korelasi": {
+    "title": "Korelasi Pearson",
+    "source": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html",
+    "citations": [
+      "https://www.openintro.org/book/os/"
+    ],
+    "prereq": "Statistika Deskriptif dan Pencilan",
+    "label": "Perubahan penjualan hari ketiga",
+    "bounds": [
+      -4,
+      4,
+      3
+    ],
+    "concept": "Koefisien Pearson merangkum arah dan kekuatan hubungan linear dua variabel. Kurangi setiap pengamatan dengan rata-rata kolomnya. Bagi hasil kali titik kedua vektor terpusat dengan perkalian panjangnya agar skala pengukuran tidak mendominasi.",
+    "task": "Jam promosi tiga hari adalah 1, 2 dan 3. Perubahan penjualan harian dalam puluhan unit adalah 0, 1 dan x. Ubah x dan telusuri kapan arah hubungan berbalik.",
+    "note": "Tiga hari hanya cukup untuk ilustrasi. Korelasi dapat berubah karena pencilan atau faktor lain seperti akhir pekan.",
+    "example": [
+      "Bagaimana jika x sama dengan 2?",
+      "Setelah pemusatan kedua vektor menjadi (−1, 0, 1). Hasil kali titik 2 dibagi hasil kali panjang 2 memberi korelasi 1."
+    ],
+    "checks": [
+      [
+        "Menambahkan konstanta ke semua penjualan mempertahankan korelasi.",
+        true,
+        "Selisih tiap nilai dari rata-ratanya tetap."
+      ],
+      [
+        "Korelasi nol memastikan kedua variabel independen.",
+        false,
+        "Hubungan berbentuk U dapat memiliki korelasi nol."
+      ]
+    ],
+    "choices": [
+      [
+        "Mengapa pemusatan diperlukan?",
+        [
+          "Mengukur penyimpangan dari rerata",
+          "Menghapus semua pencilan",
+          "Mengurutkan waktu"
+        ],
+        "Setiap pasangan dibandingkan dengan pusat datanya."
+      ],
+      [
+        "Apa arti r mendekati −1?",
+        [
+          "Hubungan linear menurun kuat",
+          "Tidak ada hubungan",
+          "Kedua variabel harus negatif"
+        ],
+        "Tanda menunjukkan arah perubahan bersama."
+      ]
+    ],
+    "practice": {
+      "foundation": "vektor",
+      "insight": "Selisih tiap nilai dari rata-ratanya tetap.",
+      "calculations": [
+        [
+          "Rata-rata jam promosi pada contoh?",
+          2.0,
+          "Jumlah enam dibagi tiga."
+        ],
+        [
+          "Korelasi saat x nol?",
+          0.0,
+          "Kontribusi hari pertama dan ketiga saling menghapus karena nilainya sama."
+        ]
+      ],
+      "cases": [
+        [
+          "Semua jam promosi sama. Bisakah Pearson dihitung?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Panjang vektor terpusat menjadi nol."
+        ],
+        [
+          "Penjualan naik saat promosi. Apakah ini sudah membuktikan dampaknya?",
+          [
+            "Belum",
+            "Sudah"
+          ],
+          "Hari libur dapat memengaruhi keduanya."
+        ]
+      ],
+      "experiment": "Jam promosi tiga hari adalah 1, 2 dan 3. Perubahan penjualan harian dalam puluhan unit adalah 0, 1 dan x. Ubah x dan telusuri kapan arah hubungan berbalik."
+    }
+  },
+  "ml/minmax": {
+    "title": "Penskalaan Min–Maks",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/preprocessing.html"
+    ],
+    "prereq": "Standardisasi dan Skala Fitur",
+    "label": "Bobot paket (kg)",
+    "bounds": [
+      0,
+      50,
+      25
+    ],
+    "concept": "Penskalaan min–maks memetakan batas bawah dan atas fitur latih ke dua angka yang ditentukan. Untuk rentang tujuan 0 sampai 1, kurangi nilai dengan minimum latih lalu bagi dengan selisih maksimum dan minimum latih. Transformasi ini mempertahankan urutan.",
+    "task": "Bobot paket saat pelatihan berkisar 10 sampai 40 kg. Coba paket baru di dalam dan di luar rentang itu. Bandingkan hasil langsung dengan hasil yang dipotong ke interval satuan.",
+    "note": "Batas dipelajari hanya dari data latih. Pemotongan menyamakan paket berbeda di luar batas dan dapat menyembunyikan pergeseran data.",
+    "example": [
+      "Berapa hasil untuk paket 25 kg?",
+      "(25 − 10) dibagi (40 − 10) sama dengan 15 dibagi 30 atau 0,5."
+    ],
+    "checks": [
+      [
+        "Penskalaan ini selalu menghilangkan pengaruh pencilan.",
+        false,
+        "Pencilan dapat menentukan maksimum atau minimum."
+      ],
+      [
+        "Nilai uji dapat menghasilkan angka lebih dari satu.",
+        true,
+        "Nilai yang melampaui maksimum latih menghasilkan pembilang lebih besar dari rentang latih."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa pembagi pada contoh?",
+        [
+          "30",
+          "40",
+          "10"
+        ],
+        "Rentang bobot latih adalah 40 dikurangi 10."
+      ],
+      [
+        "Berapa hasil mentah untuk minimum latih?",
+        [
+          "0",
+          "1",
+          "−1"
+        ],
+        "Pembilangnya nol."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Nilai yang melampaui maksimum latih menghasilkan pembilang lebih besar dari rentang latih.",
+      "calculations": [
+        [
+          "Hasil tanpa pemotongan untuk 16 kg?",
+          0.2,
+          "Enam dibagi tiga puluh."
+        ],
+        [
+          "Hasil setelah pemotongan untuk 49 kg?",
+          1,
+          "Rasio lebih dari satu dibatasi menjadi satu."
+        ]
+      ],
+      "cases": [
+        [
+          "Data uji lebih berat. Apakah skala perlu dihitung ulang pada setiap paket?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Model harus menerima transformasi konsisten."
+        ],
+        [
+          "Setelah dipotong, bisakah hasil 1 membedakan 45 dari 50 kg?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Keduanya dipetakan ke batas atas."
+        ]
+      ],
+      "experiment": "Bobot paket saat pelatihan berkisar 10 sampai 40 kg. Coba paket baru di dalam dan di luar rentang itu. Bandingkan hasil langsung dengan hasil yang dipotong ke interval satuan."
+    }
+  },
+  "ml/skala-robust": {
+    "title": "Penskalaan dengan Median dan IQR",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.RobustScaler.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/preprocessing.html"
+    ],
+    "prereq": "Penskalaan Min–Maks",
+    "label": "Waktu pengiriman (jam)",
+    "bounds": [
+      0,
+      60,
+      28
+    ],
+    "concept": "RobustScaler menggunakan median sebagai pusat dan rentang antarkuartil atau IQR sebagai skala. IQR adalah selisih kuartil ketiga dan pertama. Nilai hasil transformasi menunjukkan seberapa jauh pengamatan dari median dalam satuan IQR.",
+    "task": "Gunakan ringkasan waktu kirim latih dengan kuartil pertama 12, median 20 dan kuartil ketiga 28 jam. Ubah waktu kirim dan hitung selisih dari median dibagi IQR.",
+    "note": "Kuartil tetap dapat berubah jika banyak pengamatan bergeser. Contoh ini mengasumsikan IQR positif dan tidak melakukan normalisasi varians.",
+    "example": [
+      "Apa arti nilai 1 pada skala ini?",
+      "Satu IQR adalah 28 − 12 = 16 jam. Tambahkan ke median 20 untuk memperoleh 36 jam."
+    ],
+    "checks": [
+      [
+        "Waktu di bawah median menghasilkan nilai negatif.",
+        true,
+        "Selisih terhadap median negatif dan IQR positif."
+      ],
+      [
+        "Semua hasil pasti berada di antara −1 dan 1.",
+        false,
+        "Pengamatan ekstrem tetap dapat berada jauh dari median."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa pusat transformasi ini?",
+        [
+          "Median",
+          "Maksimum",
+          "Rata-rata"
+        ],
+        "Median membagi urutan pengamatan di tengah."
+      ],
+      [
+        "Berapa IQR pada contoh?",
+        [
+          "16 jam",
+          "20 jam",
+          "40 jam"
+        ],
+        "Kuartil atas dikurangi kuartil bawah."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Selisih terhadap median negatif dan IQR positif.",
+      "calculations": [
+        [
+          "Hasil transformasi 12 jam?",
+          -0.5,
+          "Selisih −8 dibagi 16."
+        ],
+        [
+          "Waktu asli untuk skor 1,5?",
+          44.0,
+          "Tambahkan 24 jam ke median."
+        ]
+      ],
+      "cases": [
+        [
+          "Satu kiriman sangat terlambat. Skala mana biasanya lebih stabil?",
+          [
+            "IQR",
+            "Rentang maksimum–minimum"
+          ],
+          "Nilai ekstrem langsung memengaruhi maksimum."
+        ],
+        [
+          "Jika dua kuartil sama, bolehkah membagi langsung dengan IQR?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Perlu penanganan khusus untuk pembagi nol."
+        ]
+      ],
+      "experiment": "Gunakan ringkasan waktu kirim latih dengan kuartil pertama 12, median 20 dan kuartil ketiga 28 jam. Ubah waktu kirim dan hitung selisih dari median dibagi IQR."
+    }
+  },
+  "ml/baseline-mayoritas": {
+    "title": "Model Acuan Kelas Mayoritas",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    ],
+    "prereq": "Evaluasi Model dan Data Leakage",
+    "label": "Pesanan tepat waktu di data uji",
+    "bounds": [
+      0,
+      20,
+      14
+    ],
+    "concept": "Model acuan sederhana menunjukkan skor yang bisa dicapai tanpa membaca fitur. Strategi mayoritas selalu menebak kelas yang paling sering muncul pada data latih. Akurasinya pada data uji bergantung pada proporsi kelas itu di sana.",
+    "task": "Data latih memuat 80 pesanan tepat waktu dan 20 terlambat. Tebakan selalu tepat waktu. Variasikan jumlah pesanan tepat waktu di antara 20 pesanan uji.",
+    "note": "Model ini sengaja mengabaikan informasi pesanan. Akurasi tinggi masih mungkin terjadi ketika semua keterlambatan terlewat.",
+    "example": [
+      "Jika 18 pesanan uji tepat waktu, bagaimana hasilnya?",
+      "Sebanyak 18 dari 20 benar sehingga akurasi 90%. Kedua keterlambatan tidak terdeteksi."
+    ],
+    "checks": [
+      [
+        "Model mayoritas harus memilih ulang label dari data uji.",
+        false,
+        "Pilihan ditetapkan saat pelatihan."
+      ],
+      [
+        "Proporsi uji dapat mengubah akurasi tanpa mengubah model.",
+        true,
+        "Tebakan sama tetapi komposisi pengamatan berubah."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa prediksi untuk pesanan jauh?",
+        [
+          "Tepat waktu",
+          "Terlambat",
+          "Bergantung jarak"
+        ],
+        "Acuan mengabaikan jarak."
+      ],
+      [
+        "Berapa tebakan terlambat?",
+        [
+          "0",
+          "20",
+          "80"
+        ],
+        "Semua tebakan adalah tepat waktu."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Tebakan sama tetapi komposisi pengamatan berubah.",
+      "calculations": [
+        [
+          "Akurasi persen untuk 15 pesanan tepat waktu?",
+          75.0,
+          "Lima belas dari dua puluh."
+        ],
+        [
+          "Keterlambatan yang terlewat jika 11 tepat waktu?",
+          9,
+          "Semua sembilan pesanan terlambat luput."
+        ]
+      ],
+      "cases": [
+        [
+          "Model baru mencapai 88% saat acuan 90%. Apakah akurasi meningkat?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Bandingkan pada data uji yang sama."
+        ],
+        [
+          "Jika mayoritas uji berubah, apakah tebakan acuan otomatis ikut berubah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Model yang sudah dilatih tetap sama."
+        ]
+      ],
+      "experiment": "Data latih memuat 80 pesanan tepat waktu dan 20 terlambat. Tebakan selalu tepat waktu. Variasikan jumlah pesanan tepat waktu di antara 20 pesanan uji."
+    }
+  },
+  "ml/spesifisitas": {
+    "title": "Spesifisitas dan Alarm Palsu",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    ],
+    "prereq": "Precision, Recall dan F1",
+    "label": "Alarm palsu",
+    "bounds": [
+      0,
+      20,
+      4
+    ],
+    "concept": "Spesifisitas adalah proporsi contoh negatif yang dikenali dengan benar. Laju positif palsu menghitung bagian contoh negatif yang justru diberi label positif. Keduanya memiliki penyebut sama sehingga jumlahnya satu bila kelas negatif tersedia.",
+    "task": "Sebuah penyaring memeriksa 20 surel sah. Positif berarti spam. Ubah berapa surel sah yang masuk folder spam dan bandingkan dua persentase tersebut.",
+    "note": "Pengamatan ini hanya memuat kelas negatif. Recall spam memerlukan contoh spam sebenarnya.",
+    "example": [
+      "Lima surel sah diblokir. Berapa spesifisitas?",
+      "Tersisa 15 negatif benar. Bagi 15 dengan 20 untuk memperoleh 75%."
+    ],
+    "checks": [
+      [
+        "Spesifisitas menggunakan negatif aktual sebagai penyebut.",
+        true,
+        "Semua negatif aktual terbagi menjadi negatif benar dan positif palsu."
+      ],
+      [
+        "Spesifisitas sama dengan presisi spam.",
+        false,
+        "Presisi memakai semua prediksi positif sebagai penyebut."
+      ]
+    ],
+    "choices": [
+      [
+        "Surel sah diblokir termasuk apa?",
+        [
+          "Positif palsu",
+          "Negatif palsu",
+          "Positif benar"
+        ],
+        "Prediksi spam keliru untuk surel sah."
+      ],
+      [
+        "Apa komplemen spesifisitas?",
+        [
+          "Laju positif palsu",
+          "Recall spam",
+          "Presisi"
+        ],
+        "Keduanya membagi himpunan negatif aktual."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Semua negatif aktual terbagi menjadi negatif benar dan positif palsu.",
+      "calculations": [
+        [
+          "Spesifisitas dalam persen untuk dua alarm palsu?",
+          90.0,
+          "Delapan belas surel sah lolos."
+        ],
+        [
+          "Laju positif palsu dalam persen jika 14 surel sah lolos?",
+          30.0,
+          "Enam dari dua puluh diblokir."
+        ]
+      ],
+      "cases": [
+        [
+          "Semua surel lolos. Berapa spesifisitas pada 20 surel sah?",
+          [
+            "100%",
+            "0%"
+          ],
+          "Tidak ada alarm palsu."
+        ],
+        [
+          "Tidak ada surel sah di set uji. Apakah rasio terdefinisi?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Penyebut negatif aktual nol."
+        ]
+      ],
+      "experiment": "Sebuah penyaring memeriksa 20 surel sah. Positif berarti spam. Ubah berapa surel sah yang masuk folder spam dan bandingkan dua persentase tersebut."
+    }
+  },
+  "ml/f-beta": {
+    "title": "F-beta dan Prioritas Recall",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.fbeta_score.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    ],
+    "prereq": "Precision, Recall dan F1",
+    "label": "Beta dalam perempat satuan",
+    "bounds": [
+      1,
+      8,
+      4
+    ],
+    "concept": "F-beta menggabungkan presisi P dan recall R melalui rata-rata harmonik berbobot. Nilainya (1 + β²)PR dibagi (β²P + R). Ketika β lebih besar dari satu, skor lebih menekankan recall.",
+    "task": "Pencarian dokumen menghasilkan presisi 0,8 dan recall 0,4. Bagi nilai penggeser dengan empat untuk memperoleh β. Bandingkan F-beta dengan F1 pada hasil pencarian yang sama.",
+    "note": "Parameter beta mengubah penilaian tanpa mengubah daftar hasil. Bobot ini belum tentu merepresentasikan biaya keputusan sebenarnya.",
+    "example": [
+      "Berapa F2 pada contoh?",
+      "Masukkan β² = 4. Pembilang 5 × 0,8 × 0,4 = 1,6 dan penyebut 4 × 0,8 + 0,4 = 3,6. Skornya sekitar 0,444."
+    ],
+    "checks": [
+      [
+        "Memperbesar beta selalu menaikkan skor.",
+        false,
+        "Jika recall lebih rendah, penekanan recall menurunkan skor."
+      ],
+      [
+        "Beta satu menghasilkan F1.",
+        true,
+        "Presisi dan recall menerima penekanan seimbang."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang lebih ditekankan F0,5?",
+        [
+          "Presisi",
+          "Recall",
+          "Spesifisitas"
+        ],
+        "Beta lebih kecil dari satu."
+      ],
+      [
+        "Nilai kontrol mana menghasilkan F1?",
+        [
+          "4",
+          "1",
+          "8"
+        ],
+        "Empat perempat sama dengan satu."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Presisi dan recall menerima penekanan seimbang.",
+      "calculations": [
+        [
+          "F1 jika presisi dan recall keduanya 0,6?",
+          0.6,
+          "Pembilang 0,72 dibagi 1,2."
+        ],
+        [
+          "F2 jika presisi 0,25 dan recall 1?",
+          0.625,
+          "Lima kali seperempat dibagi jumlah empat kali seperempat dan satu"
+        ]
+      ],
+      "cases": [
+        [
+          "Pustakawan ingin meminimalkan dokumen relevan terlewat. Mana lebih sesuai?",
+          [
+            "F2",
+            "F0,5"
+          ],
+          "Recall lebih diutamakan."
+        ],
+        [
+          "Presisi sama dengan recall dan positif. Apakah beta mengubah skor?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Rata-rata berbobot dari dua nilai sama tetap sama."
+        ]
+      ],
+      "experiment": "Pencarian dokumen menghasilkan presisi 0,8 dan recall 0,4. Bagi nilai penggeser dengan empat untuk memperoleh β. Bandingkan F-beta dengan F1 pada hasil pencarian yang sama."
+    }
+  },
+  "ml/r-kuadrat": {
+    "title": "Koefisien Determinasi R²",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    ],
+    "prereq": "MAE, MSE dan RMSE",
+    "label": "Prediksi hari ketiga",
+    "bounds": [
+      0,
+      10,
+      5
+    ],
+    "concept": "R² membandingkan jumlah kuadrat residual model dengan variasi target di sekitar rata-ratanya. Kurangkan rasio kedua jumlah itu dari satu. R² negatif berarti kesalahan kuadrat lebih besar daripada acuan rata-rata pada data evaluasi.",
+    "task": "Penjualan aktual selama tiga hari adalah 2, 4 dan 6 unit. Prediksi dua hari pertama tepat. Ubah prediksi ketiga dan amati saat model kalah dari acuan konstan.",
+    "note": "Rumus ini memerlukan variasi target positif. Rata-rata data evaluasi menjadi acuan matematis dan tidak tersedia sebagai ramalan masa depan.",
+    "example": [
+      "Bagaimana jika prediksi terakhir 10?",
+      "Rata-rata target 4 menghasilkan jumlah kuadrat acuan 8. Galat model kuadrat 16 menghasilkan R² = 1 − 16/8 = −1."
+    ],
+    "checks": [
+      [
+        "R² dapat bernilai negatif.",
+        true,
+        "Galat model dapat melampaui galat acuan."
+      ],
+      [
+        "R² sama dengan proporsi prediksi tepat.",
+        false,
+        "R² membandingkan besar galat kuadrat."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa nilai terbaik pada contoh?",
+        [
+          "1",
+          "0",
+          "8"
+        ],
+        "Residual nol memberi satu."
+      ],
+      [
+        "Apa prediksi acuan tiap hari?",
+        [
+          "4",
+          "2",
+          "6"
+        ],
+        "Rata-rata target adalah empat."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Galat model dapat melampaui galat acuan.",
+      "calculations": [
+        [
+          "R² untuk prediksi terakhir 4?",
+          0.5,
+          "Galat kuadrat empat dibagi delapan lalu dikurangkan dari satu."
+        ],
+        [
+          "Jumlah kuadrat galat jika prediksi terakhir 3?",
+          9,
+          "Satu residual bernilai tiga."
+        ]
+      ],
+      "cases": [
+        [
+          "R² nol. Apakah jumlah kuadrat galat sama dengan acuan?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Rasionya satu."
+        ],
+        [
+          "Semua target sama. Apakah rumus langsung aman?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Variasi target nol."
+        ]
+      ],
+      "experiment": "Penjualan aktual selama tiga hari adalah 2, 4 dan 6 unit. Prediksi dua hari pertama tepat. Ubah prediksi ketiga dan amati saat model kalah dari acuan konstan."
+    }
+  },
+  "ml/log-loss": {
+    "title": "Log Loss untuk Klasifikasi",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.log_loss.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    ],
+    "prereq": "Logistic Regression",
+    "label": "Peluang positif dalam persepuluh",
+    "bounds": [
+      1,
+      9,
+      6
+    ],
+    "concept": "Log loss menilai peluang yang diberikan pada kelas yang benar. Untuk peluang positif p, kerugian saat label satu adalah −ln(p) dan saat label nol adalah −ln(1 − p). Kekeliruan dengan keyakinan tinggi mendapat hukuman besar.",
+    "task": "Model menaksir peluang paket terlambat. Ubah p dari 0,1 hingga 0,9 lalu bandingkan kerugian untuk dua kemungkinan label aktual.",
+    "note": "Nilai ditampilkan dalam nat karena logaritma alami. Dua kurva menggambarkan dua kemungkinan hasil untuk prediksi yang sama.",
+    "example": [
+      "Mengapa p sama dengan 0,5 menghasilkan dua nilai sama?",
+      "Kedua kelas menerima peluang 0,5. Negatif logaritma alaminya sekitar 0,693 nat."
+    ],
+    "checks": [
+      [
+        "Dua model dengan akurasi sama selalu memiliki log loss sama.",
+        false,
+        "Peluang yang melandasi keputusan dapat berbeda."
+      ],
+      [
+        "Peluang kecil pada label benar menghasilkan penalti besar.",
+        true,
+        "Logaritma peluang mendekati negatif tak terbatas saat peluang mendekati nol."
+      ]
+    ],
+    "choices": [
+      [
+        "Jika label nol, peluang mana yang dinilai?",
+        [
+          "1 − p",
+          "p",
+          "p kuadrat"
+        ],
+        "Kelas negatif menerima sisa peluang."
+      ],
+      [
+        "Apa dasar logaritma contoh?",
+        [
+          "e",
+          "2",
+          "10"
+        ],
+        "Logaritma alami memakai e."
+      ]
+    ],
+    "practice": {
+      "foundation": "log",
+      "insight": "Logaritma peluang mendekati negatif tak terbatas saat peluang mendekati nol.",
+      "calculations": [
+        [
+          "Peluang kelas benar untuk label nol jika p sebesar 0,3?",
+          0.7,
+          "Gunakan komplemen peluang."
+        ],
+        [
+          "Jika peluang benar satu, berapa negatif ln peluang itu?",
+          0.0,
+          "Logaritma satu sama dengan nol untuk semua basis yang sah."
+        ]
+      ],
+      "cases": [
+        [
+          "Paket terlambat. Mana lebih baik untuk log loss?",
+          [
+            "p sebesar 0,8",
+            "p sebesar 0,6"
+          ],
+          "Model pertama memberi peluang lebih tinggi pada kelas benar."
+        ],
+        [
+          "Paket tepat waktu tetapi p mendekati satu. Apa dampaknya?",
+          [
+            "Penalti membesar",
+            "Penalti mengecil"
+          ],
+          "Peluang kelas nol mendekati nol."
+        ]
+      ],
+      "experiment": "Model menaksir peluang paket terlambat. Ubah p dari 0,1 hingga 0,9 lalu bandingkan kerugian untuk dua kemungkinan label aktual."
+    }
+  },
+  "ml/knn-berbobot": {
+    "title": "KNN dengan Bobot Jarak",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/neighbors.html"
+    ],
+    "prereq": "K-Nearest Neighbors",
+    "label": "Jarak tetangga kelas A",
+    "bounds": [
+      1,
+      8,
+      3
+    ],
+    "concept": "Dalam KNN berbobot, tetangga dekat dapat memberikan suara lebih besar. Pada jarak positif d, gunakan bobot 1/d lalu bagi jumlah bobot suatu kelas dengan jumlah semua bobot. Dua tetangga jauh belum tentu mengalahkan satu tetangga dekat.",
+    "task": "Tiga toko pembanding memiliki kategori A, B dan B. Jarak dua toko B masing-masing 4 dan 6 km. Ubah jarak toko A dan bandingkan porsi suaranya dengan pemungutan suara seragam.",
+    "note": "Jarak nol perlu penanganan khusus. Fraksi suara tidak otomatis menjadi peluang yang terkalibrasi.",
+    "example": [
+      "Jika jarak A dua km, kelas mana unggul?",
+      "Bobot A adalah 1/2 atau 6/12. Bobot B 1/4 + 1/6 sama dengan 5/12. A menang dengan porsi 6/11."
+    ],
+    "checks": [
+      [
+        "Bobot turun ketika jarak membesar.",
+        true,
+        "Jarak menjadi penyebut pada bobot kebalikan jarak."
+      ],
+      [
+        "Kelas dengan anggota terbanyak selalu menang.",
+        false,
+        "Total bobot dapat lebih tinggi pada kelas dengan anggota sedikit."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa unit pembanding pada keputusan berbobot?",
+        [
+          "Jumlah bobot per kelas",
+          "Jarak terjauh saja",
+          "Nomor urut kelas"
+        ],
+        "Kontribusi semua tetangga dijumlahkan menurut kelas."
+      ],
+      [
+        "Siapa pemenang tanpa pembobotan?",
+        [
+          "B",
+          "A",
+          "Seri"
+        ],
+        "Dua dari tiga suara milik B."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Jarak menjadi penyebut pada bobot kebalikan jarak.",
+      "calculations": [
+        [
+          "Bobot satu toko pada jarak lima km?",
+          0.2,
+          "Ambil kebalikan lima."
+        ],
+        [
+          "Porsi suara A jika bobot A sebesar tiga dan total bobot B sebesar dua?",
+          0.6,
+          "Bagi tiga dengan total bobot lima"
+        ]
+      ],
+      "cases": [
+        [
+          "Semua jarak dikali sepuluh. Apakah porsi berubah?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Setiap bobot dibagi sepuluh sehingga rasio tetap."
+        ],
+        [
+          "Satu toko tepat di titik kueri. Bolehkah langsung memakai 1/d?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Pembagian nol membutuhkan aturan khusus."
+        ]
+      ],
+      "experiment": "Tiga toko pembanding memiliki kategori A, B dan B. Jarak dua toko B masing-masing 4 dan 6 km. Ubah jarak toko A dan bandingkan porsi suaranya dengan pemungutan suara seragam."
+    }
+  },
+  "ml/silhouette": {
+    "title": "Silhouette dan Pemisahan Kelompok",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/clustering.html"
+    ],
+    "prereq": "Clustering",
+    "label": "Jarak rata-rata ke kelompok terdekat",
+    "bounds": [
+      1,
+      9,
+      5
+    ],
+    "concept": "Silhouette membandingkan kedekatan suatu titik dengan kelompoknya dan dengan kelompok alternatif terdekat. Misalkan a adalah jarak rata-rata ke anggota lain dalam kelompok yang sama dan b adalah rata-rata terkecil ke kelompok lain. Skor titik sama dengan (b − a) dibagi nilai terbesar antara a dan b.",
+    "task": "Seorang pelanggan memiliki a sebesar tiga pada ruang fitur pembelian. Ubah b dan periksa arah serta besar skor untuk pelanggan tersebut.",
+    "note": "Ini skor satu titik dalam kelompok berisi lebih dari satu anggota. Evaluasi keseluruhan memerlukan rata-rata atas semua titik dan dipengaruhi pilihan jarak.",
+    "example": [
+      "Jika b sebesar enam, berapa skor?",
+      "Selisihnya 6 − 3 = 3. Pembagi enam menghasilkan 0,5 yang menunjukkan pelanggan lebih dekat ke kelompok sendiri secara rata-rata."
+    ],
+    "checks": [
+      [
+        "Nilai b hanya memakai satu tetangga terdekat.",
+        false,
+        "Hitung rata-rata ke setiap kelompok lain sebelum memilih yang terkecil."
+      ],
+      [
+        "Skor dapat negatif.",
+        true,
+        "Jarak rata-rata ke kelompok lain bisa lebih kecil daripada jarak internal."
+      ]
+    ],
+    "choices": [
+      [
+        "Kapan skor nol pada contoh?",
+        [
+          "b sama dengan 3",
+          "b sama dengan 1",
+          "b sama dengan 9"
+        ],
+        "Dua rata-rata jarak sama."
+      ],
+      [
+        "Apa pembagi saat b sebesar dua?",
+        [
+          "3",
+          "2",
+          "5"
+        ],
+        "Gunakan maksimum antara tiga dan dua."
+      ]
+    ],
+    "practice": {
+      "foundation": "jarak",
+      "insight": "Jarak rata-rata ke kelompok lain bisa lebih kecil daripada jarak internal.",
+      "calculations": [
+        [
+          "Skor untuk a empat dan b satu?",
+          -0.75,
+          "Selisih negatif tiga dibagi empat"
+        ],
+        [
+          "Skor untuk a dua dan b delapan?",
+          0.75,
+          "Selisih enam dibagi delapan."
+        ]
+      ],
+      "cases": [
+        [
+          "Skor satu pelanggan negatif. Apakah seluruh kelompok pasti buruk?",
+          [
+            "Belum tentu",
+            "Pasti"
+          ],
+          "Periksa distribusi skor semua anggota."
+        ],
+        [
+          "Hanya ada satu kelompok. Apakah b tersedia?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Tidak ada kelompok alternatif."
+        ]
+      ],
+      "experiment": "Seorang pelanggan memiliki a sebesar tiga pada ruang fitur pembelian. Ubah b dan periksa arah serta besar skor untuk pelanggan tersebut."
+    }
+  },
+  "ml-lanjut/elastic-net": {
+    "title": "Regularisasi Elastic Net",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/linear_model.html"
+    ],
+    "prereq": "Regresi Lasso dan Seleksi Fitur",
+    "label": "Porsi L1 dalam persepuluh",
+    "bounds": [
+      0,
+      10,
+      5
+    ],
+    "concept": "Elastic Net menambahkan dua bentuk penalti pada kerugian regresi. Dengan kekuatan total satu dan rasio r, penalti adalah r kali jumlah nilai absolut bobot ditambah setengah dari (1 − r) kali jumlah kuadrat bobot. Rasio ini mengatur campuran dua bentuk regularisasi.",
+    "task": "Model konsumsi listrik memiliki bobot 3 dan −1. Ubah r dan bandingkan sumbangan L1 serta L2 terhadap penalti gabungan.",
+    "note": "Bobot sengaja tetap. Nilai penalti di sini tidak menunjukkan koefisien sesudah optimisasi atau galat validasi.",
+    "example": [
+      "Apa hasil ketika r setengah?",
+      "Norma L1 adalah 4 dan jumlah kuadrat 10. Dua sumbangan menjadi 2 dan 2,5 sehingga totalnya 4,5."
+    ],
+    "checks": [
+      [
+        "Rasio satu meniadakan bagian L2.",
+        true,
+        "Faktor satu dikurangi rasio menjadi nol."
+      ],
+      [
+        "Menggeser rasio di sini melatih ulang regresi.",
+        false,
+        "Koefisien 3 dan −1 dipertahankan selama percobaan."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang terjadi saat r nol?",
+        [
+          "Hanya penalti kuadrat",
+          "Hanya penalti absolut",
+          "Tidak ada penalti"
+        ],
+        "Bagian L1 menjadi nol."
+      ],
+      [
+        "Mengapa bobot negatif tetap berkontribusi?",
+        [
+          "Dipakai nilai absolut atau kuadrat",
+          "Bobot dihapus",
+          "Dianggap positif satu selalu"
+        ],
+        "Kedua operasi memberi hasil tak negatif."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Faktor satu dikurangi rasio menjadi nol.",
+      "calculations": [
+        [
+          "Jumlah absolut kedua bobot?",
+          4,
+          "Tiga ditambah satu."
+        ],
+        [
+          "Penalti jika r nol?",
+          5.0,
+          "Setengah dari sepuluh."
+        ]
+      ],
+      "cases": [
+        [
+          "Fitur berbeda satuan. Apa yang diperiksa sebelum regularisasi?",
+          [
+            "Skala fitur",
+            "Warna grafik"
+          ],
+          "Skala mengubah makna ukuran bobot."
+        ],
+        [
+          "Bisakah rasio terbaik ditentukan dari penalti terkecil saja?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Gunakan kinerja validasi sesuai tujuan."
+        ]
+      ],
+      "experiment": "Model konsumsi listrik memiliki bobot 3 dan −1. Ubah r dan bandingkan sumbangan L1 serta L2 terhadap penalti gabungan."
+    }
+  },
+  "ml-lanjut/huber": {
+    "title": "Kerugian Huber untuk Regresi Robust",
+    "source": "https://docs.pytorch.org/docs/stable/generated/torch.nn.HuberLoss.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/linear_model.html"
+    ],
+    "prereq": "MAE, MSE dan RMSE",
+    "label": "Residual permintaan",
+    "bounds": [
+      -8,
+      8,
+      3
+    ],
+    "concept": "Kerugian Huber menggunakan setengah kuadrat residual jika besarnya tidak melebihi δ. Di luar batas itu, gunakan δ kali (nilai absolut residual dikurangi setengah δ). Sambungan kedua bagian mempertahankan kemiringan fungsi.",
+    "task": "Untuk prediksi permintaan roti, tetapkan δ = 2. Ubah residual dari negatif ke positif dan bandingkan Huber dengan setengah galat kuadrat.",
+    "note": "Skala residual menentukan arti δ. Contoh menghitung loss individual, sedangkan estimator regresi dapat turut mengestimasi skala dan regularisasi.",
+    "example": [
+      "Apa hasil untuk residual lima?",
+      "Huber memberi 2 × (5 − 1) = 8. Setengah kuadrat memberi 25/2 = 12,5."
+    ],
+    "checks": [
+      [
+        "Kerugian berhenti bertambah di luar batas.",
+        false,
+        "Cabang luar tetap tumbuh secara linear."
+      ],
+      [
+        "Huber simetris terhadap tanda residual.",
+        true,
+        "Kedua cabang menggunakan nilai absolut atau kuadrat."
+      ]
+    ],
+    "choices": [
+      [
+        "Cabang apa digunakan saat besar residual satu?",
+        [
+          "Kuadrat",
+          "Linear luar",
+          "Konstan"
+        ],
+        "Satu masih di bawah ambang dua."
+      ],
+      [
+        "Berapa kemiringan untuk residual positif lebih dari dua?",
+        [
+          "2",
+          "0",
+          "Selalu sama dengan residual"
+        ],
+        "Bagian luar memiliki faktor dua."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Kedua cabang menggunakan nilai absolut atau kuadrat.",
+      "calculations": [
+        [
+          "Huber pada residual −4 dan δ dua?",
+          6,
+          "Ambil nilai absolut empat."
+        ],
+        [
+          "Huber pada residual dua dan δ dua?",
+          2.0,
+          "Kedua cabang bernilai dua."
+        ]
+      ],
+      "cases": [
+        [
+          "Satu hari ada pesanan berlebih yang ekstrem. Fungsi mana lebih membatasi pengaruhnya?",
+          [
+            "Huber",
+            "Setengah kuadrat"
+          ],
+          "Pertumbuhan linear lebih lambat dari kuadrat."
+        ],
+        [
+          "Jika unit permintaan berubah menjadi lusin, apakah arti numerik δ perlu diperiksa?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Batas memakai satuan residual."
+        ]
+      ],
+      "experiment": "Untuk prediksi permintaan roti, tetapkan δ = 2. Ubah residual dari negatif ke positif dan bandingkan Huber dengan setengah galat kuadrat."
+    }
+  },
+  "ml-lanjut/kuantil": {
+    "title": "Regresi Kuantil dan Pinball Loss",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_pinball_loss.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/linear_model.html"
+    ],
+    "prereq": "MAE, MSE dan RMSE",
+    "label": "Prediksi durasi (hari)",
+    "bounds": [
+      0,
+      10,
+      8
+    ],
+    "concept": "Regresi kuantil menaksir kuantil bersyarat pada fitur. Untuk residual aktual dikurangi prediksi yang positif, pinball loss mengalikan residual dengan tingkat kuantil q. Untuk residual negatif gunakan (1 − q) kali besar residual.",
+    "task": "Pesanan tiba dalam enam hari. Bandingkan kerugian prediksi durasi untuk median dan kuantil 0,9 ketika prediksi lebih cepat atau lebih lambat dari kenyataan.",
+    "note": "Contoh satu pesanan menjelaskan asimetri kerugian. Cakupan prediksi perlu diukur pada banyak pesanan baru.",
+    "example": [
+      "Bagaimana jika prediksi hanya empat hari?",
+      "Residual dua hari memberi kerugian kuantil 0,9 sebesar 1,8. Median memberi 1."
+    ],
+    "checks": [
+      [
+        "Kuantil tinggi lebih menghukum prediksi terlalu rendah.",
+        true,
+        "Koefisien residual positif adalah q yang mendekati satu."
+      ],
+      [
+        "Pinball loss median sama persis dengan galat absolut.",
+        false,
+        "Pada q setengah, nilainya setengah galat absolut."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa tanda residual jika prediksi delapan hari?",
+        [
+          "Negatif",
+          "Positif",
+          "Nol"
+        ],
+        "Enam dikurangi delapan negatif."
+      ],
+      [
+        "Apa bobot kelebihan prediksi untuk q sebesar 0,9?",
+        [
+          "0,1",
+          "0,9",
+          "1"
+        ],
+        "Gunakan satu dikurangi q."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Koefisien residual positif adalah q yang mendekati satu.",
+      "calculations": [
+        [
+          "Kerugian kuantil 0,9 jika prediksi sembilan hari?",
+          0.3,
+          "Tiga hari kelebihan dikali sepersepuluh"
+        ],
+        [
+          "Kerugian median untuk prediksi dua hari?",
+          2.0,
+          "Setengah dari empat."
+        ]
+      ],
+      "cases": [
+        [
+          "Toko ingin mengurangi janji tiba terlalu dini. Mana lebih sesuai?",
+          [
+            "Kuantil 0,9",
+            "Kuantil 0,1"
+          ],
+          "Prediksi terlalu rendah menerima penalti lebih besar."
+        ],
+        [
+          "Apakah satu prediksi tepat membuktikan cakupan 90%?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Cakupan memerlukan evaluasi pada banyak contoh."
+        ]
+      ],
+      "experiment": "Pesanan tiba dalam enam hari. Bandingkan kerugian prediksi durasi untuk median dan kuantil 0,9 ketika prediksi lebih cepat atau lebih lambat dari kenyataan."
+    }
+  },
+  "ml-lanjut/brier": {
+    "title": "Skor Brier untuk Prediksi Peluang",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/calibration.html"
+    ],
+    "prereq": "Kalibrasi Probabilitas",
+    "label": "Peluang hujan dalam persepuluh",
+    "bounds": [
+      0,
+      10,
+      5
+    ],
+    "concept": "Skor Brier biner merata-ratakan kuadrat selisih peluang yang diramalkan dengan hasil nol atau satu. Nilai kecil berarti galat probabilistik kecil. Prediksi tetap terbaik pada satu sampel mengikuti proporsi positif sampel tersebut.",
+    "task": "Tiga dari empat sore mengalami hujan. Tetapkan peluang sama pada semua sore, lalu bandingkan skor dengan model yang selalu memberi peluang setengah.",
+    "note": "Gunakan skala biner 0 hingga 1. Angka ini juga dipengaruhi kemampuan membedakan kasus dan tidak mengisolasi kalibrasi.",
+    "example": [
+      "Jika peluang prediksi satu, berapa skor?",
+      "Tiga sore hujan berkontribusi nol. Satu sore kering menyumbang satu sehingga rata-ratanya 0,25."
+    ],
+    "checks": [
+      [
+        "Brier nol berarti semua prediksi setengah.",
+        false,
+        "Skor nol membutuhkan peluang tepat sama dengan label."
+      ],
+      [
+        "Prediksi setengah memberi galat kuadrat sama untuk dua label.",
+        true,
+        "Jarak ke nol maupun satu sama-sama setengah."
+      ]
+    ],
+    "choices": [
+      [
+        "Mana yang lebih baik pada sampel sama?",
+        [
+          "Skor lebih rendah",
+          "Skor lebih tinggi",
+          "Skor paling dekat satu"
+        ],
+        "Brier adalah kerugian kuadrat."
+      ],
+      [
+        "Apa label sore kering?",
+        [
+          "0",
+          "1",
+          "0,5"
+        ],
+        "Hujan adalah kejadian positif."
+      ]
+    ],
+    "practice": {
+      "foundation": "peluang",
+      "insight": "Jarak ke nol maupun satu sama-sama setengah.",
+      "calculations": [
+        [
+          "Skor jika semua prediksi nol?",
+          0.75,
+          "Tiga kesalahan kuadrat satu dibagi empat."
+        ],
+        [
+          "Skor jika semua prediksi 0,5?",
+          0.25,
+          "Setiap galat kuadrat seperempat."
+        ]
+      ],
+      "cases": [
+        [
+          "Bolehkah menganggap skor rendah sebagai bukti tunggal kalibrasi sempurna?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Periksa diagram reliabilitas pula."
+        ],
+        [
+          "Sebagian lokasi berbeda iklim. Perlukah menilai per lokasi?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Rata-rata gabungan dapat menutupi galat lokal."
+        ]
+      ],
+      "experiment": "Tiga dari empat sore mengalami hujan. Tetapkan peluang sama pada semua sore, lalu bandingkan skor dengan model yang selalu memberi peluang setengah."
+    }
+  },
+  "ml-lanjut/voting": {
+    "title": "Voting Keras dan Lunak",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.VotingClassifier.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/ensemble.html"
+    ],
+    "prereq": "Random Forest",
+    "label": "Peluang model ketiga dalam persepuluh",
+    "bounds": [
+      0,
+      10,
+      2
+    ],
+    "concept": "Voting keras memilih kelas dengan suara terbanyak. Voting lunak merata-ratakan peluang kelas lalu memilih kelas dengan peluang rata-rata tertinggi. Hasil keduanya dapat berbeda bila tingkat keyakinan tiap model berbeda.",
+    "task": "Dua model memprediksi peluang produk cacat 0,6 dan 0,7. Ubah peluang model ketiga. Beri bobot sama dan pilih kelas cacat pada peluang minimal 0,5 untuk semua keputusan.",
+    "note": "Aturan seri ditetapkan dalam latihan. Voting lunak memerlukan peluang antarmodel yang dapat dibandingkan.",
+    "example": [
+      "Jika model ketiga memberi nol, apa keputusan?",
+      "Dua suara tetap memilih cacat. Rata-rata peluang 1,3 dibagi tiga sekitar 0,433 sehingga voting lunak memilih tidak cacat."
+    ],
+    "checks": [
+      [
+        "Suara keras tidak berubah jika peluang bergerak tanpa melintasi ambang.",
+        true,
+        "Voting keras hanya memakai label akhir tiap model."
+      ],
+      [
+        "Voting lunak selalu mengikuti mayoritas label.",
+        false,
+        "Peluang ekstrem dapat menggeser rata-rata melintasi ambang."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa yang dirata-ratakan voting lunak?",
+        [
+          "Peluang tiap kelas",
+          "Jumlah fitur",
+          "Ukuran data"
+        ],
+        "Semua model menyumbang probabilitas."
+      ],
+      [
+        "Berapa suara minimum untuk menang di antara tiga model biner?",
+        [
+          "2",
+          "1",
+          "3"
+        ],
+        "Dua adalah mayoritas."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Voting keras hanya memakai label akhir tiap model.",
+      "calculations": [
+        [
+          "Rata-rata peluang jika model ketiga 0,8?",
+          0.7,
+          "Jumlah 21 persepuluh dibagi tiga"
+        ],
+        [
+          "Jumlah suara cacat jika peluang ketiga 0,4?",
+          2,
+          "Hanya dua model pertama melampaui ambang."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika model ketiga menolak keras sedangkan dua model hanya sedikit yakin, apakah hasil bisa berbeda?",
+          [
+            "Bisa",
+            "Tidak"
+          ],
+          "Rata-rata memperhitungkan kekuatan keyakinan."
+        ],
+        [
+          "Satu model mengeluarkan skor mentah tak terbatas. Apakah langsung dirata-ratakan sebagai peluang?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Skor harus diubah dan diperiksa kalibrasinya."
+        ]
+      ],
+      "experiment": "Dua model memprediksi peluang produk cacat 0,6 dan 0,7. Ubah peluang model ketiga. Beri bobot sama dan pilih kelas cacat pada peluang minimal 0,5 untuk semua keputusan."
+    }
+  },
+  "ml-lanjut/stacking": {
+    "title": "Stacking dan Prediksi Luar Lipatan",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingRegressor.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/ensemble.html"
+    ],
+    "prereq": "Voting Keras dan Lunak",
+    "label": "Prediksi penjualan model kedua",
+    "bounds": [
+      0,
+      10,
+      6
+    ],
+    "concept": "Stacking memakai prediksi model dasar sebagai fitur untuk model tingkat kedua. Saat melatih penggabung, prediksi tiap baris sebaiknya dibuat oleh model dasar yang tidak melatih diri pada baris itu. Langkah ini mengurangi kebocoran dari prediksi data latih sendiri.",
+    "task": "Untuk satu toko, model pertama memperkirakan empat unit. Ubah prediksi model kedua. Penggabung ilustratif menghitung satu ditambah 0,75 kali prediksi pertama dan 0,25 kali prediksi kedua. Bandingkan dengan rata-rata biasa.",
+    "note": "Bobot dan intersep diberikan untuk latihan. Simulasi ini menghitung inferensi sesudah pelatihan.",
+    "example": [
+      "Jika prediksi kedua delapan, berapa hasil gabungan?",
+      "Hitung 1 + 0,75 × 4 + 0,25 × 8 = 6 unit. Rata-rata biasa kebetulan juga enam."
+    ],
+    "checks": [
+      [
+        "Set uji akhir cocok untuk melatih penggabung.",
+        false,
+        "Evaluasi akhir membutuhkan data yang tidak dipakai untuk pelatihan."
+      ],
+      [
+        "Model penggabung dapat memiliki intersep.",
+        true,
+        "Model kedua dapat mempelajari offset selain bobot prediksi dasar."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa fitur utama penggabung?",
+        [
+          "Prediksi model dasar",
+          "Nomor lipatan saja",
+          "Skor data uji akhir"
+        ],
+        "Setiap model dasar menyumbang prediksi."
+      ],
+      [
+        "Apa arti prediksi luar lipatan?",
+        [
+          "Baris sasaran ditahan saat melatih model dasar",
+          "Model melihat semua label",
+          "Prediksi dibuat tanpa fitur"
+        ],
+        "Baris berasal dari lipatan validasi."
+      ]
+    ],
+    "practice": {
+      "foundation": "fungsi",
+      "insight": "Model kedua dapat mempelajari offset selain bobot prediksi dasar.",
+      "calculations": [
+        [
+          "Output saat model kedua nol?",
+          4.0,
+          "Intersep satu dan kontribusi pertama tiga."
+        ],
+        [
+          "Perubahan output jika prediksi kedua naik empat unit?",
+          1.0,
+          "Koefisien seperempat kali empat."
+        ]
+      ],
+      "cases": [
+        [
+          "Data toko berurutan menurut waktu. Apakah penggabung boleh belajar dari masa depan?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Susun prediksi kalibrasi sesuai urutan informasi yang tersedia."
+        ],
+        [
+          "Haruskah bobot semua penggabung selalu sama?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Penggabung terlatih dapat memberi bobot berbeda."
+        ]
+      ],
+      "experiment": "Untuk satu toko, model pertama memperkirakan empat unit. Ubah prediksi model kedua. Penggabung ilustratif menghitung satu ditambah 0,75 kali prediksi pertama dan 0,25 kali prediksi kedua. Bandingkan dengan rata-rata biasa."
+    }
+  },
+  "ml-lanjut/validasi-kelompok": {
+    "title": "Validasi Silang Berbasis Kelompok",
+    "source": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html",
+    "citations": [
+      "https://scikit-learn.org/stable/modules/cross_validation.html"
+    ],
+    "prereq": "Validasi Silang K-Fold",
+    "label": "Jumlah foto objek C",
+    "bounds": [
+      1,
+      10,
+      6
+    ],
+    "concept": "Ketika satu objek menghasilkan banyak pengamatan, pembagian acak per baris dapat membawa identitas objek ke data latih dan validasi. Validasi berbasis kelompok menahan semua baris dari objek yang sama secara bersamaan. Setiap lipatan kemudian menilai generalisasi ke objek lain.",
+    "task": "Objek A dan B masing-masing memiliki empat dan enam foto. Ubah jumlah foto C. Tahan satu objek per lipatan dengan akurasi ilustratif A sebesar 100%, B sebesar 50% dan C sebesar 0%. Bandingkan rata-rata per objek dan per foto.",
+    "note": "Contoh tiga kelompok ini setara dengan menahan satu kelompok setiap kali. Pilih skema pembobotan sesuai unit penggunaan model.",
+    "example": [
+      "Bagaimana jika C memiliki sepuluh foto?",
+      "Benar pada A sebanyak empat dan B sebanyak tiga. Dari dua puluh foto, tujuh benar atau 35%. Rata-rata ketiga persentase objek tetap 50%."
+    ],
+    "checks": [
+      [
+        "Akurasi per foto lebih dipengaruhi kelompok besar.",
+        true,
+        "Setiap foto mendapat satu suara pada agregasi per baris."
+      ],
+      [
+        "Jumlah kelompok sama menjamin jumlah foto sama.",
+        false,
+        "Ukuran tiap kelompok dapat berbeda."
+      ]
+    ],
+    "choices": [
+      [
+        "Unit apa yang harus tetap utuh?",
+        [
+          "Objek asal",
+          "Nomor piksel",
+          "Warna latar"
+        ],
+        "Seluruh foto satu objek menjadi satu kelompok."
+      ],
+      [
+        "Berapa kelompok latih saat satu ditahan?",
+        [
+          "2",
+          "1",
+          "3"
+        ],
+        "Tiga kelompok dikurangi satu."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Setiap foto mendapat satu suara pada agregasi per baris.",
+      "calculations": [
+        [
+          "Banyak foto latih jika C ditahan?",
+          10,
+          "Gabungkan A dan B."
+        ],
+        [
+          "Persentase benar per foto jika C berisi empat foto?",
+          50.0,
+          "Tujuh dari empat belas."
+        ]
+      ],
+      "cases": [
+        [
+          "Dua foto hasil augmentasi berasal dari objek sama. Apakah boleh masuk sisi berbeda?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Kemiripan dapat membocorkan identitas."
+        ],
+        [
+          "Jika semua objek sama penting meskipun jumlah foto berbeda, pilih rata-rata mana?",
+          [
+            "Per objek",
+            "Per foto"
+          ],
+          "Rata-rata per objek memberi satu bobot tiap kelompok."
+        ]
+      ],
+      "experiment": "Objek A dan B masing-masing memiliki empat dan enam foto. Ubah jumlah foto C. Tahan satu objek per lipatan dengan akurasi ilustratif A sebesar 100%, B sebesar 50% dan C sebesar 0%. Bandingkan rata-rata per objek dan per foto."
+    }
+  },
+  "deep-learning/batch-normalization": {
+    "title": "Normalisasi Batch",
+    "source": "https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html",
+    "citations": [
+      "https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-modern/batch-norm.md"
+    ],
+    "prereq": "Forward Propagation",
+    "label": "Aktivasi ketiga",
+    "bounds": [
+      0,
+      8,
+      5
+    ],
+    "concept": "Normalisasi batch memusatkan aktivasi sebuah fitur menggunakan rata-rata batch saat pelatihan. Bagi selisih dengan akar varians batch ditambah epsilon. Skala gamma dan pergeseran beta kemudian mengatur hasil normalisasi.",
+    "task": "Gunakan aktivasi 2, 4 dan x. Hitung varians dengan pembagi tiga dan epsilon 0,01. Amati nilai ketiga setelah normalisasi dan transformasi dengan gamma dua serta beta satu.",
+    "note": "Contoh hanya satu fitur pada mode latih. Mode evaluasi dengan statistik berjalan dapat menghasilkan nilai berbeda.",
+    "example": [
+      "Jika x tiga, apa nilai hasil transformasi?",
+      "Rata-rata tiga sehingga pembilang nol. Hasil normalisasi nol dikali dua lalu ditambah satu menjadi satu."
+    ],
+    "checks": [
+      [
+        "Beta selalu dikalikan dengan hasil normalisasi.",
+        false,
+        "Gamma mengalikan hasil dan beta ditambahkan."
+      ],
+      [
+        "Mengubah satu aktivasi dapat mengubah hasil aktivasi lain.",
+        true,
+        "Semua anggota menggunakan statistik batch bersama."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa fungsi epsilon?",
+        [
+          "Menjaga pembagi tetap positif",
+          "Menentukan ukuran batch",
+          "Menghapus fitur"
+        ],
+        "Varians yang nol masih menghasilkan akar positif."
+      ],
+      [
+        "Apa yang berubah ketika beta naik satu?",
+        [
+          "Keluaran naik satu",
+          "Varians input naik satu",
+          "Gamma menjadi nol"
+        ],
+        "Beta adalah pergeseran setelah normalisasi."
+      ]
+    ],
+    "practice": {
+      "foundation": "rata",
+      "insight": "Semua anggota menggunakan statistik batch bersama.",
+      "calculations": [
+        [
+          "Rata-rata aktivasi saat x enam?",
+          4.0,
+          "Jumlah dua belas dibagi tiga."
+        ],
+        [
+          "Keluaran untuk nilai ternormalisasi 1,5 dengan gamma dua dan beta satu?",
+          4.0,
+          "Dua kali 1,5 ditambah satu."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika semua nilai sama, apakah epsilon positif tetap diperlukan dalam rumus?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Varians nol menyebabkan pembagian dengan nol tanpa epsilon."
+        ],
+        [
+          "Saat evaluasi dengan running statistics, apakah wajib menghitung ulang rata-rata dari pengguna saat ini?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Statistik berjalan yang tersimpan digunakan."
+        ]
+      ],
+      "experiment": "Gunakan aktivasi 2, 4 dan x. Hitung varians dengan pembagi tiga dan epsilon 0,01. Amati nilai ketiga setelah normalisasi dan transformasi dengan gamma dua serta beta satu."
+    }
+  },
+  "deep-learning/pooling": {
+    "title": "Max Pooling dan Average Pooling",
+    "source": "https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html",
+    "citations": [
+      "https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-neural-networks/pooling.md"
+    ],
+    "prereq": "CNN Dasar: Konvolusi & Pooling",
+    "label": "Aktivasi kanan bawah",
+    "bounds": [
+      0,
+      10,
+      4
+    ],
+    "concept": "Pooling meringkas aktivasi dalam sebuah jendela lokal di peta fitur. Max pooling memilih nilai terbesar, sedangkan average pooling merata-ratakan seluruh nilai dalam jendela. Respons keduanya berbeda ketika hanya satu piksel berubah.",
+    "task": "Jendela deteksi tepi 2 × 2 berisi baris pertama 2 dan 6 serta baris kedua 0 dan x. Ubah x dan bandingkan kedua ringkasan.",
+    "note": "Eksperimen satu kanal ini menggunakan satu jendela tanpa padding. Lokasi tepat aktivasi dapat hilang sesudah peringkasan.",
+    "example": [
+      "Bagaimana jika x empat?",
+      "Maksimum tetap enam. Rata-rata (2 + 6 + 0 + 4) dibagi empat sama dengan tiga."
+    ],
+    "checks": [
+      [
+        "Mengubah nilai di bawah maksimum bisa mempertahankan hasil max pooling.",
+        true,
+        "Selama nilai terbesar tetap, operator maksimum memberikan jawaban sama."
+      ],
+      [
+        "Average pooling hanya memakai nilai terbesar.",
+        false,
+        "Seluruh nilai dalam jendela ikut dijumlahkan."
+      ]
+    ],
+    "choices": [
+      [
+        "Berapa elemen pada jendela contoh?",
+        [
+          "4",
+          "2",
+          "8"
+        ],
+        "Dua baris kali dua kolom."
+      ],
+      [
+        "Kapan maksimum melebihi enam?",
+        [
+          "x lebih dari enam",
+          "x sama dengan nol",
+          "x kurang dari dua"
+        ],
+        "Nilai baru harus melampaui maksimum lama."
+      ]
+    ],
+    "practice": {
+      "foundation": "matriks",
+      "insight": "Selama nilai terbesar tetap, operator maksimum memberikan jawaban sama.",
+      "calculations": [
+        [
+          "Maksimum jika x sembilan?",
+          9,
+          "Sembilan paling besar."
+        ],
+        [
+          "Rata-rata jika x delapan?",
+          4.0,
+          "Jumlah enam belas dibagi empat."
+        ]
+      ],
+      "cases": [
+        [
+          "Apakah satu nilai maksimum dapat memulihkan susunan piksel awal?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Banyak susunan menghasilkan nilai sama."
+        ],
+        [
+          "Jika keempat aktivasi sama, apakah kedua metode sepakat?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Rata-rata dan maksimum sama dengan nilai bersama."
+        ]
+      ],
+      "experiment": "Jendela deteksi tepi 2 × 2 berisi baris pertama 2 dan 6 serta baris kedua 0 dan x. Ubah x dan bandingkan kedua ringkasan."
+    }
+  },
+  "deep-learning/residual-network": {
+    "title": "Koneksi Residual dan Jalur Identitas",
+    "source": "https://arxiv.org/abs/1512.03385",
+    "citations": [
+      "https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-modern/resnet.md"
+    ],
+    "prereq": "CNN Dasar: Konvolusi & Pooling",
+    "label": "Masukan x",
+    "bounds": [
+      0,
+      8,
+      3
+    ],
+    "concept": "Blok residual menambahkan masukan langsung pada hasil cabang transformasi. Sebelum aktivasi akhir, keluarannya y = x + F(x). Turunan terhadap x memuat satu dari jalur identitas ditambah turunan cabang F.",
+    "task": "Gunakan cabang skalar F(x) = 2 − 0,5x. Bandingkan hasil cabang dengan keluaran setelah penjumlahan dan amati perubahan terhadap x.",
+    "note": "Pada citra, bentuk tensor harus cocok sebelum dijumlahkan. Contoh ini menghilangkan aktivasi akhir dan proyeksi agar jalur identitas terlihat.",
+    "example": [
+      "Jika x empat, berapa keluarannya?",
+      "Cabang F memberi 2 − 2 = 0. Tambahkan masukan empat sehingga hasil tetap empat."
+    ],
+    "checks": [
+      [
+        "Jalur pintas selalu menjamin gradien tidak nol.",
+        false,
+        "Turunan cabang negatif satu dapat meniadakan kontribusi identitas."
+      ],
+      [
+        "Cabang bernilai nol dapat mempertahankan masukan.",
+        true,
+        "Jalur identitas menambahkan kembali x."
+      ]
+    ],
+    "choices": [
+      [
+        "Bagaimana dua jalur digabungkan?",
+        [
+          "Penjumlahan",
+          "Perkalian saja",
+          "Pengurutan"
+        ],
+        "Blok residual memakai penjumlahan elemen sepadan."
+      ],
+      [
+        "Berapa turunan identitas?",
+        [
+          "1",
+          "0",
+          "−1"
+        ],
+        "Perubahan x diteruskan tanpa skala."
+      ]
+    ],
+    "practice": {
+      "foundation": "rantai",
+      "insight": "Jalur identitas menambahkan kembali x.",
+      "calculations": [
+        [
+          "Keluaran jika x enam?",
+          5.0,
+          "Cabang bernilai −1."
+        ],
+        [
+          "Turunan y terhadap x dalam contoh?",
+          0.5,
+          "Jumlah turunan kedua jalur."
+        ]
+      ],
+      "cases": [
+        [
+          "Jumlah kanal kedua jalur berbeda. Apakah proyeksi dapat membantu?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Proyeksi bisa menyelaraskan bentuk."
+        ],
+        [
+          "Jika cabang mengeluarkan nilai negatif, bolehkah keluaran sebelum aktivasi lebih kecil dari x?",
+          [
+            "Ya",
+            "Tidak"
+          ],
+          "Penambahan negatif mengurangi nilai."
+        ]
+      ],
+      "experiment": "Gunakan cabang skalar F(x) = 2 − 0,5x. Bandingkan hasil cabang dengan keluaran setelah penjumlahan dan amati perubahan terhadap x."
+    }
+  },
+  "deep-learning/gradient-clipping": {
+    "title": "Pemotongan Norma Gradien",
+    "source": "https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html",
+    "citations": [
+      "https://github.com/d2l-ai/d2l-en/blob/master/chapter_recurrent-neural-networks/rnn-scratch.md"
+    ],
+    "prereq": "Optimizer dan Skala Fitur",
+    "label": "Batas norma L2",
+    "bounds": [
+      1,
+      10,
+      3
+    ],
+    "concept": "Pemotongan berdasarkan norma membatasi panjang vektor gradien sambil mempertahankan arahnya. Jika panjang gradien melebihi ambang, kalikan setiap komponen dengan ambang dibagi panjang awal. Gradien yang lebih kecil dibiarkan.",
+    "task": "Gradien dua parameter jaringan berulang adalah (3, 4). Ubah batas norma dan amati kedua komponen setelah pemotongan serta panjang barunya.",
+    "note": "Aturan matematis ini tanpa epsilon numerik. Pembatasan gradien belum tentu membatasi langkah optimizer adaptif secara langsung.",
+    "example": [
+      "Apa hasil saat ambang tiga?",
+      "Panjang awal √(9 + 16) = 5. Faktor 3/5 menghasilkan vektor (1,8 dan 2,4) dengan panjang tiga."
+    ],
+    "checks": [
+      [
+        "Rasio antarkomponen bukan nol tetap sama.",
+        true,
+        "Kedua komponen dikalikan faktor positif yang sama."
+      ],
+      [
+        "Batas lebih besar selalu memperbesar gradien.",
+        false,
+        "Gradien yang sudah di bawah batas tidak berubah."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa norma awal?",
+        [
+          "5",
+          "7",
+          "25"
+        ],
+        "Ambil akar jumlah kuadrat."
+      ],
+      [
+        "Faktor mana yang benar jika batas sepuluh?",
+        [
+          "1",
+          "2",
+          "0"
+        ],
+        "Tidak perlu mengubah vektor."
+      ]
+    ],
+    "practice": {
+      "foundation": "gradien",
+      "insight": "Kedua komponen dikalikan faktor positif yang sama.",
+      "calculations": [
+        [
+          "Komponen pertama setelah batas dua?",
+          1.2,
+          "Kalikan tiga dengan dua per lima."
+        ],
+        [
+          "Norma akhir saat batas delapan?",
+          5,
+          "Panjang awal masih di bawah batas."
+        ]
+      ],
+      "cases": [
+        [
+          "Norma nol dan batas positif. Apakah perlu membagi dengan panjang awal?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Tidak ada pemotongan ketika norma nol."
+        ],
+        [
+          "Jika tujuan mempertahankan arah, pilih metode mana?",
+          [
+            "Skala vektor bersama",
+            "Potong tiap komponen secara terpisah"
+          ],
+          "Skala bersama menjaga perbandingan koordinat."
+        ]
+      ],
+      "experiment": "Gradien dua parameter jaringan berulang adalah (3, 4). Ubah batas norma dan amati kedua komponen setelah pemotongan serta panjang barunya."
+    }
+  },
+  "deep-learning/embedding-lookup": {
+    "title": "Tabel Embedding dan Anggaran Parameter",
+    "source": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html",
+    "citations": [
+      "https://github.com/d2l-ai/d2l-en/blob/master/chapter_natural-language-processing-pretraining/word2vec.md"
+    ],
+    "prereq": "Forward Propagation",
+    "label": "Dimensi embedding",
+    "bounds": [
+      2,
+      16,
+      8
+    ],
+    "concept": "Lapisan embedding menyimpan satu vektor per indeks diskret. Untuk V entri dan dimensi d, tabel padat memiliki V × d parameter. Pemanggilan indeks berulang membaca baris yang sama tanpa menambah baris baru.",
+    "task": "Sistem rekomendasi memiliki 100 ID produk dan membaca urutan ID 2, 7, 2. Ubah dimensi vektor dan bandingkan ukuran tabel dengan banyak nilai keluaran.",
+    "note": "Tabel padat ini tidak memiliki baris khusus, bias atau bobot lain. Estimasi memori hanya mencakup parameter float32 tanpa gradien dan status optimizer.",
+    "example": [
+      "Apa hasil ketika dimensi delapan?",
+      "Tabel berisi 100 × 8 = 800 nilai. Tiga indeks menghasilkan 24 nilai keluaran meskipun hanya dua baris unik diakses."
+    ],
+    "checks": [
+      [
+        "Panjang urutan menentukan jumlah parameter tabel.",
+        false,
+        "Ukuran tabel ditentukan kosakata dan dimensi."
+      ],
+      [
+        "Indeks berulang membaca parameter yang sama.",
+        true,
+        "Bobot tersimpan per ID dan dibagikan di setiap kemunculannya."
+      ]
+    ],
+    "choices": [
+      [
+        "Apa arti satu baris?",
+        [
+          "Vektor satu produk",
+          "Satu kumpulan semua pengguna",
+          "Satu langkah optimizer"
+        ],
+        "Indeks produk memilih baris tertentu."
+      ],
+      [
+        "Berapa baris unik dibaca pada contoh?",
+        [
+          "2",
+          "3",
+          "100"
+        ],
+        "ID dua muncul dua kali."
+      ]
+    ],
+    "practice": {
+      "foundation": "matriks",
+      "insight": "Bobot tersimpan per ID dan dibagikan di setiap kemunculannya.",
+      "calculations": [
+        [
+          "Jumlah parameter saat dimensi enam?",
+          600,
+          "Seratus baris kali enam kolom."
+        ],
+        [
+          "Memori dalam byte untuk 800 parameter float32?",
+          3200,
+          "Setiap nilai memakai empat byte."
+        ]
+      ],
+      "cases": [
+        [
+          "Jika panjang urutan digandakan, apakah ukuran tabel ikut naik?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Parameter digunakan ulang."
+        ],
+        [
+          "ID baru di luar rentang tabel. Apakah dapat langsung diakses?",
+          [
+            "Tidak",
+            "Ya"
+          ],
+          "Perlu pemetaan indeks tidak dikenal atau perluasan tabel."
+        ]
+      ],
+      "experiment": "Sistem rekomendasi memiliki 100 ID produk dan membaca urutan ID 2, 7, 2. Ubah dimensi vektor dan bandingkan ukuran tabel dengan banyak nilai keluaran."
+    }
+  }
+}

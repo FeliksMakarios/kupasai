@@ -1,5 +1,11 @@
 [
   {
+    "term": "Acuan mayoritas",
+    "english": "Majority baseline",
+    "definition": "Aturan pembanding yang selalu memilih kelas paling sering pada data latih.",
+    "topic": "ml/baseline-mayoritas"
+  },
+  {
     "term": "Akar galat kuadrat rata-rata",
     "english": "Root mean squared error (RMSE)",
     "definition": "Akar dari rata-rata kuadrat residual. Satuannya sama dengan target.",
@@ -10,6 +16,12 @@
     "english": "Accuracy",
     "definition": "Proporsi prediksi benar dari semua contoh. Periksa juga hasil per kelas bila kelas tidak seimbang.",
     "topic": "ml/evaluasi-model"
+  },
+  {
+    "term": "Algoritma Viterbi",
+    "english": "Viterbi algorithm",
+    "definition": "Pemrograman dinamis untuk menemukan urutan keadaan tersembunyi paling mungkin berdasarkan rangkaian pengamatan.",
+    "topic": "nlp/viterbi"
   },
   {
     "term": "Ambang keputusan",
@@ -52,6 +64,12 @@
     "english": "Weight",
     "definition": "Parameter yang mengalikan masukan. Dalam neuron, hasil kali dijumlahkan bersama bias sebelum aktivasi.",
     "topic": "ml-lanjut/forward-propagation"
+  },
+  {
+    "term": "Cakupan pada k hasil",
+    "english": "Recall at k",
+    "definition": "Proporsi seluruh dokumen relevan yang muncul dalam k hasil pertama.",
+    "topic": "nlp/recall-k"
   },
   {
     "term": "Data latih",
@@ -120,6 +138,12 @@
     "topic": "ml/peluang"
   },
   {
+    "term": "Eksplorasi epsilon-greedy",
+    "english": "Epsilon-greedy exploration",
+    "definition": "Strategi yang memilih tindakan acak dengan peluang epsilon dan memilih tindakan bernilai tertinggi pada kesempatan lainnya.",
+    "topic": "kecerdasan-komputasional/epsilon-greedy"
+  },
+  {
     "term": "Entitas bernama",
     "english": "Named entity",
     "definition": "Rentang teks yang ditandai dengan jenis tertentu, misalnya nama orang atau organisasi.",
@@ -130,6 +154,18 @@
     "english": "Entropy",
     "definition": "Ukuran ketidakpastian distribusi. Entropi dua kelas yang sama mungkin adalah satu bit dengan logaritma basis dua.",
     "topic": "ml/decision-tree"
+  },
+  {
+    "term": "Faktor diskonto",
+    "english": "Discount factor",
+    "definition": "Pengali yang mengatur bobot imbalan masa depan dalam nilai kumulatif.",
+    "topic": "kecerdasan-komputasional/diskonto"
+  },
+  {
+    "term": "Faktorisasi peluang",
+    "english": "Probability factorization",
+    "definition": "Penulisan distribusi gabungan sebagai hasil kali sejumlah faktor sesuai struktur model.",
+    "topic": "kecerdasan-komputasional/faktorisasi-bayes"
   },
   {
     "term": "Feromon",
@@ -216,6 +252,12 @@
     "topic": "ml-lanjut/pencarian-parameter"
   },
   {
+    "term": "Hubungan linear",
+    "english": "Linear relationship",
+    "definition": "Hubungan dua variabel yang dapat diringkas dengan garis lurus. Pola melengkung yang kuat bisa memiliki korelasi linear mendekati nol.",
+    "topic": "ml/korelasi"
+  },
+  {
     "term": "Hutan acak",
     "english": "Random forest",
     "definition": "Gabungan pohon keputusan yang menggunakan pengacakan, antara lain pada kandidat fitur untuk setiap pemisahan.",
@@ -246,6 +288,12 @@
     "topic": "ml/clustering"
   },
   {
+    "term": "Interpolasi model bahasa",
+    "english": "Language model interpolation",
+    "definition": "Penggabungan peluang beberapa model menggunakan bobot nonnegatif yang berjumlah satu.",
+    "topic": "nlp/interpolasi-ngram"
+  },
+  {
     "term": "Intersep",
     "english": "Intercept",
     "definition": "Nilai prediksi model linear ketika semua fitur bernilai nol. Kondisi tersebut mungkin di luar data latih.",
@@ -256,6 +304,12 @@
     "english": "Intersection over Union (IoU)",
     "definition": "Luas irisan dibagi luas gabungan dua daerah bila gabungannya positif. Hasilnya satu untuk dua kotak identik dengan luas positif.",
     "topic": "ml-lanjut/object-detection"
+  },
+  {
+    "term": "Iterasi nilai",
+    "english": "Value iteration",
+    "definition": "Pembaruan berulang estimasi nilai optimal dengan membandingkan hasil yang diharapkan dari tindakan yang tersedia.",
+    "topic": "kecerdasan-komputasional/iterasi-nilai"
   },
   {
     "term": "Jarak Euclidean",
@@ -354,6 +408,18 @@
     "topic": "ml-lanjut/kernel-rbf"
   },
   {
+    "term": "Kerugian Huber",
+    "english": "Huber loss",
+    "definition": "Fungsi kerugian yang tumbuh kuadratik dekat nol dan linear untuk galat besar.",
+    "topic": "ml-lanjut/huber"
+  },
+  {
+    "term": "Kerugian logaritmik",
+    "english": "Log loss",
+    "definition": "Negatif logaritma peluang yang diberikan model pada kelas sebenarnya, biasanya dirata-ratakan atas contoh.",
+    "topic": "ml/log-loss"
+  },
+  {
     "term": "Kesetiaan pada sumber",
     "english": "Faithfulness",
     "definition": "Sejauh mana isi keluaran didukung sumber yang diberikan. Pernyataan yang benar secara umum bisa saja tidak didukung sumber tersebut.",
@@ -384,10 +450,22 @@
     "topic": "nlp/text-classification"
   },
   {
+    "term": "Koefisien determinasi",
+    "english": "Coefficient of determination",
+    "definition": "Satu dikurangi rasio jumlah kuadrat residual terhadap jumlah kuadrat penyimpangan dari rata-rata target. Untuk target tidak konstan, hasil negatif berarti model kalah dari rata-rata pada data tersebut.",
+    "topic": "ml/r-kuadrat"
+  },
+  {
     "term": "Koefisien regresi",
     "english": "Regression coefficient",
     "definition": "Pada model linear tanpa interaksi, perubahan prediksi per kenaikan satu unit fitur saat fitur lain tetap.",
     "topic": "ml/linear-regression"
+  },
+  {
+    "term": "Koefisien siluet",
+    "english": "Silhouette coefficient",
+    "definition": "Ukuran kekompakan suatu titik di kelompoknya dibandingkan dengan kelompok lain terdekat, dalam rentang −1 sampai 1.",
+    "topic": "ml/silhouette"
   },
   {
     "term": "Komponen utama",
@@ -424,6 +502,12 @@
     "english": "Chromosome",
     "definition": "Representasi kandidat solusi sebagai deretan gen yang dapat disilangkan atau dimutasi.",
     "topic": "kecerdasan-komputasional/algoritma-genetika"
+  },
+  {
+    "term": "Kuantil",
+    "english": "Quantile",
+    "definition": "Nilai batas distribusi untuk suatu proporsi kumulatif. Median adalah kuantil 0,5.",
+    "topic": "ml-lanjut/kuantil"
   },
   {
     "term": "Kueri",
@@ -480,6 +564,12 @@
     "topic": "ml-lanjut/svm"
   },
   {
+    "term": "Marginalisasi",
+    "english": "Marginalization",
+    "definition": "Penjumlahan atas semua nilai variabel diskret yang tidak ingin dipertahankan untuk memperoleh distribusi variabel lain.",
+    "topic": "kecerdasan-komputasional/marginalisasi"
+  },
+  {
     "term": "Masker kausal",
     "english": "Causal mask",
     "definition": "Aturan yang membatasi akses suatu posisi agar tidak membaca token masa depan.",
@@ -510,6 +600,18 @@
     "topic": "kecerdasan-komputasional/pemodelan-pencarian"
   },
   {
+    "term": "Model penggabung",
+    "english": "Meta-learner",
+    "definition": "Model yang belajar menggabungkan prediksi model lain. Prediksi di luar lipatan membantu mengurangi kebocoran saat pelatihan.",
+    "topic": "ml-lanjut/stacking"
+  },
+  {
+    "term": "Model transisi",
+    "english": "Transition model",
+    "definition": "Distribusi keadaan berikutnya jika keadaan sekarang dan tindakan diketahui.",
+    "topic": "kecerdasan-komputasional/model-transisi"
+  },
+  {
     "term": "Momentum",
     "english": "Momentum",
     "definition": "Komponen pembaruan yang mengakumulasi informasi gradien sebelumnya untuk memengaruhi arah langkah sekarang.",
@@ -520,6 +622,12 @@
     "english": "Mutation",
     "definition": "Perubahan acak pada bagian representasi kandidat solusi untuk memperkenalkan variasi.",
     "topic": "kecerdasan-komputasional/algoritma-genetika"
+  },
+  {
+    "term": "N-gram",
+    "english": "N-gram",
+    "definition": "Urutan n unit bersebelahan, misalnya dua kata berturut-turut untuk bigram.",
+    "topic": "nlp/jendela-ngram"
   },
   {
     "term": "Negatif benar",
@@ -552,10 +660,22 @@
     "topic": "ml/imputasi"
   },
   {
+    "term": "Nilai tindakan",
+    "english": "Action value",
+    "definition": "Ekspektasi imbalan kumulatif terdiskonto setelah mengambil suatu tindakan dan melanjutkan dengan kebijakan tertentu.",
+    "topic": "kecerdasan-komputasional/q-learning"
+  },
+  {
     "term": "Norma",
     "english": "Norm",
     "definition": "Ukuran panjang vektor. Norma Euclidean adalah akar jumlah kuadrat komponennya.",
     "topic": "ml/jarak"
+  },
+  {
+    "term": "Normalisasi batch",
+    "english": "Batch normalization",
+    "definition": "Operasi yang menormalkan aktivasi dengan statistik batch saat pelatihan, lalu dapat mengatur skala dan pergeseran yang dipelajari.",
+    "topic": "deep-learning/batch-normalization"
   },
   {
     "term": "Pautan tunggal",
@@ -582,16 +702,46 @@
     "topic": "ml/peluang"
   },
   {
+    "term": "Peluang emisi",
+    "english": "Emission probability",
+    "definition": "Peluang munculnya suatu pengamatan jika keadaan tersembunyi diketahui.",
+    "topic": "nlp/emisi-hmm"
+  },
+  {
     "term": "Peluang posterior",
     "english": "Posterior probability",
     "definition": "Peluang hipotesis setelah memperhitungkan bukti melalui aturan Bayes.",
     "topic": "ml/naive-bayes"
   },
   {
+    "term": "Pemangkasan gradien",
+    "english": "Gradient clipping",
+    "definition": "Pembatasan besar gradien sebelum pembaruan parameter. Pemangkasan berdasarkan norma dapat mempertahankan arah vektor.",
+    "topic": "deep-learning/gradient-clipping"
+  },
+  {
+    "term": "Pembobotan jarak",
+    "english": "Distance weighting",
+    "definition": "Pemberian pengaruh lebih besar kepada tetangga yang lebih dekat. Jarak nol memerlukan aturan tersendiri.",
+    "topic": "ml/knn-berbobot"
+  },
+  {
     "term": "Pemelajar lemah",
     "english": "Weak learner",
     "definition": "Model dasar sederhana yang dalam klasifikasi biner AdaBoost diharapkan memiliki galat berbobot di bawah setengah.",
     "topic": "ml-lanjut/adaboost"
+  },
+  {
+    "term": "Pemungutan suara lunak",
+    "english": "Soft voting",
+    "definition": "Cara menggabungkan model dengan merata-ratakan peluang per kelas sebelum memilih kelas dengan nilai terbesar.",
+    "topic": "ml-lanjut/voting"
+  },
+  {
+    "term": "Penalti kependekan",
+    "english": "Brevity penalty",
+    "definition": "Faktor pengali BLEU yang menurunkan skor saat panjang terjemahan lebih pendek dari panjang acuan efektif.",
+    "topic": "nlp/penalti-bleu"
   },
   {
     "term": "Penalti L1",
@@ -660,10 +810,22 @@
     "topic": "ml-lanjut/cnn-basics"
   },
   {
+    "term": "Pengumpulan rata-rata",
+    "english": "Average pooling",
+    "definition": "Peringkasan nilai dalam jendela fitur menggunakan rata-rata.",
+    "topic": "deep-learning/pooling"
+  },
+  {
     "term": "Penonaktifan acak",
     "english": "Dropout",
     "definition": "Saat pelatihan, sebagian aktivasi dinolkan secara acak. Dalam inverted dropout, aktivasi yang tersisa diskalakan untuk menjaga nilai harapan.",
     "topic": "ml-lanjut/regularization"
+  },
+  {
+    "term": "Penskalaan min–maks",
+    "english": "Min-max scaling",
+    "definition": "Transformasi yang mengurangi nilai dengan minimum data latih lalu membaginya dengan rentang latih. Data baru dapat melewati rentang tujuan.",
+    "topic": "ml/minmax"
   },
   {
     "term": "Penurunan gradien",
@@ -682,6 +844,18 @@
     "english": "One-hot encoding",
     "definition": "Representasi kategori dengan satu indikator per kategori. Dalam bentuk lengkap, hanya indikator kategori terpilih yang bernilai satu.",
     "topic": "ml/encoding"
+  },
+  {
+    "term": "Penyaringan keadaan",
+    "english": "State filtering",
+    "definition": "Pembaruan distribusi keadaan saat ini berdasarkan pengamatan yang tersedia sampai saat ini.",
+    "topic": "kecerdasan-komputasional/filter-hmm"
+  },
+  {
+    "term": "Perbaikan kebijakan",
+    "english": "Policy improvement",
+    "definition": "Pemilihan tindakan dengan nilai harapan lebih tinggi berdasarkan estimasi nilai kebijakan saat ini.",
+    "topic": "kecerdasan-komputasional/perbaikan-kebijakan"
   },
   {
     "term": "Peringkasan ekstraktif",
@@ -738,6 +912,12 @@
     "topic": "ml/precision-recall"
   },
   {
+    "term": "Presisi rata-rata",
+    "english": "Average precision",
+    "definition": "Dalam pencarian dengan relevansi biner, jumlah presisi pada posisi hasil relevan dibagi jumlah semua dokumen relevan.",
+    "topic": "nlp/average-precision"
+  },
+  {
     "term": "Propagasi balik",
     "english": "Backpropagation",
     "definition": "Perhitungan gradien dari keluaran menuju parameter terdahulu menggunakan aturan rantai.",
@@ -750,6 +930,18 @@
     "topic": "ml-lanjut/forward-propagation"
   },
   {
+    "term": "Rantai Markov",
+    "english": "Markov chain",
+    "definition": "Proses acak yang distribusi keadaan berikutnya hanya bergantung pada keadaan kini setelah keadaan kini diketahui.",
+    "topic": "kecerdasan-komputasional/rantai-markov"
+  },
+  {
+    "term": "Rasio jenis terhadap token",
+    "english": "Type-token ratio",
+    "definition": "Jumlah bentuk unik dibagi jumlah token. Panjang sampel memengaruhi nilai rasio.",
+    "topic": "nlp/keragaman-leksikal"
+  },
+  {
     "term": "Rata-rata",
     "english": "Arithmetic mean",
     "definition": "Jumlah semua nilai dibagi banyaknya pengamatan. Nilai ekstrem dapat menggeser hasilnya.",
@@ -760,6 +952,18 @@
     "english": "Regularization",
     "definition": "Teknik untuk mengendalikan kompleksitas model atau proses belajar, misalnya penalti bobot atau dropout.",
     "topic": "ml-lanjut/regularization"
+  },
+  {
+    "term": "Regularisasi gabungan",
+    "english": "Elastic net",
+    "definition": "Penalti yang menggabungkan nilai absolut dan kuadrat koefisien untuk mengatur kompleksitas model.",
+    "topic": "ml-lanjut/elastic-net"
+  },
+  {
+    "term": "Rentang antarkuartil",
+    "english": "Interquartile range",
+    "definition": "Selisih kuartil ketiga dan pertama yang mengukur sebaran separuh tengah data.",
+    "topic": "ml/skala-robust"
   },
   {
     "term": "Rentang jawaban",
@@ -786,10 +990,22 @@
     "topic": "ml/peluang"
   },
   {
+    "term": "Sambungan pintas",
+    "english": "Skip connection",
+    "definition": "Jalur yang meneruskan masukan melewati satu atau beberapa lapisan untuk digabungkan dengan keluaran cabang lain.",
+    "topic": "deep-learning/residual-network"
+  },
+  {
     "term": "Sampel bootstrap",
     "english": "Bootstrap sample",
     "definition": "Sampel yang diambil dengan pengembalian dari data asal. Satu contoh dapat muncul beberapa kali.",
     "topic": "ml-lanjut/bagging"
+  },
+  {
+    "term": "Segmentasi WordPiece",
+    "english": "WordPiece tokenization",
+    "definition": "Pemecahan kata menjadi potongan kosakata. Implementasi umum memilih awalan terpanjang lalu mencari potongan lanjutan.",
+    "topic": "nlp/wordpiece"
   },
   {
     "term": "Seleksi fitur",
@@ -822,16 +1038,40 @@
     "topic": "ml/decision-tree"
   },
   {
+    "term": "Simpul peluang",
+    "english": "Chance node",
+    "definition": "Simpul pada pohon keputusan yang menggabungkan nilai cabang menggunakan peluang masing-masing hasil.",
+    "topic": "kecerdasan-komputasional/expectimax"
+  },
+  {
     "term": "Skalar",
     "english": "Scalar",
     "definition": "Satu bilangan, misalnya laju belajar yang mengalikan seluruh komponen gradien.",
     "topic": "ml/vektor-matriks"
   },
   {
+    "term": "Skor Brier",
+    "english": "Brier score",
+    "definition": "Dalam klasifikasi biner, rata-rata kuadrat selisih peluang prediksi dan label nol atau satu.",
+    "topic": "ml-lanjut/brier"
+  },
+  {
+    "term": "Skor F-beta",
+    "english": "F-beta score",
+    "definition": "Rata-rata harmonik berbobot antara presisi dan perolehan kembali. Beta lebih dari satu memberi perolehan kembali bobot lebih besar.",
+    "topic": "ml/f-beta"
+  },
+  {
     "term": "Skor F1",
     "english": "F1 score",
     "definition": "Rata-rata harmonik presisi dan recall. Pada klasifikasi biner, gunakan 2TP dibagi jumlah 2TP, FP, dan FN ketika penyebut positif.",
     "topic": "ml/precision-recall"
+  },
+  {
+    "term": "Skor ROUGE-L",
+    "english": "ROUGE-L score",
+    "definition": "Ukuran kecocokan urutan teks yang menggunakan subsekuens bersama terpanjang tanpa mengharuskan semua kata bersebelahan.",
+    "topic": "nlp/rouge-l"
   },
   {
     "term": "Spesifisitas",
@@ -864,6 +1104,12 @@
     "topic": "nlp/summarization"
   },
   {
+    "term": "Tabel representasi",
+    "english": "Embedding table",
+    "definition": "Matriks yang memetakan indeks diskret ke vektor pada baris yang bersesuaian.",
+    "topic": "deep-learning/embedding-lookup"
+  },
+  {
     "term": "Tanggung jawab komponen",
     "english": "Responsibility",
     "definition": "Peluang posterior bahwa pengamatan berasal dari suatu komponen campuran. Jumlahnya satu untuk tiap pengamatan.",
@@ -880,6 +1126,18 @@
     "english": "Nearest neighbor",
     "definition": "Contoh dengan jarak terkecil terhadap titik yang ditanyakan menurut ukuran jarak yang dipilih.",
     "topic": "ml/knn"
+  },
+  {
+    "term": "Tingkat kesalahan kata",
+    "english": "Word error rate",
+    "definition": "Jumlah substitusi, penghapusan dan penyisipan minimum dibagi panjang acuan dalam kata. Nilainya bisa melebihi 100 persen.",
+    "topic": "nlp/wer"
+  },
+  {
+    "term": "Tingkat positif palsu",
+    "english": "False positive rate",
+    "definition": "Bagian contoh negatif yang keliru disebut positif. Nilainya sama dengan satu dikurangi spesifisitas.",
+    "topic": "ml/spesifisitas"
   },
   {
     "term": "Titik inti",
@@ -916,6 +1174,12 @@
     "english": "Rectified linear unit (ReLU)",
     "definition": "Fungsi yang mengembalikan x jika x positif dan nol jika tidak.",
     "topic": "ml-lanjut/nonlinearity-activation"
+  },
+  {
+    "term": "Validasi berbasis kelompok",
+    "english": "Group cross-validation",
+    "definition": "Pembagian data menurut identitas kelompok agar satu kelompok tidak muncul di sisi latih dan validasi dalam lipatan yang sama.",
+    "topic": "ml-lanjut/validasi-kelompok"
   },
   {
     "term": "Validasi silang",

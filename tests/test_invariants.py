@@ -137,7 +137,8 @@ class AuditRegressions(unittest.TestCase):
         fields=json.loads((ROOT/'scripts/fields.json').read_text())
         self.assertEqual([d['slug'] for d in catalogue],sum(fields.values(),[]))
         self.assertEqual(len({d['slug'] for d in catalogue}),len(catalogue))
-        self.assertGreaterEqual(len(fields['kecerdasan-komputasional']),25)
+        self.assertGreaterEqual(len(catalogue),160)
+        self.assertTrue(all(len(group)>=20 for group in fields.values()))
         for item in catalogue:
             self.assertTrue((ROOT/item['slug']/'index.html').exists())
             self.assertEqual(len(item['questions']),2)

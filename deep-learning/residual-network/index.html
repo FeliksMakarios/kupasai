@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koneksi Residual dan Jalur Identitas — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/deep-learning/residual-network/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Koneksi Residual dan Jalur Identitas — Naturalis Lingua">
+  <meta property="og:description" content="Blok residual menambahkan masukan langsung pada hasil cabang transformasi. Sebelum aktivasi akhir, keluarannya y = x + F(x).">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/deep-learning/residual-network/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-deep-learning-residual-network.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Koneksi Residual dan Jalur Identitas — Naturalis Lingua">
+  <meta name="twitter:description" content="Blok residual menambahkan masukan langsung pada hasil cabang transformasi. Sebelum aktivasi akhir, keluarannya y = x + F(x).">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-deep-learning-residual-network.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Koneksi Residual dan Jalur Identitas — Naturalis Lingua", "description": "Blok residual menambahkan masukan langsung pada hasil cabang transformasi. Sebelum aktivasi akhir, keluarannya y = x + F(x).", "url": "https://naturalis-lingua.github.io/deep-learning/residual-network/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://arxiv.org/abs/1512.03385", "https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-modern/resnet.md"], "teaches": "Menghitung keluaran blok residual dan menelusuri kontribusi turunan jalur pintas."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Blok residual menambahkan masukan langsung pada hasil cabang transformasi. Sebelum aktivasi akhir, keluarannya y = x + F(x).">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="deep-learning/residual-network"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/deep-learning/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Koneksi Residual dan Jalur Identitas</h1>
+    <p class="page-subtitle">Gunakan cabang skalar F(x) = 2 − 0,5x. Bandingkan hasil cabang dengan keluaran setelah penjumlahan dan amati perubahan terhadap x.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Menghitung keluaran blok residual dan menelusuri kontribusi turunan jalur pintas.<br><strong>Bekal awal</strong> · <a href="/ml-lanjut/cnn-basics/">CNN Dasar: Konvolusi &amp; Pooling</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Koneksi Residual dan Jalur Identitas</h2><p>Blok residual menambahkan masukan langsung pada hasil cabang transformasi. Sebelum aktivasi akhir, keluarannya y = x + F(x). Turunan terhadap x memuat satu dari jalur identitas ditambah turunan cabang F. <a class="citation" href="#ref-1" aria-label="Referensi 1, He dkk. · Deep Residual Learning for Image Recognition">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, Dive into Deep Learning · Resnet">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Jika x empat, berapa keluarannya?</p><details><summary>Lihat pembahasan</summary><p>Cabang F memberi 2 − 2 = 0. Tambahkan masukan empat sehingga hasil tetap empat.</p></details></div><details class="foundation"><summary>Bekal matematika · Aturan rantai</summary><p>Jika u = 3x dan y = u², perubahan x memengaruhi y melalui u. Kalikan turunan lokal untuk memperoleh dy/dx = 2u × 3. Pada x = 2, nilai u = 6 sehingga turunannya 36. Jika beberapa jalur menghubungkan x ke y, jumlahkan kontribusi tiap jalur.</p><p><strong>Kaitan dengan topik ini</strong> — Jalur identitas menambahkan kembali x.</p><a href="/fondasi/#rantai">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/numerical.html">Bacaan tentang aturan rantai</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="residual-network"><h2>Coba dan bandingkan</h2><label for="lab-variable">Masukan x</label><output for="lab-variable" id="lab-current">3</output><input type="range" id="lab-variable" min="0" max="8" value="3" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Pada citra, bentuk tensor harus cocok sebelum dijumlahkan. Contoh ini menghilangkan aktivasi akhir dan proyeksi agar jalur identitas terlihat.</p></div>
+</div>
+</div><script src="/assets/js/extra-ml.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/deep-learning/residual-network/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-30">30 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">He dkk. · Deep Residual Learning for Image Recognition</a><small>Bagian 3.2 · identity mapping by shortcuts</small><small>Cara kerja Koneksi Residual dan Jalur Identitas</small></li><li id="ref-2"><a href="https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-modern/resnet.md" target="_blank" rel="noopener">Dive into Deep Learning · Resnet</a><small>Residual blocks dan proyeksi dimensi</small><small>Cara kerja Koneksi Residual dan Jalur Identitas</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

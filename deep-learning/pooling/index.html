@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max Pooling dan Average Pooling — Naturalis Lingua</title>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://naturalis-lingua.github.io/deep-learning/pooling/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Naturalis Lingua">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Max Pooling dan Average Pooling — Naturalis Lingua">
+  <meta property="og:description" content="Pooling meringkas aktivasi dalam sebuah jendela lokal di peta fitur.">
+  <meta property="og:url" content="https://naturalis-lingua.github.io/deep-learning/pooling/">
+  <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-deep-learning-pooling.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Max Pooling dan Average Pooling — Naturalis Lingua">
+  <meta name="twitter:description" content="Pooling meringkas aktivasi dalam sebuah jendela lokal di peta fitur.">
+  <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-deep-learning-pooling.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Max Pooling dan Average Pooling — Naturalis Lingua", "description": "Pooling meringkas aktivasi dalam sebuah jendela lokal di peta fitur.", "url": "https://naturalis-lingua.github.io/deep-learning/pooling/", "inLanguage": "id", "learningResourceType": "Interactive lesson", "timeRequired": "PT30M", "isAccessibleForFree": true, "citation": ["https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html", "https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-neural-networks/pooling.md"], "teaches": "Membedakan kepekaan maksimum dan rata-rata terhadap perubahan lokal."}</script>
+  <!-- seo:end -->
+  <meta name="description" content="Pooling meringkas aktivasi dalam sebuah jendela lokal di peta fitur.">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/assets/css/learning.css">
+<script src="/assets/js/learning.js" defer></script>
+<script src="/assets/js/experiments.js" defer></script>
+<script src="/assets/js/catalog-data.js" defer></script>
+<script src="/assets/js/catalog.js" defer></script>
+<link rel="stylesheet" href="/assets/css/catalog.css">
+<script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
+<script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/laboratory.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
+  <ul class="navbar-links">
+    <li><a href="/trek-belajar/">Trek Belajar</a></li>
+    <li><a href="/glosarium/">Glosarium</a></li>
+    <li><a href="/tentang/">Tentang</a></li>
+  </ul>
+  <div class="navbar-spacer"></div>
+  <span class="navbar-meta">Menengah · 30 menit</span>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+    <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<main id="main-content" tabindex="-1" data-topic="deep-learning/pooling"><noscript><p class="noscript-note">JavaScript diperlukan untuk menjalankan eksperimen. Penjelasan konsep dan tautan rujukan tetap dapat dibaca.</p></noscript>
+<div class="lab-topic">
+<div class="page-header">
+  <div class="page-header-content">
+    <a href="/deep-learning/" class="back-link">&larr; Kembali ke Daftar Topik</a>
+    <h1>Max Pooling dan Average Pooling</h1>
+    <p class="page-subtitle">Jendela deteksi tepi 2 × 2 berisi baris pertama 2 dan 6 serta baris kedua 0 dan x. Ubah x dan bandingkan kedua ringkasan.</p>
+    <div class="learning-objectives"><strong>Tujuan belajar</strong> · Membedakan kepekaan maksimum dan rata-rata terhadap perubahan lokal.<br><strong>Bekal awal</strong> · <a href="/ml-lanjut/cnn-basics/">CNN Dasar: Konvolusi &amp; Pooling</a> · <a href="/fondasi/">Fondasi</a> · <a href="#referensi">Lihat referensi</a> · <a href="/glosarium/">Glosarium</a></div>
+  </div>
+</div>
+<!-- concept:start --><section class="concept-intro"><h2>Cara kerja Max Pooling dan Average Pooling</h2><p>Pooling meringkas aktivasi dalam sebuah jendela lokal di peta fitur. Max pooling memilih nilai terbesar, sedangkan average pooling merata-ratakan seluruh nilai dalam jendela. Respons keduanya berbeda ketika hanya satu piksel berubah. <a class="citation" href="#ref-1" aria-label="Referensi 1, PyTorch · MaxPool2d">[1]</a> <a class="citation" href="#ref-2" aria-label="Referensi 2, Dive into Deep Learning · Pooling">[2]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Bagaimana jika x empat?</p><details><summary>Lihat pembahasan</summary><p>Maksimum tetap enam. Rata-rata (2 + 6 + 0 + 4) dibagi empat sama dengan tiga.</p></details></div><details class="foundation"><summary>Bekal matematika · Bentuk dan perkalian matriks</summary><p>Matriks 2 × 3 memiliki dua baris dan tiga kolom. Jika dikalikan dengan matriks 3 × 4, hasilnya berukuran 2 × 4. Setiap nilai berasal dari hasil kali titik satu baris dengan satu kolom. Tiga komponen di kedua sisi harus berpasangan.</p><p><strong>Kaitan dengan topik ini</strong> — Selama nilai terbesar tetap, operator maksimum memberikan jawaban sama.</p><a href="/fondasi/#matriks">Coba latihan fondasi</a> · <a href="https://www.deeplearningbook.org/contents/linear_algebra.html">Bacaan tentang bentuk dan perkalian matriks</a></details></section><!-- concept:end --><div class="viz-layout">
+  <section class="viz-main laboratory" aria-label="Eksperimen" data-lab="pooling"><h2>Coba dan bandingkan</h2><label for="lab-variable">Aktivasi kanan bawah</label><output for="lab-variable" id="lab-current">4</output><input type="range" id="lab-variable" min="0" max="10" value="4" step="1"><button id="lab-reset" type="button">Reset eksperimen</button><figure class="lab-figure" id="lab-figure"></figure><div id="lab-result" aria-live="polite"></div></section>
+  <div class="viz-sidebar"><h2>Batas interpretasi</h2><p>Eksperimen satu kanal ini menggunakan satu jendela tanpa padding. Lokasi tepat aktivasi dapat hilang sesudah peringkasan.</p></div>
+</div>
+</div><script src="/assets/js/extra-ml.js"></script><script src="/assets/js/laboratory.js"></script><!-- lesson-links:start --><section class="lesson-next" aria-label="Lanjutkan belajar"><h2>Lanjutkan eksplorasi</h2><p>Hitung hasilnya, tulis refleksi, lalu uji pemahaman Anda.</p><a class="topic-button" href="/deep-learning/pooling/laboratorium/">Ke Laboratorium Pendamping →</a><div class="learning-actions"><button id="share-controls" type="button">Salin tautan eksperimen</button><button id="reset-controls" type="button">Reset kontrol</button></div><p id="learning-status" role="status"></p><section id="referensi" class="reading-list" aria-labelledby="judul-referensi"><h2 id="judul-referensi">Referensi dan bacaan lanjutan</h2><p>Pemeriksaan tautan bacaan dan latihan pada <time datetime="2026-12-30">30 Desember 2026</time> · <a href="/tentang/#peninjauan">Cakupan pemeriksaan</a></p><ol><li id="ref-1"><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html" target="_blank" rel="noopener">PyTorch · MaxPool2d</a><small>Operasi maksimum pada jendela spasial</small><small>Cara kerja Max Pooling dan Average Pooling</small></li><li id="ref-2"><a href="https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-neural-networks/pooling.md" target="_blank" rel="noopener">Dive into Deep Learning · Pooling</a><small>Maximum Pooling and Average Pooling</small><small>Cara kerja Max Pooling dan Average Pooling</small></li></ol></section></section><!-- lesson-links:end -->
+</main>
+
+<footer class="footer"><span>Naturalis Lingua &copy; 2026 · <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a></span></footer>
+<script src="/assets/js/theme.js"></script></body></html>

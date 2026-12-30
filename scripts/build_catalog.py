@@ -92,6 +92,9 @@ explorers = {
        ('pemodelan-pencarian','bfs','dfs','ucs','greedy-search','a-star')}
 }
 
+playgrounds = {'ml-lanjut/gradient-descent','ml-lanjut/optimizer','ml-lanjut/regularization',
+               'ml-lanjut/backprop-visualizer','ml-lanjut/forward-propagation',
+               'kecerdasan-komputasional/jaringan-syaraf-tiruan','ml/bias-varians'}
 walkthroughs = {
     'nlp/transformer': 'attention', 'nlp/self-attention': 'attention',
     'nlp/masker-kausal': 'causal', 'nlp/rag-berbukti': 'rag',
@@ -118,6 +121,13 @@ for d in items:
         s=s.replace('</head>',assets+'</head>')
         links=(f'<!-- walkthrough:start --><section class="viz-main motion" data-motion="{walkthroughs[slug]}" '
                'aria-label="Simulasi bertahap" hidden></section><!-- walkthrough:end -->'+links)
+    if slug in playgrounds:
+        s=strip_block(strip_block(s,'playground'),'playground-assets')
+        assets = ('<!-- playground-assets:start --><link rel="stylesheet" href="/assets/css/playground.css">'
+                  '<script src="/assets/js/playground.js" defer></script><!-- playground-assets:end -->')
+        s=s.replace('</head>',assets+'</head>')
+        links=('<!-- playground:start --><section id="playground" class="viz-main nn-playground" '
+               'aria-label="Neural Network Playground" hidden></section><!-- playground:end -->'+links)
     if slug in explorers:
         s=strip_block(strip_block(s,'explore'),'explore-assets')
         assets = ('<!-- explore-assets:start --><link rel="stylesheet" href="/assets/css/explore.css">'

@@ -963,5 +963,313 @@
       "nlp/sentimen-indonesia"
     ],
     "further": []
+  },
+  "ml/korelasi": {
+    "outcome": "Menghitung korelasi terpusat dan membedakan hubungan linear dari sebab akibat.",
+    "requires": [
+      "ml/statistika"
+    ],
+    "further": []
+  },
+  "ml/minmax": {
+    "outcome": "Mengubah satuan fitur dengan parameter latih dan mengenali dampak pemotongan.",
+    "requires": [
+      "ml/standardisasi"
+    ],
+    "further": []
+  },
+  "ml/skala-robust": {
+    "outcome": "Menghitung skala robust dan menafsirkan hasil dalam satuan IQR.",
+    "requires": [
+      "ml/minmax"
+    ],
+    "further": []
+  },
+  "ml/baseline-mayoritas": {
+    "outcome": "Mengukur peningkatan terhadap tebakan mayoritas serta memeriksa kelas yang diabaikan.",
+    "requires": [
+      "ml/evaluasi-model"
+    ],
+    "further": []
+  },
+  "ml/spesifisitas": {
+    "outcome": "Membedakan alarm palsu dari spam terlewat dan menghitung spesifisitas.",
+    "requires": [
+      "ml/precision-recall"
+    ],
+    "further": []
+  },
+  "ml/f-beta": {
+    "outcome": "Memilih arah perubahan beta sesuai prioritas dan menghitung skor gabungan.",
+    "requires": [
+      "ml/precision-recall"
+    ],
+    "further": []
+  },
+  "ml/r-kuadrat": {
+    "outcome": "Menafsirkan R² positif, nol dan negatif relatif terhadap prediksi rata-rata.",
+    "requires": [
+      "ml/galat-regresi"
+    ],
+    "further": []
+  },
+  "ml/log-loss": {
+    "outcome": "Menghubungkan peluang kelas aktual dengan penalti logaritmik.",
+    "requires": [
+      "ml/logistic-regression"
+    ],
+    "further": []
+  },
+  "ml/knn-berbobot": {
+    "outcome": "Menentukan kapan pembobotan jarak mengubah pilihan kelas mayoritas.",
+    "requires": [
+      "ml/knn"
+    ],
+    "further": []
+  },
+  "ml/silhouette": {
+    "outcome": "Membedakan kedekatan internal dan pemisahan eksternal pada hasil clustering.",
+    "requires": [
+      "ml/clustering"
+    ],
+    "further": []
+  },
+  "ml-lanjut/elastic-net": {
+    "outcome": "Menguraikan penalti gabungan dan membedakan perubahan penalti dari pelatihan ulang.",
+    "requires": [
+      "ml-lanjut/lasso"
+    ],
+    "further": []
+  },
+  "ml-lanjut/huber": {
+    "outcome": "Membandingkan pengaruh pencilan pada dua fungsi kerugian.",
+    "requires": [
+      "ml/galat-regresi"
+    ],
+    "further": []
+  },
+  "ml-lanjut/kuantil": {
+    "outcome": "Memilih penalti yang sesuai untuk prediksi durasi yang terlalu rendah atau terlalu tinggi.",
+    "requires": [
+      "ml/galat-regresi"
+    ],
+    "further": []
+  },
+  "ml-lanjut/brier": {
+    "outcome": "Menghitung skor Brier dan mengidentifikasi peran frekuensi kejadian pada prediksi konstan.",
+    "requires": [
+      "ml-lanjut/kalibrasi"
+    ],
+    "further": []
+  },
+  "ml-lanjut/voting": {
+    "outcome": "Menentukan kapan mayoritas label berbeda dari keputusan berdasarkan rata-rata peluang.",
+    "requires": [
+      "ml/random-forest"
+    ],
+    "further": []
+  },
+  "ml-lanjut/stacking": {
+    "outcome": "Membedakan prediksi luar lipatan saat pelatihan dari prediksi gabungan saat inferensi.",
+    "requires": [
+      "ml-lanjut/voting"
+    ],
+    "further": []
+  },
+  "ml-lanjut/validasi-kelompok": {
+    "outcome": "Menilai pengaruh ukuran kelompok terhadap agregasi skor validasi.",
+    "requires": [
+      "ml/validasi-silang"
+    ],
+    "further": []
+  },
+  "deep-learning/batch-normalization": {
+    "outcome": "Menghitung aktivasi ternormalisasi serta memisahkan pengaruh gamma dan beta.",
+    "requires": [
+      "ml-lanjut/forward-propagation"
+    ],
+    "further": []
+  },
+  "deep-learning/pooling": {
+    "outcome": "Membedakan kepekaan maksimum dan rata-rata terhadap perubahan lokal.",
+    "requires": [
+      "ml-lanjut/cnn-basics"
+    ],
+    "further": []
+  },
+  "deep-learning/residual-network": {
+    "outcome": "Menghitung keluaran blok residual dan menelusuri kontribusi turunan jalur pintas.",
+    "requires": [
+      "ml-lanjut/cnn-basics"
+    ],
+    "further": []
+  },
+  "deep-learning/gradient-clipping": {
+    "outcome": "Menerapkan pemotongan norma dan membedakannya dari pemotongan setiap koordinat.",
+    "requires": [
+      "ml-lanjut/optimizer"
+    ],
+    "further": []
+  },
+  "deep-learning/embedding-lookup": {
+    "outcome": "Menghitung ukuran tabel embedding dan membedakannya dari bentuk keluaran pada satu urutan.",
+    "requires": [
+      "ml-lanjut/forward-propagation"
+    ],
+    "further": []
+  },
+  "nlp/keragaman-leksikal": {
+    "outcome": "Menghitung TTR dan mengenali bias akibat perbedaan panjang sampel.",
+    "requires": [
+      "nlp/tokenisasi-indonesia"
+    ],
+    "further": []
+  },
+  "nlp/jendela-ngram": {
+    "outcome": "Menghasilkan fitur n-gram dan membedakan hitungan posisi dari ukuran kosakata.",
+    "requires": [
+      "nlp/bag-of-words"
+    ],
+    "further": []
+  },
+  "nlp/wordpiece": {
+    "outcome": "Menelusuri pilihan awalan dan menjelaskan kapan satu kata berubah menjadi [UNK].",
+    "requires": [
+      "nlp/bpe"
+    ],
+    "further": []
+  },
+  "nlp/interpolasi-ngram": {
+    "outcome": "Menghitung campuran peluang dan menjelaskan peran model orde rendah.",
+    "requires": [
+      "nlp/bigram"
+    ],
+    "further": []
+  },
+  "nlp/emisi-hmm": {
+    "outcome": "Membedakan peluang emisi, peluang bersama dan posterior kelas kata.",
+    "requires": [
+      "nlp/kelas-kata"
+    ],
+    "further": []
+  },
+  "nlp/viterbi": {
+    "outcome": "Memilih jalur terbaik dua token dengan menyimpan pendahulu per label.",
+    "requires": [
+      "nlp/emisi-hmm"
+    ],
+    "further": []
+  },
+  "nlp/penalti-bleu": {
+    "outcome": "Mengisolasi dampak panjang kandidat pada komponen skor BLEU.",
+    "requires": [
+      "nlp/bleu-unigram"
+    ],
+    "further": []
+  },
+  "nlp/rouge-l": {
+    "outcome": "Menghitung F1 ROUGE-L dan membedakan subsekuens dari potongan bersebelahan.",
+    "requires": [
+      "nlp/summarization"
+    ],
+    "further": []
+  },
+  "nlp/wer": {
+    "outcome": "Menghitung WER dan menjelaskan mengapa nilainya tidak dibatasi satu.",
+    "requires": [
+      "nlp/jarak-edit"
+    ],
+    "further": []
+  },
+  "nlp/recall-k": {
+    "outcome": "Menentukan batas hasil yang mencakup semua bukti dan membaca perubahan presisi.",
+    "requires": [
+      "nlp/rag-berbukti"
+    ],
+    "further": []
+  },
+  "nlp/average-precision": {
+    "outcome": "Membedakan kontribusi hasil relevan kedua pada AP dan reciprocal rank.",
+    "requires": [
+      "nlp/recall-k"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/expectimax": {
+    "outcome": "Membandingkan pilihan pasti dan pilihan acak dengan utilitas harapan.",
+    "requires": [
+      "kecerdasan-komputasional/minimax"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/faktorisasi-bayes": {
+    "outcome": "Menguraikan peluang gabungan tiga peristiwa menjadi faktor lokal.",
+    "requires": [
+      "kecerdasan-komputasional/pembaruan-bayes"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/marginalisasi": {
+    "outcome": "Menjumlahkan kontribusi dua cabang untuk memperoleh peluang marginal.",
+    "requires": [
+      "kecerdasan-komputasional/faktorisasi-bayes"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/rantai-markov": {
+    "outcome": "Melacak distribusi keadaan beberapa langkah ke depan.",
+    "requires": [
+      "kecerdasan-komputasional/marginalisasi"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/filter-hmm": {
+    "outcome": "Memisahkan tahap prediksi dan koreksi pada penyaringan HMM.",
+    "requires": [
+      "kecerdasan-komputasional/rantai-markov"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/diskonto": {
+    "outcome": "Membandingkan keuntungan segera dengan upaya yang dibayar kemudian.",
+    "requires": [
+      "kecerdasan-komputasional/expectimax"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/iterasi-nilai": {
+    "outcome": "Menghitung pembaruan Bellman dan membandingkan taksiran dengan titik tetap.",
+    "requires": [
+      "kecerdasan-komputasional/diskonto"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/perbaikan-kebijakan": {
+    "outcome": "Membedakan nilai kebijakan tetap dari keputusan memperbaikinya.",
+    "requires": [
+      "kecerdasan-komputasional/iterasi-nilai"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/model-transisi": {
+    "outcome": "Membangun estimasi transisi dan imbalan harapan dari data percobaan.",
+    "requires": [
+      "kecerdasan-komputasional/diskonto"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/q-learning": {
+    "outcome": "Menelusuri target, galat temporal dan pembaruan satu entri Q.",
+    "requires": [
+      "kecerdasan-komputasional/iterasi-nilai"
+    ],
+    "further": []
+  },
+  "kecerdasan-komputasional/epsilon-greedy": {
+    "outcome": "Membedakan peluang eksplorasi dari peluang benar-benar mengambil aksi nonunggul.",
+    "requires": [
+      "kecerdasan-komputasional/q-learning"
+    ],
+    "further": []
   }
 }

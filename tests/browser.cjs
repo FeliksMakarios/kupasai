@@ -73,10 +73,37 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await page.locator('#term-pages button').last().click();
   assert.equal(await page.locator('#term-pages [aria-current]').innerText(),String(Math.ceil(require('../scripts/glossary.json').length/10)));
   await page.locator('#term-search').fill('precision');
-  assert.equal(await page.locator('#terms article:visible').count(),1);
-  await page.locator('#terms article:visible a').click();
+  assert.equal(await page.locator('#terms article:visible').count(),2);
+  await page.locator('#terms article:visible a').first().click();
   await page.locator('a.citation').first().click();
   assert(await page.locator('.reading-list li:target').isVisible());
+  current='Neural Network Playground';
+  await page.goto(base+'ml-lanjut/optimizer/');
+  const pg=page.locator('#playground');
+  assert.equal(await pg.locator('.pg-model').count(),2);
+  await pg.getByLabel('Dataset',{exact:true}).selectOption('Spiral');
+  await pg.getByRole('button',{name:'+1 epoch'}).click();
+  await pg.getByRole('button',{name:'Simpan sesi'}).click();
+  await page.reload();
+  await pg.getByRole('button',{name:'Pulihkan sesi'}).click();
+  assert.equal(await pg.getByLabel('Dataset',{exact:true}).inputValue(),'Spiral');
+  assert.match(await pg.locator('.pg-epoch').innerText(),/Epoch 1 /);
+  await pg.getByRole('button',{name:'+1 epoch'}).click();
+  assert.match(await pg.locator('.pg-epoch').innerText(),/Epoch 2 /);
+  await pg.getByLabel('Dataset',{exact:true}).selectOption('Buatan sendiri');
+  await pg.getByRole('button',{name:'Tambah titik'}).click();
+  await pg.getByLabel('Kelas titik').selectOption('B');
+  await pg.locator('.pg-map').first().click({position:{x:64,y:60}});
+  await pg.getByRole('button',{name:'+1 epoch'}).click();
+  assert.match(await pg.locator('.pg-epoch').innerText(),/Epoch 1 .*2 latih/);
+  await page.goto(base+'nlp/viterbi/');
+  const sliderAB=page.locator('#lab-variable');
+  await sliderAB.fill('7');
+  await page.getByRole('button',{name:'Simpan konfigurasi'}).click();
+  await page.reload();
+  await page.getByRole('button',{name:'Pulihkan konfigurasi'}).click();
+  assert.equal(await sliderAB.inputValue(),'7');
+  await page.getByRole('button',{name:'Hapus konfigurasi'}).click();
   current='Eksplorasi langsung';
   await page.goto(base+'ml/linear-regression/');
   const panel=page.locator('#eksplorasi');
@@ -290,7 +317,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   // Course lists show one sentence, the rest on demand, and mark finished topics.
   current='course list';await page.goto(base+'ml/');
   assert.equal(await page.locator('.topic-more[open]').count(),0);await page.locator('.topic-more summary').first().click();assert.equal(await page.locator('.topic-more[open]').count(),1);
-  assert((await page.locator('.progress-summary[data-progress="ml"]').innerText()).includes('1 dari 20'));
+  assert((await page.locator('.progress-summary[data-progress="ml"]').innerText()).includes('1 dari '+require('../scripts/fields.json').ml.length));
   assert.equal(await page.locator('.topic-entry[data-slug="ml/evaluasi-model"] .topic-complete').count(),1);
   // The chosen track is remembered without the address.
   current='track memory';await page.goto(base+'trek-belajar/');assert(await page.locator('input[value="mahasiswa"]').isChecked());assert.equal(await page.locator('#track-course').inputValue(),'nlp');
@@ -302,7 +329,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   current='navbar mobile';await page.goto(base+'kecerdasan-komputasional/pemodelan-pencarian/');
   assert((await page.evaluate(()=>document.querySelector('.navbar').getBoundingClientRect().height))<=64);
   assert(await page.locator('.page-meta-mobile').isVisible());
-  for(const topic of ['','glosarium/', 'fondasi/#gradien','kecerdasan-komputasional/bfs/','ml/linear-regression/','ml-lanjut/forward-propagation/','nlp/masker-kausal/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
+  for(const topic of ['','glosarium/', 'fondasi/#gradien','kecerdasan-komputasional/bfs/','ml/linear-regression/','ml-lanjut/forward-propagation/','nlp/masker-kausal/','ml-lanjut/optimizer/','nlp/viterbi/','ml/statistika/','ml-lanjut/dbscan/laboratorium/','nlp/','trek-belajar/?profil=mahasiswa&kuliah=nlp','nlp/transformer/','nlp/transformer/laboratorium/','tentang/','ml/evaluasi-model/','ml-lanjut/object-detection/']){
    current='accessibility '+topic;await page.goto(base+topic);
    const name=topic.replace(/[^a-z0-9-]/gi,'-')||'home';
    for(const theme of ['light','dark']){
@@ -323,7 +350,7 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   await context.setOffline(true);await page.reload();assert(await page.locator('#lab-result').isVisible());
   await page.locator('#lab-threshold').fill('0.9');assert((await page.locator('#lab-result').innerText()).includes('0.9'));
   await page.locator('#theme-toggle').click();assert(await page.locator('#lab-result').isVisible());
-  await page.goto(base+'ml/evaluasi-model/');assert(await page.locator('#lab-figure').isVisible());await page.goto(base+'ml/');assert((await page.locator('.topic-entry').count())===20);
+  await page.goto(base+'ml/evaluasi-model/');assert(await page.locator('#lab-figure').isVisible());await page.goto(base+'ml/');assert((await page.locator('.topic-entry').count())===require('../scripts/fields.json').ml.length);
   await page.goto(base);assert(await page.locator('.course-grid').isVisible());
   const unsaved=await page.goto(base+'nlp/ner/');assert.equal(unsaved.status(),503);assert((await page.locator('h1').innerText()).includes('belum disimpan'));
   errors.splice(0,errors.length,...errors.filter(e=>!(e.startsWith('offline persistence:')&&e.includes('503'))));await context.setOffline(false);

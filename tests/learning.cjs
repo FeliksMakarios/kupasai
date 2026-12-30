@@ -1,3 +1,6 @@
+require('./playground.cjs');
+require('./extra-ml.cjs');
+require('./extra-nlp.cjs');
 require('./explore.cjs');
 require('./motion.cjs');
 require('./nlp-series.cjs');
@@ -161,7 +164,7 @@ for(const [slug,index,expected] of [['ner',2,'0.40000'],['summarization',1,'0.80
  assert(visible().every(el=>el.textContent.startsWith('A')));
  d.querySelector('#initials [value="B"]').click();
  const terms=require('../scripts/glossary.json');
- assert(terms.length>=150);
+ assert(terms.length>=200);
  assert.equal(visible().length,Math.min(10,terms.filter(x=>x.term.startsWith('B')).length));
  d.querySelector('#initials [value=""]').click();
  assert.equal(visible().length,10);
@@ -170,7 +173,7 @@ for(const [slug,index,expected] of [['ner',2,'0.40000'],['summarization',1,'0.80
  d.querySelector('#term-pages button:last-child').click();
  assert.equal(visible().at(-1),d.querySelector('#terms article:last-child h2'));
  d.querySelector('#initials [value="A"]').click();
- for(const [value,n] of [['precision',1],['Gradien',null],['tidak-ada-istilah-ini',0],['',Math.min(10,terms.filter(x=>x.term.startsWith('A')).length)]]){
+ for(const [value,n] of [['precision',2],['Gradien',null],['tidak-ada-istilah-ini',0],['',Math.min(10,terms.filter(x=>x.term.startsWith('A')).length)]]){
   input.value=value;
   input.dispatchEvent(new w.Event('input'));
   const matches=d.querySelectorAll('#terms article:not([hidden])').length;
@@ -205,7 +208,7 @@ for(const suffix of ['', '/laboratorium']){
 }
 
 // Every displayed ML chart and lab must report the same selected result.
-for (const [slug,{bounds:[lo,hi,start]}] of Object.entries({...require('../scripts/ml_modules.json'), ...require('../scripts/kk_modules.json'), ...require('../scripts/nlp_modules.json')})) {
+for (const [slug,{bounds:[lo,hi,start]}] of Object.entries({...require('../scripts/ml_modules.json'), ...require('../scripts/kk_modules.json'), ...require('../scripts/nlp_modules.json'), ...require('../scripts/expansion_ml.json'), ...require('../scripts/expansion_nlp.json')})) {
  const page=load(slug),lab=load(slug+'/laboratorium');
  for (const x of [lo,start,hi]) {
   for (const {d,w} of [page,lab]) {

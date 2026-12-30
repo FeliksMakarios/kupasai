@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/batch-normalization/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/batch-normalization/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/embedding-lookup/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/embedding-lookup/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/gradient-clipping/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/gradient-clipping/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/deep-learning/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/pooling/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/pooling/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/residual-network/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/deep-learning/residual-network/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/fondasi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/glosarium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/a-star/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/a-star/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/a-star/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/abc/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/abc/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
@@ -14,20 +24,32 @@
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/algoritma-genetika/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/alpha-beta/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/alpha-beta/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/bfs/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/bfs/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/bfs/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/defuzzifikasi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/defuzzifikasi/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/dfs/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/dfs/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/dfs/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/greedy-search/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/diskonto/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/diskonto/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/epsilon-greedy/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/epsilon-greedy/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/expectimax/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/expectimax/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/faktorisasi-bayes/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/faktorisasi-bayes/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/filter-hmm/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/filter-hmm/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/greedy-search/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/greedy-search/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/hill-climbing/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/hill-climbing/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/himpunan-kabur/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/himpunan-kabur/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/jaringan-syaraf-tiruan/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/iterasi-nilai/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/iterasi-nilai/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/jaringan-syaraf-tiruan/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/jaringan-syaraf-tiruan/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/kecerdasan-kawanan-fuzzy/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/kecerdasan-kawanan-fuzzy/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
@@ -35,35 +57,47 @@
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/konsistensi-busur/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/mamdani/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/mamdani/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/marginalisasi/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/marginalisasi/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/minimax/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/minimax/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/model-transisi/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/model-transisi/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/mutasi-bit/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/mutasi-bit/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pembaruan-bayes/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pembaruan-bayes/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pemodelan-pencarian/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pemodelan-pencarian/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pemodelan-pencarian/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/penalaran-ketidakpastian/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/penalaran-ketidakpastian/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/perbaikan-kebijakan/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/perbaikan-kebijakan/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pewarnaan-graf/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pewarnaan-graf/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pindah-silang/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pindah-silang/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pso/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/pso/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/q-learning/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/q-learning/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/rantai-markov/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/rantai-markov/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/seleksi-roulette/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/seleksi-roulette/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/simulated-annealing/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/simulated-annealing/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/teknik-pemecahan/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/teknik-pemecahan/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/ucs/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/ucs/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/kecerdasan-komputasional/ucs/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/baseline-mayoritas/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/baseline-mayoritas/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml/bias-varians/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/bias-varians/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/churn-prediction/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/churn-prediction/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/ml/clustering/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/clustering/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/clustering/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/decision-tree/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/decision-tree/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
@@ -71,21 +105,31 @@
   <url><loc>https://naturalis-lingua.github.io/ml/encoding/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/evaluasi-model/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/evaluasi-model/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/ml/galat-regresi/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/f-beta/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/f-beta/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/galat-regresi/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/galat-regresi/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/imputasi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/imputasi/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/jarak/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/jarak/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/ml/knn/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/knn/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/knn/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/ml/linear-regression/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/knn-berbobot/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/knn-berbobot/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/korelasi/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/korelasi/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/linear-regression/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/linear-regression/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/ml/logistic-regression/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/log-loss/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/log-loss/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/logistic-regression/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/logistic-regression/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/market-basket/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/market-basket/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/minmax/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/minmax/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml/naive-bayes/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/naive-bayes/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/pandas/</loc><lastmod>2026-12-29</lastmod></url>
@@ -96,8 +140,16 @@
   <url><loc>https://naturalis-lingua.github.io/ml/pembagian-data/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/precision-recall/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/precision-recall/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/r-kuadrat/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/r-kuadrat/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml/random-forest/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/random-forest/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/silhouette/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/silhouette/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/skala-robust/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/skala-robust/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/spesifisitas/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml/spesifisitas/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml/standardisasi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/standardisasi/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml/statistika/</loc><lastmod>2026-12-29</lastmod></url>
@@ -116,11 +168,15 @@
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/bagging/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/biaya-kelas/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/biaya-kelas/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/brier/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/brier/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/cnn-basics/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/cnn-basics/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/dbscan/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/dbscan/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/dbscan/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/forward-propagation/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/elastic-net/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/elastic-net/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/forward-propagation/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/forward-propagation/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/generalizing-gd/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/generalizing-gd/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
@@ -132,16 +188,20 @@
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/gradient-descent/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/hierarkis/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/hierarkis/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/huber/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/huber/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/kalibrasi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/kalibrasi/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/kernel-rbf/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/kernel-rbf/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/kuantil/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/kuantil/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/kurva-belajar/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/kurva-belajar/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/lasso/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/lasso/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/nonlinearity-activation/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/nonlinearity-activation/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/nonlinearity-activation/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/object-detection/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/object-detection/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
@@ -163,14 +223,22 @@
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/ridge/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/seleksi-fitur/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/seleksi-fitur/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/stacking/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/stacking/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/streetlight-backprop/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/streetlight-backprop/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/svm/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/svm/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/validasi-kelompok/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/validasi-kelompok/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/validasi-waktu/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/ml-lanjut/validasi-waktu/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/voting/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/ml-lanjut/voting/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/autograd/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/autograd/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/average-precision/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/average-precision/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/bag-of-words/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/bag-of-words/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/beam-search/</loc><lastmod>2026-12-29</lastmod></url>
@@ -183,15 +251,23 @@
   <url><loc>https://naturalis-lingua.github.io/nlp/bpe/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/dependensi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/dependensi/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/emisi-hmm/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/emisi-hmm/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/evaluasi-generatif/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/evaluasi-generatif/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/evaluasi-indonlu/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/evaluasi-indonlu/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/interpolasi-ngram/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/interpolasi-ngram/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/jarak-edit/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/jarak-edit/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/jendela-ngram/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/jendela-ngram/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/kelas-kata/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/kelas-kata/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/keragaman-leksikal/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/keragaman-leksikal/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/kosinus-teks/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/kosinus-teks/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/laplace/</loc><lastmod>2026-12-29</lastmod></url>
@@ -208,6 +284,8 @@
   <url><loc>https://naturalis-lingua.github.io/nlp/ner/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/normalisasi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/normalisasi/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/penalti-bleu/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/penalti-bleu/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/perpleksitas/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/perpleksitas/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/potongan-rag/</loc><lastmod>2026-12-29</lastmod></url>
@@ -216,8 +294,12 @@
   <url><loc>https://naturalis-lingua.github.io/nlp/question-answering/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/rag-berbukti/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/rag-berbukti/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/recall-k/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/recall-k/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/rnn/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/rnn/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/rouge-l/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/rouge-l/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/self-attention/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/self-attention/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/sentimen-indonesia/</loc><lastmod>2026-12-29</lastmod></url>
@@ -238,8 +320,14 @@
   <url><loc>https://naturalis-lingua.github.io/nlp/top-p/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/transformer/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/transformer/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/viterbi/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/viterbi/laboratorium/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/wer/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/wer/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/word-embeddings/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/nlp/word-embeddings/laboratorium/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/wordpiece/</loc></url>
+  <url><loc>https://naturalis-lingua.github.io/nlp/wordpiece/laboratorium/</loc></url>
   <url><loc>https://naturalis-lingua.github.io/tentang/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://naturalis-lingua.github.io/trek-belajar/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

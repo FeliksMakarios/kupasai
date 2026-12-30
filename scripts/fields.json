@@ -19,7 +19,17 @@
     "ml/knn",
     "ml/decision-tree",
     "ml/naive-bayes",
-    "ml/clustering"
+    "ml/clustering",
+    "ml/korelasi",
+    "ml/minmax",
+    "ml/skala-robust",
+    "ml/baseline-mayoritas",
+    "ml/spesifisitas",
+    "ml/f-beta",
+    "ml/r-kuadrat",
+    "ml/log-loss",
+    "ml/knn-berbobot",
+    "ml/silhouette"
   ],
   "ml-lanjut": [
     "ml-lanjut/polinomial",
@@ -45,7 +55,14 @@
     "ml-lanjut/permutasi",
     "ml-lanjut/pdp",
     "ml-lanjut/validasi-waktu",
-    "ml/churn-prediction"
+    "ml/churn-prediction",
+    "ml-lanjut/elastic-net",
+    "ml-lanjut/huber",
+    "ml-lanjut/kuantil",
+    "ml-lanjut/brier",
+    "ml-lanjut/voting",
+    "ml-lanjut/stacking",
+    "ml-lanjut/validasi-kelompok"
   ],
   "kecerdasan-komputasional": [
     "kecerdasan-komputasional/pemodelan-pencarian",
@@ -73,7 +90,18 @@
     "kecerdasan-komputasional/abc",
     "kecerdasan-komputasional/himpunan-kabur",
     "kecerdasan-komputasional/mamdani",
-    "kecerdasan-komputasional/defuzzifikasi"
+    "kecerdasan-komputasional/defuzzifikasi",
+    "kecerdasan-komputasional/expectimax",
+    "kecerdasan-komputasional/faktorisasi-bayes",
+    "kecerdasan-komputasional/marginalisasi",
+    "kecerdasan-komputasional/rantai-markov",
+    "kecerdasan-komputasional/filter-hmm",
+    "kecerdasan-komputasional/diskonto",
+    "kecerdasan-komputasional/iterasi-nilai",
+    "kecerdasan-komputasional/perbaikan-kebijakan",
+    "kecerdasan-komputasional/model-transisi",
+    "kecerdasan-komputasional/q-learning",
+    "kecerdasan-komputasional/epsilon-greedy"
   ],
   "deep-learning": [
     "kecerdasan-komputasional/jaringan-syaraf-tiruan",
@@ -91,7 +119,12 @@
     "nlp/rnn",
     "nlp/lstm-attention",
     "nlp/self-attention",
-    "nlp/transformer"
+    "nlp/transformer",
+    "deep-learning/batch-normalization",
+    "deep-learning/pooling",
+    "deep-learning/residual-network",
+    "deep-learning/gradient-clipping",
+    "deep-learning/embedding-lookup"
   ],
   "nlp": [
     "nlp/tokenisasi-indonesia",
@@ -123,6 +156,17 @@
     "nlp/mrr",
     "nlp/rag-berbukti",
     "nlp/evaluasi-indonlu",
-    "nlp/evaluasi-generatif"
+    "nlp/evaluasi-generatif",
+    "nlp/keragaman-leksikal",
+    "nlp/jendela-ngram",
+    "nlp/wordpiece",
+    "nlp/interpolasi-ngram",
+    "nlp/emisi-hmm",
+    "nlp/viterbi",
+    "nlp/penalti-bleu",
+    "nlp/rouge-l",
+    "nlp/wer",
+    "nlp/recall-k",
+    "nlp/average-precision"
   ]
 }

@@ -16,7 +16,18 @@
     "a-star": "Bab 3 · strategi pencarian",
     "hill-climbing": "Bab 4 · kendala dan pencarian lokal",
     "simulated-annealing": "Bab 3 · strategi pencarian",
-    "pewarnaan-graf": "Bab 4 · kendala dan pencarian lokal"
+    "pewarnaan-graf": "Bab 4 · kendala dan pencarian lokal",
+    "expectimax": "Bab 12 · Expectimax dan Keputusan Berisiko",
+    "faktorisasi-bayes": "Bab 9 · Faktorisasi Jaringan Bayes",
+    "marginalisasi": "Bab 9 · Marginalisasi Variabel Tersembunyi",
+    "rantai-markov": "Bab 9 · Prediksi dengan Rantai Markov",
+    "filter-hmm": "Bab 9 · Penyaringan Keadaan dengan Sensor",
+    "diskonto": "Bab 12 · Imbalan Terdiskonto pada MDP",
+    "iterasi-nilai": "Bab 12 · Iterasi Nilai dan Pembaruan Bellman",
+    "perbaikan-kebijakan": "Bab 12 · Evaluasi dan Perbaikan Kebijakan",
+    "model-transisi": "Bab 13 · Belajar Model Transisi dari Pengalaman",
+    "q-learning": "Bab 13 · Q-Learning dan Galat Temporal",
+    "epsilon-greedy": "Bab 13 · Eksplorasi dengan Epsilon-Greedy"
   },
   "https://arxiv.org/abs/1301.3781": "Arsitektur CBOW dan Skip-gram untuk representasi kata",
   "https://arxiv.org/abs/1409.0473": "Bagian 3.1 · penyelarasan dan jumlah berbobot keadaan encoder",
@@ -65,7 +76,8 @@
   "https://scikit-learn.org/stable/modules/classification_threshold.html": "Pemilihan ambang kelas menggunakan data validasi",
   "https://scikit-learn.org/stable/modules/clustering.html": {
     "dbscan": "DBSCAN · kepadatan dan titik inti",
-    "hierarkis": "Hierarchical clustering · strategi linkage"
+    "hierarkis": "Hierarchical clustering · strategi linkage",
+    "silhouette": "Evaluasi kelompok menggunakan silhouette"
   },
   "https://scikit-learn.org/stable/modules/clustering.html#k-means": "Inisialisasi centroid dan minimisasi inersia",
   "https://scikit-learn.org/stable/modules/cross_validation.html": "K-fold, stratifikasi dan pemisahan kelompok",
@@ -73,7 +85,9 @@
   "https://scikit-learn.org/stable/modules/ensemble.html": {
     "adaboost": "AdaBoost · pembaruan bobot contoh",
     "bagging": "Bagging · pengambilan sampel dan agregasi",
-    "gradient-boosting": "Gradient boosting · pendekatan fungsi kerugian secara bertahap"
+    "gradient-boosting": "Gradient boosting · pendekatan fungsi kerugian secara bertahap",
+    "voting": "Voting classifier dan penggabungan peluang",
+    "stacking": "Stacked generalization"
   },
   "https://scikit-learn.org/stable/modules/ensemble.html#random-forests-and-other-randomized-tree-ensembles": "Pemilihan fitur acak dan agregasi prediksi pohon",
   "https://scikit-learn.org/stable/modules/feature_extraction.html": "Text feature extraction, CountVectorizer dan variasi TF-IDF",
@@ -99,7 +113,10 @@
   "https://scikit-learn.org/stable/modules/learning_curve.html": "Perbedaan kurva validasi dengan kurva belajar",
   "https://scikit-learn.org/stable/modules/linear_model.html": {
     "ridge": "Ridge regression · penalti kuadrat",
-    "lasso": "Lasso · penalti nilai absolut"
+    "lasso": "Lasso · penalti nilai absolut",
+    "elastic-net": "Elastic Net dan regularisasi gabungan",
+    "huber": "Regresi robust dan HuberRegressor",
+    "kuantil": "Quantile Regression"
   },
   "https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression": "Logit, probabilitas kelas dan penalti",
   "https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares": "Ordinary Least Squares · jumlah kuadrat residual",
@@ -110,7 +127,12 @@
     "evaluasi-model": "Evaluasi klasifikasi dan matriks kebingungan",
     "precision-recall": "Precision, recall dan F-measure",
     "biaya-kelas": "Matriks kebingungan dan hitungan kesalahan per kelas",
-    "churn-prediction": "Evaluasi klasifikasi biner dan ROC AUC"
+    "churn-prediction": "Evaluasi klasifikasi biner dan ROC AUC",
+    "baseline-mayoritas": "Dummy estimators dan skor akurasi",
+    "spesifisitas": "ROC dan laju positif palsu",
+    "f-beta": "Precision, recall dan F-measures",
+    "r-kuadrat": "R² score dan regresi",
+    "log-loss": "Log loss sebagai skor probabilistik"
   },
   "https://scikit-learn.org/stable/modules/model_evaluation.html#roc-metrics": "Kurva ROC dan perubahan tingkat kesalahan terhadap ambang",
   "https://scikit-learn.org/stable/modules/naive_bayes.html": "Asumsi independensi bersyarat dan pelancaran probabilitas",
@@ -121,7 +143,9 @@
   "https://scikit-learn.org/stable/modules/preprocessing.html": {
     "standardisasi": "Standardization, or mean removal and variance scaling",
     "encoding": "Encoding categorical features",
-    "polinomial": "Generating polynomial features"
+    "polinomial": "Generating polynomial features",
+    "minmax": "Penskalaan ke rentang tertentu",
+    "skala-robust": "Scaling data with outliers"
   },
   "https://scikit-learn.org/stable/modules/svm.html": "Klasifikasi margin maksimum, parameter C dan pilihan kernel",
   "https://scikit-learn.org/stable/modules/tree.html": "Kriteria pemisahan simpul dan pengendalian kedalaman",
@@ -153,7 +177,18 @@
     "bleu-unigram": "Bab 13 · Presisi Termodifikasi pada BLEU",
     "potongan-rag": "Bab 11 · Pemotongan Dokumen untuk RAG",
     "mrr": "Bab 11 · Mean Reciprocal Rank untuk Pencarian",
-    "evaluasi-indonlu": "Bab 4 · Evaluasi Klasifikasi Teks Indonesia"
+    "evaluasi-indonlu": "Bab 4 · Evaluasi Klasifikasi Teks Indonesia",
+    "keragaman-leksikal": "Bab 2 · Keragaman Leksikal dan Panjang Teks",
+    "jendela-ngram": "Bab 3 · Fitur N-gram dan Urutan Kata",
+    "wordpiece": "Bab 2 · WordPiece dan Pencocokan Terpanjang",
+    "interpolasi-ngram": "Bab 3 · Interpolasi Model Bahasa",
+    "emisi-hmm": "Lampiran A · Emisi dan Label Tersembunyi pada HMM",
+    "viterbi": "Lampiran A · Dekode Viterbi untuk Kelas Kata",
+    "penalti-bleu": "Bab 13 · Penalti Kependekan pada BLEU",
+    "rouge-l": "Bab 11 · ROUGE-L dan Subsekuens Bersama",
+    "wer": "Bab 16 · Word Error Rate untuk Transkripsi",
+    "recall-k": "Bab 11 · Cakupan Bukti pada Recall@k",
+    "average-precision": "Bab 11 · Average Precision untuk Peringkat Dokumen"
   },
   "https://www.deeplearningbook.org/contents/convnets.html": "Bab 9 · operasi konvolusi, pooling dan pembagian parameter",
   "https://www.deeplearningbook.org/contents/linear_algebra.html": "Bab 2 · bentuk tensor, perkalian dan norma",
@@ -167,7 +202,8 @@
   "https://www.openintro.org/book/os/": {
     "statistika": "Bab 2 · ringkasan data numerik dan pencilan",
     "peluang": "Bab 3 · peluang bersyarat dan independensi",
-    "pembaruan-bayes": "Bab 3 · tabel kontingensi dan aturan Bayes"
+    "pembaruan-bayes": "Bab 3 · tabel kontingensi dan aturan Bayes",
+    "korelasi": "Bab 8 · hubungan linear dan korelasi"
   },
   "https://www.statlearning.com/": {
     "statistika": "ISLR edisi 2 · bab 2 (data dan pemelajaran statistik)",
@@ -209,5 +245,132 @@
   "https://aclanthology.org/N19-1423/": "Bagian 3.1 tentang prediksi token yang disamarkan",
   "https://arxiv.org/abs/1904.09751": "Distribusi keluaran dan nucleus sampling",
   "https://huggingface.co/docs/transformers/generation_strategies": "Greedy search, sampling dan beam search",
-  "https://lightning.ai/docs/torchmetrics/stable/retrieval/mrr.html": "Peringkat relevan pertama dan rerata lintas kueri"
+  "https://lightning.ai/docs/torchmetrics/stable/retrieval/mrr.html": "Peringkat relevan pertama dan rerata lintas kueri",
+  "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html": {
+    "korelasi": "Rumus koefisien korelasi sampel dan kasus nilai konstan"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html": {
+    "minmax": "Rumus transformasi, feature_range dan clip"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.RobustScaler.html": {
+    "skala-robust": "Pemusatan dengan median dan quantile_range"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html": {
+    "baseline-mayoritas": "Strategi most_frequent sebagai model pembanding"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html": {
+    "spesifisitas": "Posisi TN dan FP pada matriks kebingungan biner"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.fbeta_score.html": {
+    "f-beta": "Rumus F-beta dan peran beta"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html": {
+    "r-kuadrat": "Nilai negatif dan target konstan pada R²"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.log_loss.html": {
+    "log-loss": "Definisi log loss biner dan logaritma alami"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html": {
+    "knn-berbobot": "weights distance dan pemilihan jumlah tetangga"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html": {
+    "silhouette": "Koefisien tiap titik dan rerata sampel"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html": {
+    "elastic-net": "Fungsi tujuan dengan alpha dan l1_ratio"
+  },
+  "https://docs.pytorch.org/docs/stable/generated/torch.nn.HuberLoss.html": {
+    "huber": "Bentuk kuadrat dan linear pada delta"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_pinball_loss.html": {
+    "kuantil": "Parameter alpha dan kerugian kuantil"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html": {
+    "brier": "Brier score biner pada skala nol hingga satu"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.VotingClassifier.html": {
+    "voting": "Hard voting dan soft voting"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingRegressor.html": {
+    "stacking": "Pelatihan estimator akhir dengan prediksi validasi silang"
+  },
+  "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html": {
+    "validasi-kelompok": "Kelompok tak bertumpang tindih dalam setiap lipatan"
+  },
+  "https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html": {
+    "batch-normalization": "Statistik batch, parameter affine dan running estimates"
+  },
+  "https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-modern/batch-norm.md": {
+    "batch-normalization": "Normalisasi saat pelatihan dan inferensi"
+  },
+  "https://docs.pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html": {
+    "pooling": "Operasi maksimum pada jendela spasial"
+  },
+  "https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-neural-networks/pooling.md": {
+    "pooling": "Maximum Pooling and Average Pooling"
+  },
+  "https://arxiv.org/abs/1512.03385": {
+    "residual-network": "Bagian 3.2 · identity mapping by shortcuts"
+  },
+  "https://github.com/d2l-ai/d2l-en/blob/master/chapter_convolutional-modern/resnet.md": {
+    "residual-network": "Residual blocks dan proyeksi dimensi"
+  },
+  "https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html": {
+    "gradient-clipping": "Norma total dan max_norm"
+  },
+  "https://github.com/d2l-ai/d2l-en/blob/master/chapter_recurrent-neural-networks/rnn-scratch.md": {
+    "gradient-clipping": "Gradient clipping untuk jaringan berulang"
+  },
+  "https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html": {
+    "embedding-lookup": "num_embeddings dan embedding_dim"
+  },
+  "https://github.com/d2l-ai/d2l-en/blob/master/chapter_natural-language-processing-pretraining/word2vec.md": {
+    "embedding-lookup": "Representasi vektor untuk setiap entri kosakata"
+  },
+  "https://www.nltk.org/book/ch01.html": {
+    "keragaman-leksikal": "Bagian menghitung kosakata dan keragaman leksikal"
+  },
+  "https://www.nltk.org/api/nltk.tag.hmm.html": {
+    "emisi-hmm": "Peluang urutan simbol dan jalur label terbaik",
+    "viterbi": "Peluang urutan simbol dan jalur label terbaik"
+  },
+  "https://lightning.ai/docs/torchmetrics/stable/text/word_error_rate.html": {
+    "wer": "Definisi substitusi, penghapusan dan penyisipan"
+  },
+  "https://lightning.ai/docs/torchmetrics/stable/retrieval/map.html": {
+    "average-precision": "Average precision dan agregasi per kueri"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/games/expectimax.html": {
+    "expectimax": "Nilai harapan pada simpul peluang"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/representation.html": {
+    "faktorisasi-bayes": "Faktorisasi distribusi bersama"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/elimination.html": {
+    "marginalisasi": "Eliminasi dengan penjumlahan faktor"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/markov.html": {
+    "rantai-markov": "Prediksi distribusi dari transisi keadaan"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/hmms/hmm.html": {
+    "filter-hmm": "Prediction dan observation update"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/markov-decision-processes.html": {
+    "diskonto": "Discounting dan deret imbalan"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html": {
+    "iterasi-nilai": "Pembaruan Bellman dari nilai sebelumnya"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/policies-iteration.html": {
+    "perbaikan-kebijakan": "Evaluasi kebijakan dan pemilihan ulang aksi"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mbl.html": {
+    "model-transisi": "Mengestimasi transisi dari hitungan pengalaman"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html": {
+    "q-learning": "Q-learning dan pembaruan temporal difference"
+  },
+  "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/eae.html": {
+    "epsilon-greedy": "Pilihan aksi acak dan eksploitasi nilai"
+  }
 }
