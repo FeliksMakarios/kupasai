@@ -355,7 +355,8 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   assert(await page.locator('#peninjauan p').first().isVisible());
   await page.locator('.navbar-links a[href="/"]').click();
   await page.locator('.welcome-actions a.secondary').click();
-  assert(await page.locator('#assessment form').isVisible());
+  await page.waitForURL(/progres\/\?tes=diagnostik#assessment$/);
+  await page.locator('#assessment form').waitFor({state:'visible',timeout:5000});
   current='home discovery';await page.goto(base);assert.equal(await page.locator('.course-count').count(),5);
   assert((await page.locator('.course-count[data-course="nlp"]').innerText()).startsWith(require('../scripts/fields.json').nlp.length+' '));
   const rail=page.locator('#course-list');
