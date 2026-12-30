@@ -14,7 +14,35 @@ Situs utama berada di [naturalis-lingua.github.io](https://naturalis-lingua.gith
 
 [Video singkat di TikTok](https://www.tiktok.com/@naturalis_lingua) melengkapi visualisasi dan laboratorium di situs ini.
 
-Urutan topik ada di scripts/fields.json. Pengantar Pemelajaran Mesin memuat 20 topik, Pemelajaran Mesin Lanjut 24, Kecerdasan Komputasional 5, Pemelajaran Mendalam 16 dan Pemrosesan Bahasa Alami 8. Alamat lama dipertahankan untuk menjaga tautan, catatan dan progres. Gunakan atribut field pada katalog untuk menentukan bidang.
+[Urutan bidang](scripts/fields.json) mencakup **160 topik**. Gunakan atribut `field` pada katalog untuk menentukan bidang. Alamat lama dipertahankan agar tautan, catatan, dan progres tetap berlaku.
+
+| Bidang | Topik |
+| --- | ---: |
+| Pengantar Pemelajaran Mesin | 30 |
+| Pemelajaran Mesin Lanjut | 31 |
+| Kecerdasan Komputasional | 37 |
+| Pemelajaran Mendalam | 21 |
+| Pemrosesan Bahasa Alami | 41 |
+
+## Progres belajar dan latihan
+
+1. Buka [Progres Belajar](https://naturalis-lingua.github.io/progres/) untuk melanjutkan topik terakhir, melihat jumlah topik selesai per bidang, serta mencari judul atau isi catatan. Tandai topik dari materi, laboratorium, atau halaman progres. Gunakan filter **Ditandai** untuk menemukannya lagi.
+2. Pilih topik di **Peta prasyarat**. Ikuti cabang ke bekal awal atau topik lanjutan. Buka laboratorium untuk menyunting catatan dan menyelesaikan delapan soal Uji Pemahaman.
+3. Coba **Tes diagnostik** sebelum belajar dan **Evaluasi lintas bidang** sesudahnya. Masing-masing mengambil sepuluh soal berbeda, dua per bidang. Hasilnya memberi gambaran dari sampel kecil dan menyarankan materi yang perlu ditinjau. Hanya Uji Pemahaman di laboratorium yang menandai topik selesai.
+4. Periksa **Pengulangan berkala** untuk menguji ulang hingga lima topik jatuh tempo per sesi. Setelah kuis selesai atau jawaban asesmen keliru, periksa jadwal berikutnya. Jawaban benar saat uji ulang memperpanjang jeda bertahap dari 1 ke 3, 7, 14, lalu 30 hari. Jika keliru, ulangi besok. Jadwal mengikuti tanggal setempat di perangkat dan diperbarui paling banyak sekali sehari per topik.
+
+### Saat berbagi layar
+
+Buka [mode kelas](https://naturalis-lingua.github.io/progres/?mode=kelas) sebelum mulai berbagi layar. Pilih topik untuk mendiskusikan kasus, buka pembahasan, atau kerjakan latihan bersama. Halaman menyembunyikan progres, catatan, penanda, dan riwayat asesmen pribadi. Latihan kelas tidak menyimpan hasil atau mengubah jadwal pribadi.
+
+**Mode kelas hanya berlaku di halaman Progres.** Hentikan berbagi layar sebelum mengikuti tautan ke materi, laboratorium, atau kembali ke mode mandiri. Siapa pun yang memakai profil peramban yang sama bisa membuka kembali mode mandiri.
+
+### Data pribadi dan belajar luring
+
+- Data belajar tersimpan di peramban pada perangkat yang dipakai. Gunakan profil terpisah pada komputer bersama. Menghapus data situs dapat menghilangkan progres.
+- Untuk memindahkan data, gunakan cadangan JSON di Panduan Belajar Mandiri pada laboratorium. Cadangan memuat catatan, progres, penanda, jadwal pengulangan, serta hasil terakhir tes diagnostik dan evaluasi. Ukuran berkas dibatasi 1 MB dan setiap entri dibatasi 50.000 karakter. Impor mempertahankan data lokal yang berbeda. Muat ulang halaman dan periksa hasilnya sebelum menghapus data asal. Simpan berkas ini secara pribadi.
+- Untuk membagikan ringkasan, pilih **Unduh CSV** atau **Cetak laporan** di halaman Progres. Laporan memuat semua topik, bidang, estimasi menit, dan status selesai, tanpa catatan, penanda, atau hasil asesmen. Periksa status belajar sebelum membagikannya.
+- Gunakan tombol simpan luring di materi atau laboratorium saat masih terhubung. Salinan mencakup halaman Progres dan pasangan materi serta laboratorium topik tersebut. Simpan setiap topik lain yang diperlukan dan uji dengan koneksi dimatikan. Ulangi penyimpanan setelah pembaruan situs.
 
 ## Pengembangan
 
@@ -35,13 +63,13 @@ Jalankan `python scripts/build_lessons.py` untuk memperbarui panduan 160 topik (
 
 GitHub Actions menjalankan pemeriksaan tersebut untuk setiap pull request. Situs tetap berupa HTML, CSS, dan D3 tanpa proses kompilasi aplikasi.
 
-Navigasi situs berisi **Trek Belajar** dan **Tentang** (statis, dua bahasa untuk judul mata kuliah di beranda: Indonesia + Inggris dalam kurung). Kartu mata kuliah di beranda ditampilkan grid 2 kolom (`.course-grid` di `main.css`). Setiap halaman visualisasi punya link "Kembali ke Daftar Topik" yang mengarah ke `index.html` mata kuliahnya masing-masing.
+Baca [panduan kontribusi dan rilis](CONTRIBUTING.md) untuk pemeriksaan privasi, audit visual, dan verifikasi setelah penerbitan.
 
 ## Lisensi
 
 MIT
 
-## Pengembangan pembelajaran September 2026
+## Sumber materi dan generator
 
 Katalog memuat **160 topik**, termasuk 34 modul interaktif Fase 5, 21 modul Kecerdasan Komputasional, 22 modul NLP dan 44 modul Paket B. Materi, rujukan, batas nilai kontrol, dan delapan latihan per modul interaktif ada di `scripts/ml_modules.json`, `scripts/kk_modules.json`, `scripts/nlp_modules.json`, `scripts/expansion_ml.json` dan `scripts/expansion_nlp.json`. Gunakan `assets/js/ml-series.js` untuk fungsi hitung dan `tests/ml-series.cjs` untuk contoh acuan. Grafik memakai skala vertikal masing-masing dan tabel laboratorium menampilkan perbandingan nilai pilihan, tetangga, dan batas. Semua perhitungan berjalan lokal di peramban.
 
@@ -49,9 +77,8 @@ Katalog memuat **160 topik**, termasuk 34 modul interaktif Fase 5, 21 modul Kece
 - Setiap topik memiliki delapan latihan dengan pembahasan, terdiri atas dua pernyataan benar atau salah, dua pilihan ganda, dua studi kasus, dan dua hitungan. Jawaban desimal dapat menggunakan titik atau koma. Topik selesai setelah kedelapan jawaban benar dalam satu sesi. Status selesai dari versi sebelumnya tetap berlaku. Catatan dan progres tersimpan di browser, dapat diekspor/impor tanpa akun. Impor tidak menimpa catatan lokal yang berbeda.
 - Setiap tab materi memiliki pertanyaan prediksi dan pembahasan di `scripts/examples.json`. Gunakan kunci topik dan tab yang sama dengan `scripts/introductions.json`. Contoh hitungan berdiri sendiri dan tidak mengubah progres kuis.
 - Untuk menambah latihan, isi `scripts/practice.json` sesuai nama direktori topik. Letakkan jawaban benar di posisi pertama setiap kasus. Generator akan mengatur posisi opsi. Gunakan hasil hitungan dengan representasi desimal berhingga karena pemeriksaan memakai nilai angka persis. Pastikan instruksi eksperimen dapat diikuti dengan kontrol dan hasil yang ada di laboratorium.
-- `scripts/foundations.py` memuat 12 bekal matematika dan tautan bacaan. Pilih satu bekal melalui `foundation` dan jelaskan kaitannya melalui `insight`. Bekal ini muncul di pengantar pertama dan panduan laboratorium.
+- `scripts/foundations.py` memuat bekal matematika dan tautan bacaan. Pilih satu bekal melalui `foundation` dan jelaskan kaitannya melalui `insight`. Bekal ini muncul di pengantar pertama dan panduan laboratorium.
 - Tautan eksperimen menyertakan tab dan kontrol bernama. Catatan, jawaban kuis, dan pilihan diagram tanpa kontrol bernama tidak disertakan.
-- Tombol offline menyimpan halaman yang dipilih beserta aset lokalnya. Simpan ulang setelah pembaruan; tautan halaman lain perlu disimpan tersendiri. Data browser dapat dihapus oleh pengguna/peramban, sehingga cadangan catatan tetap diperlukan.
 - Pergantian tema mempertahankan input melalui kompatibilitas replay. NER, langkah/seleksi Transformer, dan mask dropout juga memiliki adapter `KupasState.getState/setState` yang memulihkan keadaan eksplisit. Modul baru dengan keadaan tersembunyi sebaiknya mendaftarkan adapter ini.
 - `assets/js/experiments.js` menyediakan eksperimen hitung pendamping: contoh sintetis ditandai berbeda dari hasil pelatihan ulang. Tabel memuat hasil numerik yang dapat dibaca tanpa menafsirkan warna grafik.
 
@@ -67,7 +94,7 @@ python scripts/build_seo.py
 
 `python scripts/regenerate.py` juga menjalankan generator data dan memerlukan akses ke dataset sumber. Pelatihan churn memakai grid search 5-fold dan dapat memakan waktu lebih lama. Snapshot embedding pendamping dibuat dengan `python scripts/generate_embedding_companion.py`: PPMI/SVD atas 30 kalimat sintetis yang disertakan, bukan benchmark embedding umum. Evaluasi huruf tambahan menolak pola piksel yang sama dengan train/test sebelumnya; hasilnya tetap terbatas pada korupsi empat template yang sama.
 
-`npm run test:learning` menjalankan pemeriksaan DOM dan numerik JavaScript tanpa browser. `npm test` menambahkan Playwright untuk seluruh 330 halaman, termasuk tab visualisasi dan laboratorium, lebar 320/390/768/1280, pemulihan tema, dan penyimpanan offline. Sejumlah halaman representatif diperiksa pada tema terang dan gelap dengan axe-core WCAG 2 A/AA dan 2.1 AA; ini bukan sertifikasi aksesibilitas menyeluruh. GitHub Actions menyimpan tangkapan layar dan hasil axe selama tujuh hari.
+`npm run test:learning` menjalankan pemeriksaan DOM dan numerik JavaScript tanpa browser. `npm test` menambahkan Playwright untuk seluruh halaman, termasuk tab visualisasi dan laboratorium, lebar 320/390/768/1280, pemulihan tema, dan penyimpanan offline. Sejumlah halaman representatif diperiksa pada tema terang dan gelap dengan axe-core WCAG 2 A/AA dan 2.1 AA; ini bukan sertifikasi aksesibilitas menyeluruh. GitHub Actions menyimpan tangkapan layar dan hasil axe selama tujuh hari.
 
 Lihat [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY.md](THIRD_PARTY.md), dan [AUDIT_IMPLEMENTATION.md](AUDIT_IMPLEMENTATION.md) untuk perubahan, atribusi, dan batas cakupan.
 
@@ -77,7 +104,7 @@ Setiap topik memiliki dua alamat: `/<direktori-asal>/<topik>/` untuk visualisasi
 
 Trek Belajar menawarkan satu bidang, AI dari nol dan penerapan AI. Urutan lintas bidang ada di assets/js/catalog.js.
 
-Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan `python scripts/rebuild.py`. Ikuti [panduan modul](MODUL.md) untuk menambah materi dan menguji hasilnya. Terdapat 330 halaman index: 160 materi, 160 laboratorium, lima bidang, beranda, tentang dengan formulir kontak, trek belajar, fondasi, dan glosarium.
+Untuk membangun ulang halaman tanpa melatih ulang dataset, jalankan `python scripts/rebuild.py`. Ikuti [panduan modul](MODUL.md) untuk menambah materi dan menguji hasilnya. Situs memiliki 331 halaman indeks yang mencakup 160 materi, 160 laboratorium, lima bidang, beranda, Tentang, Trek Belajar, Fondasi, Glosarium, dan Progres.
 
 ## Standar akademik dan alur penambahan materi
 

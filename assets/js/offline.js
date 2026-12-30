@@ -2,8 +2,8 @@
 (function(){
 'use strict';
 if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
-const panel=document.querySelector('main[data-topic]');if(!panel)return;
-const actions=panel.querySelector('.companion-utilities .learning-actions,.lesson-next .learning-actions'),status=document.getElementById('learning-status');
+const panel=document.querySelector('main[data-topic],main.dashboard');if(!panel)return;
+const actions=panel.querySelector('.companion-utilities .learning-actions,.lesson-next .learning-actions,.dashboard .learning-actions'),status=document.getElementById('learning-status');
 const button=document.createElement('button');button.type='button';button.textContent='Simpan halaman untuk offline';actions.appendChild(button);
 const sameOrigin=url=>new URL(url).origin===location.origin;
 // Scripts, styles, icons and images a page needs, resolved against that page's own address.
@@ -17,7 +17,7 @@ button.addEventListener('click',async()=>{
   const worker=(await navigator.serviceWorker.ready).active;if(!worker)throw Error('Penyimpanan offline belum siap.');
   const here=new URL(location.pathname,location.origin).href,topic=panel.dataset.topic,base=location.origin+'/';
   // This page, its counterpart (visualization or lab), the course list and the home page, so navigation keeps working.
-  const related=[base+topic+'/'+(panel.dataset.space==='laboratorium'?'':'laboratorium/'),base+window.KupasCatalog.find(t=>t.slug===topic).field+'/',base,base+'trek-belajar/'];
+  const related=topic?[base+topic+'/'+(panel.dataset.space==='laboratorium'?'':'laboratorium/'),base+window.KupasCatalog.find(t=>t.slug===topic).field+'/',base,base+'trek-belajar/',base+'progres/']:[base,base+'trek-belajar/'];
   const urls=new Set([here,...assets(document,here)]);let extra=0;
   for(const page of related){
    try{const response=await fetch(page);if(!response.ok)continue;
@@ -32,7 +32,7 @@ button.addEventListener('click',async()=>{
    worker.postMessage({type:'save-page',urls:[...urls]},[channel.port2]);
   });
   if(!result.ok)throw Error(result.message);
-  status.textContent='Halaman ini siap dibuka offline di alamat yang sama'+(extra===related.length?', bersama halaman pasangannya, daftar topik mata kuliah, Trek Belajar, dan beranda':'')+'. Simpan ulang setelah ada pembaruan. Topik lain perlu disimpan tersendiri.';
+  status.textContent='Halaman ini siap dibuka offline di alamat yang sama'+(extra===related.length?(topic?', bersama laboratorium, materi, daftar topik, Progres, Trek Belajar, dan beranda':', bersama Trek Belajar dan beranda'):'')+'. Simpan ulang setelah ada pembaruan. Topik lain perlu disimpan tersendiri.';
  }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
 });
 })();

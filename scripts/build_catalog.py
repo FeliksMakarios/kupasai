@@ -74,6 +74,19 @@ def shell(title,description,content,head_extra='',body_extra='',rel=''):
 {footer(rel)}
 {body_extra}<script src="/assets/js/theme.js"></script></body></html>\n'''
 
+progress = ROOT / 'progres'
+progress.mkdir(exist_ok=True)
+(progress / 'index.html').write_text(shell(
+    'Progres Belajar',
+    'Telusuri peta prasyarat, ikuti tes diagnostik dan evaluasi lintas bidang, lalu jadwalkan pengulangan materi di Naturalis Lingua.',
+    '''<main id="main-content" tabindex="-1" class="dashboard">
+<noscript><h1>Progres Belajar</h1><p>Aktifkan JavaScript untuk membaca progres yang tersimpan di peramban ini.</p></noscript>
+<div id="dashboard"></div><div id="assessment"></div>
+<div class="learning-actions"></div><p id="learning-status" role="status"></p></main>''',
+    head_extra='<link rel="stylesheet" href="/assets/css/dashboard.css"><link rel="stylesheet" href="/assets/css/assessment.css">',
+    body_extra='<script src="/assets/js/dashboard.js" defer></script><script src="/assets/js/assessment.js" defer></script>',
+    rel='progres').replace('<script src="/assets/js/experiments.js" defer></script>', ''))
+
 glossary = ROOT / 'glosarium'
 glossary.mkdir(exist_ok=True)
 (glossary / 'index.html').write_text(shell(
@@ -161,7 +174,7 @@ for d in items:
 <div class="companion-utilities">{utilities()}</div><nav class="lesson-sequence" aria-label="Urutan belajar">{sequence}</nav>
 </div></main>'''
     lab=ROOT/slug/'laboratorium';lab.mkdir(exist_ok=True)
-    (lab/'index.html').write_text(shell('Laboratorium: '+d['title'],'Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk '+d['title']+'.',content,head_extra,body_extra,rel=slug))
+    (lab/'index.html').write_text(shell('Laboratorium: '+d['title'],'Latihan perhitungan, panduan belajar mandiri, dan uji pemahaman untuk '+d['title']+'.',content,head_extra,body_extra+'<script src="/assets/js/assessment.js" defer></script>',rel=slug))
 
 for course in COURSES:
     p=ROOT/course/'index.html';s=strip_block(p.read_text(),'extras')
@@ -200,6 +213,10 @@ for p in list(ROOT.glob('**/index.html'))+[ROOT/'404.html']:
     if '/glosarium/' not in s.split('</nav>')[0]:
         current = ' aria-current="page"' if p.parent == glossary else ''
         s = s.replace('Trek Belajar</a></li>', f'Trek Belajar</a></li>\n    <li><a href="/glosarium/"{current}>Glosarium</a></li>', 1)
+    if 'href="/progres/"' not in s.split('</nav>')[0]:
+        s = s.replace('Trek Belajar</a></li>', 'Trek Belajar</a></li>\n    <li><a href="/progres/">Progres</a></li>', 1)
+    if p.parent == progress:
+        s = s.replace('<a href="/progres/">', '<a href="/progres/" aria-current="page">', 1)
     if p.name=='index.html':s=ensure_footer(s,p.parent.relative_to(ROOT).as_posix())
     if 'catalog.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/assets/css/catalog.css">\n</head>')
     p.write_text(s)

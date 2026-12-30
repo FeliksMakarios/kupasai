@@ -103,8 +103,10 @@ const quiz=checks?[
 ]:[];
 function score(){
  const right=[...answers.values()].filter(Boolean).length;
- if(right===quiz.length)status.textContent=put(prefix+topic.slug,'complete')?'Latihan selesai. Progres tersimpan di peramban ini.':'Latihan selesai. Penyimpanan peramban tidak tersedia.';
- else status.textContent='Latihan berjalan · '+right+'/'+quiz.length+' benar.';
+ if(right===quiz.length){
+  document.dispatchEvent(new CustomEvent('nl-quiz-complete',{detail:{slug:topic.slug}}));
+  status.textContent=put(prefix+topic.slug,'complete')?'Latihan selesai. Progres tersimpan di peramban ini.':'Latihan selesai. Penyimpanan peramban tidak tersedia.';
+ } else status.textContent='Latihan berjalan · '+right+'/'+quiz.length+' benar.';
 }
 quiz.forEach((item,i)=>{
  const field=document.createElement('fieldset'),feedback=element('p','quiz-feedback');
@@ -151,8 +153,60 @@ quiz.forEach((item,i)=>{
 if(status&&isComplete(topic.slug))status.textContent='Progres sebelumnya tetap tersimpan. Coba delapan soal ini untuk menguji kembali pemahaman Anda.';
 const msg=document.getElementById('backup-status')||document.getElementById('learning-status');
 const noteKey=notePrefix+'/kupasai/'+topic.slug+'/';
-document.getElementById('export-notes')?.addEventListener('click',()=>{const entries={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(notePrefix)||k.startsWith(prefix))entries[k]=localStorage.getItem(k);}}catch(_){msg.textContent='Penyimpanan tidak tersedia.';return;}const blob=new Blob([JSON.stringify({format:'kupasai-learning',version:1,entries},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kupasai-catatan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg.textContent='Cadangan siap diunduh; simpan sebelum menghapus data peramban.';});
-document.getElementById('import-notes')?.addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>1000000)throw Error('File terlalu besar (maksimum 1 MB).');const data=JSON.parse(await file.text());if(data.format!=='kupasai-learning'||data.version!==1||!data.entries||typeof data.entries!=='object')throw Error('Format cadangan tidak dikenali.');const entries=Object.entries(data.entries),allowed=new Set(topics.flatMap(t=>[prefix+t.slug,notePrefix+'/kupasai/'+t.slug+'/',notePrefix+'/kupasai/'+t.slug+'/index.html']));for(const [k,v]of entries)if(!allowed.has(k)||typeof v!=='string'||v.length>50000||(k.startsWith(prefix)&&v!=='complete'))throw Error('Entri cadangan tidak valid.');let count=0;for(const[k,v]of entries){const old=get(k);if(old&&old!==v)continue;if(!put(k,v))throw Error('Penyimpanan penuh atau tidak tersedia.');count++;}const reflection=document.getElementById('reflection');if(reflection)reflection.value=get(noteKey)||get(noteKey+'index.html')||reflection.value;msg.textContent=count+' entri dipulihkan. Catatan lokal yang berbeda dipertahankan; muat ulang untuk memperbarui indikator progres.';}catch(error){msg.textContent=error.message;}finally{e.target.value='';}});
+function backupRules(){
+ const rules=new Map();
+ for(const {slug} of topics){
+  const note=notePrefix+'/kupasai/'+slug+'/';
+  rules.set(note,()=>true);
+  rules.set(note+'index.html',()=>true);
+  rules.set(prefix+slug,v=>v==='complete');
+  rules.set('nl-bookmark:'+slug,v=>v==='1');
+  rules.set('nl-review:'+slug,window.nlValidAssessmentEntry);
+ }
+ for(const type of ['diagnostic','evaluation'])rules.set('nl-assessment:'+type,window.nlValidAssessmentEntry);
+ return (key,value)=>typeof value==='string'&&value.length<=50000&&rules.get(key)?.(value,key);
+}
+document.getElementById('export-notes')?.addEventListener('click',()=>{
+ if(panel.dataset.mode==='class')return;
+ const entries={},valid=backupRules();
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i),v=localStorage.getItem(k);
+   if(k.startsWith(notePrefix)&&v.length>50000){msg.textContent='Catatan melebihi 50.000 karakter. Ringkas sebelum mengekspor.';return;}
+   if(valid(k,v))entries[k]=v;
+  }
+ }catch(_){msg.textContent='Penyimpanan tidak tersedia.';return;}
+ const blob=new Blob([JSON.stringify({format:'kupasai-learning',version:1,entries})],{type:'application/json'});
+ if(blob.size>1000000){msg.textContent='Cadangan melebihi batas impor 1 MB. Ringkas catatan sebelum mengekspor.';return;}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='kupasai-catatan.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ msg.textContent='Cadangan siap diunduh. Simpan sebelum menghapus data peramban.';
+});
+document.getElementById('import-notes')?.addEventListener('change',async e=>{
+ const file=e.target.files[0];
+ if(!file||panel.dataset.mode==='class')return;
+ try{
+  if(file.size>1000000)throw Error('File terlalu besar (maksimum 1 MB).');
+  const data=JSON.parse(await file.text());
+  if(panel.dataset.mode==='class')return;
+  if(data?.format!=='kupasai-learning'||data.version!==1||!data.entries||
+     typeof data.entries!=='object'||Array.isArray(data.entries))throw Error('Format cadangan tidak dikenali.');
+  const entries=Object.entries(data.entries),valid=backupRules();
+  if(!entries.every(([key,value])=>valid(key,value)))throw Error('Entri cadangan tidak valid.');
+  let count=0;
+  for(const [k,v] of entries){
+   const old=get(k);
+   if(old&&old!==v)continue;
+   if(!put(k,v))throw Error('Penyimpanan penuh atau tidak tersedia.');
+   count++;
+  }
+  const reflection=document.getElementById('reflection');
+  if(reflection)reflection.value=get(noteKey)||get(noteKey+'index.html')||reflection.value;
+  msg.textContent=count+' entri dipulihkan. Data lokal yang berbeda dipertahankan. Muat ulang untuk memperbarui progres.';
+ }catch(error){msg.textContent=error.message;}
+ finally{e.target.value='';}
+});
 // Share only experiment controls, never reflection notes or quiz answers.
 const controlList=()=>[...document.querySelectorAll('main input[id],main select[id]')].filter(e=>!e.closest('.topic-tools,.note-backup')&&e.type!=='file'&&!['password','hidden'].includes(e.type));
 function readState(){return controlList().map(e=>({id:e.id,value:e.value,checked:e.checked}));}
@@ -166,6 +220,28 @@ const info=document.getElementById('learning-status');
 function localButton(title,fn){
  const btn=element('button','',title);btn.type='button';btn.onclick=fn;
  share.before(btn);
+}
+if(share && !document.getElementById('bookmark-topic')){
+ const key='nl-bookmark:'+topic.slug;
+ const mark=element('button','','Tandai topik');
+ mark.type='button';mark.id='bookmark-topic';
+ const sync=()=>mark.setAttribute('aria-pressed',String(get(key)==='1'));
+ sync();
+ mark.onclick=()=>{
+  try{
+   if(get(key)==='1')localStorage.removeItem(key);
+   else localStorage.setItem(key,'1');
+   sync();
+   info.textContent=get(key)==='1'?'Topik ditandai. Lihat di menu Progres.':'Penanda dihapus.';
+  }catch(_){info.textContent='Penyimpanan tidak tersedia atau penuh.';}
+ };
+ window.addEventListener('pageshow',sync);
+ window.addEventListener('storage',sync);
+ share.before(mark);
+ if(navigator.share) localButton('Bagikan topik',async()=>{
+  try{await navigator.share({title:topic.title,url:new URL('/'+topic.slug+'/',location.origin).href});}
+  catch(e){if(e.name!=='AbortError')info.textContent='Tautan belum dibagikan.';}
+ });
 }
 function modulesForSave(){
  const snapshot=window.KupasState?.capture()||{};
