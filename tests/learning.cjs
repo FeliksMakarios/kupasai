@@ -1,3 +1,4 @@
+require('./explore.cjs');
 require('./motion.cjs');
 require('./nlp-series.cjs');
 require('./kk-series.cjs');

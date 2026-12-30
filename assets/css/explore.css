@@ -1,0 +1,29 @@
+main .viz-main.explore[hidden]{display:none}
+main .viz-main.explore{display:block;box-sizing:border-box;width:min(1040px,calc(100% - 2rem));margin:2rem auto;padding:clamp(.75rem,2vw,1.6rem);border:1px solid var(--border);border-top:4px solid var(--accent-line);border-radius:1rem;background:var(--bg-raised);color:var(--text-primary);scroll-margin-top:6rem;overflow-wrap:anywhere}
+main .viz-main.explore:fullscreen{width:100%;margin:0;overflow:auto}
+.explore .ex-heading,.explore .ex-tools{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.explore .ex-heading{justify-content:space-between}
+main .explore h2{font-size:1.35rem;margin:0}
+main .explore h3{font-size:1rem;margin:0}
+main .explore p,.ex-summary{margin:.7rem 0;font-size:.92rem;line-height:1.6}
+.explore .ex-tools{margin:.8rem 0;align-items:end}
+.explore .ex-tools .ex-tools{width:100%;border-top:1px solid var(--border);padding-top:.85rem}
+.explore .ex-tools label{display:block;font-size:.85rem;margin:0;color:var(--text-secondary);min-width:0;max-width:100%}
+.explore .ex-tools select,.explore .ex-tools button,.explore .ex-heading button{min-height:40px;max-width:100%;border-radius:.5rem;border:1px solid var(--border);background:var(--bg-primary);color:var(--accent);font:inherit;font-size:.9rem;font-weight:600;padding:.5rem .75rem;margin:0;cursor:pointer}
+.explore .ex-tools select{display:block;margin-top:.25rem}
+.explore .ex-tools button:enabled:hover,.explore .ex-heading button:hover{border-color:var(--accent);background:var(--bg-secondary)}
+.explore .ex-tools button:disabled{opacity:.55;cursor:default}
+.explore .ex-tools input[type=range]{display:block;max-width:100%;accent-color:var(--accent);margin:.35rem 0;min-height:22px}
+.explore .ex-tools output{font-weight:700;font-variant-numeric:tabular-nums}
+.explore .ex-charts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.explore .ex-plot{border:1px solid var(--border);border-radius:.75rem;padding:.7rem;background:var(--bg-primary);min-width:0;text-align:center}
+.explore .ex-plot svg{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:336/236;margin:.25rem auto;user-select:none}
+.explore svg[tabindex]{touch-action:none;cursor:crosshair}
+.explore svg [data-point]{cursor:grab;stroke-width:1.15}
+.explore svg text{fill:var(--text-primary);text-anchor:middle;font-size:11px;font-family:var(--font-sans);pointer-events:none}
+.explore svg .ex-plus{font-size:20px;font-weight:bold;stroke:var(--bg-raised);stroke-width:3px;paint-order:stroke}
+.explore .ex-selected,.explore .ex-help{background:var(--bg-secondary);padding:.55rem .8rem;border-left:3px solid var(--accent-line)}
+.explore :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.explore .ex-summary p{margin:.28rem 0}
+.explore .ex-plot svg text{font-variant-numeric:tabular-nums}
+.explore[data-explore=network] .ex-plot svg text{font-size:10px}

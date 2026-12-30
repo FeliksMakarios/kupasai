@@ -1,3 +1,10 @@
+## Fase 9C
+
+- Tambahkan eksplorasi langsung pada 15 materi. Pengguna dapat menggambar titik, menyeretnya atau memindahkannya lewat papan ketik.
+- Bandingkan regresi dengan rata-rata, KNN dengan regresi logistik, serta K-Means dengan DBSCAN pada masukan yang sama.
+- Ubah arsitektur, masukan, bobot dan bias jaringan saraf untuk mengamati propagasi maju.
+- Susun graf berbobot dua arah dan bandingkan lima metode pencarian. Perubahan bertahan saat tema berganti dan berlaku selama halaman terbuka.
+
 ## Fase 9B
 
 - Tambahkan simulasi bertahap di 16 materi dengan tombol mundur, maju, putar, jeda, reset, pilihan kecepatan dan layar penuh.

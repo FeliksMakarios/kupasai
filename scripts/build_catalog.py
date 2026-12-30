@@ -82,6 +82,16 @@ glossary.mkdir(exist_ok=True)
     render_glossary(titles), body_extra='<script src="/assets/js/glossary.js" defer></script>',
     rel='glosarium'))
 
+explorers = {
+    'ml/linear-regression':'regression', 'ml/galat-regresi':'regression',
+    'ml/logistic-regression':'classification', 'ml/knn':'classification',
+    'ml/clustering':'clusters', 'ml-lanjut/dbscan':'clusters',
+    **{slug:'network' for slug in ('kecerdasan-komputasional/jaringan-syaraf-tiruan',
+       'ml-lanjut/forward-propagation','ml-lanjut/nonlinearity-activation')},
+    **{'kecerdasan-komputasional/'+key:'graph' for key in
+       ('pemodelan-pencarian','bfs','dfs','ucs','greedy-search','a-star')}
+}
+
 walkthroughs = {
     'nlp/transformer': 'attention', 'nlp/self-attention': 'attention',
     'nlp/masker-kausal': 'causal', 'nlp/rag-berbukti': 'rag',
@@ -108,6 +118,14 @@ for d in items:
         s=s.replace('</head>',assets+'</head>')
         links=(f'<!-- walkthrough:start --><section class="viz-main motion" data-motion="{walkthroughs[slug]}" '
                'aria-label="Simulasi bertahap" hidden></section><!-- walkthrough:end -->'+links)
+    if slug in explorers:
+        s=strip_block(strip_block(s,'explore'),'explore-assets')
+        assets = ('<!-- explore-assets:start --><link rel="stylesheet" href="/assets/css/explore.css">'
+                  '<script src="/assets/js/explore-models.js" defer></script>'
+                  '<script src="/assets/js/explore.js" defer></script><!-- explore-assets:end -->')
+        s=s.replace('</head>',assets+'</head>')
+        links=(f'<!-- explore:start --><section id="eksplorasi" class="viz-main explore" data-explore="{explorers[slug]}" '
+               'aria-label="Eksplorasi langsung" hidden></section><!-- explore:end -->'+links)
     s=s.replace('</main>',links+'\n</main>');p.write_text(introduce(s,slug,citations(slug)))
     siblings=[x for x in items if x['field']==d['field']];i=siblings.index(d)
     sequence=' '.join(f'<a href="/{siblings[ix]["slug"]}/laboratorium/">{before}{escape(siblings[ix]["title"])}{after}</a>' for before,after,ix in [('← Sebelumnya: ','',i-1),('Berikutnya: ',' →',i+1)] if 0<=ix<len(siblings))
