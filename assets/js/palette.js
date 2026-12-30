@@ -1,27 +1,27 @@
 /*
- * KupasAI - Palet visualisasi
+ * Naturalis Lingua - Palet visualisasi
  * Satu sumber warna untuk semua viz.js. Nilai dibaca dari token CSS di
  * main.css (--viz-*, --text-*, --bg-*), sehingga mode terang dan gelap
  * otomatis mengikuti. Nilai cadangan dipakai bila CSS belum termuat.
  *
- * Aturan tiga warna: biru (warna kedua) untuk data, kunyit (aksen) untuk
- * kategori lawan atau sorotan, gradasi abu kebiruan untuk unsur netral.
+ * Aturan tiga warna: hijau (warna kedua) untuk data, amber (aksen) untuk
+ * kategori lawan atau sorotan, gradasi abu kehijauan untuk unsur netral.
  */
 (function () {
   'use strict';
 
   var FALLBACK = {
     light: {
-      text: '#1b2533', muted: '#4e5d74', heading: '#163a6b', border: '#c6d3e6',
-      page: '#f5f7fa', card: '#e6edf7', raised: '#ffffff', tint: '#d6e2f2',
-      data: '#1f4e8c', data2: '#456b9e', accent: '#f2b705', accentText: '#7a5800', accentLine: '#b07f00',
-      danger: '#b42318', axis: '#8fa3c2', grid: '#d6e2f2', onData: '#ffffff', onAccent: '#1b2533'
+      text: '#202022', muted: '#59635b', heading: '#2a5535', border: '#d6dcce',
+      page: '#f7f5ec', card: '#ffffff', raised: '#ffffff', tint: '#e2ebe0',
+      data: '#2a5535', data2: '#4e8058', accent: '#d69628', accentText: '#79500c', accentLine: '#976415',
+      danger: '#b04034', axis: '#718375', grid: '#d6dcce', onData: '#ffffff', onAccent: '#202022'
     },
     dark: {
-      text: '#dde5f0', muted: '#94a5be', heading: '#a8c5ee', border: '#2b4061',
-      page: '#0c1420', card: '#14233a', raised: '#14233a', tint: '#1f3555',
-      data: '#a8c5ee', data2: '#6f93c6', accent: '#f5c431', accentText: '#f5c431', accentLine: '#f5c431',
-      danger: '#f97066', axis: '#4a6890', grid: '#1f3555', onData: '#0c1420', onAccent: '#0c1420'
+      text: '#f0f2ea', muted: '#b4c3b5', heading: '#dcebd9', border: '#384d3d',
+      page: '#131c16', card: '#1c2a20', raised: '#1c2a20', tint: '#26392b',
+      data: '#91c89b', data2: '#72ab84', accent: '#edb957', accentText: '#edb957', accentLine: '#edb957',
+      danger: '#ef8d80', axis: '#74927c', grid: '#26392b', onData: '#131c16', onAccent: '#131c16'
     }
   };
 
@@ -65,12 +65,12 @@
     if (m) c = [0, 2, 4].map(function (i) { return parseInt(m[1].slice(i, i + 2), 16); });
     else {
       m = String(bg).match(/rgba?\(([^)]+)\)/);
-      if (!m) return '#1b2533';
+      if (!m) return '#202022';
       c = m[1].split(',').slice(0, 3).map(function (v) { return parseFloat(v); });
     }
     var L = 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
-    var dark = 0.2126 * lin(27) + 0.7152 * lin(37) + 0.0722 * lin(51);
-    return (1.05 / (L + 0.05)) >= ((L + 0.05) / (dark + 0.05)) ? '#ffffff' : '#1b2533';
+    var dark = 0.2126 * lin(32) + 0.7152 * lin(32) + 0.0722 * lin(34);
+    return (1.05 / (L + 0.05)) >= ((L + 0.05) / (dark + 0.05)) ? '#ffffff' : '#202022';
   };
 
   function lin(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
@@ -80,23 +80,23 @@
   palette.categorical = function (p) {
     p = p || palette();
     return p.dark
-      ? [p.data, p.accent, '#5b7ba6', '#b38a1c', '#e3eaf4', '#3b5a85']
-      : [p.data, p.accentLine, '#6585b8', '#5c4300', p.muted, '#9fb3d1'];
+      ? [p.data, p.accent, '#74cfcb', '#cfb0ef', '#f0f2ea', '#ef8d80']
+      : [p.data, p.accentLine, '#176f74', '#75539a', p.muted, '#b04034'];
   };
 
-  // Skala berurutan dari permukaan kartu ke biru data (pengganti interpolateBlues).
+  // Skala berurutan dari permukaan kartu ke hijau data (pengganti interpolateBlues).
   palette.sequential = function (p) {
     p = p || palette();
     return d3InterpolateRgb(p.tint, p.data);
   };
 
-  // Skala berurutan kunyit (pengganti interpolateOrRd).
+  // Skala berurutan amber (pengganti interpolateOrRd).
   palette.sequentialAccent = function (p) {
     p = p || palette();
-    return d3InterpolateRgb(p.dark ? '#3a3216' : '#fcefc2', p.dark ? p.accent : p.accentText);
+    return d3InterpolateRgb(p.dark ? '#403215' : '#faedcb', p.dark ? p.accent : p.accentText);
   };
 
-  // Skala divergen: kunyit (negatif) - permukaan - biru (positif).
+  // Skala divergen: amber (negatif) - permukaan - hijau (positif).
   palette.diverging = function (p) {
     p = p || palette();
     var neg = d3InterpolateRgb(p.accent, p.raised), pos = d3InterpolateRgb(p.raised, p.data);

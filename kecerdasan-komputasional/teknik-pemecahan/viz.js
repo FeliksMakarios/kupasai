@@ -18,8 +18,8 @@
     grid: P.grid,
     node_fill: P.raised,
   };
-  // Tiga warna pewarnaan peta: biru, kunyit, abu-abu (urutan sama dengan D.namaWarna).
-  var WARNA_HEX = IS_DARK ? [P.data, P.accent, '#6b7686'] : [P.data, P.accentLine, '#8a97ab'];
+  // Tiga warna pewarnaan peta: hijau, amber, abu-abu (urutan sama dengan D.namaWarna).
+  var WARNA_HEX = IS_DARK ? [P.data, P.accent, '#b4c3b5'] : [P.data, P.accentLine, '#626c64'];
 
   // ============================================================
   // TAB 1: AND-OR TREE
@@ -125,7 +125,7 @@
 
     var svg = d3.select('#kripto-bar');
     svg.selectAll('*').remove();
-    var W = 640, H = 180, margin = { top: 20, right: 100, bottom: 35, left: 140 };
+    var W = 640, H = 180, margin = { top: 20, right: 140, bottom: 35, left: 154 };
     var iw = W - margin.left - margin.right, ih = H - margin.top - margin.bottom;
     var data = [
       { label: 'Brute Force', value: D.kripto.kandidatBrute },

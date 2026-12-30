@@ -89,7 +89,7 @@
   function drawLoss(rows,method){
     const points=rows.filter(r=>Number.isFinite(r[3])).map(r=>[r[0],Math.log10(Math.max(r[3],1e-12))]);
     let low=Math.floor(Math.min(...points.map(q=>q[1]))),high=Math.ceil(Math.max(...points.map(q=>q[1])));if(high===low)high=low+1;
-    const W=figureWidth(),left=58,right=W-12,top=14,bottom=190,x=t=>left+t/40*(right-left),yy=v=>bottom-(v-low)/(high-low)*(bottom-top),step=Math.ceil((high-low)/5);
+    const W=figureWidth(),left=68,right=W-12,top=14,bottom=190,x=t=>left+t/40*(right-left),yy=v=>bottom-(v-low)/(high-low)*(bottom-top),step=Math.ceil((high-low)/5);
     const names={gd:'gradient descent',momentum:'momentum',adam:'Adam'};
     const svg=canvas(W,236,'Kurva loss '+names[method]+' selama '+(rows.length-1)+' langkah: dari '+fmt(rows[0][3])+' menjadi '+fmt(rows.at(-1)[3])+'.');
     for(let v=low;v<=high;v+=step){svg.appendChild(svgEl('line',{class:'fig-grid',x1:left,x2:right,y1:yy(v),y2:yy(v)}));svg.appendChild(svgEl('text',{x:left-6,y:yy(v)+4.5,'text-anchor':'end'},'10'+superscript(v)));}
@@ -98,7 +98,7 @@
     svg.appendChild(svgEl('polyline',{class:'fig-line',points:points.map(q=>x(q[0]).toFixed(1)+','+yy(q[1]).toFixed(1)).join(' ')}));
     const last=points.at(-1);svg.appendChild(svgEl('circle',{class:'fig-neg',cx:x(last[0]),cy:yy(last[1]),r:4.5}));
     svg.appendChild(svgEl('text',{x:(left+right)/2,y:230,'text-anchor':'middle'},'Langkah'));
-    svg.appendChild(svgEl('text',{x:11,y:(top+bottom)/2,'text-anchor':'middle',transform:'rotate(-90 11 '+(top+bottom)/2+')'},'Loss (skala log)'));
+    svg.appendChild(svgEl('text',{x:18,y:(top+bottom)/2,'text-anchor':'middle',transform:'rotate(-90 18 '+(top+bottom)/2+')'},'Loss (skala log)'));
     caption('Loss fungsi kuadratik pada tiap langkah, dengan sumbu tegak berskala logaritmik. Kenaikan sesaat dapat terjadi saat berosilasi. Periksa tren beberapa langkah. Nilai di bawah 10⁻¹² digambar pada batas 10⁻¹².');
   }
   // HTML bars: they reflow on phones without shrinking the labels.

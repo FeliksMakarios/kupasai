@@ -1,62 +1,81 @@
+@font-face {
+  font-family: "Inter Display";
+  src: url("/assets/fonts/InterDisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url("/assets/fonts/InterDisplay-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url("/assets/fonts/InterDisplay-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
 /*
- * KupasAI - Shared Styles
- * Palet tiga warna: utama #f5f7fa (60%), kedua #1f4e8c (30%), aksen kunyit #f2b705 (10%).
+ * Naturalis Lingua · Seri LLM
+ * Palet tiga warna: utama #f7f5ec (60%), kedua #2a5535 (30%), aksen amber #d69628 (10%).
  * Merah hanya untuk galat dan peringatan.
  */
 
 :root {
-  --bg-primary: #f5f7fa;
-  --bg-secondary: #e6edf7;
-  --bg-tertiary: #d6e2f2;
+  --bg-primary: #f7f5ec;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e2ebe0;
   --bg-raised: #ffffff;
-  --border: #c6d3e6;
-  --border-light: #dce5f1;
-  --text-primary: #1b2533;
-  --text-secondary: #4e5d74;
-  --text-muted: #4e5d74;
-  --heading: #163a6b;
-  /* Aksen kunyit: isian tombol, penanda aktif, sorotan */
-  --accent-fill: #f2b705;
-  --accent-fill-hover: #e0a800;
-  --on-accent: #1b2533;
+  --border: #d6dcce;
+  --border-light: #e2ebe0;
+  --text-primary: #202022;
+  --text-secondary: #59635b;
+  --text-muted: #59635b;
+  --caption: #626c64;
+  --heading: #2a5535;
+  /* Aksen amber: isian tombol, penanda aktif, sorotan */
+  --accent-fill: #d69628;
+  --accent-fill-hover: #edb957;
+  --on-accent: #202022;
   --on-data: #ffffff;
   --on-danger: #ffffff;
-  --accent-line: #b07f00;
-  --accent-tint: #fcefc2;
-  /* Tautan dan teks penekanan (kunyit terlalu terang untuk teks di mode terang) */
-  --accent: #1f4e8c;
-  --accent-hover: #163a6b;
-  --accent-strong: #163a6b;
-  --accent-light: #d6e2f2;
+  --accent-line: #976415;
+  --accent-tint: #faedcb;
+  /* Tautan dan teks penekanan (amber terlalu terang untuk teks di mode terang) */
+  --accent: #2a5535;
+  --accent-hover: #193a24;
+  --accent-strong: #2a5535;
+  --accent-light: #e2ebe0;
   /* Status selesai/benar memakai warna kedua; galat dan peringatan memakai merah */
-  --success: #1f4e8c;
-  --success-strong: #163a6b;
-  --success-light: #d6e2f2;
-  --warning: #b42318;
-  --warning-strong: #9a1b12;
-  --warning-light: #fdecea;
-  --danger: #b42318;
-  --danger-strong: #9a1b12;
-  --danger-light: #fdecea;
+  --success: #2a5535;
+  --success-strong: #2a5535;
+  --success-light: #cdddcb;
+  --warning: #b04034;
+  --warning-strong: #8d3027;
+  --warning-light: #fbe9e6;
+  --danger: #b04034;
+  --danger-strong: #8d3027;
+  --danger-light: #fbe9e6;
   /* Bilah navigasi: warna kedua */
-  --navbar-bg: #1f4e8c;
+  --navbar-bg: #2a5535;
   --navbar-text: #ffffff;
-  --navbar-text-muted: #d6e2f2;
-  --navbar-accent: #f2b705;
-  --navbar-border: #163a6b;
+  --navbar-text-muted: #e2ebe0;
+  --navbar-accent: #f5cb77;
+  --navbar-border: #2a5535;
   /* Visualisasi (dibaca juga oleh assets/js/palette.js) */
-  --viz-data: #1f4e8c;
-  --viz-data-2: #456b9e;
-  --viz-accent: #f2b705;
-  --viz-accent-text: #7a5800;
-  --viz-danger: #b42318;
-  --viz-axis: #8fa3c2;
-  --viz-grid: #d6e2f2;
-  --shadow-sm: 0 1px 0 rgba(22, 58, 107, 0.05);
-  --shadow-md: 0 3px 6px rgba(22, 58, 107, 0.12);
-  --shadow-lg: 0 8px 24px rgba(22, 58, 107, 0.16);
+  --viz-data: #2a5535;
+  --viz-data-2: #4e8058;
+  --viz-accent: #d69628;
+  --viz-accent-text: #79500c;
+  --viz-danger: #b04034;
+  --viz-axis: #718375;
+  --viz-grid: #d6dcce;
+  --shadow-sm: 0 3px 0 #e8e6dc;
+  --shadow-md: 0 3px 6px rgba(42, 85, 53, 0.12);
+  --shadow-lg: 0 8px 24px rgba(42, 85, 53, 0.16);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "SF Mono", "Fira Code", "Cascadia Code", monospace;
 }
 
@@ -64,48 +83,49 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-primary: #0c1420;
-    --bg-secondary: #14233a;
-    --bg-tertiary: #1f3555;
-    --bg-raised: #14233a;
-    --border: #2b4061;
-    --border-light: #1f3555;
-    --text-primary: #dde5f0;
-    --text-secondary: #94a5be;
-    --text-muted: #94a5be;
-    --heading: #a8c5ee;
-    --accent-fill: #f5c431;
-    --accent-fill-hover: #ffd65c;
-    --on-accent: #0c1420;
-    --on-data: #0c1420;
-    --on-danger: #0c1420;
-    --accent-line: #f5c431;
-    --accent-tint: #3a3216;
-    --accent: #f5c431;
-    --accent-hover: #ffd65c;
-    --accent-strong: #ffd65c;
-    --accent-light: #1f3555;
-    --success: #a8c5ee;
-    --success-strong: #c3d6f2;
-    --success-light: #1f3555;
-    --warning: #f97066;
-    --warning-strong: #ffa39b;
-    --warning-light: #3a1d1b;
-    --danger: #f97066;
-    --danger-strong: #ffa39b;
-    --danger-light: #3a1d1b;
-    --navbar-bg: #16273f;
-    --navbar-text: #e3eaf4;
-    --navbar-text-muted: #a8b8cf;
-    --navbar-accent: #f5c431;
-    --navbar-border: #2b4061;
-    --viz-data: #a8c5ee;
-    --viz-data-2: #6f93c6;
-    --viz-accent: #f5c431;
-    --viz-accent-text: #f5c431;
-    --viz-danger: #f97066;
-    --viz-axis: #4a6890;
-    --viz-grid: #1f3555;
+    --bg-primary: #131c16;
+    --bg-secondary: #1c2a20;
+    --bg-tertiary: #26392b;
+    --bg-raised: #1c2a20;
+    --border: #384d3d;
+    --border-light: #26392b;
+    --text-primary: #f0f2ea;
+    --text-secondary: #b4c3b5;
+    --text-muted: #b4c3b5;
+  --caption: #b4c3b5;
+    --heading: #dcebd9;
+    --accent-fill: #edb957;
+    --accent-fill-hover: #f5cb77;
+    --on-accent: #131c16;
+    --on-data: #131c16;
+    --on-danger: #131c16;
+    --accent-line: #edb957;
+    --accent-tint: #403215;
+    --accent: #91c89b;
+    --accent-hover: #dcebd9;
+    --accent-strong: #dcebd9;
+    --accent-light: #26392b;
+    --success: #91c89b;
+    --success-strong: #dcebd9;
+    --success-light: #26392b;
+    --warning: #ef8d80;
+    --warning-strong: #ffb6af;
+    --warning-light: #40211f;
+    --danger: #ef8d80;
+    --danger-strong: #ffb6af;
+    --danger-light: #40211f;
+    --navbar-bg: #1c2a20;
+    --navbar-text: #f0f2ea;
+    --navbar-text-muted: #e2ebe0;
+    --navbar-accent: #edb957;
+    --navbar-border: #384d3d;
+    --viz-data: #91c89b;
+    --viz-data-2: #72ab84;
+    --viz-accent: #edb957;
+    --viz-accent-text: #edb957;
+    --viz-danger: #ef8d80;
+    --viz-axis: #74927c;
+    --viz-grid: #26392b;
     --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.3);
     --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.45);
     --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.55);
@@ -113,48 +133,49 @@
 }
 
 :root[data-theme="dark"] {
-  --bg-primary: #0c1420;
-  --bg-secondary: #14233a;
-  --bg-tertiary: #1f3555;
-  --bg-raised: #14233a;
-  --border: #2b4061;
-  --border-light: #1f3555;
-  --text-primary: #dde5f0;
-  --text-secondary: #94a5be;
-  --text-muted: #94a5be;
-  --heading: #a8c5ee;
-  --accent-fill: #f5c431;
-  --accent-fill-hover: #ffd65c;
-  --on-accent: #0c1420;
-  --on-data: #0c1420;
-  --on-danger: #0c1420;
-  --accent-line: #f5c431;
-  --accent-tint: #3a3216;
-  --accent: #f5c431;
-  --accent-hover: #ffd65c;
-  --accent-strong: #ffd65c;
-  --accent-light: #1f3555;
-  --success: #a8c5ee;
-  --success-strong: #c3d6f2;
-  --success-light: #1f3555;
-  --warning: #f97066;
-  --warning-strong: #ffa39b;
-  --warning-light: #3a1d1b;
-  --danger: #f97066;
-  --danger-strong: #ffa39b;
-  --danger-light: #3a1d1b;
-  --navbar-bg: #16273f;
-  --navbar-text: #e3eaf4;
-  --navbar-text-muted: #a8b8cf;
-  --navbar-accent: #f5c431;
-  --navbar-border: #2b4061;
-  --viz-data: #a8c5ee;
-  --viz-data-2: #6f93c6;
-  --viz-accent: #f5c431;
-  --viz-accent-text: #f5c431;
-  --viz-danger: #f97066;
-  --viz-axis: #4a6890;
-  --viz-grid: #1f3555;
+  --bg-primary: #131c16;
+  --bg-secondary: #1c2a20;
+  --bg-tertiary: #26392b;
+  --bg-raised: #1c2a20;
+  --border: #384d3d;
+  --border-light: #26392b;
+  --text-primary: #f0f2ea;
+  --text-secondary: #b4c3b5;
+  --text-muted: #b4c3b5;
+  --caption: #b4c3b5;
+  --heading: #dcebd9;
+  --accent-fill: #edb957;
+  --accent-fill-hover: #f5cb77;
+  --on-accent: #131c16;
+  --on-data: #131c16;
+  --on-danger: #131c16;
+  --accent-line: #edb957;
+  --accent-tint: #403215;
+  --accent: #91c89b;
+  --accent-hover: #dcebd9;
+  --accent-strong: #dcebd9;
+  --accent-light: #26392b;
+  --success: #91c89b;
+  --success-strong: #dcebd9;
+  --success-light: #26392b;
+  --warning: #ef8d80;
+  --warning-strong: #ffb6af;
+  --warning-light: #40211f;
+  --danger: #ef8d80;
+  --danger-strong: #ffb6af;
+  --danger-light: #40211f;
+  --navbar-bg: #1c2a20;
+  --navbar-text: #f0f2ea;
+  --navbar-text-muted: #e2ebe0;
+  --navbar-accent: #edb957;
+  --navbar-border: #384d3d;
+  --viz-data: #91c89b;
+  --viz-data-2: #72ab84;
+  --viz-accent: #edb957;
+  --viz-accent-text: #edb957;
+  --viz-danger: #ef8d80;
+  --viz-axis: #74927c;
+  --viz-grid: #26392b;
   --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.3);
   --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.55);
@@ -172,6 +193,7 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-weight: 500;
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -220,7 +242,7 @@ code {
 
 .navbar-brand {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navbar-text);
   letter-spacing: -0.5px;
   text-decoration: none;
@@ -311,14 +333,14 @@ code {
 }
 
 .hero h1 {
-  font-size: 2.75rem;
+  font-size: 3rem;
   font-weight: 800;
   letter-spacing: -1.5px;
   margin-bottom: 1rem;
 }
 
 .hero h1 .brand-accent {
-  /* Kunyit tua: judul besar cukup 3:1; di mode gelap sama dengan kunyit */
+  /* Kunyit tua: judul besar cukup 3:1; di mode gelap sama dengan amber */
   color: var(--accent-line);
 }
 
@@ -329,7 +351,7 @@ code {
 }
 
 .hero-tagline {
-  color: var(--text-muted);
+  color: var(--caption,var(--text-muted));
   font-size: 0.95rem;
 }
 
@@ -341,7 +363,7 @@ code {
 
 .section-title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 2rem 0 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border);
@@ -509,7 +531,7 @@ code {
 
 .course-header h1 {
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 0.25rem;
 }
 
@@ -567,7 +589,7 @@ code {
 .topic-table .col-priority {
   width: 60px;
   text-align: center;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--heading);
 }
 
@@ -635,7 +657,7 @@ code {
 
 .coming-soon-page h1 {
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 1rem;
 }
 
@@ -657,3 +679,33 @@ code {
   stroke-width: 3px;
   stroke-linejoin: round;
 }
+
+:root {
+  --action: #2a5535;
+  --action-hover: #193a24;
+  --action-text: #fff;
+  --sage: #e2ebe0;
+}
+:root[data-theme="dark"] {
+  --action: #91c89b;
+  --action-hover: #b3dbba;
+  --action-text: #131c16;
+  --sage: #26392b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --action: #91c89b;
+    --action-hover: #b3dbba;
+    --action-text: #131c16;
+    --sage: #26392b;
+  }
+}
+.navbar-brand,.course-header h1,.section-title {font-weight:800}
+.navbar-links a {font-weight:600}
+.navbar-links a:is(.active,[aria-current="page"]) {border-bottom-color:var(--viz-accent)}
+.course-card-thumbnail {object-fit:contain;background:var(--sage)}
+.course-card {box-shadow:var(--shadow-sm)}
+/* Darker ink on sage surfaces preserves small-label contrast. */
+.course-code,.coming-soon-badge,.topic-status.planned,.effort-badge {color:var(--heading)}
+main .learning-objectives {color:var(--text-primary)}
+main .page-header h1,main .companion-header h1 {font-size:clamp(1.65rem,3.4vw,2.25rem);font-weight:800}

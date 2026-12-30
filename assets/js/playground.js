@@ -328,7 +328,7 @@
       change.disabled=!editor.hidden;
       indicator.textContent='Epoch '+count+' / 500 · '+train.length+' latih · '+(points.length-train.length)+' validasi';
       readout.textContent=(ready?'':'Tambahkan contoh latih A dan B. ')+
-        'Lingkaran biru = A, persegi kuning = B. Titik berongga dipakai untuk validasi. Latar biru menunjukkan prediksi A, kuning menunjukkan B ketika peluangnya ≥ 0,5.';
+        'Lingkaran hijau = A, persegi amber = B. Titik berongga dipakai untuk validasi. Latar hijau menunjukkan prediksi A, amber menunjukkan B ketika peluangnya ≥ 0,5.';
       const scale=Math.max(1,...nets.flatMap(n=>n.history.flatMap(h=>[h.train?.loss||0,h.valid?.loss||0])));
       nets.forEach((net,i)=>{
         const {map,graph,metricsText,scaleText,traceList}=panes[i];

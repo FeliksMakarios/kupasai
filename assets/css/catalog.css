@@ -10,8 +10,8 @@
 .topic-number{font-size:.8rem;color:var(--text-secondary);padding-top:.3rem;font-variant-numeric:tabular-nums;min-width:1.4rem}
 .topic-meta{font-size:.875rem;margin:.35rem 0 .9rem}
 .topic-actions{display:flex;flex-wrap:wrap;gap:.65rem}
-.topic-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.5rem .9rem;border:1px solid var(--accent-line);border-radius:6px;background:var(--accent-fill);color:var(--on-accent);font-size:.875rem;font-weight:600;text-decoration:none!important;line-height:1.5;text-align:center}
-.topic-button.secondary{background:transparent;border-color:var(--heading);color:var(--heading)}
+.topic-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.5rem .9rem;border:1px solid var(--action);border-radius:6px;background:var(--action);color:var(--action-text);font-size:.875rem;font-weight:600;text-decoration:none!important;line-height:1.5;text-align:center}
+.topic-button.secondary{background:var(--bg-raised);border-color:var(--heading);color:var(--heading)}
 .topic-button:hover{filter:brightness(.92);text-decoration:none}
 .lesson-next{max-width:900px;margin:2rem auto;padding:1.5rem;border-top:1px solid var(--border)}
 .lesson-next h2{font-size:1.15rem}.lesson-next p{margin:.6rem 0 1rem;color:var(--text-secondary)}
@@ -80,7 +80,7 @@
 /* Home: search entry, resume card and topic counts. */
 .home-search{display:flex;gap:.5rem;max-width:520px;margin:1.75rem auto 0}
 .home-search input{flex:1;min-width:0;padding:.7rem .9rem;border:1px solid var(--text-muted);border-radius:6px;background:var(--bg-primary);color:var(--text-primary);font-size:1rem}
-.home-search button{padding:.7rem 1.1rem;border:1px solid var(--accent-line);border-radius:6px;background:var(--accent-fill);color:var(--on-accent);font-size:.9rem;font-weight:600;cursor:pointer}
+.home-search button{padding:.7rem 1.1rem;border:1px solid var(--action);border-radius:6px;background:var(--action);color:var(--action-text);font-size:.9rem;font-weight:600;cursor:pointer}
 .home-continue{margin:0 0 .5rem;padding:1.25rem 1.5rem;border:1px solid var(--border);border-radius:10px;background:var(--bg-secondary)}
 .home-continue h2{font-size:1.1rem;margin-bottom:.3rem}
 .home-continue>p:not(.progress-summary){margin:.3rem 0 .7rem;font-size:.9rem;color:var(--text-secondary)}

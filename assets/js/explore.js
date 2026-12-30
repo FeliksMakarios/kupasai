@@ -29,7 +29,7 @@
     clusters:'Temukan kelompok pada data sendiri',graph:'Rancang graf dan bandingkan rute',network:'Rancang jaringan saraf'};
   const descriptions={
     regression:'Garis kuadrat terkecil meminimalkan rata-rata kuadrat residual (MSE). Bandingkan dengan prediksi tetap berupa rata-rata y. Garis tipis menunjukkan residual.',
-    classification:'Pilih kelas lalu tambahkan titik. Warna latar menunjukkan prediksi kelas. Lingkaran biru adalah A, persegi kuning adalah B. Regresi logistik memakai 160 langkah gradien pada fitur berskala. KNN memakai jarak Euclidean, dengan urutan input sebagai pemutus seri jarak. Peluang 0,5 masuk kelas B.',
+    classification:'Pilih kelas lalu tambahkan titik. Warna latar menunjukkan prediksi kelas. Lingkaran hijau adalah A, persegi amber adalah B. Regresi logistik memakai 160 langkah gradien pada fitur berskala. KNN memakai jarak Euclidean, dengan urutan input sebagai pemutus seri jarak. Peluang 0,5 masuk kelas B.',
     clusters:'K-Means dimulai dari titik pertama lalu titik terjauh dari pusat yang ada. Tanda + menunjukkan pusat. DBSCAN membutuhkan tiga titik termasuk dirinya dalam radius ε. Tanda × menunjukkan derau. Nomor kelompok hanya berlaku dalam tiap diagram.',
     graph:'Pilih dua simpul dan tentukan biaya untuk membuat atau mengubah sisi dua arah. Pilih algoritma untuk menyorot rutenya. A* dan Greedy memakai jarak lurus dikalikan rasio biaya per jarak terkecil. Posisi memengaruhi perkiraan, sedangkan biaya sisi tetap.',
     network:'Atur masukan dan lapisan tersembunyi, lalu pilih koneksi untuk mengubah bobot atau bias. Setiap neuron menjumlahkan masukan berbobot dan bias sebelum aktivasi. Keluaran sigmoid berada di antara 0 dan 1. Bobot awal ilustratif dan tidak dilatih.'
