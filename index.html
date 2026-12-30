@@ -45,12 +45,14 @@
 <link rel="stylesheet" href="/assets/css/catalog.css">
 <script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
 <script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/welcome.css">
 </head>
 <body>
 
 <nav class="navbar">
   <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
   <ul class="navbar-links">
+    <li><a href="/" aria-current="page">Beranda</a></li>
     <li><a href="/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/progres/">Progres</a></li>
     <li><a href="/glosarium/">Glosarium</a></li>
@@ -74,20 +76,35 @@
   <h1>Naturalis <span class="brand-accent">Lingua</span></h1>
   <p class="hero-subtitle">Pelajari Artificial Intelligence dan Data Science melalui visualisasi interaktif</p>
   <p class="hero-tagline">Jelajahi konsep, lakukan eksperimen, dan bangun pemahaman dalam Bahasa Indonesia</p>
-  <form class="home-search" role="search" action="/trek-belajar/" method="get">
-    <label for="home-search" class="visually-hidden">Cari topik</label>
-    <input id="home-search" name="cari" type="search" maxlength="100" placeholder="Cari topik, misalnya attention" autocomplete="off">
-    <button type="submit">Cari</button>
-  </form>
+  <div class="welcome-actions">
+    <a class="topic-button" href="/trek-belajar/">Mulai Belajar</a>
+    <a class="topic-button secondary" href="/progres/?tes=diagnostik#assessment">Coba Tes Diagnostik</a>
+  </div>
 </section>
 
 <div class="content-wrapper">
 
   <section class="home-continue" id="home-continue" aria-label="Lanjutkan belajar" hidden></section>
 
-  <p class="about-narrative">Perlu bekal awal? <a href="/fondasi/">Pelajari Fondasi AI dan Data Science</a> ·  <a href="/glosarium/">Buka glosarium Indonesia–Inggris</a> · <a href="/ml-lanjut/optimizer/#playground">Coba Neural Network Playground</a></p>
-  <h2 id="courses" class="section-title">Bidang Pembelajaran</h2>
+  <dl class="site-stats" aria-label="Cakupan materi"><!-- stats:start --><div><dt>Topik pembelajaran</dt><dd>160</dd></div><div><dt>Bidang pembelajaran</dt><dd>5</dd></div><div><dt>Soal latihan</dt><dd>1.280</dd></div><div><dt>Estimasi belajar</dt><dd>77 jam 45 menit</dd></div><!-- stats:end --></dl>
 
+  <section class="learn-flow">
+    <h2 class="section-title">Bagaimana Cara Belajar di Naturalis Lingua?</h2>
+    <p>Coba lima langkah berikut dengan contoh evaluasi model.</p>
+    <ol>
+      <li><a href="/ml/evaluasi-model/">Pelajari konsep</a></li>
+      <li><a href="/ml/evaluasi-model/#lab-figure">Eksplorasi visualisasi</a></li>
+      <li><a href="/ml/evaluasi-model/laboratorium/?tab=eksperimen">Lakukan eksperimen</a></li>
+      <li><a href="/ml/evaluasi-model/laboratorium/?tab=uji">Uji pemahaman</a></li>
+      <li><a href="/progres/">Evaluasi progres</a></li>
+    </ol>
+  </section>
+  <h2 id="courses" class="section-title">Bidang Pembelajaran</h2>
+  <form class="home-search" role="search" action="/trek-belajar/" method="get">
+    <label for="home-search" class="visually-hidden">Cari topik</label>
+    <input id="home-search" name="cari" type="search" maxlength="100" placeholder="Cari topik, misalnya attention" autocomplete="off">
+    <button type="submit">Cari</button>
+  </form>
   <div class="course-grid">
 <a href="/ml/" class="course-card-link-wrapper" style="text-decoration:none;color:inherit;display:block">
       <div class="course-card">
@@ -162,6 +179,17 @@
 
   </div>
 
+  <section>
+    <h2 class="section-title">Jelajahi Fitur Lainnya</h2>
+    <div class="feature-links">
+      <a href="/fondasi/">Fondasi Matematika</a>
+      <a href="/ml-lanjut/optimizer/#playground">Neural Network Playground</a>
+      <a href="/glosarium/">Glosarium</a>
+      <a href="/progres/?tes=diagnostik#assessment">Tes Diagnostik</a>
+      <a href="/progres/#peta-topik">Peta Prasyarat</a>
+      <a href="/progres/">Progres Belajar</a>
+    </div>
+  </section>
 </div>
 
 </main>

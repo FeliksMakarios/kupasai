@@ -270,4 +270,7 @@
     next();
   }
   home();
+  if (new URLSearchParams(location.search).get('tes') === 'diagnostik') {
+    document.getElementById('start-diagnostic').click();
+  }
 })();

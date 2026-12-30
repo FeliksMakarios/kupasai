@@ -338,6 +338,18 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
   assert((await page.locator('#nms-canvas').boundingBox()).width>=500);await page.locator('[data-tab="iou"]').click();
   assert((await page.locator('#iou-canvas').boundingBox()).width>=450);await page.setViewportSize({width:390,height:844});
   // Home: search hands over to the learning tracks, topic counts are shown, and the resume card follows progress.
+  current='about disclosure';
+  await page.goto(base+'tentang/');
+  assert.equal(await page.locator('.about-topics details:not([open])').count(),5);
+  const summary = page.locator('#pengguna summary');
+  await summary.focus();await page.keyboard.press('Enter');
+  assert(await page.locator('#pengguna dl').isVisible());
+  await summary.click();assert(!(await page.locator('#pengguna dl').isVisible()));
+  await page.goto(base+'tentang/#peninjauan');
+  assert(await page.locator('#peninjauan p').first().isVisible());
+  await page.locator('.navbar-links a[href="/"]').click();
+  await page.locator('.welcome-actions a.secondary').click();
+  assert(await page.locator('#assessment form').isVisible());
   current='home discovery';await page.goto(base);assert.equal(await page.locator('.course-count').count(),5);
   assert((await page.locator('.course-count[data-course="nlp"]').innerText()).startsWith(require('../scripts/fields.json').nlp.length+' '));
   assert(await page.locator('#home-continue').isVisible());assert((await page.locator('#home-continue').innerText()).includes('topik selesai'));
