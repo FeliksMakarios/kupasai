@@ -223,3 +223,14 @@ main > .concept-intro {width:min(88ch,90%); margin:1.5rem auto}
  .theme-toggle {margin-left:auto}
 }
 @media print {main.dashboard > .learning-actions,main.dashboard > #learning-status {display:none}}
+
+/* Keep the five destinations visible beside the brand on compact screens. */
+@media (min-width:381px) and (max-width:480px) {
+ .navbar {padding-block:.32rem}
+ .navbar-links {flex-wrap:wrap;justify-content:center;gap:0 1rem;max-width:15rem;margin:auto}
+ .navbar-links a {display:block;line-height:1.25rem;padding:0;border-bottom-width:2px}
+}
+@media (max-width:380px) {
+ .navbar-links {flex-wrap:wrap;gap:.25rem .5rem;justify-content:center}
+}
+#lab-figure, #peta-topik, #assessment, #kontak {scroll-margin-top:7rem}

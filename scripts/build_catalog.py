@@ -193,6 +193,15 @@ for course in COURSES:
     home=re.sub(r'(<span class="course-code">)[^<]+(?=</span> <span class="course-count" data-course="'+course+'")',lambda m:m[1]+duration,home)
     home,found=re.subn(r'(<span class="course-count" data-course="'+course+r'">)[^<]*(</span>)',lambda m:m[1]+str(count)+' topik'+m[2],home)
     assert found==1,'course-count slot missing for '+course
+minutes = sum(t['minutes'] for t in items)
+exercises = sum(len(t[key]) for t in items for key in ('questions','choices','cases','calculations'))
+hours, remainder = divmod(minutes, 60)
+duration = f'{hours} jam' + (f' {remainder} menit' if remainder else '')
+stats = [('Topik pembelajaran', len(items)), ('Bidang pembelajaran', len(COURSES)),
+         ('Soal latihan', f'{exercises:,}'.replace(',', '.')), ('Estimasi belajar', duration)]
+cells = ''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label, value in stats)
+home, found = re.subn('<!-- stats:start -->.*?<!-- stats:end -->', '<!-- stats:start -->'+cells+'<!-- stats:end -->', home, flags=re.S)
+assert found == 1
 (ROOT/'index.html').write_text(home)
 roles=[('mahasiswa','Satu bidang','Pilih satu bidang dan ikuti urutan konsepnya.'),('pemula','AI dari nol','Bangun pemahaman dari data hingga model.'),('praktisi','Penerapan AI','Perkuat evaluasi model dan penerapan NLP.')]
 role_html=''.join(f'<label class="audience-option"><input type="radio" name="audience" value="{key}"><span><strong>{title}</strong><span>{desc}</span></span></label>' for key,title,desc in roles)
@@ -217,6 +226,10 @@ for p in list(ROOT.glob('**/index.html'))+[ROOT/'404.html']:
         s = s.replace('Trek Belajar</a></li>', 'Trek Belajar</a></li>\n    <li><a href="/progres/">Progres</a></li>', 1)
     if p.parent == progress:
         s = s.replace('<a href="/progres/">', '<a href="/progres/" aria-current="page">', 1)
+    # Generated pages reuse the home navbar. Only the root should mark Beranda as current.
+    s = re.sub(r'\s*<li><a href="/"(?: aria-current="page")?>Beranda</a></li>', '', s, count=1)
+    active = ' aria-current="page"' if p == ROOT/'index.html' else ''
+    s = s.replace('<ul class="navbar-links">', f'<ul class="navbar-links">\n    <li><a href="/"{active}>Beranda</a></li>', 1)
     if p.name=='index.html':s=ensure_footer(s,p.parent.relative_to(ROOT).as_posix())
     if 'catalog.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/assets/css/catalog.css">\n</head>')
     p.write_text(s)

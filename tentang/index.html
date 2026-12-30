@@ -10,17 +10,17 @@
   <meta property="og:site_name" content="Naturalis Lingua">
   <meta property="og:locale" content="id_ID">
   <meta property="og:title" content="Tentang - Naturalis Lingua">
-  <meta property="og:description" content="Tentang Naturalis Lingua: platform visualisasi interaktif untuk bidang pembelajaran CS/AI dalam Bahasa Indonesia.">
+  <meta property="og:description" content="Kenali Naturalis Lingua, cara belajar AI dan Data Science, sumber materi, privasi, pengembang, serta peluang kolaborasi.">
   <meta property="og:url" content="https://naturalis-lingua.github.io/tentang/">
   <meta property="og:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tentang - Naturalis Lingua">
-  <meta name="twitter:description" content="Tentang Naturalis Lingua: platform visualisasi interaktif untuk bidang pembelajaran CS/AI dalam Bahasa Indonesia.">
+  <meta name="twitter:description" content="Kenali Naturalis Lingua, cara belajar AI dan Data Science, sumber materi, privasi, pengembang, serta peluang kolaborasi.">
   <meta name="twitter:image" content="https://naturalis-lingua.github.io/assets/img/og-home.png">
   <!-- seo:end -->
-  <meta name="description" content="Tentang Naturalis Lingua: platform visualisasi interaktif untuk bidang pembelajaran CS/AI dalam Bahasa Indonesia.">
+  <meta name="description" content="Kenali Naturalis Lingua, cara belajar AI dan Data Science, sumber materi, privasi, pengembang, serta peluang kolaborasi.">
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
@@ -44,12 +44,14 @@
 <link rel="stylesheet" href="/assets/css/catalog.css">
 <script src="/assets/js/state.js"></script><script src="/assets/js/palette.js"></script>
 <script src="/assets/js/offline.js" defer></script>
+<link rel="stylesheet" href="/assets/css/welcome.css">
 </head>
 <body>
 
 <nav class="navbar">
   <a href="/" class="navbar-brand">Naturalis <span class="brand-accent">Lingua</span></a>
   <ul class="navbar-links">
+    <li><a href="/">Beranda</a></li>
     <li><a href="/trek-belajar/">Trek Belajar</a></li>
     <li><a href="/progres/">Progres</a></li>
     <li><a href="/glosarium/">Glosarium</a></li>
@@ -73,17 +75,16 @@
   <div class="course-header-content">
     <a href="/" class="back-link" style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem;text-decoration:none">&larr; Kembali ke Beranda</a>
     <h1>Tentang Naturalis Lingua</h1>
-    <p>
-      Visualisasi interaktif untuk mempelajari Artificial Intelligence
-      dan Data Science dalam Bahasa Indonesia.
-    </p>
   </div>
 </div>
 
-<div class="content-wrapper">
+<div class="content-wrapper about-page">
+  <h2 class="section-title">Apa itu Naturalis Lingua?</h2>
+  <p class="about-narrative">Naturalis Lingua adalah platform terbuka untuk belajar <em>Artificial Intelligence</em> dan <em>Data Science</em> dalam bahasa Indonesia. Anda dapat mengikuti cara kerja algoritma langkah demi langkah, mengubah parameter, dan memeriksa hasilnya lewat perhitungan sendiri. Gunakan <a href="/trek-belajar/">Trek Belajar</a> untuk memilih urutan materi atau <a href="/progres/?tes=diagnostik#assessment">tes diagnostik</a> untuk menentukan titik awal.</p>
 
-  <section aria-labelledby="why-interactive">
-    <h2 class="section-title" id="why-interactive">Kenapa Visualisasi Interaktif?</h2>
+  <div class="about-topics">
+  <details id="why-interactive">
+    <summary><h2>Kenapa Visualisasi Interaktif?</h2></summary>
     <p class="about-narrative">
       Saat belajar AI, kita bisa menghafal rumus pembaruan bobot tanpa memahami mengapa satu langkah justru memperbesar galat.
       Di Naturalis Lingua, Anda dapat mengubah laju belajar, mengamati lintasan model, lalu memeriksa hitungannya sendiri.
@@ -97,9 +98,34 @@
       Anda bisa mengikuti <a href="/trek-belajar/">Trek Belajar</a> secara mandiri atau melanjutkan dari video singkat di <a href="https://www.tiktok.com/@naturalis_lingua">TikTok @naturalis_lingua</a>.
       Tujuannya agar Anda mampu membuat prediksi, menguji alasan di baliknya, dan menjelaskan hasilnya dengan kata-kata sendiri dalam bahasa Indonesia.
     </p>
-  </section>
+  </details>
 
-  <h2 id="peninjauan" class="section-title">Cara memeriksa sumber materi</h2>
+  <details id="pengguna">
+    <summary><h2>Untuk Siapa Naturalis Lingua?</h2></summary>
+    <dl>
+      <dt>Masyarakat awam</dt><dd>Coba <a href="/ml-lanjut/optimizer/#playground">Neural Network Playground</a> dan lihat bagaimana model belajar memisahkan kelompok data.</dd>
+      <dt>Pemula</dt><dd>Mulai dari <a href="/fondasi/">fondasi matematika</a> dan cari istilah baru di <a href="/glosarium/">Glosarium</a>.</dd>
+      <dt>Mahasiswa</dt><dd>Ikuti <a href="/progres/#peta-topik">peta prasyarat</a>, latih perhitungan di laboratorium, lalu uji pemahaman Anda.</dd>
+      <dt>Guru dan dosen</dt><dd>Gunakan <a href="/progres/?mode=kelas">mode kelas</a> untuk membahas kasus bersama sebelum membuka jawaban.</dd>
+      <dt>Praktisi</dt><dd>Bandingkan dampak perubahan ambang keputusan pada <a href="/ml/evaluasi-model/">evaluasi model</a>.</dd>
+      <dt>Peneliti dan pakar</dt><dd>Telusuri rujukan, periksa asumsi simulasi, atau <a href="#kontak">usulkan perbaikan materi</a>.</dd>
+    </dl>
+  </details>
+
+  <details id="prinsip">
+    <summary><h2>Prinsip Pengembangan</h2></summary>
+    <dl>
+      <dt>Terbuka</dt><dd>Materi dapat dipelajari secara gratis tanpa akun.</dd>
+      <dt>Interaktif</dt><dd>Anda dapat membuat prediksi, mengubah masukan, lalu mengamati hasilnya.</dd>
+      <dt>Sistematis</dt><dd>Setiap trek mengurutkan topik dan menunjukkan bekal yang diperlukan.</dd>
+      <dt>Berbasis literatur</dt><dd>Rujukan dapat ditelusuri untuk memeriksa konsep dan memperdalam materi.</dd>
+      <dt>Transparan</dt><dd>Keterangan sumber data dan batas simulasi membantu Anda menafsirkan hasil.</dd>
+      <dt>Menghargai privasi</dt><dd>Catatan dan progres belajar tersimpan di peramban Anda.</dd>
+    </dl>
+  </details>
+
+  <details id="peninjauan">
+    <summary><h2>Referensi dan Penjaminan Mutu Akademik</h2></summary>
   <p class="about-narrative">
     Klik nomor sitasi di akhir paragraf pengantar untuk menuju rujukannya. Buka <a href="/glosarium/">Glosarium</a> untuk mencari istilah Indonesia dan Inggris.
     Pilih <strong>Lihat referensi</strong> di awal materi untuk menemukan buku, makalah, catatan kuliah, atau dokumentasi yang dapat dibaca tanpa biaya.
@@ -111,9 +137,15 @@
     Tanggal pada daftar bacaan menandai pemeriksaan tautan dan latihan. Kami menguji kunci jawaban dan membandingkan hasil perhitungan dengan contoh acuan. Pemeriksaan ini belum mencakup telaah pakar independen atas setiap pernyataan atau animasi. Lihat <a href="https://github.com/naturalis-lingua/naturalis-lingua.github.io/blob/main/AUDIT_AKADEMIK.md">catatan pemeriksaan</a> untuk rinciannya.
   </p>
 
-  <h2 class="section-title">Privasi belajar</h2>
+  </details>
+
+  <details id="privasi">
+    <summary><h2>Privasi Belajar</h2></summary>
   <p>Progres, penanda, hasil latihan, jadwal pengulangan, dan catatan tersimpan di peramban pada perangkat ini. Penghapusan data situs dapat menghilangkannya. Simpan cadangan dari laboratorium di tempat pribadi karena berkasnya memuat catatan Anda.</p>
   <p>Sebelum berbagi layar, buka <a href="/progres/?mode=kelas">Progres dalam mode kelas</a>. Mode ini menyembunyikan data pribadi hanya di halaman Progres. Tautan konfigurasi eksperimen dapat memuat isian Anda. Periksa isinya sebelum berbagi.</p>
+  </details>
+  </div>
+
   <h2 class="section-title">Pengembang</h2>
   <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:1.5rem">
     Naturalis Lingua dikembangkan oleh <strong>Feliks V. P. Samosir</strong>,
@@ -124,7 +156,7 @@
   </p>
 
   <section id="kontak" aria-labelledby="contact-title">
-    <h2 class="section-title" id="contact-title">Kontak</h2>
+    <h2 class="section-title" id="contact-title">Kontak dan Kolaborasi</h2>
     <p>Punya pertanyaan atau masukan, menemukan bug, atau ingin berkolaborasi mengembangkan Naturalis Lingua? Silakan hubungi saya melalui formulir ini.</p>
     <form id="contact-form" action="mailto:feliksresearch19@gmail.com" method="post" enctype="text/plain">
       <label>Email Anda<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
@@ -137,6 +169,14 @@
       <button type="submit" class="topic-button" aria-describedby="contact-info">Kirim</button>
     </form>
   </section>
+  <script>
+    function openAboutTopic() {
+      const topic = document.getElementById(location.hash.slice(1));
+      if (topic?.matches('.about-topics details')) topic.open = true;
+    }
+    window.addEventListener('hashchange', openAboutTopic);
+    openAboutTopic();
+  </script>
   <script src="/assets/js/contact.js" defer></script>
 </div>
 

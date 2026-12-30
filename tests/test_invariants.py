@@ -21,6 +21,8 @@ class Site(unittest.TestCase):
         for p in pages:
             s=p.read_text();tags=Tags(s).tags
             self.assertIn('href="/progres/"',s.split("</nav>")[0],str(p))
+            self.assertEqual(s.split("</nav>")[0].count(">Beranda</a>"),1,str(p))
+            self.assertEqual('href="/" aria-current="page">Beranda' in s,p==ROOT/'index.html',str(p))
             ids=[a['id'] for t,a in tags if 'id' in a]
             self.assertEqual(len(ids),len(set(ids)),str(p))
             for tag,a in tags:
@@ -206,7 +208,7 @@ class LearningSpaces(unittest.TestCase):
             self.assertEqual(len([a for t,a in Tags(lab).tags if a.get('role')=='tabpanel']),2)
     def test_discovery_moved_to_tracks(self):
         home=(ROOT/'index.html').read_text();track=(ROOT/'trek-belajar/index.html').read_text()
-        self.assertNotIn('Mulai Belajar',home);self.assertNotIn('topic-search',home)
+        self.assertIn('href="/trek-belajar/">Mulai Belajar</a>',home);self.assertNotIn('topic-search',home)
         for audience in ['mahasiswa','pemula','praktisi']:self.assertIn('value="'+audience+'"',track)
 class LayoutConsistency(unittest.TestCase):
     def test_every_page_has_one_footer(self):
