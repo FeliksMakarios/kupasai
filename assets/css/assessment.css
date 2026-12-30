@@ -37,15 +37,15 @@
   min-height: 44px;
   margin-top: .75rem;
   padding: .55rem 1rem;
-  color: var(--on-accent);
-  background: var(--accent-fill);
+  color: var(--action-text);
+  background: var(--action);
   border: 1px solid transparent;
   border-radius: .5rem;
   font: inherit;
   font-weight: 600;
   white-space: normal;
 }
-#assessment button:hover { background: var(--accent-fill-hover); }
+#assessment button:hover { background: var(--action-hover); }
 #assessment form + button { color: var(--accent); border-color: var(--accent); background: transparent; }
 #assessment .assessment-feedback {
   margin-block: 1rem;

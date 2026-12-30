@@ -8,3 +8,6 @@ The MIT license covers KupasAI code authored in this repository. It does not rel
 - Original papers and documentation are linked per lesson in `assets/lessons.json`. A conceptual citation is not a claim that every displayed number comes from that source.
 - Five supplementary labs use small synthetic examples authored for this site. The Aruna corpus is fictional; it is not an external factual source.
 - Legacy NLP sample outputs without checkpoint/revision metadata are teaching examples, not reproducible benchmark results. Do not use them to rank models.
+
+## Inter Display 4.1
+Copyright (c) 2016 The Inter Project Authors. [Inter 4.1](https://github.com/rsms/inter/releases/tag/v4.1) is bundled unmodified under the [SIL Open Font License 1.1](assets/fonts/LICENSE.txt). The site uses Medium, SemiBold and ExtraBold WOFF2. The offline preview generator uses ExtraBold OTF.

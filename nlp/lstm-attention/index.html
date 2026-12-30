@@ -163,14 +163,14 @@
       <h2>Encoder Punya 5 Hidden State</h2>
       <p>
         Kalimat "saya suka belajar deep learning" di-encode menjadi 5
-        hidden state 2D (titik biru). Decoder membawa <strong>query</strong>
+        hidden state 2D (titik hijau). Decoder membawa <strong>query</strong>
         (garis putus-putus dari origin) yang menentukan bagian mana yang
         paling relevan.
       </p>
       <p>
         <code>score<sub>i</sub> = h<sub>i</sub> &middot; query</code>, lalu
         dinormalisasi dengan softmax menjadi <code>&alpha;<sub>i</sub></code>.
-        <strong>Context vector</strong> (lingkaran kunyit) adalah rata-rata
+        <strong>Context vector</strong> (lingkaran amber) adalah rata-rata
         berbobot &Sigma;&alpha;<sub>i</sub>h<sub>i</sub> &mdash; selalu jatuh
         di antara titik-titik yang paling diperhatikan.
       </p>

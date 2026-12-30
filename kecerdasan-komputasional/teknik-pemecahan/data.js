@@ -193,8 +193,8 @@ var KK2_DATA = {
     },
     "kMin": 3,
     "namaWarna": [
-      "Biru",
-      "Kunyit",
+      "Hijau",
+      "Amber",
       "Abu-abu"
     ]
   },

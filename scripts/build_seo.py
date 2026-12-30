@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://naturalis-lingua.github.io/'
-IMAGES = {'nlp': 'og-nlp.png', 'ml': 'og-ml.png', 'ml-lanjut': 'og-ml-lanjut.png', 'kecerdasan-komputasional': 'og-komp.png'}
+IMAGES = {'deep-learning': 'og-deep-learning.png', 'nlp': 'og-nlp.png', 'ml': 'og-ml.png', 'ml-lanjut': 'og-ml-lanjut.png', 'kecerdasan-komputasional': 'og-komp.png'}
 BLOCK = re.compile(r'\n?[ \t]*<!-- seo:start -->[\s\S]*?<!-- seo:end -->')
 
 
@@ -50,7 +50,9 @@ for page in pages:
     html = BLOCK.sub('', page.read_text())
     title = clean(re.search(r'<title>([\s\S]*?)</title>', html)[1])
     desc = describe(html, title)
-    image = BASE + 'assets/img/og-' + (rel.replace('/','-') if rel in catalog else 'home') + '.png'
+    topic = rel.removesuffix('/laboratorium')
+    preview = 'og-' + topic.replace('/', '-') + '.png' if topic in catalog else IMAGES.get(rel, 'og-home.png')
+    image = BASE + 'assets/img/' + preview
     has_desc = '<meta name="description"' in html
     tags = [f'<link rel="canonical" href="{url}">']
     if not has_desc:

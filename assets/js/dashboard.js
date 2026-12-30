@@ -84,8 +84,10 @@
     else url.searchParams.delete('mode');
     history.replaceState(history.state, '', url);
     init();
+    mode.focus();
   });
-  header.append(el('h1', 'Progres Belajar'), mode);
+  const title = el('h1');
+  header.append(title, mode);
   const intro = el('p');
   const summary = el('section', null, 'db-panel');
   const map = el('section', null, 'db-panel');
@@ -262,7 +264,9 @@
   }
   function init() {
     main.dataset.mode = classroom ? 'class' : 'solo';
-    mode.textContent = classroom ? 'Kembali ke mode mandiri' : 'Mode kelas';
+    title.textContent = 'Progres Belajar - Mode ' + (classroom ? 'Kelas' : 'Mandiri');
+    document.title = title.textContent + ' — Naturalis Lingua';
+    mode.textContent = classroom ? 'Ubah ke Mode Mandiri' : 'Ubah ke Mode Kelas';
     intro.textContent = classroom ? 'Mode kelas hanya berlaku di halaman ini. Progres dan catatan pribadi disembunyikan. Hentikan berbagi layar sebelum membuka halaman lain.' :
       'Progres tersimpan di peramban ini. Topik selesai setelah semua soal uji pemahaman dijawab benar.';
     search.value = field.value = filter.value = '';

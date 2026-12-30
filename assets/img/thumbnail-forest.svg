@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160">
-<rect width="600" height="160" fill="#e8eef7"/>
-<defs><g id="tree" stroke="#1f4e8c" stroke-width="2.5" fill="#fff">
+<rect width="600" height="160" fill="#e2ebe0"/>
+<defs><g id="tree" stroke="#2a5535" stroke-width="2.5" fill="#fff">
 <path d="M0 24L-40 62L-62 102M-40 62L-18 102M0 24L40 62L18 102M40 62L62 102" fill="none"/>
-<circle cy="24" r="10" fill="#1f4e8c"/><circle cx="-40" cy="62" r="8"/><circle cx="40" cy="62" r="8"/>
-<circle cx="-62" cy="102" r="7"/><circle cx="-18" cy="102" r="7" fill="#f2b705"/><circle cx="18" cy="102" r="7" fill="#1f4e8c"/><circle cx="62" cy="102" r="7" fill="#f2b705"/></g></defs>
+<circle cy="24" r="10" fill="#2a5535"/><circle cx="-40" cy="62" r="8"/><circle cx="40" cy="62" r="8"/>
+<circle cx="-62" cy="102" r="7"/><circle cx="-18" cy="102" r="7" fill="#d69628"/><circle cx="18" cy="102" r="7" fill="#2a5535"/><circle cx="62" cy="102" r="7" fill="#d69628"/></g></defs>
 <use href="#tree" transform="translate(116 22)"/><use href="#tree" transform="translate(300 12) scale(1.15)"/><use href="#tree" transform="translate(484 22) scale(-1 1)"/>
 </svg>

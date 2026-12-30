@@ -183,7 +183,7 @@
 <div class="tab-content" id="tab-yolo" role="tabpanel" aria-labelledby="tabbtn-yolo" tabindex="0"><!-- concept:start --><section class="concept-intro"><h2>Menaksir lokasi dari kotak acuan</h2><p>Pada varian YOLO berbasis anchor, setiap sel kisi memiliki beberapa bentuk kotak acuan. Jaringan memperkirakan penyesuaian posisi dan ukuran serta skor keberadaan objek dan kelasnya. Bentuk awal yang berbeda membantu menangani objek tinggi atau lebar. Perhatikan bagaimana satu sel dapat menghasilkan beberapa usulan sebelum penyaringan. <a class="citation" href="#ref-1" aria-label="Referensi 1, Redmon &amp; Farhadi · YOLO9000: Better, Faster, Stronger">[1]</a></p><div class="worked-example"><p><strong>Coba prediksi</strong> — Jika kisi berukuran 7 × 7 dengan tiga anchor per sel, berapa kandidat awalnya?</p><details><summary>Lihat pembahasan</summary><p>Satu skala ini menghasilkan 7 × 7 × 3 = 147 kandidat sebelum penyaringan. Banyak kandidat dapat menunjuk objek yang sama. Perhitungan ini berlaku untuk rancangan berbasis anchor dengan satu prediksi per anchor.</p></details></div></section><!-- concept:end -->
   <div class="viz-layout">
     <div class="viz-main">
-      <p class="section-note">Gambar dibagi grid 3&times;3. Sel yang memuat titik tengah objek (kunyit) &ldquo;bertanggung jawab&rdquo; memprediksi bounding box-nya (biru putus-putus) &mdash; box boleh lebih besar dari satu sel.</p>
+      <p class="section-note">Gambar dibagi grid 3&times;3. Sel yang memuat titik tengah objek (amber) &ldquo;bertanggung jawab&rdquo; memprediksi bounding box-nya (hijau putus-putus) &mdash; box boleh lebih besar dari satu sel.</p>
       <div class="box-canvas-wrap">
         <svg id="yolo-grid" style="max-width:360px"></svg>
       </div>

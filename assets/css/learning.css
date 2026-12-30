@@ -112,9 +112,9 @@ main p a:not([class]),main li a:not([class]) {text-decoration:underline;text-und
   border-color:var(--accent); background:var(--bg-secondary);
 }
 .viz-main .viz-tools button.viz-play {
-  background:var(--accent-fill); border-color:var(--accent-line); color:var(--on-accent);
+  background:var(--action); border-color:var(--action); color:var(--action-text);
 }
-.viz-main .viz-tools button.viz-play:hover {background:var(--accent-fill-hover)}
+.viz-main .viz-tools button.viz-play:hover {background:var(--action-hover)}
 .viz-main .viz-tools button:disabled { color:var(--text-muted); background:var(--bg-secondary); cursor:not-allowed }
 .viz-main .viz-tools button.viz-expand { font-size:.82rem }
 .viz-main .step-controls { flex-wrap:wrap }

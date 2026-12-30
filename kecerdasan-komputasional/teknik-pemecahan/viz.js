@@ -18,8 +18,8 @@
     grid: P.grid,
     node_fill: P.raised,
   };
-  // Tiga warna pewarnaan peta: biru, kunyit, abu-abu (urutan sama dengan D.namaWarna).
-  var WARNA_HEX = IS_DARK ? [P.data, P.accent, '#6b7686'] : [P.data, P.accentLine, '#8a97ab'];
+  // Tiga warna pewarnaan peta: hijau, amber, abu-abu (urutan sama dengan D.namaWarna).
+  var WARNA_HEX = IS_DARK ? [P.data, P.accent, '#b4c3b5'] : [P.data, P.accentLine, '#626c64'];
 
   // ============================================================
   // TAB 1: AND-OR TREE

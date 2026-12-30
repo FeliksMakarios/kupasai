@@ -35,6 +35,12 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
  try {
   for(const file of pages(root)){
    current=file;await page.setViewportSize({width:1280,height:900});await page.goto(base+file);
+   await page.evaluate(async()=>{
+     await Promise.all([500,600,800].map(w=>document.fonts.load(w+' 16px "Inter Display"')));
+     await document.fonts.ready;
+   });
+   assert(await page.evaluate(()=>getComputedStyle(document.body).fontFamily.includes('Inter Display') &&
+     [500,600,800].every(weight=>document.fonts.check(weight+' 16px "Inter Display"'))),file);
    for(const width of [1280,768,390,320]){
     await page.setViewportSize({width,height:844});
     const tabs=await page.locator('.tab-btn').all();
