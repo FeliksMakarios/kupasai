@@ -19,7 +19,7 @@
     document.addEventListener(type, function (event) {
       if (replaying || (!event.isTrusted && !event.kupasKeyboard && !event.kupasPlayback)) return;
       var el = event.target.closest('button,input,select,textarea,[role="button"]');
-      if (!el || el.id === 'theme-toggle' || (el.closest('.viz-tools,.motion') && el.id !== 'lab-reset')) return;
+      if (!el || el.id === 'theme-toggle' || (el.closest('.viz-tools,.motion,.explore') && el.id !== 'lab-reset')) return;
       var entry = {type:type, selector:selector(el)};
       if (!entry.selector) return;
       if (type !== 'click') { entry.value=el.value; entry.checked=el.checked; }
@@ -63,7 +63,7 @@
       else{wrap.removeAttribute('tabindex');wrap.removeAttribute('role');wrap.removeAttribute('aria-label');}
     }
     function prepareSvg(svg){
-      if(!svg.isConnected||svg.closest('.theme-toggle,button,[aria-hidden="true"]'))return;
+      if(!svg.isConnected||svg.closest('.explore,.theme-toggle,button,[aria-hidden="true"]'))return;
       var interactive=svg.querySelector('[tabindex],[role="button"],a');
       svg.setAttribute('role',interactive?'group':'img');
       if(!svg.getAttribute('aria-label')||svg.hasAttribute('data-auto-label')){svg.setAttribute('aria-label',describe(svg));svg.setAttribute('data-auto-label','');}
@@ -323,6 +323,10 @@
         });
         view.append(status, expand);
       } else view.hidden = true;
+      if (panel.dataset.explore && window.NaturalisExplore) {
+        window.NaturalisExplore(panel);
+        return;
+      }
       if (panel.dataset.motion && window.NaturalisMotion) {
         const controls = tools('Langkah simulasi');
         window.NaturalisMotion.mount(panel, controls, discreteSteps, pausePlayback);
