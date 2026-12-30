@@ -30,8 +30,9 @@
   --border: #d6dcce;
   --border-light: #e2ebe0;
   --text-primary: #202022;
-  --text-secondary: #626c64;
-  --text-muted: #626c64;
+  --text-secondary: #59635b;
+  --text-muted: #59635b;
+  --caption: #626c64;
   --heading: #2a5535;
   /* Aksen amber: isian tombol, penanda aktif, sorotan */
   --accent-fill: #d69628;
@@ -45,7 +46,7 @@
   --accent: #2a5535;
   --accent-hover: #193a24;
   --accent-strong: #2a5535;
-  --accent-light: #cdddcb;
+  --accent-light: #e2ebe0;
   /* Status selesai/benar memakai warna kedua; galat dan peringatan memakai merah */
   --success: #2a5535;
   --success-strong: #2a5535;
@@ -91,6 +92,7 @@
     --text-primary: #f0f2ea;
     --text-secondary: #b4c3b5;
     --text-muted: #b4c3b5;
+  --caption: #b4c3b5;
     --heading: #dcebd9;
     --accent-fill: #edb957;
     --accent-fill-hover: #f5cb77;
@@ -140,6 +142,7 @@
   --text-primary: #f0f2ea;
   --text-secondary: #b4c3b5;
   --text-muted: #b4c3b5;
+  --caption: #b4c3b5;
   --heading: #dcebd9;
   --accent-fill: #edb957;
   --accent-fill-hover: #f5cb77;
@@ -348,7 +351,7 @@ code {
 }
 
 .hero-tagline {
-  color: var(--text-muted);
+  color: var(--caption,var(--text-muted));
   font-size: 0.95rem;
 }
 
@@ -702,3 +705,7 @@ code {
 .navbar-links a:is(.active,[aria-current="page"]) {border-bottom-color:var(--viz-accent)}
 .course-card-thumbnail {object-fit:contain;background:var(--sage)}
 .course-card {box-shadow:var(--shadow-sm)}
+/* Darker ink on sage surfaces preserves small-label contrast. */
+.course-code,.coming-soon-badge,.topic-status.planned,.effort-badge {color:var(--heading)}
+main .learning-objectives {color:var(--text-primary)}
+main .page-header h1,main .companion-header h1 {font-size:clamp(1.65rem,3.4vw,2.25rem);font-weight:800}

@@ -11,6 +11,7 @@ main.dashboard {
 #dashboard h2 { font-size: 1.5rem; font-weight:800; }
 #dashboard h3 { font-size: 1.05rem; }
 #dashboard p { color: var(--text-secondary); }
+#dashboard .db-current p {color:var(--text-primary)}
 #dashboard :is(input, select, button) {
   font: inherit;
   min-width: 0;

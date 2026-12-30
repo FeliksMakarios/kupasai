@@ -125,7 +125,7 @@
 
     var svg = d3.select('#kripto-bar');
     svg.selectAll('*').remove();
-    var W = 640, H = 180, margin = { top: 20, right: 100, bottom: 35, left: 140 };
+    var W = 640, H = 180, margin = { top: 20, right: 140, bottom: 35, left: 154 };
     var iw = W - margin.left - margin.right, ih = H - margin.top - margin.bottom;
     var data = [
       { label: 'Brute Force', value: D.kripto.kandidatBrute },

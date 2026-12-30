@@ -12,7 +12,7 @@
 
   var FALLBACK = {
     light: {
-      text: '#202022', muted: '#626c64', heading: '#2a5535', border: '#d6dcce',
+      text: '#202022', muted: '#59635b', heading: '#2a5535', border: '#d6dcce',
       page: '#f7f5ec', card: '#ffffff', raised: '#ffffff', tint: '#e2ebe0',
       data: '#2a5535', data2: '#4e8058', accent: '#d69628', accentText: '#79500c', accentLine: '#976415',
       danger: '#b04034', axis: '#718375', grid: '#d6dcce', onData: '#ffffff', onAccent: '#202022'
