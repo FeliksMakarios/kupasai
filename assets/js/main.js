@@ -59,7 +59,11 @@
     const destinations = {ArrowRight:index + 1, ArrowLeft:index - 1, Home:0, End:cards.length - 1};
     if (!Object.hasOwn(destinations, event.key)) return;
     event.preventDefault();
-    cards[destinations[event.key]]?.focus();
+    const target = cards[destinations[event.key]];
+    if (!target) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
+    update();
   });
   window.addEventListener('resize', update);
   window.addEventListener('pageshow', update);

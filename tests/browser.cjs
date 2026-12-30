@@ -366,7 +366,8 @@ function pages(p){return fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.nam
     await page.locator('.course-arrow.prev').click();await waitCard(0);
     await rail.locator('a').first().focus();await page.keyboard.press('End');
     await waitCard(cards.length-visible);
-    assert.equal(await page.locator('.course-arrow.next').getAttribute('aria-disabled'),'true');
+    await page.locator('.course-arrow.next[aria-disabled="true"]').waitFor({timeout:3000});
+    assert(await rail.locator('a').last().evaluate(el=>document.activeElement===el));
     await page.keyboard.press('Home');await waitCard(0);
   }
   await page.setViewportSize({width:390,height:844});
